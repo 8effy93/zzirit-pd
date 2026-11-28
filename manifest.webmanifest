@@ -1,0 +1,62 @@
+{
+  "id": "./",
+  "name": "찌릿PD — 유튜버 AI 기획실",
+  "short_name": "찌릿PD",
+  "description": "유튜버·PD를 위한 10개의 AI 기획 도구. 댓글 갈증 레이더부터 썸네일 배틀룸, 쇼츠 낚시꾼까지 한 책상 위에서.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#0D0E12",
+  "background_color": "#A192FF",
+  "categories": ["productivity", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "댓글창 갈증 레이더",
+      "short_name": "갈증 레이더",
+      "url": "./#comments",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "썸네일 배틀룸",
+      "short_name": "썸네일",
+      "url": "./#thumbnail",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "실시간 예능 작가",
+      "short_name": "퀘스트",
+      "url": "./#quest",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
