@@ -383,6 +383,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .md blockquote p:last-child{margin:0}
 .md hr{border:0;height:1px;background:var(--line);margin:22px 0}
 .tablewrap{overflow-x:auto;margin:10px 0 16px;-webkit-overflow-scrolling:touch}
+.md-copy-hint{font-size:9.5px;color:var(--text-3)}
 .md table{width:100%;border-collapse:separate;border-spacing:0;margin:0;font-size:11.8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .md th{background:var(--surface-2);color:var(--text);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .md td{padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
@@ -1058,6 +1059,97 @@ textarea{min-height:76px}
 .md .score{color:var(--accent);border-color:rgba(161,146,255,.28)}
 .footer-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:10px;gap:12px;color:var(--text-3)}
 
+/* ---- v1.1 · 생성 진행 바 ---- */
+.gen-progress{padding:2px 0 4px}
+.gp-head{display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.gp-title{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text);min-width:0}
+.gp-title .spin{width:11px;height:11px;flex:0 0 11px}
+.gp-time{font-family:var(--mono);font-size:10.5px;color:var(--text-3);letter-spacing:-.01em;white-space:nowrap}
+.gp-time b{color:var(--text-2);font-weight:600;font-variant-numeric:tabular-nums}
+.gp-time .gp-eta{color:var(--text-3)}
+.gp-track{position:relative;height:3px;border-radius:3px;background:var(--surface-3);overflow:hidden;margin:11px 0 13px}
+.gp-track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:linear-gradient(90deg,rgba(161,146,255,.5),var(--accent));transition:width .4s cubic-bezier(.25,.8,.3,1)}
+.gp-track i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:gpShine 1.5s linear infinite}
+.gp-track.done i{background:var(--mint)}
+.gp-track.done i::after{display:none}
+.gp-track.fail i{background:var(--red)}
+.gp-track.fail i::after{display:none}
+@keyframes gpShine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.gp-steps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.gp-steps li{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-3);line-height:1.5;transition:color .25s}
+.gp-steps li .d{width:13px;height:13px;flex:0 0 13px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:8px;line-height:1;color:transparent}
+.gp-steps li.now{color:var(--text)}
+.gp-steps li.now .d{border-color:var(--accent);background:var(--accent-soft)}
+.gp-steps li.now .d::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);animation:gpPulse 1.1s ease-in-out infinite}
+.gp-steps li.done{color:var(--text-2)}
+.gp-steps li.done .d{border-color:rgba(65,211,164,.42);background:rgba(65,211,164,.13);color:var(--mint)}
+.gp-steps li.done .d::after{content:'✓'}
+@keyframes gpPulse{0%,100%{opacity:.3}50%{opacity:1}}
+.gp-note{font-size:10.5px;color:var(--text-3);margin-top:11px;line-height:1.55;min-height:16px}
+.gp-note b{color:var(--text-2);font-weight:600}
+.gp-note .warn{color:var(--amber)}
+.gp-actions{margin-top:9px}
+.gp-actions .btn{height:27px;font-size:10.5px;border:1px solid var(--line);background:var(--surface)}
+.gp-actions .btn:hover{border-color:var(--accent)}
+.gp-skel{display:flex;flex-direction:column;gap:9px;margin-top:15px;opacity:.45}
+.gp-skel span{display:block;height:9px;border-radius:4px;background:var(--surface-2);animation:gpSkel 1.8s ease-in-out infinite}
+.gp-skel span:nth-child(1){height:13px;width:36%;background:var(--surface-3)}
+.gp-skel span:nth-child(3){width:88%}.gp-skel span:nth-child(4){width:72%;animation-delay:.15s}
+.gp-skel span:nth-child(5){width:92%;animation-delay:.3s}
+.gp-skel span:nth-child(6){height:13px;width:24%;background:var(--surface-3);margin-top:6px}
+@keyframes gpSkel{0%,100%{opacity:.55}50%{opacity:1}}
+.gp-fail{margin-top:14px;padding:12px 13px;border-radius:10px;border:1px solid rgba(240,112,110,.32);background:rgba(240,112,110,.07)}
+.gp-fail b{display:block;font-size:11.5px;color:var(--red);margin-bottom:3px}
+.gp-fail p{font-size:10.8px;color:var(--text-2);line-height:1.55;word-break:break-word}
+.gp-fail .row{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.gp-hide{display:none}
+
+/* ---- v1.1 · 결과 다음 단계 ---- */
+.next-steps{margin-top:16px;padding:12px 13px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface-2)}
+.next-steps h4{font-size:10px;letter-spacing:.03em;color:var(--text-3);font-weight:600;margin:0 0 9px;display:flex;align-items:center;gap:5px}
+.next-steps h4 .ic{width:11px;height:11px}
+.next-steps .row{display:flex;gap:6px;flex-wrap:wrap}
+.next-steps button{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:11px;color:var(--text-2);text-align:left;line-height:1.35}
+.next-steps button:hover{border-color:var(--accent);color:var(--text);background:var(--surface-3)}
+.next-steps button b{font-weight:600;color:var(--text);white-space:nowrap}
+.next-steps button i{font-style:normal;font-size:9.5px;color:var(--text-3)}
+.next-steps button .n{font-family:var(--mono);font-size:8.5px;color:var(--accent);flex:0 0 auto}
+.btn.is-copied{color:var(--mint);border-color:rgba(65,211,164,.4);background:rgba(65,211,164,.1)}
+
+/* ---- v1.1 · 홈 10개 도구 · 새 소식 ---- */
+.ver-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;padding:9px 12px;border-radius:10px;border:1px solid rgba(161,146,255,.24);background:linear-gradient(90deg,var(--accent-soft),transparent 72%)}
+.ver-strip .tag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 7px;flex:0 0 auto}
+.ver-strip p{flex:1;min-width:190px;font-size:10.8px;color:var(--text-2);line-height:1.5}
+.ver-strip p b{color:var(--text);font-weight:600}
+.ver-strip .btn{height:26px;font-size:10.5px;flex:0 0 auto}
+.all-tools{margin-top:12px;padding:15px 15px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--line-soft)}
+.at-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.at-head h2{font-size:10.5px;font-weight:600;color:var(--text-2);letter-spacing:.02em;margin:0}
+.at-head h2 .hint{font-weight:400;color:var(--text-3);font-size:9.5px}
+.at-sub{font-size:9.5px;color:var(--text-3);margin-left:auto}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:7px}
+.tool-card{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:9px 10px;border-radius:9px;background:var(--bg-2);border:1px solid var(--line-soft);transition:border-color .15s,background .15s,transform .15s}
+.tool-card:hover{border-color:#333A45;background:var(--surface-2);transform:translateY(-1px)}
+.tool-card .tc-num{font-family:var(--mono);font-size:8.5px;color:var(--text-3);letter-spacing:.04em;padding-top:4px;flex:0 0 auto}
+.tool-card .tc-ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--surface-3);color:var(--text-2);flex:0 0 22px}
+.tool-card .tc-ico .ic{width:12px;height:12px}
+.tool-card .tc-main{min-width:0}
+.tool-card .tc-main b{display:block;font-size:11px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.tool-card .tc-main span{display:block;font-size:9.5px;color:var(--text-3);line-height:1.45;margin-top:2px}
+.tool-card.lab .tc-ico{background:transparent;border:1px solid var(--line);color:var(--text-3)}
+.news-block{border:1px solid var(--line-soft);border-radius:10px;padding:12px 13px;margin-bottom:10px;background:var(--surface-2)}
+.news-block h3{font-size:11.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.news-block h3 .tagv{font-family:var(--mono);font-size:9px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:5px;padding:1px 6px}
+.news-block h3 .when{font-size:9.5px;font-weight:400;color:var(--text-3);margin-left:auto}
+.news-block ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.news-block li{position:relative;padding-left:12px;font-size:10.8px;color:var(--text-2);line-height:1.6}
+.news-block li::before{content:'';position:absolute;left:2px;top:.6em;width:3px;height:3px;border-radius:50%;background:var(--accent)}
+.news-block li b{color:var(--text);font-weight:600}
+.news-tools{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:3px}
+.news-tools span{font-size:10.2px;color:var(--text-2);display:flex;gap:6px;align-items:baseline;min-width:0}
+.news-tools i{font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-style:normal;flex:0 0 auto}
+@media(max-width:560px){.news-tools{grid-template-columns:1fr}.tool-grid{grid-template-columns:1fr 1fr}.tool-card .tc-main span{display:none}}
+
 /* ---- metric cards ---- */
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin:0 0 16px}
 .metric{
@@ -1691,6 +1783,12 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
           </div>
         </div>
 
+        <div class="ver-strip" id="verStrip">
+          <span class="tag">v1.1</span>
+          <p><b>생성 중 진행 바·남은 시간</b>이 붙었습니다 · 전체 10개 도구 한눈에 보기 · 결과에서 다음 도구로 바로 이어쓰기</p>
+          <button class="btn btn-sm" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg> 무엇이 바뀌었나</button>
+        </div>
+
         <div class="profile-strip" id="profileStrip">
           <span class="pf-av" id="profileAv">전</span>
           <span class="pf-main">
@@ -1723,6 +1821,14 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
             <span>해외에서 막 붙은, 한국엔 아직 없는 주제</span>
           </button>
         </div>
+
+        <section class="all-tools" aria-labelledby="allToolsTitle">
+          <div class="at-head">
+            <h2 id="allToolsTitle">전체 10개 도구 <span class="hint">한눈에 보기</span></h2>
+            <span class="at-sub">01–05 실제 입력 분석(LIVE) · 06–10 시뮬레이터(LAB)</span>
+          </div>
+          <div class="tool-grid" id="toolGrid"></div>
+        </section>
 
         <div class="home-low">
           <div class="home-panel">
@@ -2457,8 +2563,9 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v1.0 · PWA</span>
+        <span class="foot-ver">v1.1 · PWA</span>
         <div class="foot-links">
+          <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
           <button type="button" id="footLegal"><svg class="ic"><use href="#i-lock"/></svg>개인정보 · 약관</button>
           <button type="button" id="footOffline"><svg class="ic"><use href="#i-zap"/></svg>오프라인 상태</button>
@@ -2567,11 +2674,12 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
       <div class="field">
         <label for="modelSel">모델</label>
         <select id="modelSel">
-          <option value="gemini-2.5-flash" selected>gemini-2.5-flash (권장 · 균형)</option>
-          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (가장 저렴·빠름)</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro (가장 똑똑·느림)</option>
+          <option value="gemini-3.1-flash-lite" selected>gemini-3.1-flash-lite (권장 · 빠름·안정)</option>
+          <option value="gemini-3-flash-preview">gemini-3-flash-preview (균형)</option>
+          <option value="gemini-flash-lite-latest">gemini-flash-lite-latest (가장 가벼움)</option>
+          <option value="gemini-flash-latest">gemini-flash-latest (최신 · 느릴 수 있음)</option>
         </select>
-        <span class="sub">생성 1회당 대략 1~5원 수준입니다(입력 길이에 따라 다름).</span>
+        <span class="sub">서버 AI가 연결돼 있으면 이 값이 서버 호출에 그대로 전달됩니다. 무료 등급에서는 flash-lite 계열이 가장 빠르고 안정적입니다.</span>
       </div>
       <div class="settings-status info" id="settingsStatus">아직 키가 없습니다. 내장 스마트 엔진으로 생성합니다.</div>
       <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>키는 이 브라우저의 localStorage에만 저장되고 어디로도 전송되지 않습니다. 다만 <b>파일을 그대로 배포하면 키가 노출될 수 있으니</b>, 실제 서비스에서는 서버에서 호출하는 구조로 옮기세요.</span></div>
@@ -2721,6 +2829,44 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
     <div class="modal-foot">
       <span class="note">이 고지는 서비스 개선 시 함께 업데이트됩니다.</span>
       <button class="btn btn-primary" id="legalClose" type="button" style="flex:0 0 auto">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHAT'S NEW (v1.1) ============ -->
+<div class="modal-back" id="newsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
+        <p>지금 앱은 <b>도구 10개</b>가 모두 열려 있습니다. 처음 소개 때는 핵심 5종만 작동했고, 지금은 10종 전부를 쓸 수 있습니다. 이 화면이 현재 기준입니다.</p>
+      </div>
+      <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v1.1</span> 이번 업데이트 <span class="when">2026. 11. 29</span></h3>
+        <ul>
+          <li><b>생성 중 진행 바</b> — 기다리는 동안 얇은 진행 바와 3단계 안내(<b>입력 정리 → AI 분석·기획 → 결과 정리</b>), 경과 시간과 예상 소요 시간(보통 5~20초)이 실시간으로 표시됩니다.</li>
+          <li><b>멈춘 줄 알았던 시간 해결</b> — 20초가 넘으면 늦어지고 있다고 알려 주고, <b>기다리지 않고 내장 엔진 결과 보기</b> 버튼이 나타납니다. <b>60초를 넘으면 자동 전환</b>해 빈 화면으로 끝나지 않습니다.</li>
+          <li><b>서버 AI 빠르게</b> — 무료 서버에서 가장 빠른 모델(<b>gemini-3.1-flash-lite</b>)을 기본으로 삼아 첫 응답이 보통 6~10초에 나옵니다.</li>
+          <li><b>중복 실행 방지</b> — 생성 중에 버튼·메뉴에서 다시 눌러도 한 번만 실행됩니다.</li>
+          <li><b>실패하면 이유와 재시도</b> — 오류 문구와 함께 <b>다시 시도</b> 버튼이 같은 카드에 뜹니다.</li>
+          <li><b>전체 10개 도구 한눈에 보기</b> — 홈에 01~10을 번호·역할과 함께 모두 배치했습니다.</li>
+          <li><b>다음 도구로 이어쓰기</b> — 결과 아래에서 01에서 뽑은 주제를 02·03·04로 그대로 넘깁니다.</li>
+          <li><b>복사 확인</b> — 복사 버튼이 <b>복사됨</b>으로 바뀌어 실제 복사 여부가 바로 보입니다.</li>
+          <li><b>앱 즉시 새 버전</b> — 캐시 버전을 올려(zziritpd-1.3.0) 이미 설치한 분도 새로고침하면 바로 새 화면입니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
+        <div class="news-tools" id="newsTools"></div>
+      </div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. 01–05는 입력을 실제로 분석하고, 06–10은 시뮬레이터입니다.</span></div>
+    </div>
+    <div class="modal-foot">
+      <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
+      <button class="btn btn-primary" id="newsClose" type="button" style="flex:0 0 auto">확인</button>
     </div>
   </div>
 </div>
@@ -2944,7 +3090,7 @@ function mdToHtml(src){
 const state = {
   view: 'home',
   theme: 'dark',
-  settings: { apiKey: '', model: 'gemini-2.5-flash' },
+  settings: { apiKey: '', model: 'gemini-3.1-flash-lite' },
   profile: { name: '', field: '', size: '', face: '', tone: '', budget: '' },
   serverAI: null,
   history: [],
@@ -2955,7 +3101,9 @@ const state = {
   questLog: [],
   questType: '전체',
   questTimer: 30,
-  greetedToday: false
+  greetedToday: false,
+  running: {},
+  handoff: null
 };
 
 function save(){
@@ -3028,7 +3176,8 @@ function paletteCatalog(){
     { kind: 'act', key: 'theme', label: '테마 전환', hint: state.theme === 'dark' ? '다크 → 라이트' : '라이트 → 다크', meta: 'ACTION', icon: state.theme === 'dark' ? 'sun' : 'moon' },
     { kind: 'act', key: 'settings', label: 'AI 엔진 설정', hint: 'Gemini 키 · 모델 선택', meta: 'ACTION', icon: 'settings' },
     { kind: 'act', key: 'draw', label: '퀘스트 한 장 뽑기', hint: '실시간 예능 작가로 이동 후 추첨', meta: 'ACTION', icon: 'sparkles' },
-    { kind: 'act', key: 'regen', label: '현재 도구 다시 생성', hint: '지금 열린 도구의 결과를 새로 뽑기', meta: 'ACTION', icon: 'refresh' }
+    { kind: 'act', key: 'regen', label: '현재 도구 다시 생성', hint: '지금 열린 도구의 결과를 새로 뽑기', meta: 'ACTION', icon: 'refresh' },
+    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v1.1 진행 바 · 전체 10개 도구 보기', meta: 'v1.1', icon: 'sparkles' }
   );
   return rows;
 }
@@ -3085,6 +3234,7 @@ function paletteRun(row){
   if (row.kind === 'view'){ showView(row.key); return; }
   if (row.key === 'theme'){ toggleTheme(); toast(state.theme === 'dark' ? '다크 모드' : '라이트 모드'); return; }
   if (row.key === 'settings'){ openSettings(); return; }
+  if (row.key === 'news'){ openNews(); return; }
   if (row.key === 'draw'){ showView('quest'); setTimeout(drawQuest, 140); return; }
   if (row.key === 'regen'){
     const tool = state.view;
@@ -3126,6 +3276,19 @@ const TOOL_META = {
   quest:     { num: '09', name: '실시간 예능 작가', title: '촬영 중 실시간 예능 작가', icon: 'sparkles', hint: '촬영 중 돌발 퀘스트', stage: 'Stage 2 · 시뮬레이터' },
   shorts:    { num: '10', name: '쇼츠 낚시꾼', title: '긴 원본 → 쇼츠 떡상 구간', icon: 'scissors', hint: '도파민 3구간 추출', stage: 'Stage 2 · 시뮬레이터' }
 };
+const APP_VERSION = 'v1.1';
+const TOOL_ONE = {
+  comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
+  format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
+  screening: '업로드 전 100명 반응·이탈 지점·악플 리스크',
+  series: '1~6화 시리즈·소품 체크리스트·예산 배분',
+  collab: '시너지 3유형·합방 기획안·바로 보낼 DM',
+  thumbnail: '내 썸네일을 실제 모바일 홈에 세워 픽셀 진단',
+  ocean: '한국에 아직 없는 해외 트렌드 카드 3일 가이드',
+  autopsy: '두 영상 비교로 내 채널 성공 공식 추출',
+  quest: '촬영 중 바로 쓰는 돌발 미션·위기 탈출',
+  shorts: '15~45초 도파민 구간 3곳 + 2초 자막 3안'
+};
 function svgIcon(name, cls, size){
   const st = size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '';
   return '<svg class="ic' + (cls ? ' ' + cls : '') + '"' + st + ' aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -3164,7 +3327,7 @@ function showView(key, opts){
 function openSettings(){
   $('#settingsModal').hidden = false;
   $('#apiKey').value = state.settings.apiKey || '';
-  $('#modelSel').value = state.settings.model || 'gemini-2.5-flash';
+  $('#modelSel').value = activeModel();
   renderSettingsStatus('info', state.serverAI === true
     ? '서버 AI가 연결되어 있어 키 없이 Gemini로 생성합니다. 아래 키는 서버가 없을 때만 쓰입니다.'
     : state.settings.apiKey ? '키가 저장되어 있습니다. 저장하면 Gemini로 생성합니다.' : '아직 키가 없습니다. 내장 스마트 엔진으로 생성합니다. Cloudflare에 배포하고 GEMINI_API_KEY를 넣으면 서버가 대신 호출합니다.');
@@ -3196,7 +3359,7 @@ function renderProfileUI(){
   if (sum) sum.textContent = on ? profileSummary(p) + ' — 01~05 결과에 자동 반영 중' : '한 번 저장하면 01~05 결과의 오프닝 멘트·촬영 체크리스트·예산이 이 채널 조건으로 바뀝니다.';
   const strip = $('#profileStrip'); if (strip) strip.classList.toggle('on', on);
   const tag = $('#profileTag'); if (tag) tag.textContent = on ? '반영 중' : 'LIVE 5종 반영';
-  $$('[data-profile-chip]').forEach(el => {
+  $$('[data-profile-chip], .badge.profile-chip').forEach(el => {
     el.classList.toggle('off', !on);
     el.textContent = on ? '프로필: ' + profileSummary(p) : '프로필 설정';
     el.setAttribute('title', on ? '이 채널 프로필이 결과에 반영됩니다. 눌러서 수정' : '채널 프로필을 저장하면 결과가 내 조건에 맞춰집니다');
@@ -3349,9 +3512,23 @@ async function detectServerAI(){
   updateEngineUI();
   return state.serverAI;
 }
+/* 서버 AI가 실제로 쓰는 모델 목록 (Worker의 MODEL_CHAIN과 같게 유지) */
+const GEN_MODELS = ['gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
+function activeModel(){
+  const m = String((state.settings && state.settings.model) || '').trim();
+  return GEN_MODELS.indexOf(m) >= 0 ? m : 'gemini-3.1-flash-lite';
+}
 async function serverGenerate(prompt, opts){
   const o = opts || {};
   if (state.serverAI === false) throw Object.assign(new Error('서버 AI 없음'), { code: 'noserver' });
+  const limit = o.timeoutMs || GEN_HARD_TIMEOUT;
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, limit) : null;
+  const onOuterAbort = () => { try{ ctrl && ctrl.abort(); }catch(e){} };
+  if (o.signal){
+    if (o.signal.aborted) onOuterAbort();
+    else o.signal.addEventListener('abort', onOuterAbort);
+  }
   let res;
   try{
     res = await fetch('https://zzirit-pd-api.8effy93.workers.dev/api/generate', {
@@ -3360,14 +3537,24 @@ async function serverGenerate(prompt, opts){
       body: JSON.stringify({
         prompt: prompt,
         system: o.system || '',
-        model: state.settings.model || 'gemini-flash-latest',
+        model: activeModel(),
         temperature: typeof o.temperature === 'number' ? o.temperature : 0.9,
         maxOutputTokens: o.maxOutputTokens || 2600
-      })
+      }),
+      signal: ctrl ? ctrl.signal : undefined
     });
   }catch(e){
+    if (o.signal && o.signal.aborted){
+      throw Object.assign(new Error('사용자가 기다리지 않고 중단했습니다'), { code: 'aborted' });
+    }
+    if (e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')))){
+      throw Object.assign(new Error('AI 응답이 ' + Math.round(limit / 1000) + '초를 넘어 중단했습니다'), { code: 'timeout' });
+    }
     state.serverAI = false;
     throw Object.assign(new Error('서버 AI 없음'), { code: 'noserver' });
+  }finally{
+    if (timer) clearTimeout(timer);
+    if (o.signal) o.signal.removeEventListener('abort', onOuterAbort);
   }
   const ct = res.headers.get('content-type') || '';
   if (res.status === 404 || res.status === 405 || res.status === 501 || ct.indexOf('application/json') < 0){
@@ -3383,7 +3570,7 @@ async function geminiCall(prompt, opts){
   const o = opts || {};
   const key = (state.settings.apiKey || '').trim();
   if (!key) throw new Error('no-key');
-  const model = state.settings.model || 'gemini-2.5-flash';
+  const model = activeModel();
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -3431,18 +3618,6 @@ const SYSTEM_PROMPT = [
   '10. 채널 프로필이 주어지면 얼굴 공개·예산·말투를 위반하는 제안(얼굴 클로즈업, 고가 장비, 다른 말투)을 절대 쓰지 않는다.'
 ].join('\n');
 
-function thinkingHtml(label){
-  return '<div class="thinking"><span class="bars"><i></i><i></i><i></i><i></i></span><span>' + esc(label || 'PD가 입력을 읽고 있습니다') + '</span></div>' +
-    '<div style="display:flex;flex-direction:column;gap:10px;opacity:.6">' +
-    '<div style="height:13px;width:38%;background:var(--surface-3);border-radius:4px"></div>' +
-    '<div style="height:9px;width:92%;background:var(--surface-2);border-radius:4px"></div>' +
-    '<div style="height:9px;width:86%;background:var(--surface-2);border-radius:4px"></div>' +
-    '<div style="height:9px;width:64%;background:var(--surface-2);border-radius:4px"></div>' +
-    '<div style="height:13px;width:26%;background:var(--surface-3);border-radius:4px;margin-top:12px"></div>' +
-    '<div style="height:9px;width:88%;background:var(--surface-2);border-radius:4px"></div>' +
-    '<div style="height:9px;width:74%;background:var(--surface-2);border-radius:4px"></div></div>';
-}
-
 function setBusy(tool, busy){
   const panel = $('#panel-' + tool);
   if (!panel) return;
@@ -3473,9 +3648,10 @@ function enableResultActions(tool, on){
   });
 }
 
-function resultFooter(engine, chars, note){
+function resultFooter(engine, chars, note, dur){
   return '<div class="footer-note"><span><b>엔진</b> ' + (engine === 'server' ? '서버 AI · Gemini' : engine === 'gemini' ? 'Gemini ' + esc(state.settings.model) : '내장 스마트 엔진') +
-    '</span><span><b>분량</b> ' + comma(chars) + '자</span><span><b>생성</b> ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) +
+    '</span><span><b>분량</b> ' + comma(chars) + '자</span>' + (dur ? '<span><b>소요</b> ' + dur.toFixed(1) + '초</span>' : '') +
+    '<span><b>생성</b> ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) +
     '</span>' + (note ? '<span>' + esc(note) + '</span>' : '') + '</div>';
 }
 
@@ -3718,12 +3894,175 @@ function metricsShorts(v, md){
   '</div>';
 }
 
+/* ============================================================
+   v1.1 · 생성 진행 바 — 단계 · 경과/예상 시간 · 중복 방지 · 재시도
+   ============================================================ */
+const GEN_AI_ETA = '보통 5~20초';
+const GEN_LOCAL_ETA = '예상 약 1~2초';
+const GEN_HARD_TIMEOUT = 60000;
+const GEN_FAST_AFTER = 15;
+
+function genProgress(tool, opts){
+  const o = opts || {};
+  const ai = !!o.ai;
+  const wrap = document.createElement('div');
+  wrap.className = 'gen-progress';
+  const labels = [
+    '입력 정리 · 조건 확인',
+    ai ? 'AI 분석 · 기획' : '내장 엔진으로 분석 · 계산',
+    '결과 정리 · 카드 만들기'
+  ];
+  wrap.innerHTML =
+    '<div class="gp-head">' +
+      '<div class="gp-title"><span class="spin"></span><span class="gp-mode">' + (ai ? 'AI PD가 기획안을 쓰는 중' : '입력과 조건을 읽는 중') + '</span></div>' +
+      '<div class="gp-time"><b class="gp-elapsed">0.0초</b> 경과 · <span class="gp-eta">' + (ai ? GEN_AI_ETA : GEN_LOCAL_ETA) + '</span></div>' +
+    '</div>' +
+    '<div class="gp-track"><i></i></div>' +
+    '<ol class="gp-steps">' + labels.map((s, i) => '<li data-step="' + i + '"><span class="d"></span><span class="t">' + esc(s) + '</span></li>').join('') + '</ol>' +
+    '<div class="gp-note"></div>' +
+    (ai ? '<div class="gp-actions"><button class="btn btn-sm btn-ghost gp-fast" type="button" hidden>기다리지 않고 내장 엔진 결과 보기</button></div>' : '') +
+    '<div class="gp-skel"><span></span><span></span><span></span><span></span><span></span><span></span></div>';
+  const bar = $('.gp-track i', wrap), track = $('.gp-track', wrap);
+  const elapsedEl = $('.gp-elapsed', wrap), noteEl = $('.gp-note', wrap), modeEl = $('.gp-mode', wrap);
+  const lis = $$('.gp-steps li', wrap);
+  const t0 = Date.now();
+  let phase = 0, timer = null, stopped = false;
+
+  function paint(){
+    if (stopped) return;
+    const sec = (Date.now() - t0) / 1000;
+    elapsedEl.textContent = sec.toFixed(1) + '초';
+    let pct;
+    if (phase <= 0) pct = 4 + Math.min(9, sec * 34);
+    else if (phase === 1) pct = ai ? 13 + 61 * (1 - Math.exp(-sec / 9)) : 15 + 47 * (1 - Math.exp(-sec / 0.5));
+    else pct = Math.max(88, 84 + sec * 3);
+    bar.style.width = Math.min(99, pct).toFixed(1) + '%';
+    setStatus(tool, '<span class="dot warn"></span><span>생성 중 · ' + esc(labels[Math.min(phase, 2)]) + ' · ' + Math.floor(sec) + '초</span>');
+    if (ai && phase === 1){
+      const fastBtn = $('.gp-fast', wrap);
+      if (fastBtn && sec >= GEN_FAST_AFTER) fastBtn.hidden = false;
+      if (sec >= 35) noteEl.innerHTML = '<span class="warn">서버 응답이 평소보다 많이 늦습니다.</span> 기다리지 않으려면 아래 <b>내장 엔진 결과 보기</b>를 누르세요. <b>60초가 넘으면 자동 전환</b>합니다.';
+      else if (sec >= 20) noteEl.innerHTML = '<span class="warn">서버가 조금 느립니다.</span> 그대로 두면 응답이 오는 대로 채워지고, <b>60초가 넘으면 내장 엔진으로 자동 전환</b>합니다.';
+    }
+  }
+  function setPhase(i, msg){
+    if (stopped) return;
+    phase = Math.max(0, Math.min(2, i));
+    lis.forEach((li, k) => {
+      li.classList.toggle('done', k < phase);
+      li.classList.toggle('now', k === phase);
+    });
+    if (typeof msg === 'string') noteEl.innerHTML = msg;
+    paint();
+  }
+  timer = setInterval(paint, 200);
+  setPhase(0, ai ? '입력과 조건을 확인하고 있습니다.' : '입력 문장을 읽고 있습니다.');
+  const fastBtn = $('.gp-fast', wrap);
+  if (fastBtn && typeof o.onFast === 'function'){
+    fastBtn.addEventListener('click', () => { fastBtn.disabled = true; fastBtn.textContent = '내장 엔진으로 전환 중…'; o.onFast(); });
+  }
+
+  return {
+    el: wrap,
+    phase: setPhase,
+    eta(v){ const e = $('.gp-eta', wrap); if (e) e.textContent = v; },
+    relabel(i, text){
+      const t = lis[i] && $('.t', lis[i]);
+      if (t) t.textContent = text;
+    },
+    done(){
+      stopped = true; clearInterval(timer);
+      lis.forEach(li => { li.classList.remove('now'); li.classList.add('done'); });
+      bar.style.width = '100%';
+      track.classList.add('done');
+      modeEl.textContent = '생성 완료';
+      elapsedEl.textContent = ((Date.now() - t0) / 1000).toFixed(1) + '초';
+      markEtaEl(wrap, '소요');
+    },
+    stop(){ stopped = true; clearInterval(timer); }
+  };
+}
+function markEtaEl(wrap, text){
+  const e = $('.gp-eta', wrap);
+  if (e) e.textContent = text;
+}
+
+/* 실패 안내 + 재시도 (입력과 직전 결과는 그대로 보존) */
+function failBoxHtml(tool, msg){
+  return '<div class="gp-fail"><b>생성이 끝까지 가지 못했습니다</b>' +
+    '<p>' + esc(String(msg || '알 수 없는 오류가 발생했습니다.').slice(0, 240)) + '</p>' +
+    '<p style="margin-top:4px;color:var(--text-3)">입력은 그대로 남아 있습니다. 다시 시도하거나 입력을 고쳐 실행해 보세요.</p>' +
+    '<div class="row"><button class="btn btn-sm btn-primary" type="button" data-retry="' + esc(tool) + '">다시 시도</button></div></div>';
+}
+
+/* ============================================================
+   v1.1 · 결과에서 다음 도구로 이어쓰기
+   ============================================================ */
+const NEXT_STEPS = {
+  comments:  [{ to: 'screening', why: '뽑은 주제를 대본으로 검증' }, { to: 'series', why: '6부작으로 확장' }, { to: 'thumbnail', why: '제목으로 썸네일 점검' }],
+  format:    [{ to: 'screening', why: '콘티를 100명에게 먼저' }, { to: 'shorts', why: '원본에서 쇼츠 구간' }, { to: 'thumbnail', why: '첫 3초를 썸네일로' }],
+  screening: [{ to: 'thumbnail', why: '통과한 제목으로 썸네일' }, { to: 'shorts', why: '이탈 구간을 쇼츠로' }, { to: 'comments', why: '댓글로 다음 주제' }],
+  series:    [{ to: 'format', why: '1화 포맷 이식' }, { to: 'comments', why: '1화 반응 확인' }, { to: 'thumbnail', why: '1화 썸네일' }],
+  collab:    [{ to: 'series', why: '합방을 시리즈로' }, { to: 'screening', why: '합방 기획 검증' }, { to: 'format', why: '타 채널 포맷 이식' }],
+  autopsy:   [{ to: 'format', why: '성공 공식 이식' }, { to: 'screening', why: '다음 영상 미리 검증' }, { to: 'shorts', why: '떡상 구간을 쇼츠로' }],
+  shorts:    [{ to: 'screening', why: '쇼츠 반응 예측' }, { to: 'thumbnail', why: '첫 프레임 점검' }, { to: 'comments', why: '반응에서 다음 주제' }]
+};
+const HANDOFF_FIELD = { comments: 'topic', screening: 'title', series: 'topic', autopsy: 'hotTitle' };
+
+function nextStepsHtml(tool){
+  const list = NEXT_STEPS[tool];
+  if (!list) return '';
+  const btns = list.map(n => {
+    const m = TOOL_META[n.to];
+    if (!m) return '';
+    return '<button type="button" data-next="' + n.to + '"><span class="n">' + m.num + '</span><b>' + esc(m.name) + '</b><i>' + esc(n.why) + '</i></button>';
+  }).join('');
+  if (!btns) return '';
+  return '<div class="next-steps"><h4>' + svgIcon('trend') + '이 결과로 바로 이어서</h4><div class="row">' + btns + '</div></div>';
+}
+function currentTopic(tool){
+  const v = (state.lastVals && state.lastVals[tool]) || {};
+  return String(v.topic || v.title || v.hotTitle || v.field || '').trim();
+}
+function handoffTo(from, to){
+  if (!TOOL_META[to]) return;
+  const topic = currentTopic(from);
+  state.handoff = topic ? { from, to, topic } : null;
+  showView(to);
+  applyHandoff(to);
+}
+function applyHandoff(tool){
+  const h = state.handoff;
+  if (!h || h.to !== tool) return;
+  state.handoff = null;
+  const fromName = (TOOL_META[h.from] || {}).name || '앞 도구';
+  const name = HANDOFF_FIELD[tool];
+  const panel = $('#panel-' + tool);
+  const el = name && panel ? $('[name="' + name + '"]', panel) : null;
+  if (!el || !h.topic){
+    toast(fromName + '의 주제를 이어받았습니다 · ' + ((TOOL_META[tool] || {}).name || '도구') + '를 실행해 보세요');
+    return;
+  }
+  el.value = h.topic;
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.dispatchEvent(new Event('change', { bubbles: true }));
+  toast('“' + h.topic.slice(0, 22) + (h.topic.length > 22 ? '…' : '') + '” 주제를 ' + TOOL_META[tool].name + '에 넣었습니다');
+  setTimeout(() => {
+    try{ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){}
+    try{ el.focus(); }catch(e){}
+  }, 220);
+}
+
 const ENGINES = {}; /* filled by the tool modules below */
 
 async function generate(tool, opts){
   const o = opts || {};
   const panel = $('#panel-' + tool);
   if (!panel) return;
+  if (state.running[tool]){
+    toast('이미 생성 중입니다 · 결과가 나오면 이 카드에 바로 채워집니다');
+    return;
+  }
   const form = $('[data-form="' + tool + '"]', panel) || $('[data-form="' + tool + '"]');
   let v = {};
   if (form){
@@ -3743,7 +4082,6 @@ async function generate(tool, opts){
   }
   const missing = (engine.required || []).filter(k => !String(v[k] || '').trim());
   if (missing.length){
-    const label = $('label[for]', panel);
     toast(engine.missingMsg || '필수 입력을 먼저 채워 주세요');
     const el = $('[name="' + missing[0] + '"]', form);
     if (el){ el.focus(); el.style.borderColor = 'var(--red)'; setTimeout(() => { el.style.borderColor = ''; }, 1600); }
@@ -3752,80 +4090,115 @@ async function generate(tool, opts){
 
   const out = $('#out-' + tool);
   const old = out.innerHTML;
+  const startedAt = Date.now();
+  const useServer = state.serverAI !== false;
+  const useKey = !!(state.settings.apiKey && state.settings.apiKey.trim());
+  const willAI = !!(engine.prompt && (useServer || useKey));
+  const aiCtl = typeof AbortController === 'function' ? new AbortController() : null;
+  let fastLocal = false;
+  const gp = genProgress(tool, {
+    ai: willAI,
+    onFast(){ fastLocal = true; try{ aiCtl && aiCtl.abort(); }catch(e){} }
+  });
+
+  state.running[tool] = true;
+  state.lastVals[tool] = v;
   setBusy(tool, true);
-  out.innerHTML = thinkingHtml(engine.thinkLabel || 'PD가 입력을 읽고 있습니다');
-  setStatus(tool, '<span class="dot warn"></span><span>생성 중 · ' + esc(engine.thinkLabel || '기획을 짜는 중') + '</span>');
+  enableResultActions(tool, false);
+  out.innerHTML = '';
+  out.appendChild(gp.el);
   if (window.innerWidth <= 900){
     const rc = out.closest ? out.closest('.result-card') : null;
     if (rc && rc.scrollIntoView) setTimeout(() => { try{ rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }, 60);
   }
 
-  state.lastVals[tool] = v;
   const seedBase = hashStr(JSON.stringify(v) + '|' + (o.seed || 0) + '|' + (state.seeds[tool] || 0));
   const rnd = rngFrom(seedBase);
 
   let md = '', used = 'local', errMsg = '', extraNote = '';
-  const useServer = state.serverAI !== false;
-  const useKey = !!(state.settings.apiKey && state.settings.apiKey.trim());
-  if (engine.prompt && (useServer || useKey)){
-    const prompt = engine.prompt(v, rnd) + profilePromptBlock();
-    if (useServer){
-      try{
-        const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: 2600, temperature: 0.9 });
-        if (r && r.text && r.text.length > 60){ md = r.text; used = 'server'; }
-        else throw new Error('응답이 너무 짧습니다');
-      }catch(err){
-        if (err.code !== 'noserver') errMsg = err.message || String(err);
+  try{
+    if (willAI){
+      gp.phase(1, (useServer
+        ? '서버 AI(Gemini)에 기획을 요청했습니다. '
+        : 'Gemini에 기획을 요청했습니다. ') + '첫 응답까지 보통 5~20초 걸립니다.');
+      const prompt = engine.prompt(v, rnd) + profilePromptBlock();
+      if (useServer){
+        try{
+          const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null });
+          if (r && r.text && r.text.length > 60){ md = r.text; used = 'server'; }
+          else throw new Error('응답이 너무 짧습니다');
+        }catch(err){
+          if (err.code === 'aborted' && fastLocal){
+            errMsg = '';
+            extraNote = '기다리지 않고 내장 엔진으로 만들었습니다';
+          } else {
+            if (err.code !== 'noserver') errMsg = err.message || String(err);
+            if (err.code === 'timeout') extraNote = 'AI 응답 시간 초과 → 내장 엔진으로 대체';
+          }
+        }
+      }
+      if (!md && useKey && !fastLocal){
+        try{
+          const text = await geminiCall(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: 2600, temperature: 0.9 });
+          if (text && text.length > 60){ md = text; used = 'gemini'; errMsg = ''; }
+          else throw new Error('응답이 너무 짧습니다');
+        }catch(err){
+          errMsg = err.message || String(err);
+        }
+      }
+      if (!md){
+        gp.relabel(1, '내장 엔진으로 대체 생성');
+        gp.phase(1, fastLocal
+          ? 'AI를 기다리지 않고 내장 엔진으로 만들고 있습니다.'
+          : (errMsg ? 'AI 응답을 받지 못했습니다 (' + esc(String(errMsg).slice(0, 90)) + '). ' : '') + '같은 입력으로 내장 엔진이 직접 계산합니다.');
+        gp.eta('예상 약 1~2초');
       }
     }
-    if (!md && useKey){
-      try{
-        const text = await geminiCall(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: 2600, temperature: 0.9 });
-        if (text && text.length > 60){ md = text; used = 'gemini'; errMsg = ''; }
-        else throw new Error('응답이 너무 짧습니다');
-      }catch(err){
-        errMsg = err.message || String(err);
-      }
-    }
-  }
-  if (!md && errMsg && !extraNote) extraNote = 'AI 호출 실패 → 내장 엔진으로 대체';
-  if (!md){
-    try{
+    if (!md && errMsg && !extraNote) extraNote = 'AI 호출 실패 → 내장 엔진으로 대체';
+    if (!md){
+      if (!willAI) gp.phase(1, '입력 문장과 조건을 직접 계산하고 있습니다.');
       await sleep(520 + Math.random() * 420);
       md = engine.local(v, { rnd, seed: seedBase });
-    }catch(err){
-      console.error('[찌릿PD] generation failed:', err);
-      out.innerHTML = old;
-      setBusy(tool, false);
-      setStatus(tool, '<span class="dot warn"></span><span>생성 중 오류 · 다시 시도해 주세요</span>');
-      toast('생성 중 문제가 생겼습니다: ' + (err.message || err));
-      return;
     }
+    gp.phase(2, '결과 카드와 지표를 정리하고 있습니다.');
+    await sleep(200);
+    gp.done();
+    await sleep(160);
+
+    const head = errMsg
+      ? '<div class="callout" style="border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.07);color:var(--amber)">⚠️ AI 호출에 실패해 내장 엔진으로 만들었습니다. (' + esc(errMsg.slice(0, 140)) + ')</div>'
+      : '';
+    out.innerHTML = metricsFor(tool, v, md) + head + '<article class="md">' + mdToHtml(md) + '</article>' + nextStepsHtml(tool) + resultFooter(used, md.length, extraNote, (Date.now() - startedAt) / 1000);
+
+    state.results[tool] = md;
+    state.seeds[tool] = (state.seeds[tool] || 0) + 1;
+    enableResultActions(tool, true);
+    setStatus(tool, '<span class="dot ' + (used === 'local' ? '' : 'on') + '"></span><span>' +
+      (used === 'server' ? '서버 AI가 생성' : used === 'gemini' ? 'Gemini가 생성' : '내장 엔진이 생성') + ' · ' + comma(md.length) + '자 · ' +
+      ((Date.now() - startedAt) / 1000).toFixed(1) + '초</span>');
+
+    const entry = {
+      id: 'h' + Date.now().toString(36),
+      tool,
+      title: histTitle(tool, v),
+      ts: new Date().toISOString(),
+      engine: used,
+      md
+    };
+    state.history = [entry].concat(state.history).slice(0, 12);
+    save();
+    renderHome();
+  }catch(err){
+    console.error('[찌릿PD] generation failed:', err);
+    gp.stop();
+    out.innerHTML = failBoxHtml(tool, (err && err.message) || err) + old;
+    setStatus(tool, '<span class="dot warn"></span><span>생성 실패 · 다시 시도해 주세요</span>');
+    toast('생성 중 문제가 생겼습니다 · 카드의 "다시 시도"를 눌러 주세요');
+  }finally{
+    state.running[tool] = false;
+    setBusy(tool, false);
+    if (state.results[tool]) enableResultActions(tool, true);
   }
-
-  const head = errMsg
-    ? '<div class="callout" style="border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.07);color:var(--amber)">⚠️ AI 호출에 실패해 내장 엔진으로 만들었습니다. (' + esc(errMsg.slice(0, 140)) + ')</div>'
-    : '';
-  out.innerHTML = metricsFor(tool, v, md) + head + '<article class="md">' + mdToHtml(md) + '</article>' + resultFooter(used, md.length, extraNote);
-
-  state.results[tool] = md;
-  state.seeds[tool] = (state.seeds[tool] || 0) + 1;
-  setBusy(tool, false);
-  enableResultActions(tool, true);
-  setStatus(tool, '<span class="dot ' + (used === 'local' ? '' : 'on') + '"></span><span>' +
-    (used === 'server' ? '서버 AI가 생성' : used === 'gemini' ? 'Gemini가 생성' : '내장 엔진이 생성') + ' · ' + comma(md.length) + '자</span>');
-
-  const entry = {
-    id: 'h' + Date.now().toString(36),
-    tool,
-    title: histTitle(tool, v),
-    ts: new Date().toISOString(),
-    engine: used,
-    md
-  };
-  state.history = [entry].concat(state.history).slice(0, 12);
-  save();
-  renderHome();
 }
 
 /* ============================================================
@@ -3835,6 +4208,16 @@ function plainForCopy(md){
   return md.replace(/\*\*/g, '').replace(/`/g, '');
 }
 document.addEventListener('click', async function(e){
+  const retry = e.target.closest('[data-retry]');
+  if (retry){
+    generate(retry.getAttribute('data-retry'), { seed: Date.now() % 100000 });
+    return;
+  }
+  const next = e.target.closest('[data-next]');
+  if (next){
+    handoffTo(state.view, next.getAttribute('data-next'));
+    return;
+  }
   const btn = e.target.closest('[data-act]');
   if (btn){
     const act = btn.getAttribute('data-act');
@@ -3843,7 +4226,21 @@ document.addEventListener('click', async function(e){
     if (!md) return;
     if (act === 'copy'){
       const ok = await copyText(plainForCopy(md));
-      toast(ok ? '기획안을 복사했습니다' : '복사가 막혔습니다. MD 저장을 써 주세요');
+      if (ok){
+        const label = btn.querySelector('span');
+        if (label && !btn.dataset.prevLabel){
+          btn.dataset.prevLabel = label.textContent;
+          label.textContent = '복사됨 ✓';
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            if (btn.dataset.prevLabel){ label.textContent = btn.dataset.prevLabel; delete btn.dataset.prevLabel; }
+            btn.classList.remove('is-copied');
+          }, 1700);
+        }
+        toast('기획안 전체(' + comma(md.length) + '자)를 복사했습니다');
+      } else {
+        toast('복사가 막혔습니다 · MD 저장을 써 주세요');
+      }
     } else if (act === 'download'){
       downloadText('ZZIRIT_PD_' + tool + '_' + dateKey() + '.md', md);
       toast('Markdown 파일로 저장했습니다');
@@ -6604,9 +7001,45 @@ function openHistory(id){
   const out = $('#out-' + h.tool);
   if (!out) return;
   state.results[h.tool] = h.md;
-  out.innerHTML = metricsFor(h.tool, null, h.md) + '<article class="md">' + mdToHtml(h.md) + '</article>' + resultFooter(h.engine, h.md.length, '저장된 기록에서 불러옴');
+  out.innerHTML = metricsFor(h.tool, null, h.md) + '<article class="md">' + mdToHtml(h.md) + '</article>' + nextStepsHtml(h.tool) + resultFooter(h.engine, h.md.length, '저장된 기록에서 불러옴');
   enableResultActions(h.tool, true);
   setStatus(h.tool, '<span class="dot ' + (h.engine === 'gemini' ? 'on' : '') + '"></span><span>저장된 기록 · ' + timeLabel(h.ts) + '</span>');
+}
+
+/* ============================================================
+   v1.1 · 홈 전체 10개 도구 · 업데이트 소식
+   ============================================================ */
+function renderToolGrid(){
+  const grid = $('#toolGrid');
+  if (!grid) return;
+  const keys = Object.keys(TOOL_META).filter(k => k !== 'home');
+  grid.innerHTML = keys.map(k => {
+    const m = TOOL_META[k];
+    const lab = m.stage.indexOf('시뮬레이터') >= 0;
+    return '<button type="button" class="tool-card' + (lab ? ' lab' : '') + '" data-nav="' + k + '" title="' + esc(m.title) + '">' +
+      '<span class="tc-num">' + m.num + '</span>' +
+      '<span class="tc-ico">' + svgIcon(m.icon) + '</span>' +
+      '<span class="tc-main"><b>' + esc(m.name) + '</b><span>' + esc(TOOL_ONE[k] || m.hint) + '</span></span></button>';
+  }).join('');
+}
+function renderNewsTools(){
+  const box = $('#newsTools');
+  if (!box) return;
+  const keys = Object.keys(TOOL_META).filter(k => k !== 'home');
+  box.innerHTML = keys.map(k => {
+    const m = TOOL_META[k];
+    return '<span><i>' + m.num + '</i>' + esc(m.name) + '</span>';
+  }).join('');
+}
+function openNews(){
+  renderNewsTools();
+  renderToolGrid();
+  const m = $('#newsModal');
+  if (m) m.hidden = false;
+}
+function closeNews(){
+  const m = $('#newsModal');
+  if (m) m.hidden = true;
 }
 
 /* ============================================================
@@ -6645,6 +7078,8 @@ function init(){
   initQuest();
   initBattle();
   decorateButtons();
+  renderToolGrid();
+  renderNewsTools();
 
   // nav
   document.addEventListener('click', e => {
@@ -6679,6 +7114,13 @@ function init(){
   });
   $('#mThemeBtn') && $('#mThemeBtn').addEventListener('click', toggleTheme);
   $('#drawerSettings') && $('#drawerSettings').addEventListener('click', () => { closeDrawer(); openSettings(); });
+
+  // v1.1 · 업데이트 소식
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-news]')){ e.preventDefault(); openNews(); }
+  });
+  ['#closeNews', '#newsClose'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', closeNews); });
+  $('#newsModal') && $('#newsModal').addEventListener('click', e => { if (e.target === $('#newsModal')) closeNews(); });
 
   // forms
   $$('[data-form]').forEach(form => {
@@ -6785,6 +7227,7 @@ function init(){
     if (e.key === 'Escape' && $('#drawer') && $('#drawer').classList.contains('open')){ closeDrawer(); return; }
     if (e.key === 'Escape' && $('#settingsModal') && !$('#settingsModal').hidden){ closeSettings(); return; }
     if (e.key === 'Escape' && $('#profileModal') && !$('#profileModal').hidden){ closeProfile(); return; }
+    if (e.key === 'Escape' && $('#newsModal') && !$('#newsModal').hidden){ closeNews(); return; }
     if (e.key === ' ' && state.view === 'quest'){
       const tag = (document.activeElement && document.activeElement.tagName) || '';
       if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT'){ e.preventDefault(); drawQuest(); }
@@ -6910,6 +7353,15 @@ const PWA = (function(){
   function registerSW(){
     const http = location.protocol === 'http:' || location.protocol === 'https:';
     if (!http || !('serviceWorker' in navigator)) return;
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded) return;
+      const busy = Object.keys(state.running || {}).some(k => state.running[k]);
+      if (busy){ setTimeout(() => toast('새 버전이 준비되었습니다 · 생성이 끝나면 새로고침해 주세요'), 800); return; }
+      reloaded = true;
+      try{ location.reload(); }catch(e){}
+    });
     navigator.serviceWorker.register('sw.js', { scope: './' })
       .then(reg => { window.__pdSW = reg; })
       .catch(err => { console.info('[찌릿PD] 오프라인 캐시 등록 실패:', (err && err.message) || err); });
