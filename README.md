@@ -43,6 +43,8 @@
 |---|---|
 | `index.html` | 앱 전체(10개 도구 + v2.0 작업실·UI·내장 엔진). PWA 메타태그·설치 UI·법적 고지 푸터 포함 |
 | `worker-api.js` | Cloudflare Worker API (`/api/health`·`/api/generate`·`/api/youtube`·**`/api/channel`**) |
+| `_worker.js` | Pages **Advanced mode** 엔트리 — 같은 API를 `zzirit-pd.pages.dev/api/*`에서도 서비스(`tools/build_pages_worker.py`로 생성) |
+| `tools/build_pages_worker.py` | `worker-api.js` → `_worker.js` 변환 스크립트 |
 | `functions/api/*.js` | 같은 경로의 Pages Functions 사본(참고용 · Pages 직접 업로드는 컴파일하지 않음) |
 | `tests/verify_v20.py` | v2.0 회귀 테스트(채널 메모리·아이디어·방송 구성·복기·시사회 파싱, 44/44) |
 | `manifest.webmanifest` | 앱 이름·아이콘·standalone·테마(#0D0E12)/배경(#A192FF)·바로가기 3종 |
@@ -155,7 +157,10 @@
 
 **Cloudflare Pages** — dash.cloudflare.com → Workers & Pages → Create → Pages → **Upload assets** → 이 폴더 안의 파일을 그대로 업로드. 빌드 명령 없음, 출력 디렉터리도 없음. `https://프로젝트.pages.dev` 주소가 바로 생깁니다.
 
-**Cloudflare Worker (API)** — `worker-api.js`를 Worker에 붙이고 `GEMINI_API_KEY`·`YOUTUBE_API_KEY`를 비밀 변수로 넣습니다.
+**API 배포 (지금 운영 방식)** — zzirit-pd는 **Pages `_worker.js`(Advanced mode)** 로 API를 함께 배포합니다. Pages 프로젝트의 환경 변수(`GEMINI_API_KEY`·`YOUTUBE_API_KEY`)가 그대로 `env`로 들어오고, `/api/*`는 `_worker.js`가, 나머지는 `env.ASSETS`가 처리합니다. `tools/build_pages_worker.py`로 만든 `_worker.js`를 자산과 함께 업로드하면 끝입니다.
+- 앱은 **같은 사이트의 `/api/*`를 먼저** 호출하고, 없으면 아래 Worker 주소로 넘어갑니다.
+
+**Cloudflare Worker (선택 · 별도 호스트)** — `worker-api.js`를 Worker에 붙이고 `GEMINI_API_KEY`·`YOUTUBE_API_KEY`를 비밀 변수로 넣습니다.
 - dashboard → Workers & Pages → `zzirit-pd-api` → **코드 편집** → `worker.js` 내용을 `worker-api.js`로 교체 → **배포**.
 - 또는 `wrangler deploy` (Node 필요 · `npx wrangler login`).
 - 배포 확인: `GET /api/health`에 `"version":"2.0"`과 `"endpoints":[...,"/api/channel"]`이 보이면 정상입니다.
