@@ -161,3 +161,14 @@
 2. **실데이터** — 유튜브 검색 API(경쟁 영상 수), 해외 트렌드 API로 07을 실제 경보로.
 3. **계정·동기화** — Supabase 무료 티어로 기획안 백업.
 4. **푸시 알림** — 설치형 PWA가 됐으니 Web Push로 “오늘의 트렌드” 알림.
+
+## 소개된 곳
+
+찌릿PD를 먼저 알아봐 주시고 소개 글을 써 주신 곳들입니다. 감사한 마음으로 모아 둡니다.
+
+| 매체 | 소개 글 |
+|---|---|
+| **드림보트** | [찌릿PD — 유튜브 썸네일 점검과 기획안 짜는 무료 AI](https://dreamboat.kr/discover/zzirit-pd-youtube-thumbnail-planning-ai) · [드림보트 개발 일지](https://dreamboat.kr/u/8effy93) |
+| **검은망고** | [찌릿PD 서비스 카드](https://www.mangomarket.ai.kr/service/zzirit) · [찍기 전에 이기는 기획 — 유튜브 기획 도구 10가지](https://www.mangomarket.ai.kr/guides/zzirit-pd-youtube-planning-guide) |
+
+소개 글에 사실과 다른 부분이 보이면 GitHub Issues로 알려 주세요. 해당 매체에 바로 정정을 요청하겠습니다.
