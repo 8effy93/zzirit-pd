@@ -93,6 +93,13 @@ AI_SCREENING = """## 종합 점수: 78점 / 100
 | “이거 무조건 됩니다” | 위험 | “제 기준에서는”으로 한정 |
 | “다들 이렇게 쓰죠” | 주의 | 근거 수치 붙이기 |
 
+### 🟨 수익 제한·저작권·유사 기획 점검
+| 점검 항목 | 위험도 | 지금 할 일 |
+|---|---|---|
+| 수익 제한(노란 딱지) | 낮음 | 광고 제한 표현 없음 |
+| 저작권(음원·인용) | 주의 | BGM은 무료 음원으로 교체 |
+| 유사 기획 차별화 | 보통 | 첫 15초에 조건을 붙이기 |
+
 ## 살리려면
 1. 인트로 8초로 압축
 """
@@ -177,7 +184,8 @@ def run():
         print("\n[1] 홈 구조")
         cards = pg.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.querySelector('.tc-num').textContent)")
         check("홈 10개 도구 카드가 01~10 순서", cards == [f"{i:02d}" for i in range(1, 11)], cards)
-        check("v2.0 배너 표시", "v2.0" in pg.inner_text("#verStrip"))
+        import re as _re
+        check("v2.x 배너 표시", bool(_re.search(r"v2\.\d", pg.inner_text("#verStrip"))), pg.inner_text("#verStrip")[:60])
         navs = pg.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
         check("Brain 작업실 메뉴 3종(채널·에피소드·방송 구성)", all(k in navs for k in ("channel", "episode", "script")), navs)
 

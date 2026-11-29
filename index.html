@@ -1665,6 +1665,29 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .idea-card dt{color:var(--text-3);white-space:nowrap}
 .idea-card dd{margin:0;color:var(--text-2);line-height:1.5}
 .idea-card .ic-go{margin-top:auto;display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--accent);font-weight:600}
+.idea-cond{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:-2px 0 8px}
+.idea-cond .cond-lbl{font-size:10px;color:var(--text-3);white-space:nowrap}
+.idea-cond input{flex:1 1 240px;min-width:170px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);font-size:11px;color:var(--text)}
+.idea-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.idea-chips .chip-btn{font-size:10.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);background:var(--surface-2)}
+.idea-chips .chip-btn:hover{border-color:var(--accent);color:var(--text)}
+.idea-chips .chip-btn.on{border-color:var(--accent);color:var(--text);background:var(--accent-soft)}
+.idea-card{font:inherit;color:inherit;cursor:pointer}
+.idea-card .ic-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.idea-card .ic-reject{font-size:9.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--text-3);background:transparent;white-space:nowrap}
+.idea-card .ic-reject:hover{border-color:var(--coral);color:var(--coral)}
+.idea-card.loading{opacity:.55;pointer-events:none}
+.idea-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.idea-rejected{font-size:10px;color:var(--text-3);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.idea-rejected .rj{font-size:9.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--text-2)}
+.idea-rejected .rjc{font-size:9.5px;color:var(--accent);padding:2px 4px}
+.brain-ref{margin-top:10px;padding:10px 11px;border-radius:9px;border:1px dashed rgba(161,146,255,.4);background:var(--accent-soft)}
+.brain-ref label{display:block;font-size:10.5px;color:var(--text-2);margin-bottom:5px;font-weight:600}
+.brain-ref .sub{display:block;margin-top:5px;font-size:10px;color:var(--text-3);line-height:1.55}
+.mem-forms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.mem-forms > div{padding:8px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line-soft)}
+.mem-forms span{display:block;font-size:9.5px;color:var(--text-3)}
+.mem-forms b{font-size:13px;font-variant-numeric:tabular-nums}
 .idea-empty{padding:14px;border-radius:10px;border:1px dashed var(--line);font-size:11px;color:var(--text-3);line-height:1.6}
 .idea-empty b{color:var(--text-2)}
 
@@ -1976,8 +1999,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
 
         <div class="ver-strip" id="verStrip">
-          <span class="tag">v2.0</span>
-          <p><b>내 채널 메모리</b>가 생겼습니다 · <b>오늘의 기발한 아이디어 3선</b> 선제안 · 시간대별 방송 구성(훅·위기·반전·결말) · 한 편 완성 파이프라인 · 업로드 후 성과 복기</p>
+          <span class="tag">v2.1</span>
+          <p><b>아이디어 조건·제외</b> 반영 다시 뽑기 · <b>쇼츠/롱폼 분리 통계</b> · 새 채널은 <b>롤모델 채널</b>로 · <b>기억 백업(.json)</b> · 시사회에 <b>수익 제한·저작권 점검</b></p>
           <button class="btn btn-sm" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg> 무엇이 바뀌었나</button>
         </div>
 
@@ -2007,7 +2030,23 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <button class="btn btn-sm btn-ghost" type="button" id="ideasRefresh"><svg class="ic" style="width:11px;height:11px"><use href="#i-refresh"/></svg>다시 뽑기</button>
             </div>
           </div>
+          <div class="idea-cond">
+            <span class="cond-lbl">조건</span>
+            <input id="ideaCondInput" type="text" placeholder="예: 돈 드는 건 빼고, 얼굴 안 나오게, 브이로그로" autocomplete="off" spellcheck="false">
+            <button class="btn btn-sm" type="button" id="ideaCondApply">이 조건으로 다시 뽑기</button>
+          </div>
+          <div class="idea-chips" id="ideaChips">
+            <button class="chip-btn" type="button" data-idea-chip="무예산 0원">무예산 0원</button>
+            <button class="chip-btn" type="button" data-idea-chip="얼굴 비공개">얼굴 비공개</button>
+            <button class="chip-btn" type="button" data-idea-chip="실내 촬영">실내 촬영</button>
+            <button class="chip-btn" type="button" data-idea-chip="가볍게 짧게">가볍게 짧게</button>
+            <button class="chip-btn" type="button" data-idea-chip="댓글 토론">댓글 토론</button>
+          </div>
           <div class="idea-grid" id="ideaGrid"></div>
+          <div class="idea-foot">
+            <div class="idea-rejected" id="ideaRejected"></div>
+            <button class="btn btn-sm btn-primary" type="button" id="ideaMine" data-ep-new><svg class="ic" style="width:11px;height:11px"><use href="#i-film"/></svg>내 아이디어로 바로 시작</button>
+          </div>
           <div class="pipe-row">
             <div class="pipe-item"><span class="pn">01</span><b>갈증 레이더</b><span>시청자 요청에서 빈틈 주제</span></div>
             <div class="pipe-item"><span class="pn">S</span><b>방송 구성</b><span>훅·위기·반전·결말</span></div>
@@ -2125,6 +2164,17 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <button class="chip-btn" type="button" data-brain-manual-toggle>직접 입력</button>
                 <button class="chip-btn" type="button" data-brain-refresh>메모리 갱신</button>
                 <button class="chip-btn" type="button" data-brain-clear>기억 지우기</button>
+                <button class="chip-btn" type="button" data-brain-export>기억 백업(.json)</button>
+                <button class="chip-btn" type="button" data-brain-import>백업 불러오기</button>
+                <input type="file" id="brainImportFile" accept="application/json,.json" hidden>
+              </div>
+              <div class="brain-ref" id="brainRef" hidden>
+                <label for="refInput">롤모델·경쟁 채널 기억시키기</label>
+                <div class="brain-form-row">
+                  <input id="refInput" type="text" placeholder="@벤치마크채널 / youtube.com/@handle" autocomplete="off" spellcheck="false">
+                  <button class="btn btn-sm" type="button" data-ref-connect>롤모델로 기억</button>
+                </div>
+                <span class="sub">올린 영상이 3편 미만이면 내 데이터로는 포맷을 읽기 어렵습니다. 이 채널의 고성과 포맷을 <b>벤치마크</b>로 기억해 내 기획에 이식합니다(내 채널 데이터로 바꾸지 않습니다).</span>
               </div>
               <div class="brain-status" id="brainStatus">아직 연결된 채널이 없습니다. 핸들을 넣거나 샘플로 먼저 체험해 보세요.</div>
               <div class="brain-manual" id="brainManual" hidden>
@@ -2941,7 +2991,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v2.0 · PWA</span>
+        <span class="foot-ver">v2.1 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3128,6 +3178,14 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <label for="pf-budget">1편당 예산 (만 원)</label>
           <input id="pf-budget" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="예: 3">
         </div>
+        <div class="field full">
+          <label for="pf-limit">촬영 제약</label>
+          <input id="pf-limit" type="text" placeholder="예: 혼자 촬영 · 실내만 · 폰 1대로만" autocomplete="off">
+        </div>
+        <div class="field full">
+          <label for="pf-taboo">금기 (쓰지 않을 것)</label>
+          <input id="pf-taboo" type="text" placeholder="예: 술·도박·정치, 얼굴 클로즈업, 과장 광고 표현" autocomplete="off">
+        </div>
       </div>
       <div class="pf-preview" id="pfPreview">조건을 채우면 01~05 결과에 자동으로 반영됩니다. 예산을 비우면 장비 구매 제안을 넣지 않습니다.</div>
       <div class="pf-quick">
@@ -3221,13 +3279,26 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v2.0 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
+        <p><b>v2.1 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 조건을 주면 그 조건으로 다시 뽑고, 별로인 아이디어는 제외하고, 쇼츠와 롱폼을 나눠 읽고, 새 채널은 롤모델로 기억시킵니다. 03 시사회는 수익 제한(노란 딱지)·저작권까지 봅니다.</p> 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
       </div>
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="news-block">
-        <h3><span class="tagv">v2.0</span> 이번 업데이트 — 전담 PD형 디렉터 작업실 <span class="when">2026. 11. 30</span></h3>
+        <h3><span class="tagv">v2.1</span> 이번 업데이트 — 조건·제외, 쇼츠/롱폼, 롤모델, 백업 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>🎯 아이디어 조건·제외</b> — “돈 드는 건 빼고 / 얼굴 안 나오게” 같은 조건과 빠른 칩(무예산 0원·얼굴 비공개·실내 촬영·가볍게 짧게·댓글 토론)을 넣으면 그 조건으로 3선을 다시 뽑습니다. 카드의 <b>별로</b>를 누르면 제외 목록에 쌓이고, 다시 뽑을 때 이전 3선과 함께 AI 프롬프트에 들어가 완전히 다른 3선이 나옵니다.</li>
+          <li><b>📊 쇼츠 / 롱폼 분리 통계</b> — 최근 15편을 60초 이하와 그 이상으로 나눠 편수·평균·중간값을 따로 계산합니다. 쇼츠 때문에 롱폼 평균이 왜곡되지 않게 배율은 롱폼 기준으로, 중간값도 함께 봅니다.</li>
+          <li><b>🧭 새 채널은 롤모델로</b> — 올린 영상이 3편 미만이면 롤모델·경쟁 채널을 대신 기억시켜 그 채널의 고성과 포맷을 벤치마크로 씁니다.</li>
+          <li><b>🗣️ 말투·얼굴·예산·금기 강제 반영</b> — 프로필의 말투·얼굴 공개·촬영 제약·금기·예산이 아이디어 3선과 모든 도구 프롬프트에 함께 들어갑니다.</li>
+          <li><b>💾 기억 백업·복구</b> — 채널 메모리·에피소드 프로젝트·프로필을 JSON 한 파일로 내려받고 그대로 되살립니다.</li>
+          <li><b>🛡️ 연타·할당량 보호</b> — 서버는 IP 기준 분당 요청 제한(초과 시 429와 안내), 앱은 버튼 연속 클릭에 쿨다운을 둡니다.</li>
+          <li><b>🟨 03 시사회 정책 점검</b> — 수익 제한(노란 딱지) 위험, 음원·인용 저작권 주의점, 유사 기획과의 차별화 포인트를 점검 항목으로 넣었습니다.</li>
+          <li><b>🧨 방송 구성 플랜 B</b> — 촬영 분량이 부족하거나 현장 돌발 상황이 생겼을 때 즉시 꺾는 플랜 B를 예상 변수에 포함합니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">v2.0</span> 이전 업데이트 — 전담 PD형 디렉터 작업실 <span class="when">2026. 11. 30</span></h3>
         <ul>
           <li><b>🧠 내 채널 메모리</b> — 채널 핸들(@이름)이나 주소를 넣으면 최근 영상 15개의 제목·조회수·좋아요·댓글·길이를 실제로 읽어 <b>우리 채널의 떡상 공식 · 이탈 원인 · 시청자 성향</b>을 기억합니다. 이 기억은 10개 도구의 AI 프롬프트와 결과 카드에 자동으로 들어갑니다. 서버 키가 없어도 직접 입력·샘플로 쓸 수 있습니다.</li>
           <li><b>⚡ 오늘의 기발한 아이디어 3선</b> — 홈에 들어오면 채널 메모리를 바탕으로 <b>이종 포맷 결합 · 의외의 제약 · 반전 장치</b>가 들어간 신선한 아이디어 3개를 먼저 제안합니다(제목·썸네일 컨셉·3초 훅·타겟·근거).</li>
@@ -3256,7 +3327,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. 여기에 v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)이 더해졌습니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)에 v2.1의 조건·제외·백업·정책 점검이 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
@@ -3485,7 +3556,7 @@ const state = {
   view: 'home',
   theme: 'dark',
   settings: { apiKey: '', model: 'gemini-3.1-flash-lite' },
-  profile: { name: '', field: '', size: '', face: '', tone: '', budget: '' },
+  profile: { name: '', field: '', size: '', face: '', tone: '', budget: '', limit: '', taboo: '' },
   serverAI: null,
   history: [],
   days: [],
@@ -3501,7 +3572,9 @@ const state = {
   projects: [],
   projectId: '',
   ideas: null,
-  ideaSeed: 0
+  ideaSeed: 0,
+  ideaCond: '',
+  ideaChips: []
 };
 
 function save(){
@@ -3516,7 +3589,9 @@ function save(){
       greetedToday: state.greetedToday,
       projects: (state.projects || []).slice(0, 8),
       projectId: state.projectId || '',
-      ideaSeed: state.ideaSeed || 0
+      ideaSeed: state.ideaSeed || 0,
+      ideaCond: state.ideaCond || '',
+      ideaChips: state.ideaChips || []
     }));
   }catch(e){ /* quota or private mode: prototype keeps working in memory */ }
 }
@@ -3535,6 +3610,8 @@ function load(){
     if (Array.isArray(o.projects)) state.projects = o.projects;
     if (typeof o.projectId === 'string') state.projectId = o.projectId;
     if (typeof o.ideaSeed === 'number') state.ideaSeed = o.ideaSeed;
+    if (typeof o.ideaCond === 'string') state.ideaCond = o.ideaCond;
+    if (Array.isArray(o.ideaChips)) state.ideaChips = o.ideaChips.slice(0, 8);
   }catch(e){ /* ignore corrupted storage */ }
 }
 
@@ -3788,6 +3865,8 @@ function openProfile(){
   $('#pf-face').value = p.face || '';
   $('#pf-tone').value = p.tone || '';
   $('#pf-budget').value = p.budget || '';
+  if ($('#pf-limit')) $('#pf-limit').value = p.limit || '';
+  if ($('#pf-taboo')) $('#pf-taboo').value = p.taboo || '';
   updateProfilePreview();
   m.hidden = false;
   setTimeout(() => { try{ $('#pf-name').focus(); }catch(e){} }, 60);
@@ -3800,7 +3879,9 @@ function readProfileForm(){
     size: $('#pf-size').value || '',
     face: $('#pf-face').value || '',
     tone: $('#pf-tone').value || '',
-    budget: ($('#pf-budget').value || '').trim()
+    budget: ($('#pf-budget').value || '').trim(),
+    limit: ($('#pf-limit') ? $('#pf-limit').value || '' : '').trim(),
+    taboo: ($('#pf-taboo') ? $('#pf-taboo').value || '' : '').trim()
   };
 }
 function updateProfilePreview(){
@@ -3817,6 +3898,8 @@ function updateProfilePreview(){
   if (p.face === 'on') bits.push('<b>얼굴 공개</b> → 표정 리액션을 결과에 넣습니다.');
   if (p.budget) bits.push('<b>편당 ' + comma(profileBudget(p)) + '만 원</b> → ' + g.gear + ' (추가 지출 ' + g.cost + ').');
   if (p.tone) bits.push('<b>' + TONE_LABEL[p.tone] + '</b> → ' + toneDirect(p));
+  if (p.limit) bits.push('<b>촬영 제약</b> → ' + esc(p.limit) + ' (이 조건을 벗어나는 촬영 제안은 나오지 않습니다)');
+  if (p.taboo) bits.push('<b>금기</b> → ' + esc(p.taboo) + ' (아이디어·기획에서 제외)');
   if (p.size) bits.push('<b>' + SIZE_LABEL[p.size] + '</b> → ' + sizeRule(p));
   el.innerHTML = '<b>' + profileSummary(p) + '</b><br>' + bits.join('<br>');
 }
@@ -3863,6 +3946,16 @@ function applyProfileDefaults(tool){
 function applyProfileAll(){
   ['format', 'series', 'collab'].forEach(applyProfileDefaults);
 }
+function profileConstraintLines(){
+  const p = state.profile || {};
+  const out = [];
+  if (p.tone && TONE_LABEL[p.tone]) out.push('- 말투: ' + TONE_LABEL[p.tone] + ' → ' + toneDirect(p));
+  if (p.face && FACE_LABEL[p.face]) out.push('- 얼굴 공개: ' + FACE_LABEL[p.face] + ' → ' + (p.face === 'off' ? '얼굴 클로즈업·표정 연기 금지. 손·오버헤드·화면 녹화·B롤로만 구성.' : p.face === 'part' ? '입 아래·손·목소리 중심. 눈 클로즈업 금지.' : '표정 리액션 허용.'));
+  if (String(p.limit || '').trim()) out.push('- 촬영 제약: ' + String(p.limit).trim() + ' → 이 조건을 벗어나는 촬영 방식·로케이션·섭외를 제안하지 마라.');
+  if (String(p.budget || '').trim()) out.push('- 1편당 예산: ' + comma(profileBudget(p)) + '만 원 → 이 금액을 넘는 장비·소품·섭외 제안 금지.');
+  if (String(p.taboo || '').trim()) out.push('- 금기(절대 쓰지 말 것): ' + String(p.taboo).trim() + ' → 이 주제·표현이 들어간 아이디어는 내지 마라.');
+  return out;
+}
 function profilePromptBlock(){
   const p = state.profile || {};
   if (!profileAny(p)) return '';
@@ -3876,6 +3969,8 @@ function profilePromptBlock(){
     p.face ? '- 얼굴 공개: ' + FACE_LABEL[p.face] + ' → ' + (p.face === 'off' ? '얼굴 클로즈업·표정 연기 금지. 손·오버헤드·화면 녹화·B롤로만 구성.' : p.face === 'part' ? '입 아래·손·목소리 중심. 눈 클로즈업 금지.' : '표정 리액션 허용.') : '',
     p.tone ? '- 선호 말투: ' + TONE_LABEL[p.tone] + ' → ' + toneDirect(p) : '',
     profileBudget(p) ? '- 1편당 예산: ' + comma(profileBudget(p)) + '만 원 → ' + g.note + ' 이 예산을 넘는 장비·로케이션·섭외 제안 금지.' : '',
+    String(p.limit || '').trim() ? '- 촬영 제약: ' + String(p.limit).trim() : '',
+    String(p.taboo || '').trim() ? '- 금기(절대 쓰지 말 것): ' + String(p.taboo).trim() : '',
     '- 위 조건과 충돌하는 조언(얼굴 공개 전제, 고가 장비, 다른 말투)은 절대 쓰지 마라.',
     '- 모든 대사는 따옴표 안에 토씨까지, 모든 구간은 타임코드로 표기하라.'
   ];
@@ -4295,6 +4390,17 @@ function metricsScreening(v, md){
     firstExit = times[0] || '';
   }
 
+  /* 5) 정책·저작권 점검 — 표에서 위험도가 주의/위험인 행을 센다 */
+  const polSec = mdSectionText(text, ['수익 제한', '저작권', '정책 점검', '유사 기획']);
+  let polRisk = null;
+  if (polSec.trim()){
+    const flagged = [];
+    tablesIn(polSec).forEach(t => t.rows.forEach(r => {
+      const lv = String(r[1] || '');
+      if (/주의|위험|높음/.test(lv)) flagged.push(String(r[0] || ''));
+    }));
+    polRisk = flagged.length;
+  }
   const tone = score == null ? '' : score >= 82 ? 'good' : score >= 64 ? 'warn' : 'bad';
   const segChart = segs.length ? barsSvg(segs.map(s => s.score), segs.map(s => s.name), 'mint', 100) : '';
   return '<div class="metrics">' +
@@ -4305,6 +4411,8 @@ function metricsScreening(v, md){
       exits == null ? '결과에서 이탈 구간을 찾지 못했습니다' : (firstExit ? '첫 이탈 <b>' + esc(firstExit) + '</b>' : '100명 반응 기준')) +
     mCard('악플 리스크', 'zap', mValue(risks == null ? '—' : risks, risks == null ? '' : '건'),
       risks == null ? '결과에서 리스크 표를 찾지 못했습니다' : risks ? '대응 문장 포함' : '논란 표현 없음') +
+    mCard('정책·저작권', 'lock', mValue(polRisk == null ? '—' : polRisk, polRisk == null ? '' : '건'),
+      polRisk == null ? '결과에 점검 표가 없습니다 · 다시 생성하면 표시됩니다' : polRisk ? '노란 딱지·저작권 주의' : '주의 항목 없음') +
     (segs.length
       ? mWide('세그먼트 점수', 'users', segChart, '가장 낮은 그룹부터 고치면 평균이 오릅니다')
       : mWide('세그먼트 점수', 'users', '<div class="metric-sub" style="margin-top:8px">인원·점수 표를 찾지 못했습니다. 대본을 넣고 다시 생성하면 정확해집니다.</div>', '세그먼트 7개 · 인원·점수 기준')) +
@@ -4903,11 +5011,11 @@ function gapSubject(theme, kws, topic){
 const SIZE_LABEL = { nano: '0~1천', micro: '1천~1만', mid: '1만~10만', big: '10만+' };
 const FACE_LABEL = { on: '얼굴 공개', part: '부분 공개(손·목소리)', off: '얼굴 비공개' };
 const TONE_LABEL = { talk: '친근·수다', cool: '냉정·분석', emo: '감성·영화적', fun: '유쾌·예능' };
-const PROFILE_EMPTY = { name: '', field: '', size: '', face: '', tone: '', budget: '' };
+const PROFILE_EMPTY = { name: '', field: '', size: '', face: '', tone: '', budget: '', limit: '', taboo: '' };
 
 function profileAny(p){
   p = p || state.profile || {};
-  return !!(String(p.name || '').trim() || String(p.field || '').trim() || String(p.budget || '').trim() || p.size || p.face || p.tone);
+  return !!(String(p.name || '').trim() || String(p.field || '').trim() || String(p.budget || '').trim() || p.size || p.face || p.tone || String(p.limit || '').trim() || String(p.taboo || '').trim());
 }
 function profileBudget(p){
   const n = parseFloat((p || state.profile || {}).budget);
@@ -5526,6 +5634,10 @@ const ENGINES_COMMENTS = {
         '## 오프닝 15초 교체안 (0:00–0:03 / 0:03–0:07 / 0:07–0:12 / 0:12–0:15, 따옴표 안 토씨 그대로)',
         '## 촬영·편집 체크리스트 (A-roll / B-roll / 자막 포인트)',
         '## 시청자 이탈 방어 장치 (이탈 타임코드별 방어 장치 + 재후킹 멘트)',
+        '## 🟨 수익 제한(노란 딱지)·저작권·유사 기획 점검 (표: 점검 항목 | 위험도 낮음/보통/주의 | 지금 할 일)',
+        '   - 수익 제한: 주류·도박·성인·의료/치료·다이어트약·투자·대출·보험·효능 보장 표현이 대본에 있는지. 있으면 실제 대체 문장을 써라.',
+        '   - 저작권: 배경음악(음원)·영화/드라마 클립·타인 영상 인용 구간이 있는지. 있으면 분량·출처 표기·무료 음원 대체안을 써라.',
+        '   - 유사 기획: 같은 주제의 인기 영상과 무엇이 다른지 1~2개, 그 차이를 첫 15초에 어떻게 보여줄지 한 문장으로 써라.',
         '## 내 채널 프로필 적용 (프로필이 있으면 얼굴·예산·말투 반영 표)',
         '대본에 실제로 있는 문장을 인용해 평가하라. 없는 내용을 지어내지 마라.',
         '뻔한 조언 금지. "인트로를 짧게" 같은 말 대신, 교체할 실제 대사를 써라.'
@@ -5639,6 +5751,20 @@ const ENGINES_COMMENTS = {
       const riskRows = risks.length
         ? risks.map(r => '| **' + r.label + '** | 위험 | ' + r.fix + ' |').join('\n')
         : '| 해당 없음 | 낮음 | 대본에서 직접적인 논란 표현은 발견되지 않았습니다. 대신 “과장”과 “출처 없는 수치”만 조심하세요. |';
+      /* v2.1 · 수익 제한(노란 딱지)·저작권·유사 기획 점검 */
+      const polKw = nouny(extractKeywords(title, 4));
+      const adRe = /(술|맥주|소주|와인|담배|전자담배|카지노|도박|토토|성인|야한|의료|치료|완치|다이어트약|투자|주식|코인|비트코인|대출|보험|당첨|부작용\s*없|100%\s*효과)/;
+      const copyRe = /(BGM|브금|음원|OST|노래|영화|드라마|클립|인용|짤|남의\s*영상|타\s*채널)/;
+      const sponsored = /(협찬|광고|제공|후원|프로모션)/.test(script);
+      const pol = [];
+      pol.push(adRe.test(script) || adRe.test(title)
+        ? { k: '수익 제한(노란 딱지)', lv: '주의', note: '광고 제한 업종·효능 표현이 대본이나 제목에 있습니다. “제 경험”으로 한정하고 효과 보장 표현을 빼세요.' }
+        : { k: '수익 제한(노란 딱지)', lv: '낮음', note: '광고 제한 업종·효능 표현은 찾지 못했습니다.' + (sponsored ? ' 협찬이 있으면 설명란 첫 줄과 영상 안 자막에 표기하세요.' : '') });
+      pol.push(copyRe.test(script)
+        ? { k: '저작권(음원·인용)', lv: '주의', note: '음원·영상 인용 표현이 있습니다. 3초 이내·출처 자막·저작권-free 음원으로 바꾸고, 인용은 비평 목적임을 밝히세요.' }
+        : { k: '저작권(음원·인용)', lv: '낮음', note: '직접 촬영·직접 녹음이면 안전합니다. 배경음악은 라이브러리 음원만 쓰세요.' });
+      pol.push({ k: '유사 기획 차별화', lv: titleLen > 12 && numbers ? '보통' : '주의',
+        note: '“' + (polKw[0] || '이 주제') + '”는 이미 다뤄진 주제일 수 있습니다. 첫 15초에 ' + (numbers ? '숫자와 ' : '') + '내 상황·조건을 붙여 “다른 점”을 먼저 보여주세요.' });
       const trollLines = [
         '“이거 광고죠?” → “협찬 여부는 영상 설명란 첫 줄에 항상 밝힙니다.”',
         '“정보가 틀렸던데요?” → “어느 부분인지 알려주시면 확인해서 고정 댓글로 정정하겠습니다.”',
@@ -5752,6 +5878,12 @@ const ENGINES_COMMENTS = {
         '**예상 악플과 답변**',
         '',
         trollLines.map(t => '- ' + t).join('\n'),
+        '',
+        '## 🟨 수익 제한·저작권·유사 기획 점검',
+        '',
+        '| 점검 항목 | 위험도 | 지금 할 일 |',
+        '|---|---|---|',
+        pol.map(x => '| **' + x.k + '** | ' + x.lv + ' | ' + x.note + ' |').join('\n'),
         '',
         '## 🛠️ 살리려면 — 우선순위 3',
         '',
@@ -6634,8 +6766,16 @@ async function apiFetch(path, opts){
 const BRAIN_KEY = 'zziritpd.brain.v1';
 const brain = {
   channel: null, videos: [], stats: null, memory: null,
-  lessons: [], source: '', connectedAt: 0, manual: false
+  lessons: [], rejected: [], source: '', connectedAt: 0, manual: false
 };
+const COOLDOWN = {};
+function coolDown(key, ms){
+  const now = Date.now();
+  const last = COOLDOWN[key] || 0;
+  if (now - last < ms) return Math.ceil((ms - (now - last)) / 1000);
+  COOLDOWN[key] = now;
+  return 0;
+}
 
 const DUR_LABEL = { shorts: '60초 이하 쇼츠', short: '1~5분 숏폼', mid: '5~12분', long: '12분 이상 롱폼' };
 const TRAIT_DEFS = [
@@ -6686,9 +6826,14 @@ function brainLoad(){
     if (o.stats) brain.stats = o.stats;
     if (o.memory) brain.memory = o.memory;
     if (Array.isArray(o.lessons)) brain.lessons = o.lessons.slice(0, 20);
+    if (Array.isArray(o.rejected)) brain.rejected = o.rejected.slice(0, 40);
     if (o.source) brain.source = o.source;
     if (o.connectedAt) brain.connectedAt = o.connectedAt;
     if (typeof o.manual === 'boolean') brain.manual = o.manual;
+    /* v2.1 이전 저장본은 쇼츠/롱폼 분리 통계가 없다 → 다시 계산한다 */
+    if (brain.channel && brain.videos && brain.videos.length && (!brain.memory || !brain.memory.forms)){
+      brain.memory = brainAnalyze(brain.channel, brain.videos);
+    }
   }catch(e){ /* 저장이 깨졌으면 없는 것으로 본다 */ }
 }
 function brainSave(){
@@ -6696,6 +6841,7 @@ function brainSave(){
     localStorage.setItem(BRAIN_KEY, JSON.stringify({
       channel: brain.channel, videos: brain.videos.slice(0, 20), stats: brain.stats,
       memory: brain.memory, lessons: brain.lessons.slice(0, 20),
+      rejected: (brain.rejected || []).slice(0, 40),
       source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual
     }));
   }catch(e){ /* 용걈 초과·사생활 모드: 메모리로만 동작 */ }
@@ -6703,7 +6849,7 @@ function brainSave(){
 function brainHas(){ return !!(brain.channel && brain.videos && brain.videos.length); }
 function brainReset(){
   brain.channel = null; brain.videos = []; brain.stats = null; brain.memory = null;
-  brain.lessons = []; brain.source = ''; brain.connectedAt = 0; brain.manual = false;
+  brain.lessons = []; brain.rejected = []; brain.source = ''; brain.connectedAt = 0; brain.manual = false;
   try{ localStorage.removeItem(BRAIN_KEY); }catch(e){}
 }
 function fmtK(n){
@@ -6735,6 +6881,11 @@ function avgViewsOf(list){
   if (!list.length) return 0;
   return Math.round(list.reduce((a, v) => a + (v.views || 0), 0) / list.length);
 }
+function medianOf(list){
+  if (!list || !list.length) return 0;
+  const v = list.map(x => Number(x.views || 0)).sort((a, b) => a - b);
+  return v.length % 2 ? v[(v.length - 1) / 2] : Math.round((v[v.length / 2 - 1] + v[v.length / 2]) / 2);
+}
 
 function brainKeywords(titles, limit){
   const map = {};
@@ -6761,6 +6912,15 @@ function brainAnalyze(channel, videos){
   const list = (videos || []).filter(v => v && v.title);
   if (!list.length) return null;
   const avg = avgViewsOf(list);
+  /* v2.1 · 쇼츠(≤60초) / 롱폼(>60초) 분리 — 쇼츠가 섞여 롱폼 평균이 왜곡되지 않게 한다 */
+  const shortsList = list.filter(v => (v.duration || 0) > 0 && v.duration <= 60);
+  const longList = list.filter(v => (v.duration || 0) > 60);
+  const forms = {
+    shorts: { n: shortsList.length, avg: avgViewsOf(shortsList), median: medianOf(shortsList) },
+    long: { n: longList.length, avg: avgViewsOf(longList), median: medianOf(longList) },
+    unknown: list.length - shortsList.length - longList.length
+  };
+  const baseAvg = forms.long.n >= 3 ? forms.long.avg : avg;
   const sortedV = list.slice().sort((a, b) => (a.views || 0) - (b.views || 0));
   const median = sortedV.length % 2
     ? sortedV[(sortedV.length - 1) / 2].views
@@ -6777,7 +6937,7 @@ function brainAnalyze(channel, videos){
   });
   const durStats = Object.keys(durGroups).map(k => ({
     key: k, label: DUR_LABEL[k], n: durGroups[k].length,
-    avg: avgViewsOf(durGroups[k]), ratio: avg ? avgViewsOf(durGroups[k]) / avg : 0,
+    avg: avgViewsOf(durGroups[k]), ratio: baseAvg ? avgViewsOf(durGroups[k]) / baseAvg : 0,
     titles: durGroups[k].slice().sort((a, b) => b.views - a.views).slice(0, 2).map(v => v.title)
   })).sort((a, b) => b.ratio - a.ratio);
 
@@ -6790,7 +6950,7 @@ function brainAnalyze(channel, videos){
       const a1 = avgViewsOf(yes), a2 = avgViewsOf(no);
       traitStats.push({
         key: td.key, label: td.label, n: yes.length, avg: a1,
-        ratio: avg ? a1 / avg : 0, vs: a2 ? a1 / a2 : 0,
+        ratio: baseAvg ? a1 / baseAvg : 0, vs: a2 ? a1 / a2 : 0,
         titles: yes.slice().sort((a, b) => b.views - a.views).slice(0, 2).map(v => v.title)
       });
     }
@@ -6858,6 +7018,8 @@ function brainAnalyze(channel, videos){
     totalViews: (channel && channel.views) || totalViews,
     videoCount: (channel && channel.videoCount) || list.length,
     n: list.length, avg: avg, median: median,
+    avgLong: forms.long.n ? forms.long.avg : avg, medianLong: forms.long.n ? forms.long.median : median,
+    baseAvg: baseAvg, forms: forms,
     max: sortedV.length ? sortedV[sortedV.length - 1].views : 0,
     best: bestTrim, avoid: avoid.slice(0, 3), bottom: bottom,
     durStats: durStats, traitStats: traitStats.slice(0, 4),
@@ -6869,15 +7031,22 @@ function brainAnalyze(channel, videos){
   };
 }
 
-/** 저장된 메모리를 AI 프롬프트에 그대로 주입한다. */
+/** 저장된 메모리를 AI 프롬프트에 그대로 주입한다. (v2.1: 참고 채널·쇼츠/롱폼 분리·프로필 조건) */
 function brainPromptBlock(){
   if (!brainHas() || !brain.memory) return '';
   const m = brain.memory;
+  const isRef = brain.source === 'reference';
+  const f = m.forms || { shorts: { n: 0, avg: 0, median: 0 }, long: { n: m.n, avg: m.avg, median: m.median }, unknown: 0 };
   const lines = [
     '',
-    '[내 채널 메모리 — 실제 채널 데이터로 계산. 결과 전체에 강제 적용]',
-    '- 채널: ' + m.name + (m.handle ? ' (' + m.handle + ')' : '') + (m.subs != null ? ' / 구독자 ' + comma(m.subs) : '') +
+    isRef
+      ? '[참고 채널 메모리 — 내 채널이 아니라 롤모델/경쟁 채널의 실제 데이터. 벤치마크로만 사용]'
+      : '[내 채널 메모리 — 실제 채널 데이터로 계산. 결과 전체에 강제 적용]',
+    (isRef ? '- 참고 채널: ' : '- 채널: ') + m.name + (m.handle ? ' (' + m.handle + ')' : '') + (m.subs != null ? ' / 구독자 ' + comma(m.subs) : '') +
       ' / 최근 ' + m.n + '편 평균 조회 ' + comma(m.avg) + ' · 중간값 ' + comma(m.median),
+    '- 쇼츠(' + f.shorts.n + '편) 평균 ' + comma(f.shorts.avg) + ' · 중간값 ' + comma(f.shorts.median) +
+      ' / 롱폼(' + f.long.n + '편) 평균 ' + comma(f.long.avg) + ' · 중간값 ' + comma(f.long.median) +
+      ' → 배율은 롱폼 평균 기준으로 읽고, 롱폼 중간값도 함께 본다. 쇼츠 성과를 롱폼 기획 근거로 쓰지 마라.',
     '- 잘 터지는 포맷: ' + (m.best.length ? m.best.map(b => b.label + ' (평균 ' + ratioStr(b.ratio) + ', ' + b.n + '편)').join(' / ') : '뚜렷한 포맷 없음'),
     '- 구독자 반응: ' + m.reaction.text,
     '- 업로드 리듬: ' + m.cadence.text,
@@ -6891,7 +7060,19 @@ function brainPromptBlock(){
       lines.push('  ' + (i + 1) + ') ' + (l.title ? '“' + l.title + '” ' : '') + (l.ratio != null ? '조회 ' + ratioStr(l.ratio) + ' · ' : '') + (l.lesson || ''));
     });
   }
-  lines.push('- 이 채널과 무관한 포맷·주제·말투 제안은 쓰지 마세요. 제안마다 위 메모리 중 무엇을 근거로 했는지 한 줄로 붙이세요.');
+  const pc = profileConstraintLines();
+  if (pc.length){
+    lines.push('', '[내 채널 프로필 조건 — 아이디어·기획에 강제 적용]');
+    pc.forEach(l => lines.push(l));
+  }
+  if ((state.ideaChips || []).length || String(state.ideaCond || '').trim()){
+    lines.push('- 이번 요청 조건(사용자 입력): ' + ideaCondText());
+  }
+  if (isRef){
+    lines.push('- 이 채널의 포맷을 그대로 베끼지 말고, 내 채널(프로필)에 맞게 무엇을 바꿀지 제안마다 한 줄로 붙여라.');
+  } else {
+    lines.push('- 이 채널과 무관한 포맷·주제·말투 제안은 쓰지 마세요. 제안마다 위 메모리 중 무엇을 근거로 했는지 한 줄로 붙이세요.');
+  }
   return lines.filter(Boolean).join('\n');
 }
 
@@ -6909,6 +7090,7 @@ function brainNoteHtml(used){
     if (m.best.length) bits.push('이 채널의 고성과 포맷은 <b>' + esc(m.best[0].label) + '</b> (평균 ' + ratioStr(m.best[0].ratio) + ', ' + m.best[0].n + '편)입니다.');
     if (m.avoid.length) bits.push('피할 패턴은 <b>' + esc(m.avoid[0].label) + '</b> (평균 ' + ratioStr(m.avoid[0].ratio) + ')입니다.');
     if (brain.lessons.length && brain.lessons[0].lesson) bits.push('지난 복기: ' + esc(brain.lessons[0].lesson));
+    if (m.forms && m.forms.shorts.n) bits.push('쇼츠 ' + m.forms.shorts.n + '편(평균 ' + fmtK(m.forms.shorts.avg) + ')과 롱폼 ' + m.forms.long.n + '편(평균 ' + fmtK(m.forms.long.avg) + ')을 분리해 봤습니다.');
     bits.push('<span style="color:var(--text-3)">내장 엔진 결과에는 이 기준이 문장 단위로 직접 반영되지 않습니다. 서버 AI가 연결되면 프롬프트에 들어가 결과 전체가 이 채널 기준으로 바뀝니다.</span>');
   }
   if (!bits.length) return '';
@@ -6923,23 +7105,34 @@ function brainSetStatus(kind, msg){
   el.className = 'brain-status' + (kind ? ' ' + kind : '');
   el.textContent = msg;
 }
+function updateRefBox(){
+  const box = $('#brainRef');
+  if (!box) return;
+  const few = brainHas() && (brain.videos || []).length < 3 && brain.source !== 'reference';
+  box.hidden = !(few || brain.source === 'reference');
+}
 function brainApply(channel, videos, stats, source, manual){
+  const ref = source === 'reference';
   brain.channel = channel || { title: (videos && videos.length ? '직접 입력 채널' : '내 채널') };
   brain.videos = videos || [];
   brain.stats = stats || null;
-  brain.memory = brainAnalyze(brain.channel, brain.videos);
+  const mem = brainAnalyze(brain.channel, brain.videos);
+  if (ref && mem) mem.name = '롤모델 · ' + (mem.name || '참고 채널');
+  brain.memory = mem;
   brain.source = source || 'manual';
   brain.manual = !!manual;
   brain.connectedAt = Date.now();
   brainSave();
+  updateRefBox();
   renderBrain();
   renderIdeas(true);
   renderHome();
   renderEpBar();
 }
-async function brainConnect(raw){
+async function brainConnect(raw, asRef){
+  const refMode = !!asRef;
   const input = String(raw || '').trim();
-  if (!input){ toast('채널 핸들(@이름)이나 주소를 넣어 주세요'); $('#brainInput') && $('#brainInput').focus(); return; }
+  if (!input){ toast(refMode ? '롤모델 채널 핸들을 넣어 주세요' : '채널 핸들(@이름)이나 주소를 넣어 주세요'); const f = refMode ? $('#refInput') : $('#brainInput'); f && f.focus(); return; }
   const btn = $('#brainConnect');
   const old = btn ? btn.innerHTML : '';
   if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 읽는 중…'; }
@@ -6950,10 +7143,22 @@ async function brainConnect(raw){
     const data = ct.indexOf('application/json') >= 0 ? await res.json().catch(() => ({})) : {};
     if (res.status === 501) throw Object.assign(new Error('서버에 YOUTUBE_API_KEY가 없습니다. 아래 직접 입력으로 기억시킬 수 있습니다.'), { code: 'nokey' });
     if (!res.ok || !data.ok) throw new Error(data.error || ('채널을 읽지 못했습니다 (HTTP ' + res.status + ')'));
-    if (!data.videos || !data.videos.length) throw new Error('영상이 없는 채널입니다. 직접 입력으로 기억시켜 주세요.');
-    brainApply(data.channel, data.videos, data.stats, 'youtube', false);
-    brainSetStatus('ok', '“' + (data.channel.title || input) + '” 기억 완료 · 최근 ' + brain.videos.length + '편 평균 조회 ' + comma((brain.memory || {}).avg || 0) + ' · 이제 모든 도구가 이 채널 기준으로 결과를 냅니다.');
-    toast('채널을 기억했습니다 · 모든 도구에 자동 반영');
+    if (!data.videos || !data.videos.length){
+      const box = $('#brainRef'); if (box) box.hidden = false;
+      throw new Error('올린 영상이 없는 채널입니다. 아래 “롤모델·경쟁 채널” 칸에 벤치마크 채널을 넣어 대신 기억시키세요.');
+    }
+    brainApply(data.channel, data.videos, data.stats, refMode ? 'reference' : 'youtube', false);
+    const nVid = brain.videos.length;
+    if (refMode){
+      brainSetStatus('ok', '롤모델 “' + (data.channel.title || input) + '” 기억 완료 · 최근 ' + nVid + '편의 고성과 포맷을 벤치마크로 이식합니다. 내 채널 영상이 3편 이상 쌓이면 내 채널로 다시 연결하세요.');
+      toast('롤모델 채널을 기억했습니다 · 벤치마크로 반영');
+    } else if (nVid < 3){
+      brainSetStatus('warn', '“' + (data.channel.title || input) + '” 영상이 ' + nVid + '편뿐이라 내 포맷을 읽기 어렵습니다. 아래 “롤모델·경쟁 채널”에 벤치마크 채널을 넣어 대신 기억시키면 그 포맷을 이식합니다.');
+      toast('영상이 적어 롤모델 채널 연결을 권합니다');
+    } else {
+      brainSetStatus('ok', '“' + (data.channel.title || input) + '” 기억 완료 · 최근 ' + nVid + '편 평균 조회 ' + comma((brain.memory || {}).avg || 0) + ' (롱폼 ' + comma((brain.memory || {}).avgLong || 0) + ') · 이제 모든 도구가 이 채널 기준으로 결과를 냅니다.');
+      toast('채널을 기억했습니다 · 모든 도구에 자동 반영');
+    }
   }catch(err){
     const msg = String(err.message || err);
     brainSetStatus('err', '연결 실패 — ' + msg.slice(0, 160) + (err.code === 'nokey' ? '' : ' · 핸들(@이름)로 다시 시도하거나 “직접 입력”을 써 주세요.'));
@@ -7001,12 +7206,75 @@ function brainUseSample(){
   toast('샘플 채널을 기억했습니다 (실제 데이터 아님)');
 }
 
+/* ---------------- v2.1 · 백업 / 복구 ---------------- */
+function brainExport(){
+  const payload = {
+    app: 'zzirit-pd', version: '2.1', exportedAt: new Date().toISOString(),
+    brain: {
+      channel: brain.channel, videos: (brain.videos || []).slice(0, 50), stats: brain.stats,
+      memory: brain.memory, lessons: (brain.lessons || []).slice(0, 50),
+      rejected: (brain.rejected || []).slice(0, 40),
+      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual
+    },
+    projects: (state.projects || []).slice(0, 8),
+    profile: state.profile || {}
+  };
+  try{
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    a.href = url;
+    a.download = 'zzirit-pd-backup-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try{ URL.revokeObjectURL(url); }catch(e){} }, 4000);
+    toast('기억·프로젝트·프로필을 JSON으로 백업했습니다');
+  }catch(e){ toast('백업 파일을 만들지 못했습니다'); }
+}
+function brainImportText(txt){
+  let o;
+  try{ o = JSON.parse(String(txt || '')); }catch(e){ toast('백업 파일을 읽지 못했습니다 (.json 파일인지 확인)'); return; }
+  if (!o || (!o.brain && !o.projects && !o.profile)){ toast('이 파일은 찌릿PD 백업이 아닙니다'); return; }
+  const b = o.brain || {};
+  if (b.channel){
+    brain.channel = b.channel;
+    brain.videos = Array.isArray(b.videos) ? b.videos : [];
+    brain.stats = b.stats || null;
+    brain.memory = b.memory || brainAnalyze(brain.channel, brain.videos);
+    brain.lessons = Array.isArray(b.lessons) ? b.lessons.slice(0, 20) : [];
+    brain.rejected = Array.isArray(b.rejected) ? b.rejected.slice(0, 40) : [];
+    brain.source = b.source || 'manual';
+    brain.connectedAt = b.connectedAt || Date.now();
+    brain.manual = typeof b.manual === 'boolean' ? b.manual : true;
+    if (brain.channel && brain.videos.length && (!brain.memory || !brain.memory.forms)) brain.memory = brainAnalyze(brain.channel, brain.videos);
+    brainSave();
+  }
+  if (Array.isArray(o.projects) && o.projects.length){
+    state.projects = o.projects.slice(0, 8);
+    state.projectId = (state.projects[0] || {}).id || '';
+  }
+  if (o.profile && typeof o.profile === 'object') state.profile = Object.assign({}, state.profile, o.profile);
+  save();
+  updateRefBox();
+  renderBrain(); renderIdeas(true); renderEpisode(); renderProfileUI(); renderEpBar();
+  toast('백업을 불러왔습니다 · 프로젝트 ' + (state.projects || []).length + '편' + (brainHas() ? ' · 채널 기억 복구' : ''));
+}
+function brainImportFile(file){
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => brainImportText(fr.result);
+  fr.onerror = () => toast('파일을 읽지 못했습니다');
+  fr.readAsText(file);
+}
+
 /* ---------------- 메모리 카드 렌더 ---------------- */
 function renderBrain(){
   const badge = $('#brainStateBadge');
   if (badge){
-    badge.textContent = brainHas() ? (brain.source === 'youtube' ? '실데이터 연결' : brain.source === 'sample' ? '샘플 (데모)' : '직접 입력') : '연결 안 됨';
-    badge.className = 'badge ' + (brainHas() ? (brain.source === 'youtube' ? 'mint' : 'amber') : '');
+    badge.textContent = brainHas() ? (brain.source === 'youtube' ? '실데이터 연결' : brain.source === 'reference' ? '롤모델 채널' : brain.source === 'sample' ? '샘플 (데모)' : '직접 입력') : '연결 안 됨';
+    badge.className = 'badge ' + (brainHas() ? (brain.source === 'youtube' || brain.source === 'reference' ? 'mint' : 'amber') : '');
   }
   const card = $('#brainCard');
   const vids = $('#brainVideos');
@@ -7024,13 +7292,20 @@ function renderBrain(){
   if (card){
     card.innerHTML =
       '<div class="mem-card">' +
-        '<h3><svg class="ic"><use href="#i-brain"/></svg>채널 메모리 카드 <span style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-weight:400">' + (brain.source === 'youtube' ? '실데이터' : brain.source === 'sample' ? '샘플' : '직접 입력') + ' · ' + timeLabel(new Date(m.updatedAt).toISOString()) + '</span></h3>' +
+        '<h3><svg class="ic"><use href="#i-brain"/></svg>채널 메모리 카드 <span style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-weight:400">' + (brain.source === 'youtube' ? '실데이터' : brain.source === 'reference' ? '롤모델' : brain.source === 'sample' ? '샘플' : '직접 입력') + ' · ' + timeLabel(new Date(m.updatedAt).toISOString()) + '</span></h3>' +
         '<div class="mem-snap">' +
           '<div><span>채널</span><b style="font-size:12px">' + esc(m.name) + '</b></div>' +
           '<div><span>구독자</span><b>' + (m.subs != null ? fmtK(m.subs) : '—') + '</b></div>' +
           '<div><span>최근 ' + m.n + '편 평균</span><b>' + fmtK(m.avg) + '<small>회</small></b></div>' +
           '<div><span>중간값</span><b>' + fmtK(m.median) + '<small>회</small></b></div>' +
         '</div>' +
+        (m.forms
+          ? '<div class="mem-forms">' +
+              '<div><span>쇼츠 ' + m.forms.shorts.n + '편 평균</span><b>' + fmtK(m.forms.shorts.avg) + '회</b><span>중간값 ' + fmtK(m.forms.shorts.median) + '</span></div>' +
+              '<div><span>롱폼 ' + m.forms.long.n + '편 평균</span><b>' + fmtK(m.forms.long.avg) + '회</b><span>중간값 ' + fmtK(m.forms.long.median) + '</span></div>' +
+            '</div>' +
+            '<div class="mem-note" style="margin-top:0">배율(평균 대비 몇 배)은 <b>롱폼 평균</b> 기준입니다. 쇼츠가 섞이면 롱폼 성과가 왜곡되기 때문입니다. 중간값도 함께 보세요.' + (m.forms.unknown ? ' 길이 정보가 없는 ' + m.forms.unknown + '편은 분리 통계에서 뺐습니다.' : '') + '</div>'
+          : '') +
         '<div class="mem-sec good"><h4>잘 터지는 포맷 <em>고성과</em></h4><ul>' +
           (m.best.length ? m.best.map(b => '<li><b>' + esc(b.label) + '</b> — 평균 <b>' + comma(b.avg) + '회</b> (' + ratioStr(b.ratio) + ', ' + b.n + '편) ' + evLine(b.titles) + '</li>').join('')
             : '<li>뚜렷하게 높은 포맷이 없습니다. 최근 영상이 고르게 퍼져 있어 <b>주제</b>가 더 큰 변수입니다.</li>') +
@@ -7078,13 +7353,13 @@ function renderHomeBrainStrip(){
   const m = brain.memory;
   t.textContent = m.name + (m.subs != null ? ' · 구독자 ' + fmtK(m.subs) : '') + ' 기억 중';
   const best = m.best[0];
-  s.textContent = '최근 ' + m.n + '편 평균 ' + fmtK(m.avg) + '회 · ' + (best ? '고성과: ' + best.label + ' (' + ratioStr(best.ratio) + ')' : '고성과 포맷 분석 중') + (brain.lessons.length ? ' · 복기 교훈 ' + brain.lessons.length + '건' : '');
-  if (tag){ tag.textContent = brain.source === 'youtube' ? '실데이터' : brain.source === 'sample' ? '샘플' : '직접 입력'; tag.className = 'bs-tag'; }
+  s.textContent = '최근 ' + m.n + '편 평균 ' + fmtK(m.avg) + '회' + (m.forms && m.forms.shorts.n ? ' (롱폼 ' + m.forms.long.n + '편 ' + fmtK(m.forms.long.avg) + '회)' : '') + ' · ' + (best ? '고성과: ' + best.label + ' (' + ratioStr(best.ratio) + ')' : '고성과 포맷 분석 중') + (brain.lessons.length ? ' · 복기 교훈 ' + brain.lessons.length + '건' : '');
+  if (tag){ tag.textContent = brain.source === 'youtube' ? '실데이터' : brain.source === 'reference' ? '롤모델' : brain.source === 'sample' ? '샘플' : '직접 입력'; tag.className = 'bs-tag'; }
   if (strip) strip.classList.add('on');
   if (av) av.innerHTML = '<svg class="ic"><use href="#i-brain"/></svg>';
 }
 
-/* ---------------- 오늘의 아이디어 3선 ---------------- */
+/* ---------------- 오늘의 아이디어 3선 (v2.1 조건·제외) ---------------- */
 function titleKwOf(title){
   let t = String(title || '').replace(/[—–|].*$/, '');
   t = t.split(/[.!?。？！]/)[0];
@@ -7093,125 +7368,288 @@ function titleKwOf(title){
   if (t.length > 15) t = t.slice(0, 15).replace(/\s+\S*$/, '');
   return t;
 }
+function ideaCondText(){
+  const chips = (state.ideaChips || []).slice();
+  const txt = String(state.ideaCond || '').trim();
+  return [txt].concat(chips).filter(Boolean).join(' / ');
+}
+/** 조건 입력·프로필에서 “빼야 할 것 / 지켜야 할 것”을 뽑아낸다. */
+function ideaConstraints(){
+  const raw = ideaCondText();
+  const p = state.profile || {};
+  const words = [];
+  raw.split(/[,/·]|그리고|랑|하고|, /).forEach(seg => {
+    let w = String(seg || '').trim();
+    if (!w) return;
+    w = w.replace(/(은|는|이|가|을|를|요)?\s*(빼고|빼|제외|말고|싫|없이)\s*$/, '').replace(/(은|는|이|가|을|를)$/, '').trim();
+    w = w.replace(/^(돈\s*드는\s*(건|것)|그런|이런|이건|그건)\s*/, '').trim();
+    if (w.length >= 2 && w.length <= 14) words.push(w);
+  });
+  const noBudget = /(0원|무예산|무자본|공짜|돈\s*(안|없|빼)|예산\s*없|지출\s*없)/.test(raw) ||
+    String(p.budget || '').trim() === '0' || words.some(w => /^돈|예산|비용/.test(w));
+  const noFace = /(얼굴\s*(비공개|안|없|빼|no)|얼굴\s*안\s*나|비공개|노출\s*(안|없))/.test(raw) ||
+    p.face === 'off' || words.some(w => /얼굴/.test(w));
+  const indoor = /(실내|집에서|집\s*안|방에서|원룸)/.test(raw);
+  const short = /(가볍게|짧게|3분|숏|쇼츠|짧은|간단)/.test(raw);
+  const discuss = /(댓글|토론|논쟁|질문|의견)/.test(raw);
+  const taboo = String(p.taboo || '').split(/[,/·\s]+/).map(w => w.trim()).filter(w => w.length >= 2);
+  return { raw: raw, words: words, noBudget: noBudget, noFace: noFace, indoor: indoor, short: short, discuss: discuss, taboo: taboo };
+}
+function ideaKey(kw, fmtName){ return String(kw || '') + '|' + String(fmtName || ''); }
+function ideaIsRejected(key){ return (brain.rejected || []).some(r => r && r.key === key); }
+function rejectIdea(idx){
+  const it = (state.ideas || [])[idx];
+  if (!it) return;
+  const fmtName = String(it.format || '').split(' — ')[0];
+  const key = ideaKey(it.kw, fmtName);
+  brain.rejected = (brain.rejected || []).filter(r => r.key !== key);
+  brain.rejected.unshift({ key: key, title: it.title, kw: it.kw, format: fmtName, at: new Date().toISOString() });
+  brain.rejected = brain.rejected.slice(0, 40);
+  brainSave();
+  state.ideas = brainIdeas(true);
+  renderIdeasGrid();
+  toast('이 방향은 다시 나오지 않습니다 · 제외 ' + brain.rejected.length + '건');
+}
+function renderRejected(){
+  const el = $('#ideaRejected');
+  if (!el) return;
+  const list = brain.rejected || [];
+  if (!list.length){
+    el.innerHTML = '<span>별로인 아이디어는 카드의 <b>별로</b>를 누르세요 — 다시 뽑을 때 제외됩니다.</span>';
+    return;
+  }
+  el.innerHTML = '<span><b>제외 ' + list.length + '건</b></span>' +
+    list.slice(0, 4).map(r => '<span class="rj">' + esc(String(r.kw || r.title || '').slice(0, 14)) + '</span>').join('') +
+    '<button class="rjc" type="button" data-idea-unreject>모두 해제</button>';
+}
+const IDEA_FORMATS = [
+  { name: '타임캡슐', desc: '지금 결정하고 3개월 뒤 같은 자리에서 재검증' },
+  { name: '경매·입찰', desc: '같은 목표를 예산만 다르게 세 팀이 도전' },
+  { name: '룰 바꾸기', desc: '익숙한 방식을 하나만 금지하고 같은 과제를 수행' },
+  { name: '1:1 토너먼트', desc: '싼 것 vs 비싼 것, 초보 vs 3년차를 같은 조건에서 비교' },
+  { name: '현장 추적', desc: '결과가 나오는 순간까지 끊지 않고 따라가는 다큐 구조' },
+  { name: '역순 재구성', desc: '결과를 먼저 공개하고, 거꾸로 과정을 되짚는 편집' },
+  { name: '전문가 1명 vs 나', desc: '같은 과제를 전문가와 나란히 수행하고 차이만 남기기' },
+  { name: '시청자 조건', desc: '댓글로 받은 조건 3개로만 다음 편을 만드는 연쇄 구조' }
+];
+const IDEA_LIMITS = [
+  { label: '예산 0원 — 집에 있는 것만', short: '0원' },
+  { label: '준비 시간 30분만', short: '30분' },
+  { label: '준비물 3개만', short: '3개만' },
+  { label: '한 번에 하나만 바꾸기', short: '하나만' },
+  { label: '가장 싼 것 vs 가장 비싼 것', short: '가격 비교' },
+  { label: '실패한 방법만 다시', short: '실패만' },
+  { label: '남이 쓰던 것만', short: '중고만' },
+  { label: '영상 길이 3분 제한', short: '3분' }
+];
+const IDEA_TWISTS = [
+  '결과를 0:00에 먼저 공개하고 과정을 역순으로',
+  '실패한 날을 먼저 보여주고 성공을 마지막 30초에',
+  '중간에 규칙을 한 번 바꿔 판을 뒤집기',
+  '3개월 뒤 같은 자리에서 재촬영해 비교',
+  '시청자 투표로 결말을 두 갈래로 촬영',
+  '가장 안 좋았던 결과를 결론으로'
+];
 function brainIdeas(force){
   if (force) state.ideaSeed = (state.ideaSeed || 0) + 1;
+  try{ save(); }catch(e){}
   const today = dateKey();
-  const baseSeed = today + '|' + (brain.channel ? (brain.channel.id || brain.channel.title) : 'none') + '|' + (state.ideaSeed || 0);
+  const c = ideaConstraints();
+  const condTxt = ideaCondText();
+  const baseSeed = today + '|' + (brain.channel ? (brain.channel.id || brain.channel.title) : 'none') + '|' + (state.ideaSeed || 0) + '|' + (condTxt || '-');
   const rnd = rngFrom(hashStr(baseSeed));
   const mem = brain.memory;
   const pool = (brain.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
   const top = pool[0];
-  const kwList = (mem && mem.keywords && mem.keywords.length) ? mem.keywords : brainKeywords((brain.videos || []).map(v => v.title), 8);
-  const field = state.profile.field || '첫 영상';
-  const usable = (w) => w && w.length >= 2 && w.length <= 15;
-  const cands = (kwList || []).filter(usable).concat(pool.slice(0, 5).map(v => titleKwOf(v.title)).filter(usable));
+  const field = String((state.profile || {}).field || '').trim() || '첫 영상';
+  const blocked = c.words.concat(c.taboo);
+  const usable = w => w && String(w).length >= 2 && String(w).length <= 15;
+  const clean = w => usable(w) && !blocked.some(b => String(w).indexOf(b) >= 0);
+  const kwBase = (mem && mem.keywords && mem.keywords.length) ? mem.keywords.slice() : brainKeywords((brain.videos || []).map(v => v.title), 8);
+  const cands = kwBase.filter(clean).concat(pool.slice(0, 6).map(v => titleKwOf(v.title)).filter(clean));
   const uniq = [];
   cands.forEach(w => { if (uniq.indexOf(w) < 0) uniq.push(w); });
-  const kw1 = uniq[0] || field;
-  const kw2 = uniq.filter(w => w !== kw1)[0] || field;
-  const kw3 = uniq.filter(w => w !== kw1 && w !== kw2)[0] || kw2;
+  if (clean(field) && uniq.indexOf(field) < 0) uniq.unshift(field);
+  const kws = uniq.slice(0, 5);
+  if (!kws.length) kws.push(clean(field) ? field : '첫 영상');
 
-  /* 이종 포맷 결합 · 의외의 제약 · 반전 장치 — “남들이 못 떠올리는” 조합을 만든다 */
-  const FORMATS = [
-    { name: '타임캡슐', desc: '지금 결정하고 3개월 뒤 같은 자리에서 재검증' },
-    { name: '경매·입찰', desc: '같은 목표를 예산만 다르게 세 팀이 도전' },
-    { name: '룰 바꾸기', desc: '익숙한 방식을 하나만 금지하고 같은 과제를 수행' },
-    { name: '1:1 토너먼트', desc: '싼 것 vs 비싼 것, 초보 vs 3년차를 같은 조건에서 비교' },
-    { name: '현장 추적', desc: '결과가 나오는 순간까지 끊지 않고 따라가는 다큐 구조' },
-    { name: '역순 재구성', desc: '결과를 먼저 공개하고, 거꾸로 과정을 되짚는 편집' },
-    { name: '전문가 1명 vs 나', desc: '같은 과제를 전문가와 나란히 수행하고 차이만 남기기' },
-    { name: '시청자 조건', desc: '댓글로 받은 조건 3개로만 다음 편을 만드는 연쇄 구조' }
-  ];
-  const LIMITS = [
-    { label: '예산 0원 — 집에 있는 것만', short: '0원' },
-    { label: '준비 시간 30분만', short: '30분' },
-    { label: '준비물 3개만', short: '3개만' },
-    { label: '한 번에 하나만 바꾸기', short: '하나만' },
-    { label: '가장 싼 것 vs 가장 비싼 것', short: '가격 비교' },
-    { label: '실패한 방법만 다시', short: '실패만' },
-    { label: '남이 쓰던 것만', short: '중고만' },
-    { label: '영상 길이 3분 제한', short: '3분' }
-  ];
-  const TWISTS = [
-    '결과를 0:00에 먼저 공개하고 과정을 역순으로',
-    '실패한 날을 먼저 보여주고 성공을 마지막 30초에',
-    '중간에 규칙을 한 번 바꿔 판을 뒤집기',
-    '3개월 뒤 같은 자리에서 재촬영해 비교',
-    '시청자 투표로 결말을 두 갈래로 촬영',
-    '가장 안 좋았던 결과를 결론으로'
-  ];
-  const fmtPick = [];
-  const used = {};
-  while (fmtPick.length < 3 && fmtPick.length < FORMATS.length){
-    const f = FORMATS[Math.floor(rnd() * FORMATS.length)];
-    if (!used[f.name]){ used[f.name] = 1; fmtPick.push(f); }
+  /* 조건에 맞춰 포맷 후보를 거른다 */
+  const fmtPool = IDEA_FORMATS.filter(f => !blocked.some(b => (f.name + ' ' + f.desc).indexOf(b) >= 0));
+  const safeFmt = fmtPool.length >= 3 ? fmtPool.slice() : IDEA_FORMATS.slice();
+  if (c.discuss){
+    const pref = safeFmt.filter(f => f.name === '시청자 조건')[0];
+    if (pref){ safeFmt.splice(safeFmt.indexOf(pref), 1); safeFmt.unshift(pref); }
   }
-  const src = brainHas() ? (brain.source === 'sample' ? '샘플 채널 메모리' : '채널 메모리') : '채널 프로필';
-  const limPicks = [], twPicks = [];
-  while (limPicks.length < 3){ const l = LIMITS[Math.floor(rnd() * LIMITS.length)]; if (limPicks.indexOf(l) < 0) limPicks.push(l); }
-  while (twPicks.length < 3){ const t = TWISTS[Math.floor(rnd() * TWISTS.length)]; if (twPicks.indexOf(t) < 0) twPicks.push(t); }
 
-  const mk = (kw, f, lim, tw, num, verdictWhy) => ({
+  /* 제약: 무예산·짧게·조건을 실제 제약 값으로 */
+  const lims = [];
+  if (c.noBudget) lims.push(IDEA_LIMITS[0], IDEA_LIMITS[2], IDEA_LIMITS[1]);
+  let guardL = 0;
+  while (lims.length < 3 && guardL++ < 40){
+    const l = IDEA_LIMITS[Math.floor(rnd() * IDEA_LIMITS.length)];
+    if (lims.indexOf(l) >= 0) continue;
+    lims.push(l);
+  }
+  while (lims.length < 3) lims.push(IDEA_LIMITS[lims.length]);
+  if (c.short) lims[2] = IDEA_LIMITS[7];
+  const tws = [];
+  let guardT = 0;
+  while (tws.length < 3 && guardT++ < 60){
+    const t = IDEA_TWISTS[Math.floor(rnd() * IDEA_TWISTS.length)];
+    if (tws.indexOf(t) < 0) tws.push(t);
+  }
+  while (tws.length < 3) tws.push(IDEA_TWISTS[tws.length]);
+
+  /* 핵심어 × 포맷 조합을 섞은 뒤, 제외 목록·중복을 피해 3개를 고른다 */
+  const combos = [];
+  kws.forEach(kw => safeFmt.forEach(f => combos.push({ kw: kw, f: f })));
+  for (let i = combos.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const t = combos[i]; combos[i] = combos[j]; combos[j] = t; }
+  const picked = [], seenKw = {}, seenFmt = {};
+  combos.forEach(cb => {
+    if (picked.length >= 3) return;
+    if (ideaIsRejected(ideaKey(cb.kw, cb.f.name))) return;
+    if (seenKw[cb.kw] || seenFmt[cb.f.name]) return;
+    seenKw[cb.kw] = 1; seenFmt[cb.f.name] = 1; picked.push(cb);
+  });
+  combos.forEach(cb => {
+    if (picked.length >= 3) return;
+    if (picked.some(x => x.kw === cb.kw && x.f.name === cb.f.name)) return;
+    picked.push(cb);
+  });
+  while (picked.length < 3) picked.push({ kw: kws[picked.length % kws.length], f: safeFmt[picked.length % safeFmt.length] });
+
+  const whyFor = (kw, f) => {
+    const bits = [];
+    if (top && mem && (mem.baseAvg || mem.avg)){
+      bits.push('이 채널 최고 성과 “' + String(top.title).slice(0, 22) + '…”(' + ratioStr(top.views / (mem.baseAvg || mem.avg)) + ')에 ' + f.name + ' 규칙을 얹었습니다.');
+    } else if (mem && mem.avoid && mem.avoid[0]){
+      bits.push('저성과 패턴 “' + mem.avoid[0].label + '”(평균 ' + ratioStr(mem.avoid[0].ratio) + ')을 반대로 뒤집은 조합입니다.');
+    } else {
+      bits.push('채널 프로필 주 분야 “' + field + '”에서 바로 찍을 수 있는 조합입니다.');
+    }
+    if (mem && mem.forms && mem.forms.long.n >= 3) bits.push('롱폼 중간값 ' + fmtK(mem.forms.long.median) + '회 기준으로 봤습니다.');
+    if (condTxt) bits.push('조건 반영: ' + condTxt.slice(0, 40));
+    return bits.join(' ');
+  };
+  const mk = (kw, f, lim, tw, num) => ({
     kind: 'brain',
     kw: kw,
     title: kw + ' ' + num + '번 실험 — ' + lim.short,
-    thumb: '큰 글씨 “' + lim.short + '” + 결과물 클로즈업 · 우상단에 “' + kw.slice(0, 5) + '”',
+    thumb: '큰 글씨 “' + lim.short + '” + 결과물 클로즈업 · 우상단에 “' + String(kw).slice(0, 5) + '”',
     thumbShort: lim.short,
-    hook: '“' + kw + ' — ' + lim.short + ' 조건으로 해봤습니다. ' + tw.split(',')[0] + '.”',
+    hook: '“' + kw + ' — ' + lim.short + ' 조건으로 해봤습니다. ' + String(tw).split(',')[0] + '.”' + (c.noFace ? ' 얼굴 없이 손과 결과물만 보여드립니다.' : ''),
     target: '이미 한 번 시도했다 접은 사람 · 같은 주제에 식상한 기존 시청자',
     format: f.name + ' — ' + f.desc,
-    device: lim.label + ' / 반전: ' + tw,
-    why: verdictWhy
+    device: lim.label + ' / 반전: ' + tw + (c.indoor ? ' · 실내 촬영' : ''),
+    why: whyFor(kw, f)
   });
-
-  let ideas = [];
-  if (top){
-    const topRatio = mem && mem.avg ? top.views / mem.avg : 1;
-    ideas = [
-      mk(kw1, fmtPick[0], limPicks[0], twPicks[0], 2 + Math.floor(rnd() * 3),
-        '이 채널 최고 성과 “' + top.title.slice(0, 22) + '…”가 평균의 ' + ratioStr(topRatio) + '. 그 포맷에 ' + fmtPick[0].name + ' 규칙을 얹어 같은 소재를 새로 씁니다.'),
-      mk(kw2, fmtPick[1 % fmtPick.length], limPicks[1], twPicks[1], 3 + Math.floor(rnd() * 3),
-        (mem && mem.avoid && mem.avoid[0] ? '저성과 패턴 “' + mem.avoid[0].label + '”(평균 ' + ratioStr(mem.avoid[0].ratio) + ')을 반대로 뒤집는 조합입니다.' : '낮은 성과 영상의 공통점을 반대로 뒤집는 조합입니다.')),
-      mk(kw3, fmtPick[2 % fmtPick.length], limPicks[2], twPicks[2], 2 + Math.floor(rnd() * 4),
-        (mem && mem.reaction ? '이 채널 댓글율은 ' + mem.reaction.commentRate.toFixed(3) + '%. 토론이 붙는 구조(제약·비교)로 댓글을 유도합니다.' : '제약과 비교는 댓글을 부르는 구조입니다.'))
-    ];
-  } else {
-    ideas = [
-      { kind: 'brain', kw: field, title: field + ' — 0원으로 30분만, 3번 만에', thumb: '큰 글씨 “0원” + 결과물 클로즈업', thumbShort: '0원',
-        hook: '“' + field + ', 돈 0원으로 30분만 써봤습니다. 결과부터 보여드릴게요.”', target: '20~30대 · 결론을 먼저 듣고 싶은 시청자',
-        format: '룰 바꾸기 — 익숙한 방식을 하나만 금지하고 같은 과제 수행', device: '예산 0원 / 반전: 결과를 0:00에 먼저 공개',
-        why: '채널 메모리가 없어 프로필 주 분야로 만들었습니다. 채널을 연결하면 실제 고성과 포맷으로 바뀝니다.' },
-      { kind: 'brain', kw: field + ' 3개월', title: field + ' 3개월 뒤 — 그때 그 방법, 지금도 통할까', thumb: '전/후 2분할 + “3개월” 스탬프', thumbShort: '3개월 뒤',
-        hook: '“' + field + ', 3개월 전과 같은 자리에서 다시 찍었습니다.”', target: '기존 시청자 · 저장해 둔 사람',
-        format: '타임캡슐 — 지금 결정하고 3개월 뒤 재검증', device: '한 번에 하나만 바꾸기 / 반전: 가장 안 좋았던 결과를 결론으로',
-        why: '후속편은 재시청과 저장을 만듭니다. 채널 메모리를 연결하면 실제 최고 성과 영상으로 이어집니다.' },
-      { kind: 'brain', kw: field, title: field + ' — 가장 싼 것 vs 가장 비싼 것', thumb: '좌우 2분할, 가격표 크게', thumbShort: '가격 비교',
-        hook: '“' + field + ', 3천 원짜리와 30만 원짜리만 남기고 비교했습니다.”', target: '구매 전 검색하는 사람',
-        format: '1:1 토너먼트 — 싼 것 vs 비싼 것 같은 조건 비교', device: '가장 싼 것과 가장 비싼 것만 / 반전: 중간 가격이 이기는지 확인',
-        why: '비교 구조는 클릭과 저장을 동시에 만듭니다.' }
-    ];
-  }
+  const ideas = picked.map((p, i) => mk(p.kw, p.f, lims[i], tws[i], 2 + Math.floor(rnd() * 4)));
+  const src = brainHas()
+    ? (brain.source === 'reference' ? '롤모델 채널 벤치마크' : brain.source === 'sample' ? '샘플 채널 메모리' : '채널 메모리')
+    : '채널 프로필';
   return ideas.slice(0, 3).map((x, i) => Object.assign({ idx: i + 1, src: src }, x));
 }
 function currentIdeas(){
   if (!state.ideas || !state.ideas.length) state.ideas = brainIdeas(false);
   return state.ideas;
 }
-function renderIdeas(force){
+function renderIdeasGrid(){
   const grid = $('#ideaGrid');
   if (!grid) return;
-  if (force || !state.ideas) state.ideas = brainIdeas(!!force);
-  const ideas = state.ideas;
+  const ideas = state.ideas || [];
   grid.innerHTML = ideas.map((it, i) =>
-    '<button type="button" class="idea-card" data-idea="' + i + '">' +
+    '<div class="idea-card" role="button" tabindex="0" data-idea="' + i + '">' +
       '<span class="ic-top"><span class="ic-n">' + it.idx + '</span><span class="ic-src">' + esc(it.src) + '</span></span>' +
       '<b>' + esc(it.title) + '</b>' +
       '<dl><dt>포맷 결합</dt><dd>' + esc(it.format || '—') + '</dd>' +
       (it.device ? '<dt>제약·반전</dt><dd>' + esc(it.device) + '</dd>' : '') +
       '<dt>썸네일</dt><dd>' + esc(it.thumb) + '</dd><dt>3초 훅</dt><dd>' + esc(it.hook) + '</dd><dt>타겟</dt><dd>' + esc(it.target) + '</dd></dl>' +
       (it.why ? '<span style="font-size:9.8px;color:var(--text-3);line-height:1.5">근거: ' + esc(it.why) + '</span>' : '') +
-      '<span class="ic-go">이 아이디어로 방송 구성 시작 <svg class="ic" style="width:11px;height:11px"><use href="#i-arrow"/></svg></span>' +
-    '</button>').join('');
+      '<span class="ic-acts"><span class="ic-go">이 아이디어로 방송 구성 시작 <svg class="ic" style="width:11px;height:11px"><use href="#i-arrow"/></svg></span>' +
+      '<button class="ic-reject" type="button" data-idea-reject="' + i + '" title="이 방향은 다시 제안하지 않습니다">별로</button></span>' +
+    '</div>').join('');
+  renderRejected();
+}
+function renderIdeas(force){
+  if (force || !state.ideas) state.ideas = brainIdeas(!!force);
+  renderIdeasGrid();
+}
+function ideaAiPrompt(prevTitles){
+  const m = brain.memory;
+  const c = ideaConstraints();
+  const lines = [
+    '너는 한국 유튜브 채널의 기획 PD다. 지금 바로 찍을 수 있는 아이디어 3개를 새로 낸다.',
+    '내 채널: ' + (m ? (m.name + ' / 최근 ' + m.n + '편 평균 ' + comma(m.avg)) : (String((state.profile || {}).name || '').trim() || '(아직 없음)')),
+    m && m.best.length ? '고성과 포맷: ' + m.best.map(b => b.label + ' ' + ratioStr(b.ratio)).join(', ') : '',
+    m && m.avoid.length ? '피해야 할 패턴: ' + m.avoid.map(a => a.label).join(', ') : '',
+    (m && m.forms) ? '쇼츠 ' + m.forms.shorts.n + '편 / 롱폼 ' + m.forms.long.n + '편 — 롱폼 기획이면 롱폼 중간값 ' + comma(m.forms.long.median) + '회를 기준으로 삼아라.' : '',
+    c.raw ? '사용자 조건(반드시 지킬 것): ' + c.raw : '',
+    c.taboo.length ? '금기(쓰면 안 됨): ' + c.taboo.join(', ') : '',
+    c.noFace ? '얼굴 비공개 — 얼굴 클로즈업·표정 연기 금지, 손·오버헤드·화면 녹화만.' : '',
+    c.noBudget ? '예산 0원 — 구매·섭외·로케이션 제안 금지.' : '',
+    (prevTitles && prevTitles.length) ? '이전에 제안했던 3선(다시 쓰지 말 것): ' + prevTitles.join(' / ') : '',
+    (brain.rejected || []).length ? '사용자가 별로라고 한 방향(절대 반복 금지): ' + brain.rejected.slice(0, 10).map(r => (r.kw || '') + '·' + (r.format || '')).join(' / ') : '',
+    '',
+    '출력은 설명 없이 JSON 배열만. 각 항목 키: kw(2~12자 핵심어), title(제목), format(이종 포맷 결합 — 예: 타임캡슐 — 3개월 뒤 재검증), device(제약·반전), thumb(썸네일 문구 5~9자), hook(첫 3초 대사, 따옴표 없이), target(주 시청자), why(위 메모리 중 무엇을 근거로 했는지 한 줄).',
+    '3개는 서로 다른 포맷·다른 핵심어여야 하고, 조건과 금기를 어기면 안 된다.'
+  ];
+  return brainPromptBlock() + '\n' + lines.filter(Boolean).join('\n');
+}
+function parseIdeaJson(text){
+  let t = String(text || '').trim();
+  t = t.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  const a = t.indexOf('['), b = t.lastIndexOf(']');
+  if (a < 0 || b <= a) return null;
+  try{
+    const arr = JSON.parse(t.slice(a, b + 1));
+    if (!Array.isArray(arr)) return null;
+    return arr.filter(x => x && x.title).slice(0, 3);
+  }catch(e){ return null; }
+}
+async function refreshIdeas(){
+  const cd = coolDown('ideas', 2500);
+  if (cd){ toast('잠깐만요 · ' + cd + '초 뒤에 다시 뽑을 수 있습니다'); return; }
+  const prev = (state.ideas || []).map(i => i.title).filter(Boolean);
+  state.ideaSeed = (state.ideaSeed || 0) + 1;
+  const local = brainIdeas(false);
+  const grid = $('#ideaGrid');
+  const btn = $('#ideasRefresh');
+  const label = btn ? btn.innerHTML : '';
+  const condTxt = ideaCondText();
+  if (state.serverAI !== false && grid){
+    if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 새로 짜는 중'; }
+    grid.innerHTML = '<div class="idea-card loading" aria-busy="true"><b>조건과 제외 목록을 반영해 새 3선을 짜는 중…</b><span style="font-size:10.5px;color:var(--text-3)">보통 5~20초 걸립니다. 기다리지 않아도 내장 엔진 결과로 바로 바뀝니다.</span></div>';
+    try{
+      const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 1600 });
+      const arr = parseIdeaJson(r && r.text);
+      if (!arr || !arr.length) throw new Error('형식을 읽지 못했습니다');
+      const src = '내 채널 기억 + 조건';
+      state.ideas = arr.map((x, i) => ({
+        kind: 'brain', idx: i + 1, src: src,
+        kw: String(x.kw || '').trim() || '아이디어',
+        title: String(x.title || '').trim(),
+        thumb: String(x.thumb || '').trim() || '결과물 클로즈업',
+        thumbShort: String(x.thumb || '').trim().slice(0, 8),
+        hook: String(x.hook || '').trim(),
+        target: String(x.target || '').trim() || '이 채널 기존 시청자',
+        format: String(x.format || '').trim(),
+        device: String(x.device || '').trim(),
+        why: String(x.why || '').trim() + (condTxt ? ' · 조건 반영: ' + condTxt.slice(0, 40) : '')
+      }));
+      renderIdeasGrid();
+      toast('조건·제외 목록을 반영해 새 3선을 뽑았습니다');
+    }catch(err){
+      state.ideas = local;
+      renderIdeasGrid();
+      toast('AI 대신 내장 엔진으로 새 3선을 뽑았습니다');
+    }finally{
+      if (btn){ btn.disabled = false; btn.innerHTML = label; }
+    }
+    return;
+  }
+  state.ideas = local;
+  renderIdeasGrid();
+  toast('새 3선을 뽑았습니다');
 }
 
 /* ============================================================
@@ -7547,7 +7985,7 @@ const ENGINES_SCRIPT = {
         '## ② 전개 — 위기 만들기 (시간대별 표: 시간 | 상황 | 연출·카메라 | 실제 멘트 | 예상 변수/대비)',
         '## ③ 중반 반전 (반전이 터지는 정확한 초, 그 전 1초 정적, 멘트, 화면)',
         '## ④ 결말 카타르시스 (보상·정리·다음 편 예고, 구독 요청은 마지막 3초 한 번)',
-        '## 🧨 예상 변수 5 + 대비 (촬영 중 터질 일, 시청자 반응, 편집 변수)',
+        '## 🧨 예상 변수 5 + 대비 (촬영 중 터질 일, 시청자 반응, 편집 변수) — 첫 두 줄은 반드시 (1) 촬영 분량 부족, (2) 현장 돌발 상황일 때 “즉시 꺾는 플랜 B”로 채워라. 플랜 B는 그 자리에서 실행할 수 있는 구체적 대체 컷·구성으로 써라.',
         '## 🔗 10개 도구로 넘기기 (01 갈증 레이더·03 시사회·06 썸네일·08 해부에 각각 무엇을 넘기는지)',
         '## 📋 촬영 체크리스트 (A롤/B롤/자막/소품)',
         '모든 멘트는 따옴표 안에 토씨 그대로. 모든 구간에 타임코드를 붙여라. “적절히”·“자연스럽게” 금지.',
@@ -7640,6 +8078,8 @@ const ENGINES_SCRIPT = {
       L.push('| 조명·소리 문제 | 재촬영 | 컷 시작 전 5초 무음 녹음(편집 노이즈 제거용) |');
       L.push('| 정보가 부족함 | 댓글 지적 | 수치·출처를 자막으로 최소 3개 |');
       L.push('| 반응이 무관심 | 노출 중단 | 03 시사회에서 미리 62점 미만이면 업로드 보류 |');
+      L.push('| **촬영 분량 부족** | 편집에서 늘리다 리듬이 죽음 | **플랜 B**: 같은 소재의 실패 컷·비하인드 3컷을 위기 구간에 넣고, 남는 시간은 자막 카드+결과 화면으로 메움. 그래도 30초 이상 비면 편을 나눠 1부로 올림 |');
+      L.push('| **현장 돌발(장비·소품·사람)** | 촬영 중단·일정 밀림 | **플랜 B**: 카메라를 끄지 말고 돌발 자체를 위기 구간으로 재구성(사과 없이 상황 설명 1문장 → 대체 컷). 복구 불가면 폰 1대 세로 컷으로 이어 붙임 |');
       L.push('');
       L.push('## 🔗 10개 도구로 넘기기');
       L.push('');
@@ -8657,11 +9097,24 @@ function init(){
     e.preventDefault();
     brainConnect(($('#brainInput') || {}).value || '');
   });
-  $('#ideasRefresh') && $('#ideasRefresh').addEventListener('click', () => {
-    state.ideas = null;
-    renderIdeas(true);
-    toast('오늘의 아이디어를 다시 뽑았습니다');
+  $('#ideasRefresh') && $('#ideasRefresh').addEventListener('click', () => { refreshIdeas(); });
+  const condApply = () => {
+    const el = $('#ideaCondInput');
+    if (el) state.ideaCond = String(el.value || '').trim();
+    save();
+    refreshIdeas();
+  };
+  $('#ideaCondApply') && $('#ideaCondApply').addEventListener('click', condApply);
+  $('#ideaCondInput') && $('#ideaCondInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ e.preventDefault(); condApply(); }
   });
+  $('#brainImportFile') && $('#brainImportFile').addEventListener('change', e => {
+    const f = e.target && e.target.files && e.target.files[0];
+    brainImportFile(f);
+    try{ e.target.value = ''; }catch(err){}
+  });
+  updateRefBox();
+  renderRejected();
   document.addEventListener('click', e => {
     const t = e.target;
     const sample = t.closest('[data-brain-sample]');
@@ -8684,6 +9137,37 @@ function init(){
       return;
     }
     if (t.closest('[data-brain-manual-save]')){ brainManualSave(); return; }
+    if (t.closest('[data-brain-export]')){ brainExport(); return; }
+    if (t.closest('[data-brain-import]')){ const f = $('#brainImportFile'); if (f) f.click(); return; }
+    if (t.closest('[data-ref-connect]')){ brainConnect(($('#refInput') || {}).value || '', true); return; }
+    const rj = t.closest('[data-idea-reject]');
+    if (rj){
+      e.preventDefault && e.preventDefault();
+      rejectIdea(parseInt(rj.getAttribute('data-idea-reject'), 10));
+      return;
+    }
+    if (t.closest('[data-idea-unreject]')){
+      brain.rejected = [];
+      brainSave();
+      state.ideas = brainIdeas(true);
+      renderIdeasGrid();
+      toast('제외 목록을 비웠습니다');
+      return;
+    }
+    const chip = t.closest('[data-idea-chip]');
+    if (chip){
+      const v = chip.getAttribute('data-idea-chip');
+      const list = (state.ideaChips || []).slice();
+      const at = list.indexOf(v);
+      if (at >= 0) list.splice(at, 1); else list.push(v);
+      state.ideaChips = list;
+      chip.classList.toggle('on', at < 0);
+      save();
+      state.ideas = brainIdeas(true);
+      renderIdeasGrid();
+      toast(at >= 0 ? '조건에서 뺐습니다: ' + v : '조건을 넣었습니다: ' + v);
+      return;
+    }
     const idea = t.closest('[data-idea]');
     if (idea){
       const idx = parseInt(idea.getAttribute('data-idea'), 10);
@@ -8742,6 +9226,16 @@ function init(){
     if (t.closest('[data-retro-save]')){ retroManualSave(); return; }
   });
 
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest && e.target.closest('.idea-card[data-idea]');
+    if (!card) return;
+    if (e.target.closest('[data-idea-reject]')) return;
+    e.preventDefault();
+    const idx = parseInt(card.getAttribute('data-idea'), 10);
+    const list = currentIdeas();
+    if (list[idx]) startEpisode(list[idx]);
+  });
   // nav
   document.addEventListener('click', e => {
     const nav = e.target.closest('[data-nav]');
@@ -8789,6 +9283,8 @@ function init(){
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (tool === 'thumbnail'){ analyzeThumb(false); return; }
+      const cd = coolDown('tool:' + tool, 1500);
+      if (cd){ toast('잠깐만요 · ' + cd + '초 뒤에 다시 실행됩니다 (연타 방지)'); return; }
       generate(tool);
     });
     $$('[data-sample]', form).forEach(btn => btn.addEventListener('click', () => fillSample(tool)));
@@ -8814,14 +9310,18 @@ function init(){
     $('#pf-face').value = 'off';
     $('#pf-tone').value = 'talk';
     $('#pf-budget').value = '3';
+    if ($('#pf-limit')) $('#pf-limit').value = '혼자 촬영 · 실내만 · 폰 1대';
+    if ($('#pf-taboo')) $('#pf-taboo').value = '술·도박·정치, 얼굴 클로즈업';
     updateProfilePreview();
   });
   $('#pfClear') && $('#pfClear').addEventListener('click', () => {
     $('#pf-name').value = ''; $('#pf-field').value = ''; $('#pf-size').value = '';
     $('#pf-face').value = ''; $('#pf-tone').value = ''; $('#pf-budget').value = '';
+    if ($('#pf-limit')) $('#pf-limit').value = '';
+    if ($('#pf-taboo')) $('#pf-taboo').value = '';
     updateProfilePreview();
   });
-  ['#pf-name', '#pf-field', '#pf-budget'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('input', updateProfilePreview); });
+  ['#pf-name', '#pf-field', '#pf-budget', '#pf-limit', '#pf-taboo'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('input', updateProfilePreview); });
   ['#pf-size', '#pf-face', '#pf-tone'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('change', updateProfilePreview); });
   $('#ytFetchBtn') && $('#ytFetchBtn').addEventListener('click', fetchYouTubeComments);
   document.addEventListener('input', e => {

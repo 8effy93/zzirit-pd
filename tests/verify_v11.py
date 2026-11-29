@@ -67,8 +67,9 @@ def main():
               [page.locator("#toolGrid .tc-num").nth(i).inner_text() for i in range(10)] ==
               ["%02d" % n for n in range(1, 11)])
         strip = page.locator("#verStrip").inner_text()
-        check("version strip v2.0", "v2.0" in strip, strip[:80])
-        check("footer version v2.0", "v2.0" in page.locator(".foot-ver").inner_text())
+        import re as _re
+        check("version strip v2.x", bool(_re.search(r"v2\.\d", strip)), strip[:80])
+        check("footer version v2.x", bool(_re.search(r"v2\.\d", page.locator(".foot-ver").inner_text())))
 
         page.click("#verStrip [data-news]")
         page.wait_for_timeout(300)
@@ -254,7 +255,7 @@ def main():
 
         print("\n[9] 캐시 버전")
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw cache version 2.0.0", "zziritpd-2.0.0" in sw)
+        check("sw cache version 2.1.0", "zziritpd-2.1.0" in sw)
 
         print("\n[10] 스크린샷")
         local.set_viewport_size({"width": 1440, "height": 1000})

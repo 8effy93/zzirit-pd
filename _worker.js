@@ -22,6 +22,37 @@ const MODEL_CHAIN = [
 
 const YT_CACHE_TTL = 900; // 초. 같은 채널을 반복 조회해도 할당량을 아끼도록 15분 캐시
 
+/* ------------------------------------------------------------------
+   v2.1 · IP 기반 간단 rate limit (Cache API)
+   - 연타·매크로로 Gemini/YouTube 할당량이 타는 것을 막는다.
+   - caches.default가 없는 환경(로컬 테스트)에서는 통과시킨다.
+   ------------------------------------------------------------------ */
+const RL_WINDOW = 60; // 초
+const RL_CAP = { '/api/generate': 20, default: 60 };
+
+async function rateLimit(request) {
+  try {
+    if (typeof caches === 'undefined' || !caches.default) return null;
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '');
+    if (path === '' || path === '/api/health') return null;
+    const cap = RL_CAP[path] || RL_CAP.default;
+    const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'anon';
+    const bucket = Math.floor(Date.now() / 1000 / RL_WINDOW);
+    const key = new Request('https://rate-limit.zzirit-pd.invalid/' + bucket + '/' + encodeURIComponent(String(ip).split(',')[0].trim()) + path, { method: 'GET' });
+    const hit = await caches.default.match(key);
+    const n = hit ? (parseInt(await hit.text(), 10) || 0) : 0;
+    if (n >= cap) {
+      const retryAfter = RL_WINDOW - (Math.floor(Date.now() / 1000) % RL_WINDOW);
+      return { cap, retryAfter };
+    }
+    await caches.default.put(key, new Response(String(n + 1), { headers: { 'cache-control': 'max-age=' + (RL_WINDOW * 2) } }));
+    return null;
+  } catch (_) {
+    return null;
+  }
+}
+
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
@@ -424,15 +455,28 @@ async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
 
+  const rl = await rateLimit(request);
+  if (rl) {
+    const res = jsonResponse({
+      ok: false,
+      code: 'rate_limited',
+      error: '요청이 잠깐 몰렸습니다. ' + rl.retryAfter + '초 뒤에 다시 시도해 주세요. (같은 네트워크에서 분당 ' + rl.cap + '회까지)',
+      retryAfter: rl.retryAfter,
+    }, 429);
+    res.headers.set('retry-after', String(rl.retryAfter));
+    return res;
+  }
+
   if (request.method === 'GET' && (path === '' || path === '/api/health' || path === '/api/generate')) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '2.0',
+      version: '2.1',
       hasKey: Boolean(env && env.GEMINI_API_KEY),
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,
       endpoints: ['/api/health', '/api/generate', '/api/youtube', '/api/channel'],
+      rateLimit: { windowSec: RL_WINDOW, generatePerMinute: RL_CAP['/api/generate'], otherPerMinute: RL_CAP.default },
     });
   }
   if (request.method === 'POST' && path === '/api/generate') {
