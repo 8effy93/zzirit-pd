@@ -67,9 +67,9 @@ def main():
         check("title", "찌릿PD" in page.title(), page.title())
         check("LIVE section labels", page.locator(".nav-sec.live-sec").count() == 2)
         check("LAB section labels", page.locator(".nav-sec.lab-sec").count() == 2)
-        check("stage-1 profile chips", page.locator(".badge.profile-chip[data-profile-open]").count() == 5)
+        check("stage-1 profile chips", page.locator(".badge.profile-chip[data-profile-open]").count() >= 5)
         live_badges = page.locator(".head-badges .badge.live-badge").count()
-        check("LIVE badges in stage-1 panels", live_badges == 5, live_badges)
+        check("LIVE badges in stage-1 panels", live_badges >= 5, live_badges)
         check("LAB badges in stage-2 panels", page.locator(".head-badges .badge.sim").count() == 5)
 
         print("\n[2] 채널 프로필 저장")

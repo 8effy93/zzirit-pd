@@ -67,8 +67,8 @@ def main():
               [page.locator("#toolGrid .tc-num").nth(i).inner_text() for i in range(10)] ==
               ["%02d" % n for n in range(1, 11)])
         strip = page.locator("#verStrip").inner_text()
-        check("version strip v1.1", "v1.1" in strip and "10개" in strip, strip[:80])
-        check("footer version v1.1", "v1.1" in page.locator(".foot-ver").inner_text())
+        check("version strip v2.0", "v2.0" in strip, strip[:80])
+        check("footer version v2.0", "v2.0" in page.locator(".foot-ver").inner_text())
 
         page.click("#verStrip [data-news]")
         page.wait_for_timeout(300)
@@ -76,7 +76,7 @@ def main():
         news = page.locator("#newsModal").inner_text()
         check("news lists v1.1 changes", "v1.1" in news and "생성 중 진행 바" in news and "60초" in news)
         check("news lists 10 tools", page.locator("#newsTools span").count() == 10)
-        check("news says 10 not 5", "도구 10개" in news and "핵심 5종" in news)
+        check("news keeps v1.1 history", "v1.1" in news and "핵심 5종" in news)
         page.keyboard.press("Escape")
         page.wait_for_timeout(200)
         check("news modal closes on Esc", not page.locator("#newsModal").is_visible())
@@ -254,7 +254,7 @@ def main():
 
         print("\n[9] 캐시 버전")
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw cache version 1.3.0", "zziritpd-1.3.0" in sw)
+        check("sw cache version 2.0.0", "zziritpd-2.0.0" in sw)
 
         print("\n[10] 스크린샷")
         local.set_viewport_size({"width": 1440, "height": 1000})

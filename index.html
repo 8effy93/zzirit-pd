@@ -1609,6 +1609,183 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
   .profile-strip .pf-tag{display:none}
   .profile-strip .pf-sum{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 }
+
+/* ============================================================
+   v2.0 · 내 채널 메모리(Brain) · 오늘의 아이디어 · 에피소드 파이프라인
+   ============================================================ */
+.nav-sec.brain-sec{color:var(--mint)}
+.nav-sec.brain-sec span::before{
+  content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--mint);box-shadow:0 0 0 3px rgba(65,211,164,.14);
+  margin-right:7px;vertical-align:1px;
+}
+.nav-sec.brain-sec .sec-tag{color:var(--mint);border-color:rgba(65,211,164,.28);background:rgba(65,211,164,.08)}
+.nav-item .idx.tag{font-size:8px;letter-spacing:.08em;border:1px solid var(--line);border-radius:4px;padding:0 3px;line-height:1.5;height:auto}
+
+/* ---- 홈: 채널 메모리 스트립 ---- */
+.brain-strip{
+  display:flex;align-items:center;gap:13px;margin-top:12px;padding:13px 16px;cursor:pointer;
+  border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);text-align:left;width:100%;
+}
+.brain-strip:hover{border-color:rgba(65,211,164,.4)}
+.brain-strip.on{border-color:rgba(65,211,164,.34);background:linear-gradient(100deg,rgba(65,211,164,.09),var(--surface) 62%)}
+.brain-strip .bs-av{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#1E3A33,#16241F);border:1px solid rgba(65,211,164,.28);color:#8FF0CE;
+}
+.brain-strip .bs-av .ic{width:18px;height:18px;stroke-width:1.6}
+html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#DDF7EC,#C7EFDF);color:#0B6B4F}
+.brain-strip .bs-main{flex:1;min-width:0}
+.brain-strip .bs-main b{display:block;font-size:12.5px;letter-spacing:-.01em}
+.brain-strip .bs-sum{display:block;font-size:10.8px;color:var(--text-3);margin-top:2px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brain-strip .bs-tag{
+  flex:0 0 auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;color:var(--mint);
+  border:1px solid rgba(65,211,164,.32);background:rgba(65,211,164,.08);border-radius:999px;padding:3px 8px;
+}
+.brain-strip .bs-tag.off{color:var(--text-3);border-color:var(--line);background:var(--surface-2)}
+.brain-strip .btn{flex:0 0 auto}
+
+/* ---- 홈: 오늘의 아이디어 3선 ---- */
+.today-ideas{margin-top:12px;padding:15px 15px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--line-soft)}
+.today-ideas .ti-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.today-ideas .ti-head h2{font-size:13.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.today-ideas .ti-head .hint{font-size:10px;color:var(--text-3);font-weight:400}
+.today-ideas .ti-head .ti-acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.idea-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:10px}
+.idea-card{
+  display:flex;flex-direction:column;gap:8px;padding:13px 14px 12px;border-radius:10px;text-align:left;
+  background:var(--surface-2);border:1px solid var(--line-soft);transition:border-color .15s,transform .15s;
+}
+.idea-card:hover{border-color:rgba(161,146,255,.45);transform:translateY(-1px)}
+.idea-card .ic-top{display:flex;align-items:center;gap:6px}
+.idea-card .ic-n{font-family:var(--mono);font-size:9px;color:var(--accent);border:1px solid rgba(161,146,255,.32);background:var(--accent-soft);border-radius:5px;padding:1px 5px}
+.idea-card .ic-src{font-size:9.5px;color:var(--text-3);margin-left:auto;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idea-card b{font-size:13px;line-height:1.42;letter-spacing:-.01em}
+.idea-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:10.5px}
+.idea-card dt{color:var(--text-3);white-space:nowrap}
+.idea-card dd{margin:0;color:var(--text-2);line-height:1.5}
+.idea-card .ic-go{margin-top:auto;display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--accent);font-weight:600}
+.idea-empty{padding:14px;border-radius:10px;border:1px dashed var(--line);font-size:11px;color:var(--text-3);line-height:1.6}
+.idea-empty b{color:var(--text-2)}
+
+/* ---- 에피소드 진행 바 ---- */
+.ep-bar{
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;
+  border-radius:11px;border:1px solid rgba(161,146,255,.26);background:linear-gradient(100deg,var(--accent-soft),var(--surface) 70%);
+}
+.ep-bar .ep-ico{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--accent)}
+.ep-bar .ep-ico .ic{width:14px;height:14px}
+.ep-bar .ep-main{min-width:0;flex:1}
+.ep-bar .ep-main b{display:block;font-size:12px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-bar .ep-steps{display:flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
+.ep-bar .ep-step{font-size:9.5px;color:var(--text-3);border:1px solid var(--line);border-radius:999px;padding:1px 7px;line-height:1.5;display:inline-flex;align-items:center;gap:4px}
+.ep-bar .ep-step.done{color:var(--mint);border-color:rgba(65,211,164,.32);background:rgba(65,211,164,.08)}
+.ep-bar .ep-step.now{color:var(--accent);border-color:rgba(161,146,255,.42);background:var(--accent-soft)}
+.ep-bar .ep-acts{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap}
+.ep-bar .btn{height:26px;font-size:10.5px}
+
+/* ---- 채널 메모리 카드 ---- */
+.brain-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px}
+.brain-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mem-card{border-radius:11px;background:var(--surface);border:1px solid var(--line-soft);padding:14px 15px}
+.mem-card > h3{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.mem-card > h3 .ic{width:14px;height:14px;color:var(--accent)}
+.mem-card .mem-note{font-size:10px;color:var(--text-3);line-height:1.55;margin-top:8px}
+.mem-snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
+.mem-snap > div{padding:8px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line-soft)}
+.mem-snap span{display:block;font-size:9.5px;color:var(--text-3);letter-spacing:.01em}
+.mem-snap b{display:block;font-size:15px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mem-snap b small{font-size:9.5px;font-weight:500;color:var(--text-3);margin-left:2px}
+.mem-sec{padding:10px 0;border-top:1px solid var(--line-soft)}
+.mem-sec:first-of-type{border-top:0;padding-top:0}
+.mem-sec h4{font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.mem-sec h4 em{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--text-3);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.mem-sec ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.mem-sec li{font-size:11px;color:var(--text-2);line-height:1.55;padding-left:11px;position:relative}
+.mem-sec li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--line)}
+.mem-sec.good li::before{background:var(--mint)}
+.mem-sec.bad li::before{background:var(--coral)}
+.mem-sec li b{color:var(--text);font-weight:600}
+.mem-sec li .ev{color:var(--text-3);font-size:10px}
+.mem-lesson{border-radius:9px;background:var(--surface-2);border:1px solid var(--line-soft);padding:9px 10px;margin-top:7px}
+.mem-lesson b{display:block;font-size:11px;margin-bottom:2px}
+.mem-lesson span{font-size:10px;color:var(--text-3);line-height:1.5}
+.mem-lesson .lb{font-family:var(--mono);font-size:8.5px;color:var(--amber);letter-spacing:.04em;margin-right:5px}
+.vid-table{width:100%;border-collapse:collapse;font-size:10.5px}
+.vid-table th{text-align:left;font-weight:600;color:var(--text-3);font-size:9.5px;letter-spacing:.02em;padding:0 6px 6px 0;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+.vid-table td{padding:6px 6px 6px 0;border-bottom:1px solid var(--line-soft);color:var(--text-2);vertical-align:top}
+.vid-table td.t{color:var(--text);line-height:1.4}
+.vid-table tr:last-child td{border-bottom:0}
+.vid-table .hi td{color:var(--mint)}
+.vid-table .lo td{color:var(--coral)}
+.vid-table td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.brain-form-row{display:flex;gap:7px;flex-wrap:wrap}
+.brain-form-row input{flex:1;min-width:180px}
+.brain-form-row .btn{flex:0 0 auto;height:34px}
+.brain-status{font-size:10.5px;color:var(--text-3);line-height:1.5;margin-top:7px}
+.brain-status.ok{color:var(--mint)}
+.brain-status.err{color:var(--amber)}
+.brain-status.busy{color:var(--text-2)}
+.brain-manual{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.brain-manual textarea{font-size:11px;font-family:var(--mono)}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip-row .chip-btn{font-size:10.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);background:var(--surface-2)}
+.chip-row .chip-btn:hover{border-color:var(--accent);color:var(--text)}
+
+/* ---- 에피소드 프로젝트 ---- */
+.ep-list{display:flex;flex-direction:column;gap:9px}
+.ep-item{border-radius:10px;border:1px solid var(--line-soft);background:var(--surface-2);padding:11px 12px}
+.ep-item.active{border-color:rgba(161,146,255,.42);background:linear-gradient(100deg,var(--accent-soft),var(--surface-2) 60%)}
+.ep-item .ep-t{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ep-item .ep-t b{font-size:12px;letter-spacing:-.01em}
+.ep-item .ep-t .ep-badge{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--text-3);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.ep-item .ep-t .ep-badge.on{color:var(--mint);border-color:rgba(65,211,164,.3)}
+.ep-item .ep-meta{font-size:10px;color:var(--text-3);margin-top:4px;line-height:1.5}
+.ep-item .ep-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ep-item .ep-acts .btn{height:25px;font-size:10px}
+.retro-box{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.retro-box h4{font-size:11px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.retro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
+.retro-grid .field{margin:0}
+.retro-grid input{font-size:11.5px}
+.retro-result{margin-top:9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);padding:10px 11px;font-size:11px;line-height:1.6;color:var(--text-2)}
+.retro-result .rr-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.retro-result .rr-ratio{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.retro-result .rr-verdict{font-family:var(--mono);font-size:9px;letter-spacing:.06em;border-radius:999px;padding:2px 7px;border:1px solid var(--line)}
+.retro-result.hot .rr-ratio{color:var(--mint)} .retro-result.hot .rr-verdict{color:var(--mint);border-color:rgba(65,211,164,.32);background:rgba(65,211,164,.08)}
+.retro-result.cold .rr-ratio{color:var(--coral)} .retro-result.cold .rr-verdict{color:var(--coral);border-color:rgba(255,122,102,.32);background:rgba(255,122,102,.08)}
+.retro-result ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.retro-result li{padding-left:11px;position:relative;font-size:10.5px}
+.retro-result li::before{content:"→";position:absolute;left:0;color:var(--text-3)}
+
+/* ---- 파이프라인 안내 (홈) ---- */
+.pipe-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:11px}
+.pipe-item{padding:9px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line-soft)}
+.pipe-item .pn{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;color:var(--accent)}
+.pipe-item b{display:block;font-size:11px;margin-top:3px;letter-spacing:-.01em}
+.pipe-item span{display:block;font-size:9.5px;color:var(--text-3);margin-top:2px;line-height:1.45}
+
+/* ---- 결과 위 채널 메모리 노트 ---- */
+.brain-note{margin:0 0 12px;padding:11px 13px;border-radius:10px;border:1px solid rgba(65,211,164,.26);background:rgba(65,211,164,.06)}
+.brain-note .bn-h{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--mint);margin-bottom:5px}
+.brain-note .bn-h .ic{width:13px;height:13px}
+.brain-note ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.brain-note li{font-size:10.5px;color:var(--text-2);line-height:1.55;padding-left:10px;position:relative}
+.brain-note li::before{content:"·";position:absolute;left:2px;color:var(--mint)}
+
+@media (max-width:1100px){ .brain-hero{grid-template-columns:1fr} .pipe-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:900px){
+  .brain-strip{padding:12px 13px;gap:10px}
+  .brain-strip .bs-av{width:32px;height:32px;flex-basis:32px;border-radius:9px}
+  .brain-strip .bs-tag{display:none}
+  .brain-strip .bs-sum{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .idea-grid{grid-template-columns:1fr}
+  .ep-bar{gap:8px;padding:10px 11px}
+  .ep-bar .ep-acts{width:100%}
+  .ep-bar .ep-acts .btn{flex:1}
+  .vid-table{font-size:10px}
+}
+@media (max-width:520px){ .pipe-row{grid-template-columns:1fr} .retro-grid{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -1645,6 +1822,9 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3.2 2"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.2 18h5.6"/><path d="M10.2 21h3.6"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 2h5.4c0-.8.3-1.5.9-2A6 6 0 0 0 12 3.5Z"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.4 4.4a2.6 2.6 0 0 0-2.6 2.6c-1.3.3-2.3 1.4-2.3 2.9 0 .7.2 1.3.7 1.8-.5.5-.8 1.2-.8 2 0 1.5 1.1 2.7 2.6 2.9.2 1.4 1.4 2.5 2.9 2.5.9 0 1.7-.4 2.2-1V4.9a2.4 2.4 0 0 0-2.7-.5Z"/><path d="M14.6 4.4a2.6 2.6 0 0 1 2.6 2.6c1.3.3 2.3 1.4 2.3 2.9 0 .7-.2 1.3-.7 1.8.5.5.8 1.2.8 2 0 1.5-1.1 2.7-2.6 2.9-.2 1.4-1.4 2.5-2.9 2.5-.9 0-1.7-.4-2.2-1"/><path d="M9.6 9.2h1.4M12.9 12h1.6"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M8 4.5v15M16 4.5v15M3.5 9.5h4.5M3.5 14.5h4.5M16 9.5h4.5M16 14.5h4.5"/></symbol>
+  <symbol id="i-upload-cloud" viewBox="0 0 24 24"><path d="M7.5 17.5A4 4 0 0 1 7 9.6a4.6 4.6 0 0 1 8.7-1.3A3.6 3.6 0 0 1 18.5 15"/><path d="M12 20v-7"/><path d="m9.3 15.3 2.7-2.7 2.7 2.7"/></symbol>
 </svg>
 <div class="app">
 
@@ -1668,6 +1848,17 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
       <div class="nav-sec"><span>Desk</span></div>
       <button class="nav-item" data-nav="home" aria-current="true">
         <span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>출근 도장 · 오늘의 작업</i></span><span class="idx">00</span>
+      </button>
+
+      <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
+      <button class="nav-item" data-nav="channel">
+        <span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span>
+      </button>
+      <button class="nav-item" data-nav="episode">
+        <span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span>
+      </button>
+      <button class="nav-item" data-nav="script">
+        <span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span>
       </button>
 
       <div class="nav-sec live-sec"><span>LIVE · 핵심</span><em class="sec-tag">01–05</em></div>
@@ -1757,6 +1948,7 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
 
     <main class="stage">
 
+      <div class="ep-bar" id="epBar" hidden></div>
       <!-- ================= HOME ================= -->
       <section class="panel" id="panel-home" data-panel="home">
         <div class="hero">
@@ -1784,8 +1976,8 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
         </div>
 
         <div class="ver-strip" id="verStrip">
-          <span class="tag">v1.1</span>
-          <p><b>생성 중 진행 바·남은 시간</b>이 붙었습니다 · 전체 10개 도구 한눈에 보기 · 결과에서 다음 도구로 바로 이어쓰기</p>
+          <span class="tag">v2.0</span>
+          <p><b>내 채널 메모리</b>가 생겼습니다 · <b>오늘의 기발한 아이디어 3선</b> 선제안 · 시간대별 방송 구성(훅·위기·반전·결말) · 한 편 완성 파이프라인 · 업로드 후 성과 복기</p>
           <button class="btn btn-sm" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg> 무엇이 바뀌었나</button>
         </div>
 
@@ -1798,6 +1990,32 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
           <span class="pf-tag" id="profileTag">LIVE 5종 반영</span>
           <button class="btn btn-sm" id="profileEditBtn" type="button" data-profile-open>프로필 설정</button>
         </div>
+
+        <button class="brain-strip" id="homeBrain" type="button" data-nav="channel">
+          <span class="bs-av"><svg class="ic"><use href="#i-brain"/></svg></span>
+          <span class="bs-main">
+            <b id="homeBrainTitle">내 채널 메모리</b>
+            <span class="bs-sum" id="homeBrainSum">채널 핸들을 한 번 넣으면 최근 영상 15개를 읽어 “이 채널에서 터지는 포맷”을 기억합니다. 그 기억이 모든 도구의 결과에 자동으로 들어갑니다.</span>
+          </span>
+          <span class="bs-tag off" id="homeBrainTag">연결 안 됨</span>
+        </button>
+
+        <section class="today-ideas" id="todayIdeas" aria-labelledby="todayIdeasTitle">
+          <div class="ti-head">
+            <h2 id="todayIdeasTitle"><svg class="ic" style="width:14px;height:14px;color:var(--mint)"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선 <span class="hint">채널 메모리 기반 · 바로 찍을 수 있게</span></h2>
+            <div class="ti-acts">
+              <button class="btn btn-sm btn-ghost" type="button" id="ideasRefresh"><svg class="ic" style="width:11px;height:11px"><use href="#i-refresh"/></svg>다시 뽑기</button>
+            </div>
+          </div>
+          <div class="idea-grid" id="ideaGrid"></div>
+          <div class="pipe-row">
+            <div class="pipe-item"><span class="pn">01</span><b>갈증 레이더</b><span>시청자 요청에서 빈틈 주제</span></div>
+            <div class="pipe-item"><span class="pn">S</span><b>방송 구성</b><span>훅·위기·반전·결말</span></div>
+            <div class="pipe-item"><span class="pn">03</span><b>가상 시사회</b><span>이탈·악플 먼저 제거</span></div>
+            <div class="pipe-item"><span class="pn">06</span><b>썸네일 배틀룸</b><span>모바일 홈에서 검증</span></div>
+            <div class="pipe-item"><span class="pn">EP</span><b>업로드 후 복기</b><span>실제 조회수로 교훈 축적</span></div>
+          </div>
+        </section>
 
         <div class="home-grid" id="quickGrid">
           <button class="quick" data-nav="comments">
@@ -1872,6 +2090,165 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
               <p>썸네일을 실제 유튜브 홈에 세워, 작은 화면에서 읽히는지 확인합니다.</p>
               <span class="go">썸네일 배틀룸 →</span>
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CH · 내 채널 메모리 ================= -->
+      <section class="panel" id="panel-channel" data-panel="channel" hidden>
+        <div class="panel-head">
+          <span class="panel-num">CH</span>
+          <div>
+            <h1>내 채널 메모리</h1>
+            <p class="lead">채널 핸들 하나면 최근 영상 12~15개의 조회·좋아요·댓글을 실제로 읽어 “이 채널에서 터지는 포맷”을 기억합니다. 그 기억(메모리 카드)이 기획·대본·시사회·썸네일 모든 결과에 자동으로 들어갑니다.</p>
+            <div class="panel-tags"><span class="badge mint">● 실제 채널 데이터</span><span class="badge">메모리 카드</span><span class="badge">모든 도구에 자동 주입</span></div>
+          </div>
+          <div class="head-badges"><span class="badge mint" id="brainStateBadge">연결 안 됨</span></div>
+        </div>
+
+        <div class="brain-hero">
+          <div class="brain-col">
+            <div class="mem-card">
+              <h3><svg class="ic"><use href="#i-brain"/></svg>채널 연결 · 기억시키기</h3>
+              <form id="brainForm" novalidate>
+                <div class="field" style="margin-bottom:0">
+                  <label for="brainInput">채널 핸들 · URL · 채널 ID</label>
+                  <div class="brain-form-row">
+                    <input id="brainInput" name="channel" type="text" placeholder="@자취밥상 / youtube.com/@handle / UC…" autocomplete="off" spellcheck="false">
+                    <button class="btn btn-primary" type="submit" id="brainConnect">연결</button>
+                  </div>
+                  <span class="sub">YouTube Data API로 채널 정보와 최근 업로드를 읽습니다. 서버에 YOUTUBE_API_KEY가 없거나 사적인 채널이면 아래 <b>직접 입력</b>으로도 기억시킬 수 있습니다.</span>
+                </div>
+              </form>
+              <div class="chip-row">
+                <button class="chip-btn" type="button" data-brain-sample>샘플 채널로 체험</button>
+                <button class="chip-btn" type="button" data-brain-manual-toggle>직접 입력</button>
+                <button class="chip-btn" type="button" data-brain-refresh>메모리 갱신</button>
+                <button class="chip-btn" type="button" data-brain-clear>기억 지우기</button>
+              </div>
+              <div class="brain-status" id="brainStatus">아직 연결된 채널이 없습니다. 핸들을 넣거나 샘플로 먼저 체험해 보세요.</div>
+              <div class="brain-manual" id="brainManual" hidden>
+                <div class="field">
+                  <label for="brainManualName">채널명</label>
+                  <input id="brainManualName" type="text" placeholder="예: 자취밥상" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="brainManualVideos">영상 목록 <span class="opt">한 줄에 하나 · 제목 | 조회수 | 좋아요 | 댓글</span></label>
+                  <textarea id="brainManualVideos" rows="7" spellcheck="false" placeholder="월 20만 원으로 한 달 먹기 | 120000 | 3200 | 240&#10;3년 쓴 에어프라이어, 지금 버리세요 | 84000 | 2100 | 130"></textarea>
+                  <span class="sub">조회수만 있어도 됩니다. 좋아요·댓글을 넣으면 반응 분석까지 됩니다.</span>
+                </div>
+                <button class="btn btn-sm btn-primary" type="button" data-brain-manual-save>이 목록으로 기억시키기</button>
+              </div>
+            </div>
+            <div id="brainCard"></div>
+          </div>
+          <div class="brain-col">
+            <div id="brainVideos"></div>
+            <div id="brainLessons"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EP · 에피소드 프로젝트 ================= -->
+      <section class="panel" id="panel-episode" data-panel="episode" hidden>
+        <div class="panel-head">
+          <span class="panel-num">EP</span>
+          <div>
+            <h1>에피소드 프로젝트</h1>
+            <p class="lead">한 편을 끝까지 짜는 작업대입니다. 아이디어를 고르면 <b>방송 구성(훅·위기·반전·결말)</b> → 03 시사회 → 06 썸네일로 입력이 자동으로 넘어가고, 업로드 뒤에는 실제 조회수로 성패 원인을 복기해 채널 메모리에 쌓습니다.</p>
+            <div class="panel-tags"><span class="badge mint">● 한 편 완성</span><span class="badge">자동 인계</span><span class="badge">업로드 후 복기</span></div>
+          </div>
+          <div class="head-badges"><span class="badge" id="epCountBadge">0편</span></div>
+        </div>
+        <div class="mem-card">
+          <h3><svg class="ic"><use href="#i-film"/></svg>진행 중인 에피소드</h3>
+          <div id="epActive"></div>
+          <div class="chip-row">
+            <button class="chip-btn" type="button" data-nav="home">오늘의 아이디어 3선 보기</button>
+            <button class="chip-btn" type="button" data-ep-new>빈 프로젝트 만들기</button>
+          </div>
+        </div>
+        <div class="mem-card" style="margin-top:12px">
+          <h3><svg class="ic"><use href="#i-upload-cloud"/></svg>업로드 후 성과 복기</h3>
+          <div id="epRetro"></div>
+        </div>
+        <div class="mem-card" style="margin-top:12px">
+          <h3><svg class="ic"><use href="#i-grid"/></svg>프로젝트 목록</h3>
+          <div class="ep-list" id="epList"></div>
+        </div>
+      </section>
+
+      <!-- ================= S · 방송 구성 ================= -->
+      <section class="panel" id="panel-script" data-panel="script" hidden>
+        <div class="panel-head">
+          <span class="panel-num">S</span>
+          <div>
+            <h1>방송 구성 — 한 편을 시간대별로</h1>
+            <p class="lead">아이디어 한 줄이면 끝나지 않습니다. <b>0~15초 훅 → 전개·위기 → 중반 반전 → 결말 카타르시스</b>까지, 시간대별 연출·실제 멘트·예상 변수까지 짭니다. 채널 메모리가 있으면 이 채널에서 터진 포맷과 피해야 할 패턴을 먼저 반영합니다.</p>
+            <div class="panel-tags"><span class="badge live-badge">● 4단 구성</span><span class="badge">타임코드·멘트</span><span class="badge">10개 도구와 연결</span></div>
+          </div>
+          <div class="head-badges"><span class="badge live-badge">LIVE · 제작</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
+        </div>
+        <div class="workspace">
+          <form class="card form-card" data-form="script" novalidate>
+            <h2>이번 편 아이디어 <span class="hint">주제만 있어도 됩니다</span></h2>
+            <div class="field">
+              <label for="sc-topic">주제 / 한 줄 소재</label>
+              <input id="sc-topic" name="topic" type="text" placeholder="예: 월 20만 원으로 한 달 먹기" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sc-title">제목 <span class="opt">선택</span></label>
+              <input id="sc-title" name="title" type="text" placeholder="비우면 메모리에서 제목 공식을 따서 짓습니다" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="sc-hook">첫 3초 훅 <span class="opt">선택</span></label>
+              <input id="sc-hook" name="hook" type="text" placeholder="비우면 주제로 만들었습니다" autocomplete="off">
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="sc-len">목표 길이(분)</label>
+                <select id="sc-len" name="length">
+                  <option value="3">3분 (숏폼 체질)</option>
+                  <option value="6">6분</option>
+                  <option value="10" selected>10분 (표준)</option>
+                  <option value="15">15분 (롱폼)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sc-tone">톤</label>
+                <select id="sc-tone" name="tone">
+                  <option value="친근">친근·수다</option>
+                  <option value="냉정">냉정·분석</option>
+                  <option value="감성">감성·영화적</option>
+                  <option value="유쾌">유쾌·예능</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sc-extra">꼭 넣을 것 <span class="opt">선택</span></label>
+              <textarea id="sc-extra" name="extra" rows="3" placeholder="예: 지난주 실패한 장면 꼭 넣기 / 중간에 시청자 투표 넣기"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" data-sample>샘플 채우기</button>
+              <button type="submit" class="btn btn-primary" data-submit>방송 구성 짜기</button>
+            </div>
+          </form>
+
+          <div class="card result-card">
+            <div class="result-bar">
+              <div class="status"><span class="dot"></span><span data-status>대기 중 · 주제를 넣어 주세요</span></div>
+              <button class="btn btn-sm btn-ghost" data-act="copy" data-tool="script" disabled>복사</button>
+              <button class="btn btn-sm btn-ghost" data-act="download" data-tool="script" disabled>MD 저장</button>
+              <button class="btn btn-sm btn-ghost" data-act="regen" data-tool="script" disabled>다시 생성</button>
+            </div>
+            <div class="result-body" id="out-script">
+              <div class="empty">
+                <div class="glyph"><svg class="ic"><use href="#i-film"/></svg></div>
+                <b>구성은 “무엇을 말할지”가 아니라 “언제 무엇이 보일지”입니다</b>
+                <p>0~15초 훅 → 전개·위기 → 중반 반전 → 결말 카타르시스. 각 구간의 연출과 멘트, 터질 변수까지 미리 정해 둡니다.</p>
+                <div class="steps"><span><i>01</i>아이디어 한 줄 입력</span><span><i>02</i>시간대별 구성 확인</span><span><i>03</i>03 시사회로 이탈 검증</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -2315,6 +2692,7 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
                 <li><span class="tag good">TIP</span><span>이미지를 올리면 밝기·대비·복잡도를 실제 픽셀로 계산해 모바일에서 읽히는지 알려 드립니다. 이미지가 없어도 샘플 썸네일로 배치를 체험할 수 있습니다.</span></li>
               </ul>
             </div>
+
           </div>
         </div>
       </section>
@@ -2563,7 +2941,7 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v1.1 · PWA</span>
+        <span class="foot-ver">v2.0 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -2605,6 +2983,10 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
   <nav class="nav" aria-label="전체 PD 도구">
     <div class="nav-sec"><span>Desk</span></div>
     <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>출근 도장 · 오늘의 작업</i></span><span class="idx">00</span></button>
+    <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
+    <button class="nav-item" data-nav="channel"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
+    <button class="nav-item" data-nav="episode"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
+    <button class="nav-item" data-nav="script"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span></button>
     <div class="nav-sec live-sec"><span>LIVE · 핵심</span><em class="sec-tag">01–05</em></div>
     <button class="nav-item" data-nav="comments"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
     <button class="nav-item" data-nav="format"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
@@ -2839,13 +3221,25 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p>지금 앱은 <b>도구 10개</b>가 모두 열려 있습니다. 처음 소개 때는 핵심 5종만 작동했고, 지금은 10종 전부를 쓸 수 있습니다. 이 화면이 현재 기준입니다.</p>
+        <p><b>v2.0 — 피클형 유튜브 디렉터 작업실</b>입니다. 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
       </div>
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="news-block">
-        <h3><span class="tagv">v1.1</span> 이번 업데이트 <span class="when">2026. 11. 29</span></h3>
+        <h3><span class="tagv">v2.0</span> 이번 업데이트 — 피클형 디렉터 작업실 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>🧠 내 채널 메모리</b> — 채널 핸들(@이름)이나 주소를 넣으면 최근 영상 15개의 제목·조회수·좋아요·댓글·길이를 실제로 읽어 <b>우리 채널의 떡상 공식 · 이탈 원인 · 시청자 성향</b>을 기억합니다. 이 기억은 10개 도구의 AI 프롬프트와 결과 카드에 자동으로 들어갑니다. 서버 키가 없어도 직접 입력·샘플로 쓸 수 있습니다.</li>
+          <li><b>⚡ 오늘의 기발한 아이디어 3선</b> — 홈에 들어오면 채널 메모리를 바탕으로 <b>이종 포맷 결합 · 의외의 제약 · 반전 장치</b>가 들어간 신선한 아이디어 3개를 먼저 제안합니다(제목·썸네일 컨셉·3초 훅·타겟·근거).</li>
+          <li><b>🎢 시간대별 방송 구성</b> — 아이디어를 고르면 <b>0~15초 훅 → 전개·위기 → 중반 반전 → 결말 카타르시스</b>까지, 구간별 연출·실제 멘트·예상 변수·대비를 표로 짭니다. 01 갈증 레이더·03 시사회·06 썸네일·08 해부로 무엇을 넘기는지도 함께 정리합니다.</li>
+          <li><b>🎬 한 편 완성 파이프라인</b> — 아이디어 → 방송 구성 → 03 시사회 → 06 썸네일로 제목·대본·문구가 자동 인계됩니다. 화면 위 진행 바에서 다음 단계를 바로 열 수 있습니다.</li>
+          <li><b>📈 업로드 후 성과 복기</b> — 올린 영상 URL을 넣으면 조회·좋아요·댓글을 채널 평균과 비교해 성패 원인을 분석하고, 그 교훈을 채널 메모리에 누적합니다. 다음 기획부터 자동 반영됩니다.</li>
+          <li><b>03 시사회 요약 카드 수정</b> — AI가 표를 조금 다르게 써도 <b>점수·이탈 지점·악플 리스크·세그먼트</b>를 읽어내도록 파서를 고쳤습니다(§이탈 지점 —, 악플 0건으로 비던 문제).</li>
+          <li><b>서버 API 확장</b> — 새 <b>/api/channel</b> 엔드포인트가 채널 정보와 최근 업로드 15개를 돌려줍니다. 기존 /api/health·/api/generate·/api/youtube는 그대로입니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">v1.1</span> 이전 업데이트 — 핵심 5종에서 10종으로 <span class="when">2026. 11. 29</span></h3>
         <ul>
           <li><b>생성 중 진행 바</b> — 기다리는 동안 얇은 진행 바와 3단계 안내(<b>입력 정리 → AI 분석·기획 → 결과 정리</b>), 경과 시간과 예상 소요 시간(보통 5~20초)이 실시간으로 표시됩니다.</li>
           <li><b>멈춘 줄 알았던 시간 해결</b> — 20초가 넘으면 늦어지고 있다고 알려 주고, <b>기다리지 않고 내장 엔진 결과 보기</b> 버튼이 나타납니다. <b>60초를 넘으면 자동 전환</b>해 빈 화면으로 끝나지 않습니다.</li>
@@ -2862,7 +3256,7 @@ html[data-theme="light"] .profile-strip .pf-av{background:linear-gradient(150deg
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. 01–05는 입력을 실제로 분석하고, 06–10은 시뮬레이터입니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. 여기에 v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)이 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
@@ -3103,7 +3497,11 @@ const state = {
   questTimer: 30,
   greetedToday: false,
   running: {},
-  handoff: null
+  handoff: null,
+  projects: [],
+  projectId: '',
+  ideas: null,
+  ideaSeed: 0
 };
 
 function save(){
@@ -3115,7 +3513,10 @@ function save(){
       history: state.history.slice(0, 12).map(h => ({ id: h.id, tool: h.tool, title: h.title, ts: h.ts, engine: h.engine, md: h.md })),
       days: state.days,
       questLog: state.questLog.slice(0, 30),
-      greetedToday: state.greetedToday
+      greetedToday: state.greetedToday,
+      projects: (state.projects || []).slice(0, 8),
+      projectId: state.projectId || '',
+      ideaSeed: state.ideaSeed || 0
     }));
   }catch(e){ /* quota or private mode: prototype keeps working in memory */ }
 }
@@ -3131,6 +3532,9 @@ function load(){
     if (Array.isArray(o.days)) state.days = o.days;
     if (Array.isArray(o.questLog)) state.questLog = o.questLog;
     if (typeof o.greetedToday === 'boolean') state.greetedToday = o.greetedToday;
+    if (Array.isArray(o.projects)) state.projects = o.projects;
+    if (typeof o.projectId === 'string') state.projectId = o.projectId;
+    if (typeof o.ideaSeed === 'number') state.ideaSeed = o.ideaSeed;
   }catch(e){ /* ignore corrupted storage */ }
 }
 
@@ -3177,7 +3581,7 @@ function paletteCatalog(){
     { kind: 'act', key: 'settings', label: 'AI 엔진 설정', hint: 'Gemini 키 · 모델 선택', meta: 'ACTION', icon: 'settings' },
     { kind: 'act', key: 'draw', label: '퀘스트 한 장 뽑기', hint: '실시간 예능 작가로 이동 후 추첨', meta: 'ACTION', icon: 'sparkles' },
     { kind: 'act', key: 'regen', label: '현재 도구 다시 생성', hint: '지금 열린 도구의 결과를 새로 뽑기', meta: 'ACTION', icon: 'refresh' },
-    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v1.1 진행 바 · 전체 10개 도구 보기', meta: 'v1.1', icon: 'sparkles' }
+    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v2.0 채널 메모리 · 기발한 아이디어 · 방송 구성', meta: 'v2.0', icon: 'sparkles' }
   );
   return rows;
 }
@@ -3265,6 +3669,9 @@ function closeDrawer(){
    ============================================================ */
 const TOOL_META = {
   home:      { num: '00', name: '스튜디오', title: '찌릿PD', icon: 'home',   hint: '출근 도장 · 오늘의 작업', stage: 'Desk' },
+  channel:   { num: 'CH', name: '내 채널 메모리', title: '내 채널 메모리 — 채널을 기억시키기', icon: 'brain', hint: '채널 연결 · 메모리 카드', stage: 'Brain' },
+  episode:   { num: 'EP', name: '에피소드 프로젝트', title: '한 편 완성 · 에피소드 프로젝트', icon: 'film', hint: '한 편 끝까지 · 성과 복기', stage: 'Brain' },
+  script:    { num: 'S', name: '방송 구성', title: '아이디어 → 시간대별 방송 구성', icon: 'film', hint: '훅·위기·반전·결말 구성', stage: 'Brain' },
   comments:  { num: '01', name: '댓글창 갈증 레이더', title: '댓글창 갈증 레이더', icon: 'radar', hint: '빈틈 주제 발굴', stage: 'Stage 1 · 기획 엔진' },
   format:    { num: '02', name: '떡상 포맷 이식기', title: '타 분야 떡상 포맷 이식기', icon: 'layers', hint: '타 분야 구조 해부', stage: 'Stage 1 · 기획 엔진' },
   screening: { num: '03', name: '가상 시청자 시사회', title: '가상 시청자 100명 모의 시사회', icon: 'users', hint: '업로드 전 100명 검증', stage: 'Stage 1 · 기획 엔진' },
@@ -3276,7 +3683,9 @@ const TOOL_META = {
   quest:     { num: '09', name: '실시간 예능 작가', title: '촬영 중 실시간 예능 작가', icon: 'sparkles', hint: '촬영 중 돌발 퀘스트', stage: 'Stage 2 · 시뮬레이터' },
   shorts:    { num: '10', name: '쇼츠 낚시꾼', title: '긴 원본 → 쇼츠 떡상 구간', icon: 'scissors', hint: '도파민 3구간 추출', stage: 'Stage 2 · 시뮬레이터' }
 };
-const APP_VERSION = 'v1.1';
+/* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
+const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
+const APP_VERSION = 'v2.0';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -3319,6 +3728,11 @@ function showView(key, opts){
   if (key === 'ocean') renderOcean();
   if (key === 'thumbnail') initBattle();
   if (key === 'format' || key === 'series' || key === 'collab') applyProfileDefaults(key);
+  if (key === 'channel') renderBrain();
+  if (key === 'episode') renderEpisode();
+  if (key === 'home' || key === 'episode') renderIdeas(false);
+  applyProjectPrefill(key);
+  renderEpBar();
 }
 
 /* ============================================================
@@ -3501,7 +3915,7 @@ async function detectServerAI(){
     return false;
   }
   try{
-    const res = await fetch('https://zzirit-pd-api.8effy93.workers.dev/api/generate', { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+    const res = await apiFetch('/api/generate', { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store' });
     const ct = res.headers.get('content-type') || '';
     if (!res.ok || ct.indexOf('application/json') < 0){ state.serverAI = false; }
     else {
@@ -3531,7 +3945,7 @@ async function serverGenerate(prompt, opts){
   }
   let res;
   try{
-    res = await fetch('https://zzirit-pd-api.8effy93.workers.dev/api/generate', {
+    res = await apiFetch('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -3670,18 +4084,37 @@ function histTitle(tool, v){
 /* ============================================================
    Result metrics — SVG cards above every report
    ============================================================ */
-function mdSectionText(md, needle){
+function mdSectionText(md, needles){
+  const list = Array.isArray(needles) ? needles : [needles];
   const lines = String(md || '').split('\n');
-  let start = -1;
+  let start = -1, lvl = 2;
   for (let i = 0; i < lines.length; i++){
-    if (/^##\s/.test(lines[i]) && lines[i].indexOf(needle) >= 0){ start = i; break; }
+    const m = lines[i].match(/^(#{2,4})\s/);
+    if (m && list.some(n => lines[i].indexOf(n) >= 0)){ start = i; lvl = m[1].length; break; }
   }
   if (start < 0) return '';
   let end = lines.length;
   for (let j = start + 1; j < lines.length; j++){
-    if (/^##\s/.test(lines[j])){ end = j; break; }
+    const m = lines[j].match(/^(#{1,4})\s/);
+    if (m && m[1].length <= lvl){ end = j; break; }
   }
   return lines.slice(start + 1, end).join('\n');
+}
+/* 마크다운 표를 헤더/본문으로 나누어 읽는다 (AI가 만든 표 형식이 조금 달라도 집계하기 위해) */
+function tablesIn(md){
+  const lines = String(md || '').split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length - 1; i++){
+    if (lines[i].indexOf('|') < 0) continue;
+    if (!/^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) continue;
+    const head = splitRow(lines[i]);
+    const rows = [];
+    let j = i + 2;
+    while (j < lines.length && lines[j].trim() && lines[j].indexOf('|') >= 0){ rows.push(splitRow(lines[j])); j++; }
+    out.push({ head: head, rows: rows });
+    i = j - 1;
+  }
+  return out;
 }
 function firstNum(re, s){
   const m = String(s || '').match(re);
@@ -3796,27 +4229,85 @@ function metricsFormat(v, md){
   '</div>';
 }
 function metricsScreening(v, md){
-  const score = firstNum(/종합\s*판정[^0-9]{0,30}(\d+)\s*점/, md) || firstNum(/종합\s*점수[^0-9]{0,60}(\d+)\s*점/, md) || firstNum(/(\d{1,3})\s*\/\s*100/, md);
+  const text = String(md || '');
+  /* 1) 종합 점수 — AI·내장 엔진·서로 다른 표기를 모두 받는다 */
+  let score = null;
+  const scorePats = [
+    /종합\s*판정[^\n]{0,40}?(\d{1,3})\s*(?:점|\/\s*100)/,
+    /종합\s*점수[^\n]{0,40}?(\d{1,3})\s*(?:점|\/\s*100)/,
+    /(\d{1,3})\s*\/\s*100/,
+    /(?:총점|평균)\s*[:：]?\s*(\d{1,3})\s*점/
+  ];
+  for (let i = 0; i < scorePats.length; i++){
+    const m = text.match(scorePats[i]);
+    if (m){ const n = parseInt(m[1], 10); if (n >= 0 && n <= 100){ score = n; break; } }
+  }
+
+  /* 2) 세그먼트 — 인원·점수 열이 있는 표를 찾아 읽는다 */
   const segs = [];
-  const re = /^\|\s*([^|\n]+?)\s*\|\s*(\d+)명\s*\|\s*\*{0,2}(\d+)/gm;
-  let m;
-  while ((m = re.exec(md))) segs.push({ name: m[1], n: parseInt(m[2], 10), score: parseInt(m[3], 10) });
-  const riskSec = mdSectionText(md, '논란·악플');
-  const risks = (riskSec.match(/^\|\s*\*\*/gm) || []).length;
-  const exitSec = mdSectionText(md, '이탈 예상');
-  const exits = (exitSec.match(/^\*\*\d+\./gm) || []).length;
-  const firstExit = (exitSec.match(/^\*\*\d+\.\s*([\d:]+)/m) || [])[1];
-  const tone = score >= 82 ? 'good' : score >= 64 ? 'warn' : 'bad';
-  const segChart = barsSvg(segs.map(s => s.score), segs.map(s => s.name), 'mint', 100);
+  tablesIn(text).forEach(t => {
+    const hi = t.head.findIndex(h => /인원|인원수/.test(h));
+    const si = t.head.findIndex(h => /점수|평점|score/i.test(h));
+    const ni = t.head.findIndex(h => /세그먼트|그룹|시청자|타겟|대상|반응/.test(h));
+    if (hi < 0 || si < 0) return;
+    t.rows.forEach(r => {
+      const n = parseInt(String(r[hi] || '').replace(/[^\d]/g, ''), 10);
+      const scRaw = String(r[si] || '').replace(/[^\d]/g, '');
+      const sc = parseInt(scRaw.slice(0, 3), 10);
+      if (isFinite(n) && isFinite(sc)){
+        segs.push({ name: String(r[ni >= 0 ? ni : 0] || '').replace(/\*/g, '').trim() || ('그룹' + (segs.length + 1)), n: n, score: Math.min(100, sc) });
+      }
+    });
+  });
+  if (!segs.length){
+    const re = /^\|\s*([^|\n]+?)\s*\|\s*(\d+)\s*명\s*\|\s*\*{0,2}(\d{1,3})/gm;
+    let m;
+    while ((m = re.exec(text))) segs.push({ name: m[1].trim(), n: parseInt(m[2], 10), score: parseInt(m[3], 10) });
+  }
+
+  /* 3) 논란·악플 리스크 — “해당 없음”과 실제 위험을 구분한다 */
+  const riskSec = mdSectionText(text, ['논란·악플', '논란', '악플']);
+  let risks = null;
+  if (riskSec.trim()){
+    let realRows = [];
+    tablesIn(riskSec).forEach(t => {
+      t.rows.forEach(r => {
+        const first = String(r[0] || '').replace(/[*_`\s]/g, '');
+        if (!first) return;
+        if (/^(해당없음|없음|—|-|낮음)$/.test(first)) return;
+        realRows.push(r);
+      });
+    });
+    if (realRows.length) risks = realRows.length;
+    else if (/해당\s*없음|리스크\s*없음|위험\s*없음/.test(riskSec)) risks = 0;
+    else risks = (riskSec.match(/^\s*[-*]\s+\S/gm) || []).length;
+  }
+
+  /* 4) 이탈 지점 — 번호·타임코드·표 어느 형식이든 센다 */
+  const exitSec = mdSectionText(text, ['이탈 예상', '이탈 지점', '이탈']);
+  let exits = null, firstExit = '';
+  if (exitSec.trim()){
+    const numbered = (exitSec.match(/^\s*(?:\*\*)?\d+[.)]\s*/gm) || []).length;
+    const times = exitSec.match(/\b\d{1,2}:\d{2}\b/g) || [];
+    const rows = [];
+    tablesIn(exitSec).forEach(t => t.rows.forEach(r => { if (/\d{1,2}:\d{2}/.test(r.join(' '))) rows.push(r); }));
+    exits = numbered || rows.length || times.length || 0;
+    firstExit = times[0] || '';
+  }
+
+  const tone = score == null ? '' : score >= 82 ? 'good' : score >= 64 ? 'warn' : 'bad';
+  const segChart = segs.length ? barsSvg(segs.map(s => s.score), segs.map(s => s.name), 'mint', 100) : '';
   return '<div class="metrics">' +
     (score != null
       ? gaugeCard('종합 점수', 'target', score, score + '<span style="font-size:9px;color:var(--text-3)">/100</span>', score >= 82 ? '통과권' : score >= 64 ? '보류' : '재제작', tone)
-      : mCard('종합 점수', 'target', mValue('—'), '결과에서 점수를 찾지 못했습니다')) +
-    mCard('이탈 지점', 'clock', mValue(exits || '—', '곳'), firstExit ? '첫 이탈 <b>' + esc(firstExit) + '</b>' : '100명 반응 기준') +
-    mCard('악플 리스크', 'zap', mValue(risks, '건'), risks ? '대응 문장 포함' : '논란 표현 없음') +
+      : mCard('종합 점수', 'target', mValue('—'), (String(v && v.title || '').slice(0, 22) || '제목') + ' · 결과에서 점수를 찾지 못했습니다')) +
+    mCard('이탈 지점', 'clock', mValue(exits == null ? '—' : exits, exits == null ? '' : '곳'),
+      exits == null ? '결과에서 이탈 구간을 찾지 못했습니다' : (firstExit ? '첫 이탈 <b>' + esc(firstExit) + '</b>' : '100명 반응 기준')) +
+    mCard('악플 리스크', 'zap', mValue(risks == null ? '—' : risks, risks == null ? '' : '건'),
+      risks == null ? '결과에서 리스크 표를 찾지 못했습니다' : risks ? '대응 문장 포함' : '논란 표현 없음') +
     (segs.length
       ? mWide('세그먼트 점수', 'users', segChart, '가장 낮은 그룹부터 고치면 평균이 오릅니다')
-      : mWide('세그먼트 점수', 'users', '<div class="metric-sub" style="margin-top:8px">세그먼트 점수 표를 찾지 못했습니다.</div>', '인원·점수 표가 있는 결과에서 표시됩니다')) +
+      : mWide('세그먼트 점수', 'users', '<div class="metric-sub" style="margin-top:8px">인원·점수 표를 찾지 못했습니다. 대본을 넣고 다시 생성하면 정확해집니다.</div>', '세그먼트 7개 · 인원·점수 기준')) +
   '</div>';
 }
 function metricsSeries(v, md){
@@ -4121,7 +4612,7 @@ async function generate(tool, opts){
       gp.phase(1, (useServer
         ? '서버 AI(Gemini)에 기획을 요청했습니다. '
         : 'Gemini에 기획을 요청했습니다. ') + '첫 응답까지 보통 5~20초 걸립니다.');
-      const prompt = engine.prompt(v, rnd) + profilePromptBlock();
+      const prompt = engine.prompt(v, rnd) + profilePromptBlock() + brainPromptBlock();
       if (useServer){
         try{
           const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null });
@@ -4168,10 +4659,11 @@ async function generate(tool, opts){
     const head = errMsg
       ? '<div class="callout" style="border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.07);color:var(--amber)">⚠️ AI 호출에 실패해 내장 엔진으로 만들었습니다. (' + esc(errMsg.slice(0, 140)) + ')</div>'
       : '';
-    out.innerHTML = metricsFor(tool, v, md) + head + '<article class="md">' + mdToHtml(md) + '</article>' + nextStepsHtml(tool) + resultFooter(used, md.length, extraNote, (Date.now() - startedAt) / 1000);
+    out.innerHTML = metricsFor(tool, v, md) + head + brainNoteHtml() + '<article class="md">' + mdToHtml(md) + '</article>' + nextStepsHtml(tool) + resultFooter(used, md.length, extraNote, (Date.now() - startedAt) / 1000);
 
     state.results[tool] = md;
     state.seeds[tool] = (state.seeds[tool] || 0) + 1;
+    if (PIPE.some(s => s.tool === tool)) epStepDone(tool, v, md);
     enableResultActions(tool, true);
     setStatus(tool, '<span class="dot ' + (used === 'local' ? '' : 'on') + '"></span><span>' +
       (used === 'server' ? '서버 AI가 생성' : used === 'gemini' ? 'Gemini가 생성' : '내장 엔진이 생성') + ' · ' + comma(md.length) + '자 · ' +
@@ -6109,6 +6601,1057 @@ const ENGINES_AUTOPSY = {
   }
 };
 Object.assign(ENGINES, ENGINES_AUTOPSY);
+
+/* ============================================================
+   v2.0 · 내 채널 메모리(Brain) — 피클처럼 내 채널을 기억한다
+   ============================================================ */
+const API_BASE = 'https://zzirit-pd-api.8effy93.workers.dev';
+
+/**
+ * API 호출 — 같은 사이트에 Pages `_worker.js`(Advanced mode)가 있으면 그쪽을 먼저 쓰고,
+ * 없으면 기존 Worker로 넘어간다. 로컬(file://·localhost)에서는 Worker만 쓴다.
+ */
+async function apiFetch(path, opts){
+  const o = opts || {};
+  const bases = isLocalEnv() ? [API_BASE] : ['', API_BASE];
+  let lastErr = null;
+  for (let i = 0; i < bases.length; i++){
+    try{
+      const res = await fetch(bases[i] + path, o);
+      const ct = res.headers.get('content-type') || '';
+      const isJson = ct.indexOf('application/json') >= 0;
+      // 정적 호스팅이 아직 /api/* 를 모르면 HTML 404/405를 준다 → 다음 후보로
+      if (!isJson && (res.status === 404 || res.status === 405)){ lastErr = new Error('HTTP ' + res.status); continue; }
+      return res;
+    }catch(e){
+      if (e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')))) throw e;
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('API에 연결할 수 없습니다');
+}
+
+const BRAIN_KEY = 'zziritpd.brain.v1';
+const brain = {
+  channel: null, videos: [], stats: null, memory: null,
+  lessons: [], source: '', connectedAt: 0, manual: false
+};
+
+const DUR_LABEL = { shorts: '60초 이하 쇼츠', short: '1~5분 숏폼', mid: '5~12분', long: '12분 이상 롱폼' };
+const TRAIT_DEFS = [
+  { key: 'num', label: '제목에 숫자', fn: t => /\d/.test(t) },
+  { key: 'q', label: '제목에 질문', fn: t => /[\?？]|까요|나요|을까|ㄹ까/.test(t) },
+  { key: 'how', label: '방법·후기·비교 단어', fn: t => /(방법|후기|비교|리뷰|추천|이유|실패|성공|결과)/.test(t) },
+  { key: 'shortTitle', label: '짧은 제목(15자 이하)', fn: t => t.replace(/\s/g, '').length <= 15 },
+  { key: 'longTitle', label: '긴 제목(26자 이상)', fn: t => t.replace(/\s/g, '').length >= 26 }
+];
+
+const SAMPLE_VIDEOS = [
+  ['월 20만 원으로 한 달 먹기 — 결과 공개', '2026-11-24', 586, 184000, 6200, 412],
+  ['3년 쓴 에어프라이어, 지금 버리세요', '2026-11-18', 512, 96000, 3100, 188],
+  ['냉장고 재료로 5분 저녁 3가지', '2026-11-12', 368, 74000, 2400, 96],
+  ['제가 요즘 먹는 것들 소개합니다', '2026-11-06', 742, 9400, 240, 19],
+  ['마트 5만 원 일주일 장보기 — 영수증 공개', '2026-10-30', 611, 128000, 4300, 207],
+  ['자취방 조명 하나로 분위기 바꾸기', '2026-10-24', 455, 31000, 1100, 44],
+  ['계란 하나로 만드는 7가지', '2026-10-17', 421, 121000, 5100, 233],
+  ['다이소 3000원 주방템 6개 후기', '2026-10-09', 638, 58000, 1900, 88],
+  ['그냥 일상 브이로그 (이사 편)', '2026-10-02', 906, 7800, 210, 12],
+  ['월 15만 원 도전 — 2주 중간 점검', '2026-09-25', 493, 43000, 1400, 66],
+  ['전기포트 없이 물 끓이는 법', '2026-09-19', 287, 152000, 4900, 302],
+  ['자취 3년차가 후회하는 가전 3개', '2026-09-12', 554, 87000, 3300, 174],
+  ['편의점 야식 조합 추천', '2026-09-05', 333, 26000, 820, 31],
+  ['제 방 소개합니다 (투어)', '2026-08-29', 812, 6100, 180, 9]
+].map(function(row, i){
+  const sec = row[2];
+  return {
+    videoId: 'sample' + i,
+    url: '',
+    title: row[0],
+    publishedAt: row[1],
+    duration: sec,
+    durationLabel: mmss(sec),
+    views: row[3],
+    likes: row[4],
+    comments: row[5]
+  };
+});
+
+function brainLoad(){
+  try{
+    const raw = localStorage.getItem(BRAIN_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && o.channel) brain.channel = o.channel;
+    if (Array.isArray(o.videos)) brain.videos = o.videos;
+    if (o.stats) brain.stats = o.stats;
+    if (o.memory) brain.memory = o.memory;
+    if (Array.isArray(o.lessons)) brain.lessons = o.lessons.slice(0, 20);
+    if (o.source) brain.source = o.source;
+    if (o.connectedAt) brain.connectedAt = o.connectedAt;
+    if (typeof o.manual === 'boolean') brain.manual = o.manual;
+  }catch(e){ /* 저장이 깨졌으면 없는 것으로 본다 */ }
+}
+function brainSave(){
+  try{
+    localStorage.setItem(BRAIN_KEY, JSON.stringify({
+      channel: brain.channel, videos: brain.videos.slice(0, 20), stats: brain.stats,
+      memory: brain.memory, lessons: brain.lessons.slice(0, 20),
+      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual
+    }));
+  }catch(e){ /* 용걈 초과·사생활 모드: 메모리로만 동작 */ }
+}
+function brainHas(){ return !!(brain.channel && brain.videos && brain.videos.length); }
+function brainReset(){
+  brain.channel = null; brain.videos = []; brain.stats = null; brain.memory = null;
+  brain.lessons = []; brain.source = ''; brain.connectedAt = 0; brain.manual = false;
+  try{ localStorage.removeItem(BRAIN_KEY); }catch(e){}
+}
+function fmtK(n){
+  n = Number(n || 0);
+  if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + '억';
+  if (n >= 10000) return (n / 10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + '만';
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + '천';
+  return comma(n);
+}
+function hasBatchim(w){
+  const s = String(w || '').trim();
+  if (!s) return false;
+  const c = s.charCodeAt(s.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return false;
+  return ((c - 0xAC00) % 28) !== 0;
+}
+function josa(w, a, b){ return w + (hasBatchim(w) ? a : b); }
+function ratioStr(r){
+  if (r == null || !isFinite(r)) return '—';
+  return (r >= 10 ? Math.round(r) : r.toFixed(1)) + '배';
+}
+function durBucket(sec){
+  if (sec <= 60) return 'shorts';
+  if (sec <= 300) return 'short';
+  if (sec <= 720) return 'mid';
+  return 'long';
+}
+function avgViewsOf(list){
+  if (!list.length) return 0;
+  return Math.round(list.reduce((a, v) => a + (v.views || 0), 0) / list.length);
+}
+
+function brainKeywords(titles, limit){
+  const map = {};
+  (titles || []).forEach(t => {
+    const seen = {};
+    extractKeywords(t, 6).forEach(k => {
+      const w = String(k && k.w ? k.w : k || '');
+      if (!w || w.length < 2 || w.length > 8) return;
+      if (/^(진짜|아직|만약|요즘|그냥|너무|정말|이거|저거|그거|다시|완전|약간|먼저)$/.test(w)) return;
+      if (/(니다|니까|세요|해요|어요|아요|합니|하세|됩니|었|았|겠|하면|해서|부터|까지|처럼|보다|인데|는데|다면|거든|잖아|더라|네요|시다|습니|했다|됐다|한다|된다|있다|없다|같다)$/.test(w)) return;
+      if (seen[w]) return;
+      seen[w] = 1;
+      map[w] = (map[w] || 0) + 1;
+    });
+  });
+  const rows = Object.keys(map).map(w => ({ w: w, n: map[w] })).sort((a, b) => (b.n - a.n) || (b.w.length - a.w.length));
+  const strong = rows.filter(x => x.n >= 2).map(x => x.w);
+  const weak = rows.map(x => x.w).filter(w => strong.indexOf(w) < 0);
+  return strong.concat(weak).slice(0, limit || 8);
+}
+
+/** 채널 영상 목록 → 메모리 카드 (모든 숫자는 실제 영상에서 계산) */
+function brainAnalyze(channel, videos){
+  const list = (videos || []).filter(v => v && v.title);
+  if (!list.length) return null;
+  const avg = avgViewsOf(list);
+  const sortedV = list.slice().sort((a, b) => (a.views || 0) - (b.views || 0));
+  const median = sortedV.length % 2
+    ? sortedV[(sortedV.length - 1) / 2].views
+    : Math.round(((sortedV[sortedV.length / 2 - 1].views || 0) + (sortedV[sortedV.length / 2].views || 0)) / 2);
+  const totalViews = list.reduce((a, v) => a + (v.views || 0), 0);
+  const totalLikes = list.reduce((a, v) => a + (v.likes || 0), 0);
+  const totalComments = list.reduce((a, v) => a + (v.comments || 0), 0);
+
+  /* 1) 길이 구간 */
+  const durGroups = {};
+  list.forEach(v => {
+    const k = durBucket(v.duration || 0);
+    (durGroups[k] = durGroups[k] || []).push(v);
+  });
+  const durStats = Object.keys(durGroups).map(k => ({
+    key: k, label: DUR_LABEL[k], n: durGroups[k].length,
+    avg: avgViewsOf(durGroups[k]), ratio: avg ? avgViewsOf(durGroups[k]) / avg : 0,
+    titles: durGroups[k].slice().sort((a, b) => b.views - a.views).slice(0, 2).map(v => v.title)
+  })).sort((a, b) => b.ratio - a.ratio);
+
+  /* 2) 제목 습관 */
+  const traitStats = [];
+  TRAIT_DEFS.forEach(td => {
+    const yes = list.filter(v => td.fn(v.title));
+    const no = list.filter(v => !td.fn(v.title));
+    if (yes.length >= 2 && no.length >= 2) {
+      const a1 = avgViewsOf(yes), a2 = avgViewsOf(no);
+      traitStats.push({
+        key: td.key, label: td.label, n: yes.length, avg: a1,
+        ratio: avg ? a1 / avg : 0, vs: a2 ? a1 / a2 : 0,
+        titles: yes.slice().sort((a, b) => b.views - a.views).slice(0, 2).map(v => v.title)
+      });
+    }
+  });
+  traitStats.sort((a, b) => b.vs - a.vs);
+
+  /* 3) 잘 터지는 포맷 = 길이 구간 + 제목 습관 중 평균 대비 높은 것 */
+  const best = [];
+  durStats.filter(d => d.n >= 2 && d.ratio >= 1.15).slice(0, 2).forEach(d => {
+    best.push({ label: d.label + ' 포맷', avg: d.avg, ratio: d.ratio, n: d.n, titles: d.titles });
+  });
+  traitStats.filter(t => t.vs >= 1.2).slice(0, 2).forEach(t => {
+    best.push({ label: t.label, avg: t.avg, ratio: t.vs, n: t.n, titles: t.titles, vs: true });
+  });
+  const bestTrim = best.sort((a, b) => b.ratio - a.ratio).slice(0, 3);
+
+  /* 4) 피해야 할 패턴 */
+  const avoid = [];
+  durStats.filter(d => d.n >= 2 && d.ratio <= 0.65).forEach(d => {
+    avoid.push({ label: d.label + ' 포맷', avg: d.avg, ratio: d.ratio, n: d.n, titles: d.titles });
+  });
+  traitStats.filter(t => t.vs <= 0.8).slice(0, 2).forEach(t => {
+    avoid.push({ label: t.label, avg: t.avg, ratio: t.vs, n: t.n, titles: t.titles, vs: true });
+  });
+  const bottom = sortedV.slice(0, 2).map(v => ({ title: v.title, views: v.views }));
+
+  /* 5) 구독자 반응 */
+  const likeRate = totalViews ? totalLikes / totalViews * 100 : 0;
+  const commentRate = totalViews ? totalComments / totalViews * 100 : 0;
+  const cpl = totalLikes ? totalComments / totalLikes : 0;
+  const reactionText = '좋아요율 ' + likeRate.toFixed(2) + '% · 댓글율 ' + commentRate.toFixed(3) + '%' +
+    (likeRate >= 3 ? ' — 반응이 좋은 편입니다. 결과물·전후 비교 컷을 더 넓혀도 됩니다.'
+      : likeRate >= 1.5 ? ' — 평범한 편입니다. “저장할 이유”를 한 문장 더 넣으세요.'
+      : ' — 반응이 약합니다. 정보보다 감정(실패·후회)을 앞에 두세요.') +
+    (cpl >= 0.05 ? ' 댓글로 말이 붙는 편(좋아요 대비 댓글 ' + (cpl * 100).toFixed(0) + '%)이라 토론형 주제가 맞습니다.'
+      : ' 댓글은 적은 편이라 질문을 하나 심어야 합니다.');
+
+  /* 6) 업로드 리듬 */
+  const dates = list.map(v => new Date(v.publishedAt + 'T00:00:00').getTime()).filter(t => isFinite(t)).sort((a, b) => b - a);
+  let cadenceDays = 0;
+  if (dates.length >= 3) {
+    const gaps = [];
+    for (let i = 0; i < dates.length - 1; i++) gaps.push((dates[i] - dates[i + 1]) / 86400000);
+    gaps.sort((a, b) => a - b);
+    cadenceDays = Math.round(gaps[Math.floor(gaps.length / 2)]);
+  }
+  const cadenceText = cadenceDays
+    ? '최근 ' + list.length + '편을 평균 ' + cadenceDays + '일에 한 편 올렸습니다.' + (cadenceDays > 10 ? ' 간격이 벌어지면 첫 3초 후킹을 더 강하게 가야 합니다.' : ' 리듬이 좋습니다 — 같은 요일·시간을 유지하세요.')
+    : '업로드 날짜 정보가 적어 리듬은 계산하지 못했습니다.';
+
+  /* 7) 제목 공식 */
+  const topTitles = sortedV.slice(-3).map(v => v.title);
+  const avgLen = Math.round(list.reduce((a, v) => a + v.title.replace(/\s/g, '').length, 0) / list.length);
+  const topLen = Math.round(topTitles.reduce((a, t) => a + t.replace(/\s/g, '').length, 0) / Math.max(1, topTitles.length));
+  const titlesText = '평균 제목 ' + avgLen + '자 · 고성과 3편 평균 ' + topLen + '자' +
+    (Math.abs(topLen - avgLen) >= 4 ? ' — 고성과는 ' + (topLen > avgLen ? '더 길고 구체적인' : '더 짧고 직관적인') + ' 제목입니다.' : ' — 길이는 큰 변수가 아닙니다.') +
+    (list.filter(v => /\d/.test(v.title)).length >= list.length * 0.4 ? ' 숫자가 들어간 제목이 많습니다(채널 문법).' : ' 숫자 제목을 한 번 시험해 볼 만합니다.');
+
+  const kwPool = brainKeywords(list.map(v => v.title), 10);
+
+  return {
+    name: (channel && channel.title) || '내 채널',
+    handle: (channel && channel.handle) || '',
+    subs: channel && channel.subscribers != null ? channel.subscribers : null,
+    totalViews: (channel && channel.views) || totalViews,
+    videoCount: (channel && channel.videoCount) || list.length,
+    n: list.length, avg: avg, median: median,
+    max: sortedV.length ? sortedV[sortedV.length - 1].views : 0,
+    best: bestTrim, avoid: avoid.slice(0, 3), bottom: bottom,
+    durStats: durStats, traitStats: traitStats.slice(0, 4),
+    reaction: { likeRate: likeRate, commentRate: commentRate, cpl: cpl, text: reactionText },
+    cadence: { days: cadenceDays, text: cadenceText },
+    titles: { avgLen: avgLen, topLen: topLen, text: titlesText, top: topTitles.slice().reverse() },
+    keywords: kwPool.slice(0, 6),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+/** 저장된 메모리를 AI 프롬프트에 그대로 주입한다. */
+function brainPromptBlock(){
+  if (!brainHas() || !brain.memory) return '';
+  const m = brain.memory;
+  const lines = [
+    '',
+    '[내 채널 메모리 — 실제 채널 데이터로 계산. 결과 전체에 강제 적용]',
+    '- 채널: ' + m.name + (m.handle ? ' (' + m.handle + ')' : '') + (m.subs != null ? ' / 구독자 ' + comma(m.subs) : '') +
+      ' / 최근 ' + m.n + '편 평균 조회 ' + comma(m.avg) + ' · 중간값 ' + comma(m.median),
+    '- 잘 터지는 포맷: ' + (m.best.length ? m.best.map(b => b.label + ' (평균 ' + ratioStr(b.ratio) + ', ' + b.n + '편)').join(' / ') : '뚜렷한 포맷 없음'),
+    '- 구독자 반응: ' + m.reaction.text,
+    '- 업로드 리듬: ' + m.cadence.text,
+    '- 제목 공식: ' + m.titles.text,
+    m.avoid.length ? '- 피해야 할 패턴: ' + m.avoid.map(a => a.label + ' (평균 ' + ratioStr(a.ratio) + ')').join(' / ') : '',
+    m.avoid.length ? '- 위 패턴(낮은 성과)을 반대해 이번 결과를 짠다. 예: ' + m.avoid[0].label + '은 쓰지 않는다.' : ''
+  ];
+  if (brain.lessons.length){
+    lines.push('- 업로드 후 복기에서 배운 것(반드시 반영):');
+    brain.lessons.slice(0, 5).forEach((l, i) => {
+      lines.push('  ' + (i + 1) + ') ' + (l.title ? '“' + l.title + '” ' : '') + (l.ratio != null ? '조회 ' + ratioStr(l.ratio) + ' · ' : '') + (l.lesson || ''));
+    });
+  }
+  lines.push('- 이 채널과 무관한 포맷·주제·말투 제안은 쓰지 마세요. 제안마다 위 메모리 중 무엇을 근거로 했는지 한 줄로 붙이세요.');
+  return lines.filter(Boolean).join('\n');
+}
+
+/** 결과 상단의 “왜 이렇게 나왔는지” 메모리 노트. */
+function brainNoteHtml(){
+  if (!brainHas() || !brain.memory) return '';
+  const m = brain.memory;
+  const bits = [];
+  if (m.best.length) bits.push('<b>' + esc(m.best[0].label) + '</b> 기준으로 짰습니다 (이 채널 평균의 ' + ratioStr(m.best[0].ratio) + ', ' + m.best[0].n + '편 근거).');
+  if (m.avoid.length) bits.push('<b>' + esc(m.avoid[0].label) + '</b>은 피했습니다 (평균 ' + ratioStr(m.avoid[0].ratio) + ').');
+  if (brain.lessons.length && brain.lessons[0].lesson) bits.push('지난 복기: ' + esc(brain.lessons[0].lesson));
+  if (!bits.length) return '';
+  return '<div class="brain-note"><div class="bn-h"><svg class="ic"><use href="#i-brain"/></svg>내 채널 메모리 기준</div><ul>' +
+    bits.map(b => '<li>' + b + '</li>').join('') + '</ul></div>';
+}
+
+/* ---------------- 채널 연결 ---------------- */
+function brainSetStatus(kind, msg){
+  const el = $('#brainStatus');
+  if (!el) return;
+  el.className = 'brain-status' + (kind ? ' ' + kind : '');
+  el.textContent = msg;
+}
+function brainApply(channel, videos, stats, source, manual){
+  brain.channel = channel || { title: (videos && videos.length ? '직접 입력 채널' : '내 채널') };
+  brain.videos = videos || [];
+  brain.stats = stats || null;
+  brain.memory = brainAnalyze(brain.channel, brain.videos);
+  brain.source = source || 'manual';
+  brain.manual = !!manual;
+  brain.connectedAt = Date.now();
+  brainSave();
+  renderBrain();
+  renderIdeas(true);
+  renderHome();
+  renderEpBar();
+}
+async function brainConnect(raw){
+  const input = String(raw || '').trim();
+  if (!input){ toast('채널 핸들(@이름)이나 주소를 넣어 주세요'); $('#brainInput') && $('#brainInput').focus(); return; }
+  const btn = $('#brainConnect');
+  const old = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 읽는 중…'; }
+  brainSetStatus('busy', 'YouTube에서 채널 정보와 최근 영상을 읽는 중…');
+  try{
+    const res = await apiFetch('/api/channel?max=15&handle=' + encodeURIComponent(input), { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+    const ct = res.headers.get('content-type') || '';
+    const data = ct.indexOf('application/json') >= 0 ? await res.json().catch(() => ({})) : {};
+    if (res.status === 501) throw Object.assign(new Error('서버에 YOUTUBE_API_KEY가 없습니다. 아래 직접 입력으로 기억시킬 수 있습니다.'), { code: 'nokey' });
+    if (!res.ok || !data.ok) throw new Error(data.error || ('채널을 읽지 못했습니다 (HTTP ' + res.status + ')'));
+    if (!data.videos || !data.videos.length) throw new Error('영상이 없는 채널입니다. 직접 입력으로 기억시켜 주세요.');
+    brainApply(data.channel, data.videos, data.stats, 'youtube', false);
+    brainSetStatus('ok', '“' + (data.channel.title || input) + '” 기억 완료 · 최근 ' + brain.videos.length + '편 평균 조회 ' + comma((brain.memory || {}).avg || 0) + ' · 이제 모든 도구가 이 채널 기준으로 결과를 냅니다.');
+    toast('채널을 기억했습니다 · 모든 도구에 자동 반영');
+  }catch(err){
+    const msg = String(err.message || err);
+    brainSetStatus('err', '연결 실패 — ' + msg.slice(0, 160) + (err.code === 'nokey' ? '' : ' · 핸들(@이름)로 다시 시도하거나 “직접 입력”을 써 주세요.'));
+    toast('채널 연결에 실패했습니다');
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+function brainManualSave(){
+  const name = (($('#brainManualName') || {}).value || '').trim() || '직접 입력 채널';
+  const raw = (($('#brainManualVideos') || {}).value || '').trim();
+  if (!raw){ toast('영상 목록을 한 줄에 하나씩 넣어 주세요'); return; }
+  const videos = [];
+  raw.split(/\n+/).forEach((line, i) => {
+    const t = line.trim();
+    if (!t) return;
+    const cells = t.split(/	|\s*\|\s*|\s{2,}|,\s*/).map(s => s.trim()).filter(s => s !== '');
+    const title = cells[0] || '';
+    if (!title) return;
+    const nums = cells.slice(1).map(s => parseInt(String(s).replace(/[^0-9]/g, ''), 10)).filter(n => isFinite(n));
+    videos.push({
+      videoId: 'manual' + i, url: '', title: title,
+      publishedAt: '', duration: 0, durationLabel: '—',
+      views: nums[0] || 0, likes: nums[1] || 0, comments: nums[2] || 0
+    });
+  });
+  if (!videos.length){ toast('영상 제목을 읽지 못했습니다 · “제목 | 조회수” 형식으로 넣어 주세요'); return; }
+  const totalViews = videos.reduce((a, v) => a + v.views, 0);
+  brainApply({ title: name, handle: '', subscribers: null, views: totalViews, videoCount: videos.length }, videos,
+    { sampleSize: videos.length, avgViews: avgViewsOf(videos), medianViews: 0, source: 'manual' }, 'manual', true);
+  brainSetStatus('ok', '직접 입력한 영상 ' + videos.length + '편으로 기억했습니다. 조회수만 넣은 경우 반응 분석은 생략됩니다.');
+  toast('입력한 목록으로 채널을 기억했습니다');
+}
+function brainUseSample(){
+  const videos = SAMPLE_VIDEOS.slice();
+  const avg = avgViewsOf(videos);
+  brainApply({
+    id: 'sample-channel', title: '샘플 채널 · 자취밥상', handle: '@sample_jachui',
+    subscribers: 12400, views: 1020000, videoCount: 87, description: '자취 요리·살림'
+  }, videos, {
+    sampleSize: videos.length, avgViews: avg, medianViews: 61000, maxViews: 184000, minViews: 6100,
+    likeRate: 2.9, commentRate: 0.19, avgDuration: 520, source: 'sample'
+  }, 'sample', true);
+  brainSetStatus('ok', '샘플 채널로 체험 중입니다. 실제 데이터가 아닙니다 — 내 채널 핸들을 넣으면 실제 값으로 바뀝니다.');
+  toast('샘플 채널을 기억했습니다 (실제 데이터 아님)');
+}
+
+/* ---------------- 메모리 카드 렌더 ---------------- */
+function renderBrain(){
+  const badge = $('#brainStateBadge');
+  if (badge){
+    badge.textContent = brainHas() ? (brain.source === 'youtube' ? '실데이터 연결' : brain.source === 'sample' ? '샘플 (데모)' : '직접 입력') : '연결 안 됨';
+    badge.className = 'badge ' + (brainHas() ? (brain.source === 'youtube' ? 'mint' : 'amber') : '');
+  }
+  const card = $('#brainCard');
+  const vids = $('#brainVideos');
+  const les = $('#brainLessons');
+  if (!brainHas() || !brain.memory){
+    if (card) card.innerHTML = '<div class="mem-card"><h3><svg class="ic"><use href="#i-brain"/></svg>아직 기억이 없습니다</h3>' +
+      '<p style="font-size:11px;color:var(--text-2);line-height:1.65;margin:0">채널을 연결하면 최근 영상의 조회·좋아요·댓글을 실제로 계산해 <b>잘 터지는 포맷</b>, <b>고성과 패턴</b>, <b>구독자 반응</b>, <b>피해야 할 패턴</b>을 카드로 만듭니다. 이 카드는 기획·대본·시사회·썸네일 프롬프트에 자동으로 들어갑니다.</p></div>';
+    if (vids) vids.innerHTML = '';
+    if (les) les.innerHTML = '';
+    renderHomeBrainStrip();
+    return;
+  }
+  const m = brain.memory;
+  const evLine = arr => (arr && arr.length) ? '<span class="ev">근거: ' + arr.map(t => '“' + esc(String(t).slice(0, 26)) + (String(t).length > 26 ? '…' : '') + '”').join(', ') + '</span>' : '';
+  if (card){
+    card.innerHTML =
+      '<div class="mem-card">' +
+        '<h3><svg class="ic"><use href="#i-brain"/></svg>채널 메모리 카드 <span style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-weight:400">' + (brain.source === 'youtube' ? '실데이터' : brain.source === 'sample' ? '샘플' : '직접 입력') + ' · ' + timeLabel(new Date(m.updatedAt).toISOString()) + '</span></h3>' +
+        '<div class="mem-snap">' +
+          '<div><span>채널</span><b style="font-size:12px">' + esc(m.name) + '</b></div>' +
+          '<div><span>구독자</span><b>' + (m.subs != null ? fmtK(m.subs) : '—') + '</b></div>' +
+          '<div><span>최근 ' + m.n + '편 평균</span><b>' + fmtK(m.avg) + '<small>회</small></b></div>' +
+          '<div><span>중간값</span><b>' + fmtK(m.median) + '<small>회</small></b></div>' +
+        '</div>' +
+        '<div class="mem-sec good"><h4>잘 터지는 포맷 <em>고성과</em></h4><ul>' +
+          (m.best.length ? m.best.map(b => '<li><b>' + esc(b.label) + '</b> — 평균 <b>' + comma(b.avg) + '회</b> (' + ratioStr(b.ratio) + ', ' + b.n + '편) ' + evLine(b.titles) + '</li>').join('')
+            : '<li>뚜렷하게 높은 포맷이 없습니다. 최근 영상이 고르게 퍼져 있어 <b>주제</b>가 더 큰 변수입니다.</li>') +
+        '</ul></div>' +
+        '<div class="mem-sec"><h4>구독자 반응 <em>실측</em></h4><ul><li>' + esc(m.reaction.text) + '</li><li>' + esc(m.cadence.text) + '</li></ul></div>' +
+        '<div class="mem-sec"><h4>제목 공식</h4><ul><li>' + esc(m.titles.text) + '</li></ul></div>' +
+        (m.avoid.length
+          ? '<div class="mem-sec bad"><h4>피해야 할 패턴 <em>저성과</em></h4><ul>' + m.avoid.map(a => '<li><b>' + esc(a.label) + '</b> — 평균 <b>' + comma(a.avg) + '회</b> (' + ratioStr(a.ratio) + ', ' + a.n + '편) ' + evLine(a.titles) + '</li>').join('') +
+            '<li>최저 성과: ' + m.bottom.map(b => '“' + esc(b.title.slice(0, 28)) + (b.title.length > 28 ? '…' : '') + '” ' + fmtK(b.views)).join(' · ') + '</li></ul></div>'
+          : '') +
+        '<div class="mem-note">이 카드는 이 브라우저에 저장되고, 기획·대본·시사회·썸네일을 만들 때 AI 프롬프트와 결과 카드에 자동으로 들어갑니다.' + (brain.source === 'sample' ? ' 지금은 <b>샘플 데이터</b>입니다.' : '') + '</div>' +
+      '</div>';
+  }
+  if (vids){
+    const sorted = brain.videos.slice().sort((a, b) => (b.views || 0) - (a.views || 0));
+    vids.innerHTML = '<div class="mem-card"><h3><svg class="ic" style="color:var(--text-3)"><use href="#i-chart"/></svg>최근 업로드 ' + brain.videos.length + '편 <span style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-weight:400">조회순</span></h3>' +
+      '<div style="overflow-x:auto"><table class="vid-table"><thead><tr><th>영상</th><th class="n">조회</th><th class="n">좋아요</th><th class="n">댓글</th><th class="n">길이</th></tr></thead><tbody>' +
+      sorted.map(v => {
+        const r = m.avg ? v.views / m.avg : 1;
+        const cls = r >= 1.35 ? 'hi' : r <= 0.55 ? 'lo' : '';
+        return '<tr class="' + cls + '"><td class="t">' + esc(v.title) + '</td><td class="n">' + fmtK(v.views) + '</td><td class="n">' + fmtK(v.likes) + '</td><td class="n">' + fmtK(v.comments) + '</td><td class="n">' + esc(v.durationLabel || (v.duration ? mmss(v.duration) : '—')) + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div><div class="mem-note">녹색 = 채널 평균의 1.35배 이상 · 빨강 = 0.55배 이하. 이 두 줄이 다음 기획의 재료입니다.</div></div>';
+  }
+  if (les){
+    les.innerHTML = '<div class="mem-card"><h3><svg class="ic" style="color:var(--amber)"><use href="#i-upload-cloud"/></svg>업로드 복기로 쌓인 교훈 <span style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-weight:400">' + brain.lessons.length + '건</span></h3>' +
+      (brain.lessons.length
+        ? brain.lessons.slice(0, 6).map(l => '<div class="mem-lesson"><b><span class="lb">' + esc(l.date || '') + '</span>' + esc(l.title || '업로드 영상') + (l.ratio != null ? ' · ' + ratioStr(l.ratio) : '') + '</b><span>' + esc(l.lesson || '') + '</span></div>').join('')
+        : '<p style="font-size:10.5px;color:var(--text-3);line-height:1.6;margin:0">에피소드 프로젝트에서 업로드한 영상 주소를 넣으면, 조회수를 채널 평균과 비교해 성패 원인을 분석하고 그 교훈을 여기에 쌓습니다. 쌓인 교훈은 다음 기획 프롬프트에 자동으로 들어갑니다.</p>') +
+      '</div>';
+  }
+  renderHomeBrainStrip();
+}
+function renderHomeBrainStrip(){
+  const t = $('#homeBrainTitle'), s = $('#homeBrainSum'), tag = $('#homeBrainTag'), strip = $('#homeBrain'), av = $('.bs-av', strip || document);
+  if (!t || !s) return;
+  if (!brainHas() || !brain.memory){
+    t.textContent = '내 채널 메모리';
+    s.textContent = '채널 핸들을 한 번 넣으면 최근 영상 15개를 읽어 “이 채널에서 터지는 포맷”을 기억합니다. 그 기억이 모든 도구의 결과에 자동으로 들어갑니다.';
+    if (tag){ tag.textContent = '연결 안 됨'; tag.className = 'bs-tag off'; }
+    if (strip) strip.classList.remove('on');
+    if (av) av.innerHTML = '<svg class="ic"><use href="#i-brain"/></svg>';
+    return;
+  }
+  const m = brain.memory;
+  t.textContent = m.name + (m.subs != null ? ' · 구독자 ' + fmtK(m.subs) : '') + ' 기억 중';
+  const best = m.best[0];
+  s.textContent = '최근 ' + m.n + '편 평균 ' + fmtK(m.avg) + '회 · ' + (best ? '고성과: ' + best.label + ' (' + ratioStr(best.ratio) + ')' : '고성과 포맷 분석 중') + (brain.lessons.length ? ' · 복기 교훈 ' + brain.lessons.length + '건' : '');
+  if (tag){ tag.textContent = brain.source === 'youtube' ? '실데이터' : brain.source === 'sample' ? '샘플' : '직접 입력'; tag.className = 'bs-tag'; }
+  if (strip) strip.classList.add('on');
+  if (av) av.innerHTML = '<svg class="ic"><use href="#i-brain"/></svg>';
+}
+
+/* ---------------- 오늘의 아이디어 3선 ---------------- */
+function titleKwOf(title){
+  let t = String(title || '').replace(/[—–|].*$/, '');
+  t = t.split(/[.!?。？！]/)[0];
+  t = t.replace(/^(와|와우|진짜|아직|근데|그런데|만약|이거|요즘)\s+/, '');
+  t = cleanTopic(t.trim()) || String(title || '').slice(0, 12);
+  if (t.length > 15) t = t.slice(0, 15).replace(/\s+\S*$/, '');
+  return t;
+}
+function brainIdeas(force){
+  if (force) state.ideaSeed = (state.ideaSeed || 0) + 1;
+  const today = dateKey();
+  const baseSeed = today + '|' + (brain.channel ? (brain.channel.id || brain.channel.title) : 'none') + '|' + (state.ideaSeed || 0);
+  const rnd = rngFrom(hashStr(baseSeed));
+  const mem = brain.memory;
+  const pool = (brain.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
+  const top = pool[0];
+  const kwList = (mem && mem.keywords && mem.keywords.length) ? mem.keywords : brainKeywords((brain.videos || []).map(v => v.title), 8);
+  const field = state.profile.field || '첫 영상';
+  const usable = (w) => w && w.length >= 2 && w.length <= 15;
+  const cands = (kwList || []).filter(usable).concat(pool.slice(0, 5).map(v => titleKwOf(v.title)).filter(usable));
+  const uniq = [];
+  cands.forEach(w => { if (uniq.indexOf(w) < 0) uniq.push(w); });
+  const kw1 = uniq[0] || field;
+  const kw2 = uniq.filter(w => w !== kw1)[0] || field;
+  const kw3 = uniq.filter(w => w !== kw1 && w !== kw2)[0] || kw2;
+
+  /* 이종 포맷 결합 · 의외의 제약 · 반전 장치 — “남들이 못 떠올리는” 조합을 만든다 */
+  const FORMATS = [
+    { name: '타임캡슐', desc: '지금 결정하고 3개월 뒤 같은 자리에서 재검증' },
+    { name: '경매·입찰', desc: '같은 목표를 예산만 다르게 세 팀이 도전' },
+    { name: '룰 바꾸기', desc: '익숙한 방식을 하나만 금지하고 같은 과제를 수행' },
+    { name: '1:1 토너먼트', desc: '싼 것 vs 비싼 것, 초보 vs 3년차를 같은 조건에서 비교' },
+    { name: '현장 추적', desc: '결과가 나오는 순간까지 끊지 않고 따라가는 다큐 구조' },
+    { name: '역순 재구성', desc: '결과를 먼저 공개하고, 거꾸로 과정을 되짚는 편집' },
+    { name: '전문가 1명 vs 나', desc: '같은 과제를 전문가와 나란히 수행하고 차이만 남기기' },
+    { name: '시청자 조건', desc: '댓글로 받은 조건 3개로만 다음 편을 만드는 연쇄 구조' }
+  ];
+  const LIMITS = [
+    { label: '예산 0원 — 집에 있는 것만', short: '0원' },
+    { label: '준비 시간 30분만', short: '30분' },
+    { label: '준비물 3개만', short: '3개만' },
+    { label: '한 번에 하나만 바꾸기', short: '하나만' },
+    { label: '가장 싼 것 vs 가장 비싼 것', short: '가격 비교' },
+    { label: '실패한 방법만 다시', short: '실패만' },
+    { label: '남이 쓰던 것만', short: '중고만' },
+    { label: '영상 길이 3분 제한', short: '3분' }
+  ];
+  const TWISTS = [
+    '결과를 0:00에 먼저 공개하고 과정을 역순으로',
+    '실패한 날을 먼저 보여주고 성공을 마지막 30초에',
+    '중간에 규칙을 한 번 바꿔 판을 뒤집기',
+    '3개월 뒤 같은 자리에서 재촬영해 비교',
+    '시청자 투표로 결말을 두 갈래로 촬영',
+    '가장 안 좋았던 결과를 결론으로'
+  ];
+  const fmtPick = [];
+  const used = {};
+  while (fmtPick.length < 3 && fmtPick.length < FORMATS.length){
+    const f = FORMATS[Math.floor(rnd() * FORMATS.length)];
+    if (!used[f.name]){ used[f.name] = 1; fmtPick.push(f); }
+  }
+  const src = brainHas() ? (brain.source === 'sample' ? '샘플 채널 메모리' : '채널 메모리') : '채널 프로필';
+
+  const mk = (kw, f, lim, tw, num, verdictWhy) => ({
+    kind: 'brain',
+    kw: kw,
+    title: kw + ' ' + num + '번 실험 — ' + lim.short,
+    thumb: '큰 글씨 “' + lim.short + '” + 결과물 클로즈업 · 우상단에 “' + kw.slice(0, 5) + '”',
+    thumbShort: lim.short,
+    hook: '“' + kw + ' — ' + lim.short + ' 조건으로 해봤습니다. ' + tw.split(',')[0] + '.”',
+    target: '이미 한 번 시도했다 접은 사람 · 같은 주제에 식상한 기존 시청자',
+    format: f.name + ' — ' + f.desc,
+    device: lim.label + ' / 반전: ' + tw,
+    why: verdictWhy
+  });
+
+  let ideas = [];
+  if (top){
+    const topRatio = mem && mem.avg ? top.views / mem.avg : 1;
+    ideas = [
+      mk(kw1, fmtPick[0], LIMITS[Math.floor(rnd() * LIMITS.length)], TWISTS[Math.floor(rnd() * TWISTS.length)], 2 + Math.floor(rnd() * 3),
+        '이 채널 최고 성과 “' + top.title.slice(0, 22) + '…”가 평균의 ' + ratioStr(topRatio) + '. 그 포맷에 ' + fmtPick[0].name + ' 규칙을 얹어 같은 소재를 새로 씁니다.'),
+      mk(kw2, fmtPick[1 % fmtPick.length], LIMITS[Math.floor(rnd() * LIMITS.length)], TWISTS[Math.floor(rnd() * TWISTS.length)], 3 + Math.floor(rnd() * 3),
+        (mem && mem.avoid && mem.avoid[0] ? '저성과 패턴 “' + mem.avoid[0].label + '”(평균 ' + ratioStr(mem.avoid[0].ratio) + ')을 반대로 뒤집는 조합입니다.' : '낮은 성과 영상의 공통점을 반대로 뒤집는 조합입니다.')),
+      mk(kw3, fmtPick[2 % fmtPick.length], LIMITS[Math.floor(rnd() * LIMITS.length)], TWISTS[Math.floor(rnd() * TWISTS.length)], 2 + Math.floor(rnd() * 4),
+        (mem && mem.reaction ? '이 채널 댓글율은 ' + mem.reaction.commentRate.toFixed(3) + '%. 토론이 붙는 구조(제약·비교)로 댓글을 유도합니다.' : '제약과 비교는 댓글을 부르는 구조입니다.'))
+    ];
+  } else {
+    ideas = [
+      { kind: 'brain', kw: field, title: field + ' — 0원으로 30분만, 3번 만에', thumb: '큰 글씨 “0원” + 결과물 클로즈업', thumbShort: '0원',
+        hook: '“' + field + ', 돈 0원으로 30분만 써봤습니다. 결과부터 보여드릴게요.”', target: '20~30대 · 결론을 먼저 듣고 싶은 시청자',
+        format: '룰 바꾸기 — 익숙한 방식을 하나만 금지하고 같은 과제 수행', device: '예산 0원 / 반전: 결과를 0:00에 먼저 공개',
+        why: '채널 메모리가 없어 프로필 주 분야로 만들었습니다. 채널을 연결하면 실제 고성과 포맷으로 바뀝니다.' },
+      { kind: 'brain', kw: field + ' 3개월', title: field + ' 3개월 뒤 — 그때 그 방법, 지금도 통할까', thumb: '전/후 2분할 + “3개월” 스탬프', thumbShort: '3개월 뒤',
+        hook: '“' + field + ', 3개월 전과 같은 자리에서 다시 찍었습니다.”', target: '기존 시청자 · 저장해 둔 사람',
+        format: '타임캡슐 — 지금 결정하고 3개월 뒤 재검증', device: '한 번에 하나만 바꾸기 / 반전: 가장 안 좋았던 결과를 결론으로',
+        why: '후속편은 재시청과 저장을 만듭니다. 채널 메모리를 연결하면 실제 최고 성과 영상으로 이어집니다.' },
+      { kind: 'brain', kw: field, title: field + ' — 가장 싼 것 vs 가장 비싼 것', thumb: '좌우 2분할, 가격표 크게', thumbShort: '가격 비교',
+        hook: '“' + field + ', 3천 원짜리와 30만 원짜리만 남기고 비교했습니다.”', target: '구매 전 검색하는 사람',
+        format: '1:1 토너먼트 — 싼 것 vs 비싼 것 같은 조건 비교', device: '가장 싼 것과 가장 비싼 것만 / 반전: 중간 가격이 이기는지 확인',
+        why: '비교 구조는 클릭과 저장을 동시에 만듭니다.' }
+    ];
+  }
+  return ideas.slice(0, 3).map((x, i) => Object.assign({ idx: i + 1, src: src }, x));
+}
+function currentIdeas(){
+  if (!state.ideas || !state.ideas.length) state.ideas = brainIdeas(false);
+  return state.ideas;
+}
+function renderIdeas(force){
+  const grid = $('#ideaGrid');
+  if (!grid) return;
+  if (force || !state.ideas) state.ideas = brainIdeas(!!force);
+  const ideas = state.ideas;
+  grid.innerHTML = ideas.map((it, i) =>
+    '<button type="button" class="idea-card" data-idea="' + i + '">' +
+      '<span class="ic-top"><span class="ic-n">' + it.idx + '</span><span class="ic-src">' + esc(it.src) + '</span></span>' +
+      '<b>' + esc(it.title) + '</b>' +
+      '<dl><dt>포맷 결합</dt><dd>' + esc(it.format || '—') + '</dd>' +
+      (it.device ? '<dt>제약·반전</dt><dd>' + esc(it.device) + '</dd>' : '') +
+      '<dt>썸네일</dt><dd>' + esc(it.thumb) + '</dd><dt>3초 훅</dt><dd>' + esc(it.hook) + '</dd><dt>타겟</dt><dd>' + esc(it.target) + '</dd></dl>' +
+      (it.why ? '<span style="font-size:9.8px;color:var(--text-3);line-height:1.5">근거: ' + esc(it.why) + '</span>' : '') +
+      '<span class="ic-go">이 아이디어로 방송 구성 시작 <svg class="ic" style="width:11px;height:11px"><use href="#i-arrow"/></svg></span>' +
+    '</button>').join('');
+}
+
+/* ============================================================
+   v2.0 · 에피소드 프로젝트 — 01 → 대본 → 03 → 06 → 복기
+   ============================================================ */
+const PIPE = [
+  { tool: 'comments', label: '01 기획', view: 'comments', optional: true },
+  { tool: 'script', label: '방송 구성', view: 'script' },
+  { tool: 'screening', label: '03 시사회', view: 'screening' },
+  { tool: 'thumbnail', label: '06 썸네일', view: 'thumbnail' }
+];
+function activeProject(){
+  const list = state.projects || [];
+  return list.filter(p => p.id === state.projectId)[0] || null;
+}
+function epId(){ return 'ep' + Date.now().toString(36) + Math.floor(Math.random() * 100).toString(36); }
+function startEpisode(idea){
+  if (!idea) return;
+  const p = {
+    id: epId(),
+    title: idea.title || '',
+    topic: idea.kw || idea.title || '',
+    thumb: idea.thumbShort || '',
+    hook: idea.hook || '',
+    target: idea.target || '',
+    why: idea.why || '',
+    kind: idea.kind || '',
+    createdAt: new Date().toISOString(),
+    steps: {}, scriptText: '', score: null, retro: null
+  };
+  state.projects = [p].concat((state.projects || []).filter(x => x.id !== p.id)).slice(0, 8);
+  state.projectId = p.id;
+  save();
+  toast('에피소드 프로젝트를 열었습니다 · 방송 구성부터 시작합니다');
+  showView('script', { force: true });
+  applyProjectPrefill('script');
+  renderEpBar();
+  renderEpisode();
+}
+function epNextStep(p){
+  return PIPE.filter(s => !s.optional && !(p.steps && p.steps[s.tool] && p.steps[s.tool].done))[0] || null;
+}
+function epDoneCount(p){
+  return PIPE.filter(s => !s.optional && p.steps && p.steps[s.tool] && p.steps[s.tool].done).length;
+}
+function epReqCount(){ return PIPE.filter(s => !s.optional).length; }
+function epScoreText(p){
+  if (p.score != null) return p.score + '점';
+  return '';
+}
+function renderEpBar(){
+  const bar = $('#epBar');
+  if (!bar) return;
+  const p = activeProject();
+  if (!p || state.view === 'episode'){ bar.hidden = true; bar.innerHTML = ''; return; }
+  const next = epNextStep(p);
+  bar.hidden = false;
+  bar.innerHTML =
+    '<span class="ep-ico"><svg class="ic"><use href="#i-film"/></svg></span>' +
+    '<span class="ep-main"><b>' + esc(p.title || p.topic || '새 에피소드') + '</b>' +
+      '<span class="ep-steps">' + PIPE.map(s => {
+        const done = p.steps && p.steps[s.tool] && p.steps[s.tool].done;
+        const now = next && next.tool === s.tool;
+        return '<span class="ep-step' + (done ? ' done' : now ? ' now' : '') + '">' + (done ? '✓ ' : '') + esc(s.label) + '</span>';
+      }).join('<span style="color:var(--text-3);font-size:9px">›</span>') +
+      (p.score != null ? '<span class="ep-step done">시사회 ' + p.score + '점</span>' : '') +
+      '</span></span>' +
+    '<span class="ep-acts">' +
+      (next ? '<button class="btn btn-primary btn-sm" type="button" data-ep-go="' + next.tool + '">' + esc(next.label) + ' →</button>' : '<button class="btn btn-sm" type="button" data-nav="episode">업로드 후 복기 →</button>') +
+      '<button class="btn btn-sm btn-ghost" type="button" data-nav="episode">프로젝트</button>' +
+      '<button class="btn btn-sm btn-ghost" type="button" data-ep-close aria-label="진행 바 닫기">닫기</button>' +
+    '</span>';
+}
+function epSetField(panel, name, val){
+  if (val == null || val === '') return;
+  const el = panel ? $('[name="' + name + '"]', panel) : null;
+  if (!el) return;
+  el.value = val;
+  el.dataset.epFill = '1';
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.dispatchEvent(new Event('change', { bubbles: true }));
+}
+function applyProjectPrefill(view){
+  const p = activeProject();
+  if (!p) return;
+  const panel = $('#panel-' + view);
+  if (!panel) return;
+  if (view === 'comments'){
+    epSetField(panel, 'topic', p.topic || p.title);
+  } else if (view === 'script'){
+    epSetField(panel, 'topic', p.topic || p.title);
+    epSetField(panel, 'title', p.title);
+    epSetField(panel, 'hook', (p.hook || '').replace(/^“|”$/g, ''));
+  } else if (view === 'screening'){
+    epSetField(panel, 'title', p.title || p.topic);
+    epSetField(panel, 'thumb', p.thumb);
+    if (p.scriptText) epSetField(panel, 'script', p.scriptText);
+  } else if (view === 'thumbnail'){
+    epSetField(panel, 'title', p.title || p.topic);
+    epSetField(panel, 'overlay', p.thumb);
+    if (state.profile && state.profile.name) epSetField(panel, 'channel', state.profile.name);
+  }
+  renderEpBar();
+}
+function epPickTitle(v, md){
+  if (v && v.title) return v.title;
+  const m = String(md || '').match(/^###\s*(?:추천\s*제목\s*\d*[:：]?\s*)?(.+)$/m);
+  if (m){ const t = m[1].replace(/^["“'“]|["”'”]$/g, '').replace(/^\d+[.)]\s*/, '').trim(); if (t.length > 4) return t.slice(0, 80); }
+  const t2 = String(md || '').match(/^\*\*(?:추천\s*제목\s*\d*[:：]?\s*)?([^*]{6,70})\*\*$/m);
+  if (t2) return t2[1].trim();
+  return (v && v.topic) || '';
+}
+function epExtractScript(md){
+  const lines = String(md || '').split('\n');
+  const quoted = [];
+  lines.forEach(l => {
+    const m = l.match(/^\|?\s*(\d{1,2}:\d{2})\s*[–\-]?\s*(\d{1,2}:\d{2})?\s*\|?\s*[^|]*\|?\s*(.+)$/);
+    if (m && /[“"']/.test(l)) quoted.push(m[3].replace(/^[|\s]+|[|\s]+$/g, '').replace(/\*\*/g, ''));
+    else if (/^[“"]/.test(l.trim())) quoted.push(l.trim());
+  });
+  const body = quoted.join(' ').replace(/\[|\]/g, '').trim();
+  if (body.length > 80) return body.slice(0, 2200);
+  // 폴백: 따옴표 대사만
+  const q = lines.join('\n').match(/[“"]([^”"\n]{12,})[”"]/g) || [];
+  const joined = q.map(s => s.replace(/^[“"]|[”"]$/g, '')).join(' ').slice(0, 2200);
+  return joined || String(md || '').slice(0, 1200);
+}
+function epStepDone(tool, v, md){
+  const p = activeProject();
+  if (!p) return;
+  if (PIPE.every(s => s.tool !== tool)) return;
+  const rec = { done: true, at: new Date().toISOString(), md: String(md || '').slice(0, 4000) };
+  if (tool === 'comments'){
+    p.topic = (v && v.topic) || p.topic;
+    const t = epPickTitle({}, md);
+    if (t) p.title = t;
+  } else if (tool === 'script'){
+    if (v && v.title) p.title = v.title;
+    p.scriptText = epExtractScript(md);
+  } else if (tool === 'screening'){
+    const s = firstNum(/종합[^\n]{0,25}?(\d{1,3})\s*(?:점|\/\s*100)/, md) || firstNum(/(\d{1,3})\s*\/\s*100/, md);
+    if (s != null) p.score = Math.round(s);
+    if (v && v.thumb) p.thumb = v.thumb;
+  }
+  p.steps = p.steps || {};
+  p.steps[tool] = rec;
+  save();
+  renderEpBar();
+  renderEpisode();
+  const next = epNextStep(p);
+  if (next){
+    setTimeout(() => { toast('다음 단계: ' + next.label + ' — 위 진행 바에서 누르면 입력이 자동으로 채워집니다'); }, 500);
+  } else {
+    setTimeout(() => { toast('한 편 완성 · 업로드 후 실제 조회수로 복기해 보세요'); }, 500);
+  }
+}
+function renderEpisode(){
+  const active = activeProject();
+  const badge = $('#epCountBadge');
+  if (badge) badge.textContent = (state.projects || []).length + '편';
+  const box = $('#epActive');
+  if (box){
+    if (!active){
+      box.innerHTML = '<div class="idea-empty"><b>아직 진행 중인 에피소드가 없습니다.</b><br>홈의 <b>오늘의 아이디어 3선</b>에서 하나를 고르면 01 → 대본 → 03 → 06으로 입력이 자동 인계됩니다.</div>';
+    } else {
+      const next = epNextStep(active);
+      box.innerHTML =
+        '<div class="ep-item active">' +
+          '<div class="ep-t"><b>' + esc(active.title || active.topic) + '</b><span class="ep-badge on">진행 ' + epDoneCount(active) + '/' + epReqCount() + '</span>' + (active.score != null ? '<span class="ep-badge">시사회 ' + active.score + '점</span>' : '') + '</div>' +
+          '<div class="ep-meta">' + esc(active.topic || '') + (active.hook ? '<br>' + esc(active.hook) : '') + (active.target ? '<br>타겟: ' + esc(active.target) : '') + '</div>' +
+          '<div class="ep-acts">' + PIPE.map(s => {
+            const done = active.steps && active.steps[s.tool] && active.steps[s.tool].done;
+            return '<button class="btn btn-sm ' + (next && next.tool === s.tool ? 'btn-primary' : 'btn-ghost') + '" type="button" data-ep-go="' + s.tool + '">' + (done ? '✓ ' : '') + esc(s.label) + '</button>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="mem-note">' + (next ? '다음: <b>' + esc(next.label) + '</b> — 버튼을 누르면 이 프로젝트의 제목·주제·대본이 자동으로 채워집니다.' : '네 단계를 모두 마쳤습니다. 아래에서 업로드한 영상 주소를 넣어 복기하세요.') + '</div>';
+    }
+  }
+  const retro = $('#epRetro');
+  if (retro){
+    if (!active){
+      retro.innerHTML = '<p style="font-size:11px;color:var(--text-3);line-height:1.6;margin:0">에피소드를 먼저 시작하면, 그 영상을 올린 뒤 주소를 넣어 성과를 복기할 수 있습니다.</p>';
+    } else {
+      const r = active.retro;
+      retro.innerHTML =
+        '<div class="retro-grid">' +
+          '<div class="field" style="grid-column:1/-1"><label for="retroUrl">업로드한 영상 URL</label><input id="retroUrl" type="text" placeholder="https://youtu.be/…" autocomplete="off"></div>' +
+        '</div>' +
+        '<div class="chip-row"><button class="chip-btn" type="button" data-retro-fetch>유튜브에서 성과 불러오기</button><button class="chip-btn" type="button" data-retro-manual-toggle>숫자 직접 입력</button></div>' +
+        '<div class="brain-manual" id="retroManual" hidden>' +
+          '<div class="retro-grid">' +
+            '<div class="field"><label for="retroViews">조회수</label><input id="retroViews" type="number" min="0" inputmode="numeric" placeholder="예: 184000"></div>' +
+            '<div class="field"><label for="retroLikes">좋아요</label><input id="retroLikes" type="number" min="0" inputmode="numeric" placeholder="선택"></div>' +
+            '<div class="field"><label for="retroComments">댓글</label><input id="retroComments" type="number" min="0" inputmode="numeric" placeholder="선택"></div>' +
+          '</div>' +
+          '<button class="btn btn-sm btn-primary" type="button" data-retro-save>이 숫자로 복기 저장</button>' +
+        '</div>' +
+        '<div class="brain-status" id="retroStatus"></div>' +
+        (r ? retroHtml(active, r) : '');
+    }
+  }
+  const list = $('#epList');
+  if (list){
+    const items = (state.projects || []);
+    list.innerHTML = items.length ? items.map(p =>
+      '<div class="ep-item' + (p.id === state.projectId ? ' active' : '') + '">' +
+        '<div class="ep-t"><b>' + esc(p.title || p.topic || '새 에피소드') + '</b>' +
+          '<span class="ep-badge' + (p.id === state.projectId ? ' on' : '') + '">' + (p.id === state.projectId ? '진행 중' : timeLabel(p.createdAt)) + '</span>' +
+          '<span class="ep-badge">' + epDoneCount(p) + '/' + epReqCount() + '</span>' +
+          (p.retro ? '<span class="ep-badge on">복기 ' + ratioStr(p.retro.ratio) + '</span>' : '') + '</div>' +
+        '<div class="ep-meta">' + esc(p.topic || '') + '</div>' +
+        '<div class="ep-acts"><button class="btn btn-sm btn-ghost" type="button" data-ep-select="' + p.id + '">이 프로젝트 열기</button>' +
+          '<button class="btn btn-sm btn-ghost" type="button" data-ep-delete="' + p.id + '">삭제</button></div>' +
+      '</div>').join('') : '<div class="idea-empty">에피소드가 없습니다. 홈에서 아이디어를 고르거나 <b>빈 프로젝트 만들기</b>를 누르세요.</div>';
+  }
+  renderEpBar();
+}
+function retroHtml(p, r){
+  const cls = r.ratio == null ? '' : r.ratio >= 1.3 ? ' hot' : r.ratio <= 0.7 ? ' cold' : '';
+  return '<div class="retro-result' + cls + '">' +
+    '<div class="rr-top"><span class="rr-ratio">' + (r.ratio != null ? '×' + r.ratio.toFixed(2) : '—') + '</span>' +
+      '<span class="rr-verdict">' + esc(r.verdict || '') + '</span>' +
+      '<span style="font-size:10px;color:var(--text-3)">조회 ' + comma(r.views || 0) + (r.likes ? ' · 좋아요 ' + comma(r.likes) : '') + (r.comments ? ' · 댓글 ' + comma(r.comments) : '') + (r.at ? ' · ' + timeLabel(r.at) : '') + '</span></div>' +
+    (r.causes && r.causes.length ? '<ul>' + r.causes.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '') +
+    (r.lesson ? '<div style="margin-top:7px;font-size:10.5px;color:var(--text)">메모리에 쌓은 교훈: <b>' + esc(r.lesson) + '</b></div>' : '') +
+    '</div>';
+}
+function retroSetStatus(kind, msg){
+  const el = $('#retroStatus');
+  if (!el) return;
+  el.className = 'brain-status' + (kind ? ' ' + kind : '');
+  el.textContent = msg;
+}
+async function retroFetch(){
+  const p = activeProject();
+  if (!p) return;
+  const url = (($('#retroUrl') || {}).value || '').trim();
+  const id = parseYouTubeId(url);
+  if (!id){ toast('유튜브 영상 주소를 넣어 주세요'); $('#retroUrl') && $('#retroUrl').focus(); return; }
+  retroSetStatus('busy', '유튜브에서 이 영상의 조회·좋아요·댓글을 읽는 중…');
+  try{
+    const res = await apiFetch('/api/youtube?url=' + encodeURIComponent(url), { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+    const ct = res.headers.get('content-type') || '';
+    const data = ct.indexOf('application/json') >= 0 ? await res.json().catch(() => ({})) : {};
+    if (!res.ok || !data.ok){
+      throw new Error(data.error || ('영상 정보를 읽지 못했습니다 (HTTP ' + res.status + ')'));
+    }
+    const v = data.video || data;
+    const title = v.title || p.title;
+    applyRetro(p, { views: Number(v.viewCount || 0), likes: Number(v.likeCount || 0), comments: Number(v.commentCount || 0), title: title, url: url, publishedAt: v.publishedAt || '' });
+  }catch(err){
+    retroSetStatus('err', '불러오지 못했습니다 — ' + String(err.message || err).slice(0, 140) + ' · “숫자 직접 입력”으로 기록할 수 있습니다.');
+  }
+}
+function applyRetro(p, stats){
+  const mem = brain.memory;
+  const base = (brain.stats && (brain.stats.avgViews || brain.stats.medianViews)) || (mem && mem.avg) || 0;
+  const ratio = base ? (stats.views || 0) / base : null;
+  const verdict = ratio == null ? '비교 불가' : ratio >= 2 ? '떡상 · 평균 2배 이상' : ratio >= 1.3 ? '좋음 · 평균 이상' : ratio >= 0.8 ? '평균권' : ratio >= 0.5 ? '아쉬움 · 평균 이하' : '저조 · 원인 분석 필요';
+  const causes = [];
+  if (mem){
+    const vTitle = stats.title || p.title || '';
+    const num = /\d/.test(vTitle);
+    const numStat = mem.traitStats.find(t => t.key === 'num');
+    if (numStat) causes.push('제목에 숫자 ' + (num ? '있음' : '없음') + ' — 이 채널은 숫자 제목이 평균 ' + ratioStr(numStat.vs) + ' (' + (num ? '유리' : '불리') + ')');
+    const likeRate = stats.likes && stats.views ? stats.likes / stats.views * 100 : null;
+    if (likeRate != null && mem.reaction && mem.reaction.likeRate){
+      const judged = likeRate >= mem.reaction.likeRate;
+      const base3 = base ? (stats.views || 0) / base : 1;
+      causes.push('좋아요율 ' + likeRate.toFixed(2) + '% vs 채널 ' + mem.reaction.likeRate.toFixed(2) + '% — ' + (judged
+        ? '반응은 평균 이상입니다. 이 포맷은 시청자가 원합니다.'
+        : (base3 >= 1.3 ? '조회는 컸는데 반응은 평균 이하 — 제목이 일했고 내용이 따라가지 못했습니다. 첫 3초 약속과 실제 내용의 간격을 줄이세요.' : '반응 자체가 약했습니다. 첫 3초 훅과 제목 약속을 다시 보세요.')));
+    }
+    const commentRate = stats.comments && stats.views ? stats.comments / stats.views * 100 : null;
+    if (commentRate != null && mem.reaction) causes.push('댓글율 ' + commentRate.toFixed(3) + '% — ' + (commentRate >= (mem.reaction.commentRate || 0) ? '토론이 붙었습니다. 같은 논쟁점으로 2편을 만들 수 있습니다.' : '질문이 부족했습니다. 영상 중간에 답하고 싶은 질문을 하나 넣으세요.'));
+    if (mem.best.length) causes.push('이 채널 고성과 포맷은 “' + mem.best[0].label + '”입니다. 이번 영상이 그 포맷을 따랐는지 비교해 보세요.');
+  } else {
+    causes.push('채널 메모리가 없어 평균 비교를 하지 못했습니다. 채널을 연결하면 다음 복기부터 자동 비교합니다.');
+  }
+  const lesson = !mem ? '채널을 먼저 연결하면 다음부터 평균 대비 성과를 자동으로 계산합니다.'
+    : ratio == null ? '평균 조회수를 알 수 없어 교훈을 계산하지 못했습니다.'
+    : ratio >= 1.3 ? ('“' + String(stats.title || p.title).slice(0, 24) + '” 포맷(제목·구조)을 다음 편에 그대로 재사용한다.')
+    : ratio >= 0.8 ? '포맷은 유효합니다. 첫 3초 훅과 제목 약속만 더 세게 잡으면 평균 위로 올라갑니다.'
+    : '이 주제·포맷은 이 채널에서 약했습니다. 다음 편은 고성과 포맷(' + ((mem.best[0] || {}).label || '숫자+결과') + ')으로 바꿉니다.';
+  p.retro = { views: stats.views || 0, likes: stats.likes || 0, comments: stats.comments || 0, url: stats.url || '', title: stats.title || p.title, ratio: ratio, verdict: verdict, causes: causes, lesson: lesson, at: new Date().toISOString() };
+  brain.lessons = [{ date: dateKey(), title: String(stats.title || p.title || '').slice(0, 60), ratio: ratio, verdict: verdict, lesson: lesson, causes: causes.slice(0, 3) }].concat(brain.lessons || []).slice(0, 20);
+  brainSave();
+  save();
+  renderEpisode();
+  renderBrain();
+  renderIdeas(true);
+  retroSetStatus('ok', '복기 완료 — 교훈을 채널 메모리에 쌓았습니다. 다음 기획부터 자동 반영됩니다.');
+  toast('복기 교훈을 채널 메모리에 쌓았습니다');
+}
+function retroManualSave(){
+  const p = activeProject();
+  if (!p) return;
+  const views = parseInt(($('#retroViews') || {}).value || '0', 10) || 0;
+  if (!views){ toast('조회수를 먼저 넣어 주세요'); return; }
+  applyRetro(p, {
+    views: views,
+    likes: parseInt(($('#retroLikes') || {}).value || '0', 10) || 0,
+    comments: parseInt(($('#retroComments') || {}).value || '0', 10) || 0,
+    title: p.title, url: (($('#retroUrl') || {}).value || '').trim()
+  });
+}
+
+/* ============================================================
+   S · 방송 구성 (시간대별 4단)
+   ============================================================ */
+const ENGINES_SCRIPT = {
+  script: {
+    required: ['topic'],
+    missingMsg: '주제(아이디어)를 한 줄만 넣어 주세요',
+    thinkLabel: '방송 구성을 시간대별로 짜는 중',
+    prompt(v){
+      const mem = brain.memory;
+      return [
+        '너는 한국 유튜브 채널의 방송 구성 PD다. 아이디어 하나를 “시간대별 방송 구성표”로 구체화하라.',
+        '단순 요약·기획안이 아니라, 촬영장에서 그대로 실행할 수 있는 시간·연출·멘트·예상 변수까지 써라.',
+        '',
+        '아이디어/주제: ' + v.topic,
+        '제목: ' + (v.title || '(직접 지어라)'),
+        '3초 훅: ' + (v.hook || '(직접 써라)'),
+        '목표 길이: ' + (v.length || 10) + '분',
+        '톤: ' + (v.tone || '친근'),
+        '꼭 넣을 것: ' + (v.extra || '(없음)'),
+        mem ? ('내 채널 고성과 포맷: ' + mem.best.map(b => b.label + ' ' + ratioStr(b.ratio)).join(', ')) : '',
+        mem ? ('내 채널이 피해야 할 패턴: ' + (mem.avoid.map(a => a.label).join(', ') || '없음')) : '',
+        '',
+        '반드시 이 4단 구조로:',
+        '## ① 0:00–0:15 훅 (3초 단위 표: 시간 | 연출·카메라 | 실제 멘트 | 화면·자막 | 예상 변수/대비)',
+        '## ② 전개 — 위기 만들기 (시간대별 표: 시간 | 상황 | 연출·카메라 | 실제 멘트 | 예상 변수/대비)',
+        '## ③ 중반 반전 (반전이 터지는 정확한 초, 그 전 1초 정적, 멘트, 화면)',
+        '## ④ 결말 카타르시스 (보상·정리·다음 편 예고, 구독 요청은 마지막 3초 한 번)',
+        '## 🧨 예상 변수 5 + 대비 (촬영 중 터질 일, 시청자 반응, 편집 변수)',
+        '## 🔗 10개 도구로 넘기기 (01 갈증 레이더·03 시사회·06 썸네일·08 해부에 각각 무엇을 넘기는지)',
+        '## 📋 촬영 체크리스트 (A롤/B롤/자막/소품)',
+        '모든 멘트는 따옴표 안에 토씨 그대로. 모든 구간에 타임코드를 붙여라. “적절히”·“자연스럽게” 금지.',
+      ].filter(Boolean).join('\n');
+    },
+    local(v, ctx){
+      const rnd = ctx.rnd;
+      const topic = cleanTopic(v.topic) || String(v.topic || '').trim();
+      const mem = brain.memory;
+      const total = Math.max(2, parseInt(v.length || '10', 10));
+      const tone = v.tone || '친근';
+      const kws = extractKeywords(topic + ' ' + (v.title || '') + ' ' + (v.extra || ''), 10);
+      const k0 = kws[0] || topic;
+      const k1 = kws[1] || '첫 시도';
+      const k2 = kws[2] || '기준';
+      const title = String(v.title || '').trim() || (k0 + ' — ' + (2 + Math.floor(rnd() * 4)) + '번 만에 찾은 방법');
+      const hook = String(v.hook || '').replace(/^“|”$/g, '').trim() || (k0 + ', 저는 이걸 여러 번 실패했습니다. 마지막 방법부터 보여드릴게요.');
+      const sec = total * 60;
+      const p1 = 15;
+      const p2 = Math.round(sec * 0.42);
+      const p3 = Math.round(sec * 0.58);
+      const p4 = Math.round(sec * 0.78);
+      const mm = t => mmss(t);
+      const beats = Math.max(2, Math.min(4, Math.round(total / 3)));
+      const L = [];
+
+      L.push('## 🎢 방송 구성 한눈에 — ' + total + '분');
+      L.push('');
+      L.push('| 구간 | 시간 | 목적 | 감정 온도 | 시청자가 느끼는 것 |');
+      L.push('|---|---|---|---|---|');
+      L.push('| ① 훅 | 0:00–' + mm(p1) + ' | 결과·질문으로 판단을 멈춤 | 9/10 | “어? 뭐지” |');
+      L.push('| ② 전개 | ' + mm(p1) + '–' + mm(p3) + ' | 기대를 세우고 위기로 흔듦 | 6→8 | “저건 나도 겪었는데” |');
+      L.push('| ③ 반전 | ' + mm(p3) + '–' + mm(p4) + ' | 예상을 뒤집어 댓글을 부름 | 10/10 | “이게 된다고?” |');
+      L.push('| ④ 결말 | ' + mm(p4) + '–' + mm(sec) + ' | 보상·정리·다음 예고 | 8/10 | “저장해야겠다” |');
+      L.push('');
+      L.push('> ' + topic + ' · 톤 **' + tone + '**' + (mem ? ' · 채널 고성과 포맷(' + mem.best.map(b => b.label).join(', ') + ') 기준으로 짰습니다.' : ''));
+      L.push('');
+      L.push('## ① 0:00–0:15 훅 — 3초 단위로');
+      L.push('');
+      L.push('| 시간 | 연출·카메라 | 실제 멘트 | 화면·자막 | 예상 변수 / 대비 |');
+      L.push('|---|---|---|---|---|');
+      L.push('| 0:00–0:03 | 결과물 클로즈업, 말보다 화면 먼저 | “' + hook + '” | 제목과 같은 문장 자막 | 결과 컷이 없으면 → 대체 컷(손·도구)으로 |');
+      L.push('| 0:03–0:07 | 정면 미디엄샷, 컷 없이 | “' + topic + ', ' + (2 + Math.floor(rnd() * 3)) + '번 해봤고 결론은 하나였습니다.” | 숫자만 크게 | 말이 길어지면 → 자막으로 대체 |');
+      L.push('| 0:07–0:12 | 손 인서트 2컷 | “오늘은 ' + (kws.slice(0, 3).join(' · ') || topic) + ' 세 가지만 말합니다.” | 3개 목록 카드 | 목록이 4개로 늘면 → 삭제 |');
+      L.push('| 0:12–0:15 | 결과 화면으로 컷, BGM 시작 | “끝까지 보시면 지금 바꿔야 하는지 판단되실 겁니다.” | 약속 문장 자막 | BGM이 크면 → -6dB |');
+      L.push('');
+      L.push('> 인사·근황·구독 요청은 첫 15초에 넣지 않습니다. 이 채널에서 가장 흔한 이탈 구간입니다.');
+      L.push('');
+      L.push('## ② 전개 — 위기 만들기 (' + mm(p1) + '–' + mm(p3) + ')');
+      L.push('');
+      L.push('| 시간 | 상황 | 연출·카메라 | 실제 멘트 | 예상 변수 / 대비 |');
+      L.push('|---|---|---|---|---|');
+      let t = p1;
+      const step = Math.max(20, Math.round((p3 - p1) / beats));
+      const phases = ['첫 시도', '작은 성공', '예상 밖 변수', '위기'][0] ? ['첫 시도', '작은 성공', '예상 밖 변수', '위기'].slice(0, beats) : [];
+      phases.forEach((ph, i) => {
+        const start = t, end = Math.min(p3, t + step);
+        const kw = kws[(i + 1) % Math.max(1, kws.length)] || k1;
+        const line = ph === '첫 시도' ? '“가장 쉬운 방법부터 해봤습니다. ' + kw + ' 하나만 바꿨는데요.”'
+          : ph === '작은 성공' ? '“여기서 잠깐, 이게 되긴 했습니다. 근데 뭔가 이상합니다.”'
+          : ph === '예상 밖 변수' ? '“문제는 ' + kw + '이었습니다. 예상과 정반대로 나왔어요.”'
+          : '“이대로면 이 영상의 결론이 없습니다. 진짜 위기가 왔습니다.”';
+        L.push('| ' + mm(start) + '–' + mm(end) + ' | ' + ph + ' | ' + (i % 2 ? 'B롤: 결과·전후 비교, 45도' : 'A롤: 정면, 컷 3초 이내') + ' | ' + line + ' | ' + (i === beats - 1 ? '위기 장면이 안 나오면 → 인터뷰·자막으로 대체' : '반응이 없으면 → 자막 카드로 리듬') + ' |');
+        t = end + 1;
+      });
+      L.push('');
+      L.push('## ③ 중반 반전 — ' + mm(p3) + '');
+      L.push('');
+      L.push('| 요소 | 내용 |');
+      L.push('|---|---|');
+      L.push('| 반전 전 1초 | 화면 정지 + 무음(0.5초). 여기서 이탈이 가장 크게 줄어듭니다 |');
+      L.push('| 반전 멘트 | “그런데 ' + josa(k2, '을', '를') + ' 빼니까 오히려 잘 됐습니다. 이유는 지금부터.” |');
+      L.push('| 화면 | 전/후 2분할, 같은 앵글·같은 조명. 날짜 자막 필수 |');
+      L.push('| 근거 | 숫자·영수증·계기판 중 최소 1개를 화면에 |');
+      L.push('| 예상 변수 | 반전이 약하면 → “실패한 이유”를 반전으로 재구성 |');
+      L.push('');
+      L.push('## ④ 결말 카타르시스 — ' + mm(p4) + '–' + mm(sec));
+      L.push('');
+      L.push('1. **정리 3줄** — “정리하면 ' + (kws.slice(0, 3).join(', ') || topic) + ' 순서로 하시면 됩니다.” (자막 카드로 고정)');
+      L.push('2. **보상** — 결과 숫자·전후 사진을 한 번 더. 시청자가 저장할 이유를 만듭니다.');
+      L.push('3. **다음 예고** — “다음 편은 ' + (kws[3] || k1) + '로 이어집니다.”');
+      L.push('4. **구독 요청은 마지막 3초에 한 번만** — “궁금하면 구독.” 그 뒤 바로 엔딩.');
+      L.push('');
+      L.push('## 🧨 예상 변수 5 + 대비');
+      L.push('');
+      L.push('| 변수 | 터질 때 | 대비 |');
+      L.push('|---|---|---|');
+      L.push('| 결과물이 예상과 다름 | 영상의 약속이 무너짐 | 촬영 전 예비 시도 1회, 실패 자체를 반전으로 쓸 준비 |');
+      L.push('| 촬영 중 말이 꼬임 | 훅 텐션 하락 | 훅 4문장은 3테이크, 편집에서 선택 |');
+      L.push('| 조명·소리 문제 | 재촬영 | 컷 시작 전 5초 무음 녹음(편집 노이즈 제거용) |');
+      L.push('| 정보가 부족함 | 댓글 지적 | 수치·출처를 자막으로 최소 3개 |');
+      L.push('| 반응이 무관심 | 노출 중단 | 03 시사회에서 미리 62점 미만이면 업로드 보류 |');
+      L.push('');
+      L.push('## 🔗 10개 도구로 넘기기');
+      L.push('');
+      L.push('| 도구 | 넘길 것 | 왜 |');
+      L.push('|---|---|---|');
+      L.push('| 01 갈증 레이더 | 이 주제 “' + topic + '” | 댓글에서 다음 빈틈 주제 확인 |');
+      L.push('| 03 가상 시청자 시사회 | 제목 + 이 구성의 대본 | 이탈 지점·악플 리스크를 숫자로 |');
+      L.push('| 06 썸네일 배틀룸 | 제목 + 썸네일 문구 | 모바일 홈에서 읽히는지 |');
+      L.push('| 08 망한 vs 떡상 해부 | 업로드 후 이 영상 + 과거 영상 | 성공 공식 추출 |');
+      L.push('');
+      L.push('## 📋 촬영 체크리스트');
+      L.push('');
+      L.push('- **A롤**: 훅 4문장(3테이크) · 본문 ' + beats + '비트 · 반전 멘트 · 결말 정리 3줄');
+      L.push('- **B롤**: 결과물, 전/후 비교 같은 앵글, 숫자 인서트(영수증·계기판), 손·도구 인서트');
+      L.push('- **자막**: 제목 문장 1장, 숫자 3장, 구간 제목 ' + (beats + 1) + '장, 결말 정리 1장');
+      L.push('- **소품**: 결과물, 대조군, 영수증, 체크리스트 종이, 마이크·조명');
+      L.push('- **마지막 확인**: 첫 15초를 소리 내어 읽어 15초 안에 끝나는가 · 반전 전 1초 정적이 편집에 있는가');
+      return L.join('\n');
+    }
+  }
+};
+Object.assign(ENGINES, ENGINES_SCRIPT);
+
 /* ============================================================
    06 · 모바일 홈 썸네일 배틀룸
    ============================================================ */
@@ -6205,7 +7748,8 @@ function myThumbMarkup(){
   const ovl = s.overlay ? '<span class="ovl ' + s.osize + ' ' + s.opos + '">' + esc(s.overlay) + '</span>' : '';
   return '<div class="thumbwrap">' +
     '<img src="' + (battle.imgUrl || '') + '" alt="내 썸네일">' +
-    ovl + '<span class="dur">12:04</span><span class="mine-tag">MY</span></div>' +
+    ovl +
+    '<span class="dur">12:04</span><span class="mine-tag">MY</span></div>' +
     '<div class="meta"><span class="avatar" style="background:linear-gradient(140deg,#A192FF,#6C5CE7)">자</span>' +
     '<div class="vtext"><div class="vtitle">' + esc(s.title) + '</div>' +
     '<div class="vsub">' + esc(s.channel) + ' · 조회수 1.2만회 · 3일 전</div></div></div>';
@@ -6238,14 +7782,6 @@ function renderFeed(){
     setTimeout(() => { feed.scrollTop = Math.max(0, mineEl.offsetTop - 130); }, 30);
   }
 }
-function setPhoneSize(v){
-  const p = $('#phone');
-  if (!p) return;
-  p.style.width = v + 'px';
-  const lab = $('#sizeVal');
-  if (lab) lab.textContent = v + 'px';
-}
-
 function initBattle(){
   if (battle.inited) return;
   battle.inited = true;
@@ -6340,18 +7876,19 @@ function initBattle(){
   setPhoneSize(battle.size);
 }
 
-function refreshMine(){
-  const feed = $('#phoneFeed');
-  if (!feed) return;
-  const mineEl = feed.querySelector('.vcard.mine');
-  if (mineEl){ mineEl.innerHTML = myThumbMarkup(); }
-  else renderFeed();
+function setPhoneSize(v){
+  const p = $('#phone');
+  if (!p) return;
+  p.style.width = v + 'px';
+  const lab = $('#sizeVal');
+  if (lab) lab.textContent = v + 'px';
 }
 
 function relLum(r, g, b){
   const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }
+
 function analyzeThumb(quiet){
   if (!battle.img) return;
   const s = battleState();
@@ -6457,10 +7994,19 @@ function analyzeThumb(quiet){
   }
   renderFeed();
   if (!quiet){
+    if (activeProject()) epStepDone('thumbnail', { title: s.title, thumb: s.overlay }, '썸네일 배틀룸 배치 · 가독성 ' + score + '점');
     toast('배치 완료 · 가독성 ' + score + '점. 폰에서 직접 확인해 보세요');
     const phone = $('#phone');
     if (phone && phone.scrollIntoView) phone.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+}
+
+function refreshMine(){
+  const feed = $('#phoneFeed');
+  if (!feed) return;
+  const mineEl = feed.querySelector('.vcard.mine');
+  if (mineEl){ mineEl.innerHTML = myThumbMarkup(); }
+  else renderFeed();
 }
 
 /* ============================================================
@@ -6782,6 +8328,14 @@ const SAMPLES = {
     channel: '자취밥상',
     style: 'edit'
   },
+  script: {
+    topic: '월 20만 원으로 한 달 먹기',
+    title: '월 20만 원으로 한 달 먹기 — 결산',
+    hook: '20만 원으로 한 달, 저는 두 번 실패하고 세 번째에 성공했습니다.',
+    length: '10',
+    tone: '친근',
+    extra: '실패한 날의 냉장고 사진 꼭 넣기'
+  },
   thumbnail: {
     title: '3년 쓴 에어프라이어, 지금 버리세요',
     channel: '자취밥상',
@@ -6881,7 +8435,7 @@ async function fetchYouTubeComments(){
   btn.innerHTML = '<span class="spin-sm"></span><span>불러오는 중…</span>';
   if (status){ status.className = 'yt-status busy'; status.textContent = '유튜브에서 제목·댓글을 가져오는 중…'; }
   try{
-    const res = await fetch('https://zzirit-pd-api.8effy93.workers.dev/api/youtube?url=' + encodeURIComponent(raw), { headers: { 'Accept': 'application/json' } });
+    const res = await apiFetch('/api/youtube?url=' + encodeURIComponent(raw), { headers: { 'Accept': 'application/json' } });
     const ct = res.headers.get('content-type') || '';
     if (ct.indexOf('application/json') < 0) throw Object.assign(new Error('배포된 서버에서만 쓸 수 있습니다'), { code: 'noserver' });
     const data = await res.json().catch(() => ({}));
@@ -6977,6 +8531,8 @@ function renderClock(){
 function renderHome(){
   renderClock();
   renderStamps();
+  renderHomeBrainStrip();
+  renderIdeas(false);
   const list = $('#recentList');
   if (!list) return;
   $('#homeCount') && ($('#homeCount').textContent = state.history.length + '건');
@@ -7012,7 +8568,7 @@ function openHistory(id){
 function renderToolGrid(){
   const grid = $('#toolGrid');
   if (!grid) return;
-  const keys = Object.keys(TOOL_META).filter(k => k !== 'home');
+  const keys = TOOL_KEYS10;
   grid.innerHTML = keys.map(k => {
     const m = TOOL_META[k];
     const lab = m.stage.indexOf('시뮬레이터') >= 0;
@@ -7025,7 +8581,7 @@ function renderToolGrid(){
 function renderNewsTools(){
   const box = $('#newsTools');
   if (!box) return;
-  const keys = Object.keys(TOOL_META).filter(k => k !== 'home');
+  const keys = TOOL_KEYS10;
   box.innerHTML = keys.map(k => {
     const m = TOOL_META[k];
     return '<span><i>' + m.num + '</i>' + esc(m.name) + '</span>';
@@ -7080,6 +8636,100 @@ function init(){
   decorateButtons();
   renderToolGrid();
   renderNewsTools();
+
+  // v2.0 · 채널 메모리 · 오늘의 아이디어 · 에피소드 파이프라인
+  brainLoad();
+  renderBrain();
+  renderIdeas(false);
+  renderEpisode();
+  $('#brainForm') && $('#brainForm').addEventListener('submit', e => {
+    e.preventDefault();
+    brainConnect(($('#brainInput') || {}).value || '');
+  });
+  $('#ideasRefresh') && $('#ideasRefresh').addEventListener('click', () => {
+    state.ideas = null;
+    renderIdeas(true);
+    toast('오늘의 아이디어를 다시 뽑았습니다');
+  });
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const sample = t.closest('[data-brain-sample]');
+    if (sample){ brainUseSample(); return; }
+    const man = t.closest('[data-brain-manual-toggle]');
+    if (man){ const box = $('#brainManual'); if (box) box.hidden = !box.hidden; return; }
+    const ref = t.closest('[data-brain-refresh]');
+    if (ref){
+      if (!brainHas()){ toast('먼저 채널을 연결해 주세요'); return; }
+      brain.memory = brainAnalyze(brain.channel, brain.videos);
+      brainSave(); renderBrain(); renderIdeas(true);
+      toast('채널 메모리를 다시 계산했습니다');
+      return;
+    }
+    const clr = t.closest('[data-brain-clear]');
+    if (clr){
+      brainReset(); renderBrain(); renderIdeas(true); renderEpisode();
+      brainSetStatus('', '기억을 지웠습니다. 다시 연결하면 새로 기억합니다.');
+      toast('채널 기억을 지웠습니다');
+      return;
+    }
+    if (t.closest('[data-brain-manual-save]')){ brainManualSave(); return; }
+    const idea = t.closest('[data-idea]');
+    if (idea){
+      const idx = parseInt(idea.getAttribute('data-idea'), 10);
+      const list = currentIdeas();
+      if (list[idx]) startEpisode(list[idx]);
+      return;
+    }
+    if (t.closest('[data-idea-jump]')){ showView('home'); return; }
+    if (t.closest('[data-ep-new]')){
+      const p = { id: epId(), title: '', topic: '', thumb: '', hook: '', target: '', why: '', createdAt: new Date().toISOString(), steps: {}, scriptText: '', score: null, retro: null };
+      state.projects = [p].concat(state.projects || []).slice(0, 8);
+      state.projectId = p.id;
+      save(); renderEpisode();
+      showView('script', { force: true });
+      applyProjectPrefill('script');
+      toast('빈 에피소드를 열었습니다 · 주제부터 채워 주세요');
+      return;
+    }
+    const go = t.closest('[data-ep-go]');
+    if (go){
+      const tool = go.getAttribute('data-ep-go');
+      const step = PIPE.filter(s => s.tool === tool)[0];
+      if (!step) return;
+      showView(step.view, { force: true });
+      applyProjectPrefill(step.view);
+      return;
+    }
+    const sel = t.closest('[data-ep-select]');
+    if (sel){
+      state.projectId = sel.getAttribute('data-ep-select');
+      save(); renderEpisode();
+      const p = activeProject();
+      const next = p ? epNextStep(p) : null;
+      showView(next ? next.view : 'episode', { force: true });
+      if (next) applyProjectPrefill(next.view);
+      return;
+    }
+    const del = t.closest('[data-ep-delete]');
+    if (del){
+      const id = del.getAttribute('data-ep-delete');
+      state.projects = (state.projects || []).filter(p => p.id !== id);
+      if (state.projectId === id) state.projectId = (state.projects[0] || {}).id || '';
+      save(); renderEpisode(); renderEpBar();
+      toast('프로젝트를 삭제했습니다');
+      return;
+    }
+    if (t.closest('[data-ep-close]')){
+      state.projectId = '';
+      save(); renderEpBar();
+      toast('진행 바를 닫았습니다 · 에피소드 프로젝트에서 다시 열 수 있습니다');
+      return;
+    }
+    if (t.closest('[data-retro-fetch]')){ retroFetch(); return; }
+    const rm = t.closest('[data-retro-manual-toggle]');
+    if (rm){ const box = $('#retroManual'); if (box) box.hidden = !box.hidden; return; }
+    if (t.closest('[data-retro-save]')){ retroManualSave(); return; }
+  });
 
   // nav
   document.addEventListener('click', e => {
