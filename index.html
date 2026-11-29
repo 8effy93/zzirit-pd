@@ -4659,7 +4659,7 @@ async function generate(tool, opts){
     const head = errMsg
       ? '<div class="callout" style="border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.07);color:var(--amber)">⚠️ AI 호출에 실패해 내장 엔진으로 만들었습니다. (' + esc(errMsg.slice(0, 140)) + ')</div>'
       : '';
-    out.innerHTML = metricsFor(tool, v, md) + head + brainNoteHtml() + '<article class="md">' + mdToHtml(md) + '</article>' + nextStepsHtml(tool) + resultFooter(used, md.length, extraNote, (Date.now() - startedAt) / 1000);
+    out.innerHTML = metricsFor(tool, v, md) + head + brainNoteHtml(used) + '<article class="md">' + mdToHtml(md) + '</article>' + nextStepsHtml(tool) + resultFooter(used, md.length, extraNote, (Date.now() - startedAt) / 1000);
 
     state.results[tool] = md;
     state.seeds[tool] = (state.seeds[tool] || 0) + 1;
@@ -6896,15 +6896,23 @@ function brainPromptBlock(){
 }
 
 /** 결과 상단의 “왜 이렇게 나왔는지” 메모리 노트. */
-function brainNoteHtml(){
+function brainNoteHtml(used){
   if (!brainHas() || !brain.memory) return '';
   const m = brain.memory;
+  const ai = used === 'server' || used === 'gemini';
   const bits = [];
-  if (m.best.length) bits.push('<b>' + esc(m.best[0].label) + '</b> 기준으로 짰습니다 (이 채널 평균의 ' + ratioStr(m.best[0].ratio) + ', ' + m.best[0].n + '편 근거).');
-  if (m.avoid.length) bits.push('<b>' + esc(m.avoid[0].label) + '</b>은 피했습니다 (평균 ' + ratioStr(m.avoid[0].ratio) + ').');
-  if (brain.lessons.length && brain.lessons[0].lesson) bits.push('지난 복기: ' + esc(brain.lessons[0].lesson));
+  if (ai){
+    if (m.best.length) bits.push('<b>' + esc(m.best[0].label) + '</b> 기준으로 짰습니다 (이 채널 평균의 ' + ratioStr(m.best[0].ratio) + ', ' + m.best[0].n + '편 근거).');
+    if (m.avoid.length) bits.push('<b>' + esc(m.avoid[0].label) + '</b>은 피했습니다 (평균 ' + ratioStr(m.avoid[0].ratio) + ').');
+    if (brain.lessons.length && brain.lessons[0].lesson) bits.push('지난 복기: ' + esc(brain.lessons[0].lesson));
+  } else {
+    if (m.best.length) bits.push('이 채널의 고성과 포맷은 <b>' + esc(m.best[0].label) + '</b> (평균 ' + ratioStr(m.best[0].ratio) + ', ' + m.best[0].n + '편)입니다.');
+    if (m.avoid.length) bits.push('피할 패턴은 <b>' + esc(m.avoid[0].label) + '</b> (평균 ' + ratioStr(m.avoid[0].ratio) + ')입니다.');
+    if (brain.lessons.length && brain.lessons[0].lesson) bits.push('지난 복기: ' + esc(brain.lessons[0].lesson));
+    bits.push('<span style="color:var(--text-3)">내장 엔진 결과에는 이 기준이 문장 단위로 직접 반영되지 않습니다. 서버 AI가 연결되면 프롬프트에 들어가 결과 전체가 이 채널 기준으로 바뀝니다.</span>');
+  }
   if (!bits.length) return '';
-  return '<div class="brain-note"><div class="bn-h"><svg class="ic"><use href="#i-brain"/></svg>내 채널 메모리 기준</div><ul>' +
+  return '<div class="brain-note"><div class="bn-h"><svg class="ic"><use href="#i-brain"/></svg>' + (ai ? '내 채널 메모리 기준' : '내 채널 메모리 (참고)') + '</div><ul>' +
     bits.map(b => '<li>' + b + '</li>').join('') + '</ul></div>';
 }
 
