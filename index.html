@@ -6743,8 +6743,8 @@ function brainKeywords(titles, limit){
     extractKeywords(t, 6).forEach(k => {
       const w = String(k && k.w ? k.w : k || '');
       if (!w || w.length < 2 || w.length > 8) return;
-      if (/^(진짜|아직|만약|요즘|그냥|너무|정말|이거|저거|그거|다시|완전|약간|먼저)$/.test(w)) return;
-      if (/(니다|니까|세요|해요|어요|아요|합니|하세|됩니|었|았|겠|하면|해서|부터|까지|처럼|보다|인데|는데|다면|거든|잖아|더라|네요|시다|습니|했다|됐다|한다|된다|있다|없다|같다)$/.test(w)) return;
+      if (/^(진짜|아직|만약|요즘|그냥|너무|정말|이거|저거|그거|다시|완전|약간|먼저|알려진|역대급|진심|개쉬움|쌉가능|대존맛|귀여운|예쁜|멋진)$/.test(w)) return;
+      if (/(니다|니까|세요|해요|어요|아요|합니|하세|됩니|었|았|겠|하면|해서|부터|까지|처럼|보다|인데|는데|다면|거든|잖아|더라|네요|시다|습니|했다|됐다|한다|된다|있다|없다|같다|있|없|하|되|같|시키|스럽|롭|답)$/.test(w)) return;
       if (seen[w]) return;
       seen[w] = 1;
       map[w] = (map[w] || 0) + 1;
@@ -7139,6 +7139,9 @@ function brainIdeas(force){
     if (!used[f.name]){ used[f.name] = 1; fmtPick.push(f); }
   }
   const src = brainHas() ? (brain.source === 'sample' ? '샘플 채널 메모리' : '채널 메모리') : '채널 프로필';
+  const limPicks = [], twPicks = [];
+  while (limPicks.length < 3){ const l = LIMITS[Math.floor(rnd() * LIMITS.length)]; if (limPicks.indexOf(l) < 0) limPicks.push(l); }
+  while (twPicks.length < 3){ const t = TWISTS[Math.floor(rnd() * TWISTS.length)]; if (twPicks.indexOf(t) < 0) twPicks.push(t); }
 
   const mk = (kw, f, lim, tw, num, verdictWhy) => ({
     kind: 'brain',
@@ -7157,11 +7160,11 @@ function brainIdeas(force){
   if (top){
     const topRatio = mem && mem.avg ? top.views / mem.avg : 1;
     ideas = [
-      mk(kw1, fmtPick[0], LIMITS[Math.floor(rnd() * LIMITS.length)], TWISTS[Math.floor(rnd() * TWISTS.length)], 2 + Math.floor(rnd() * 3),
+      mk(kw1, fmtPick[0], limPicks[0], twPicks[0], 2 + Math.floor(rnd() * 3),
         '이 채널 최고 성과 “' + top.title.slice(0, 22) + '…”가 평균의 ' + ratioStr(topRatio) + '. 그 포맷에 ' + fmtPick[0].name + ' 규칙을 얹어 같은 소재를 새로 씁니다.'),
-      mk(kw2, fmtPick[1 % fmtPick.length], LIMITS[Math.floor(rnd() * LIMITS.length)], TWISTS[Math.floor(rnd() * TWISTS.length)], 3 + Math.floor(rnd() * 3),
+      mk(kw2, fmtPick[1 % fmtPick.length], limPicks[1], twPicks[1], 3 + Math.floor(rnd() * 3),
         (mem && mem.avoid && mem.avoid[0] ? '저성과 패턴 “' + mem.avoid[0].label + '”(평균 ' + ratioStr(mem.avoid[0].ratio) + ')을 반대로 뒤집는 조합입니다.' : '낮은 성과 영상의 공통점을 반대로 뒤집는 조합입니다.')),
-      mk(kw3, fmtPick[2 % fmtPick.length], LIMITS[Math.floor(rnd() * LIMITS.length)], TWISTS[Math.floor(rnd() * TWISTS.length)], 2 + Math.floor(rnd() * 4),
+      mk(kw3, fmtPick[2 % fmtPick.length], limPicks[2], twPicks[2], 2 + Math.floor(rnd() * 4),
         (mem && mem.reaction ? '이 채널 댓글율은 ' + mem.reaction.commentRate.toFixed(3) + '%. 토론이 붙는 구조(제약·비교)로 댓글을 유도합니다.' : '제약과 비교는 댓글을 부르는 구조입니다.'))
     ];
   } else {
