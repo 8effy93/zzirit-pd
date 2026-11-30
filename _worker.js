@@ -49,6 +49,10 @@ const RL_CAP = {
   '/api/generate': 20,
   '/api/auth/login': 12,
   '/api/auth/register': 6,
+  '/api/auth/change-password': 8,
+  '/api/auth/recovery-code': 6,
+  '/api/auth/reset-password': 6,
+  '/api/auth/delete': 4,
   '/api/sync/push': 40,
   default: 60,
 };
@@ -104,9 +108,19 @@ function extractVideoId(input) {
   return m2 ? m2[1] : '';
 }
 
+/* v3.3 · 공용 키 한도 보호 — GEMINI_API_KEY_2/_3이 있으면 429·503에서 자동 폴백 */
+function geminiKeys(env) {
+  const out = [];
+  ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3'].forEach((k) => {
+    const v = String((env && env[k]) || '').trim();
+    if (v && out.indexOf(v) < 0) out.push(v);
+  });
+  return out;
+}
+
 async function handleGenerate(request, env) {
-  const apiKey = (env && env.GEMINI_API_KEY) || '';
-  if (!apiKey) {
+  const apiKeys = geminiKeys(env);
+  if (!apiKeys.length) {
     return jsonResponse({ ok: false, code: 'no_server_key', error: '서버에 GEMINI_API_KEY가 없습니다.' }, 501);
   }
   let body;
@@ -154,40 +168,50 @@ async function handleGenerate(request, env) {
 
   let lastStatus = 500;
   let lastMsg = 'Gemini 호출 실패';
+  let quotaHit = false;
+  let keyTried = 0;
 
+  modelLoop:
   for (const model of candidates) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }, ...imageParts] }],
-          systemInstruction: { role: 'system', parts: [{ text: systemText }] },
-          generationConfig: { temperature, maxOutputTokens: 2800 },
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        const text = (data?.candidates?.[0]?.content?.parts || [])
-          .map((p) => p.text || '')
-          .join('')
-          .trim();
-        if (text) {
-          return jsonResponse({ ok: true, text, model, via: 'server', images: imageParts.length });
+    for (let ki = 0; ki < apiKeys.length; ki++) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKeys[ki])}`;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, ...imageParts] }],
+            systemInstruction: { role: 'system', parts: [{ text: systemText }] },
+            generationConfig: { temperature, maxOutputTokens: 2800 },
+          }),
+        });
+        keyTried++;
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          const text = (data?.candidates?.[0]?.content?.parts || [])
+            .map((p) => p.text || '')
+            .join('')
+            .trim();
+          if (text) {
+            return jsonResponse({ ok: true, text, model, via: 'server', keyIndex: ki, keyCount: apiKeys.length, images: imageParts.length });
+          }
         }
+        lastStatus = res.status;
+        lastMsg = data?.error?.message || `HTTP ${res.status}`;
+        /* 할당량·과부하 → 보조 키로 넘어간다 */
+        if (res.status === 429 || res.status === 503) { quotaHit = true; continue; }
+        /* 없는 모델 → 다음 모델 */
+        if (res.status === 404) continue modelLoop;
+        break modelLoop;
+      } catch (e) {
+        lastStatus = 502;
+        lastMsg = e.message || 'network error';
       }
-      lastStatus = res.status;
-      lastMsg = data?.error?.message || `HTTP ${res.status}`;
-      if (res.status !== 404 && res.status !== 429 && res.status !== 503) {
-        break;
-      }
-    } catch (e) {
-      lastStatus = 502;
-      lastMsg = e.message || 'network error';
     }
   }
-  return jsonResponse({ ok: false, error: lastMsg }, lastStatus >= 400 ? lastStatus : 502);
+  const fail = { ok: false, error: lastMsg, keys: apiKeys.length, tried: keyTried };
+  if (quotaHit) { fail.code = 'quota'; fail.hint = '공용 키 할당량을 모두 썼습니다. 설정에서 내 Gemini 키를 연결하면 바로 이어집니다.'; }
+  return jsonResponse(fail, lastStatus >= 400 ? lastStatus : 502);
 }
 
 async function handleYoutube(request, env) {
@@ -522,11 +546,197 @@ async function handlePush(request, env) {
   return jsonResponse({ ok: true, username: s.username, updatedAt: now, size: raw.length });
 }
 
+/* ------------------------------------------------------------------
+   v3.3 · 계정 관리 — 비밀번호 변경 · 1회성 복구 코드 · 재설정 · 탈퇴
+   - 복구 코드는 별도 테이블(recovery_codes)에 SHA-256 해시만 저장한다.
+     users 테이블을 건드리지 않으므로 기존 D1에도 무중단으로 붙는다.
+   ------------------------------------------------------------------ */
+let RECOVERY_TABLE_READY = false;
+
+async function ensureRecoveryTable(env) {
+  if (!dbReady(env)) return false;
+  if (RECOVERY_TABLE_READY) return true;
+  try {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS recovery_codes (user_id INTEGER PRIMARY KEY, code_hash TEXT NOT NULL, created_at TEXT NOT NULL, used_at TEXT)').run();
+    RECOVERY_TABLE_READY = true;
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function verifyPassword(row, password) {
+  const iterations = Number(row && row.iterations) || PBKDF2_ITERATIONS;
+  const hash = await pbkdf2Hash(password, unb64u(row && row.salt), iterations);
+  return safeEqual(hash, row && row.password_hash);
+}
+
+async function setPassword(env, userId, password) {
+  const saltBytes = new Uint8Array(16);
+  crypto.getRandomValues(saltBytes);
+  const salt = b64u(saltBytes);
+  const hash = await pbkdf2Hash(password, saltBytes, PBKDF2_ITERATIONS);
+  await env.DB
+    .prepare('UPDATE users SET password_hash = ?, salt = ?, iterations = ?, updated_at = ? WHERE id = ?')
+    .bind(hash, salt, PBKDF2_ITERATIONS, nowIso(), userId)
+    .run();
+}
+
+const RECOVERY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function newRecoveryCode() {
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) out += RECOVERY_ALPHABET[bytes[i] % RECOVERY_ALPHABET.length];
+  return 'ZZR-' + out.slice(0, 4) + '-' + out.slice(4, 8) + '-' + out.slice(8, 12);
+}
+
+function normRecovery(code) {
+  return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+async function recoveryHash(userId, code) {
+  return sha256Hex('recovery:' + Number(userId) + ':' + normRecovery(code));
+}
+
+function passwordProblem(password) {
+  if (String(password || '').length < PASSWORD_MIN) return '비밀번호는 8자 이상으로 정해 주세요.';
+  if (String(password || '').length > 128) return '비밀번호는 128자 이하로 정해 주세요.';
+  return '';
+}
+
+async function handleChangePassword(request, env) {
+  if (!dbReady(env)) return noDb();
+  const s = await sessionOf(request, env);
+  if (!s) return jsonResponse({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' }, 401);
+  const body = await readJsonBody(request);
+  if (!body) return bodyError();
+  const current = String(body.currentPassword || '');
+  const next = String(body.newPassword || '');
+  const bad = passwordProblem(next);
+  if (bad) return jsonResponse({ ok: false, code: 'weak_password', error: bad }, 400);
+  const row = await env.DB.prepare('SELECT id, password_hash, salt, iterations FROM users WHERE id = ?').bind(s.userId).first();
+  if (!row) return jsonResponse({ ok: false, code: 'unauthorized', error: '계정을 찾지 못했습니다.' }, 401);
+  if (!(await verifyPassword(row, current))) {
+    return jsonResponse({ ok: false, code: 'bad_credentials', error: '현재 비밀번호가 맞지 않습니다.' }, 401);
+  }
+  if (current === next) {
+    return jsonResponse({ ok: false, code: 'same_password', error: '지금 쓰는 비밀번호와 다르게 정해 주세요.' }, 400);
+  }
+  await setPassword(env, s.userId, next);
+  /* 이 기기 세션은 유지하고, 다른 기기 세션은 폐기한다 */
+  try {
+    await env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').bind(s.userId, s.tokenHash).run();
+  } catch (_) {}
+  return jsonResponse({ ok: true, changed: true, otherSessionsDropped: true });
+}
+
+async function handleRecoveryCode(request, env) {
+  if (!dbReady(env)) return noDb();
+  const s = await sessionOf(request, env);
+  if (!s) return jsonResponse({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' }, 401);
+  const body = await readJsonBody(request);
+  if (!body) return bodyError();
+  const row = await env.DB.prepare('SELECT id, password_hash, salt, iterations FROM users WHERE id = ?').bind(s.userId).first();
+  if (!row) return jsonResponse({ ok: false, code: 'unauthorized', error: '계정을 찾지 못했습니다.' }, 401);
+  /* 복구 코드 재발급은 비밀번호로 한 번 더 확인한다(로그인된 기기를 잠깐 빌린 경우 대비) */
+  if (!(await verifyPassword(row, String(body.password || '')))) {
+    return jsonResponse({ ok: false, code: 'bad_credentials', error: '비밀번호를 다시 확인해 주세요.' }, 401);
+  }
+  if (!(await ensureRecoveryTable(env))) {
+    return jsonResponse({ ok: false, code: 'db_migration', error: '복구 코드 저장소를 준비하지 못했습니다. 잠시 뒤 다시 시도해 주세요.' }, 503);
+  }
+  const code = newRecoveryCode();
+  const hash = await recoveryHash(s.userId, code);
+  const ts = nowIso();
+  await env.DB
+    .prepare('INSERT INTO recovery_codes (user_id, code_hash, created_at, used_at) VALUES (?, ?, ?, NULL) ON CONFLICT(user_id) DO UPDATE SET code_hash = excluded.code_hash, created_at = excluded.created_at, used_at = NULL')
+    .bind(s.userId, hash, ts)
+    .run();
+  /* 원문은 이 응답에서 한 번만 돌려준다. 서버에는 해시만 남는다. */
+  return jsonResponse({ ok: true, recoveryCode: code, createdAt: ts, once: true });
+}
+
+async function handleResetPassword(request, env) {
+  if (!dbReady(env)) return noDb();
+  const body = await readJsonBody(request);
+  if (!body) return bodyError();
+  const username = String(body.username || '').trim().toLowerCase();
+  const code = String(body.recoveryCode || '');
+  const next = String(body.newPassword || '');
+  if (!username || !code) return jsonResponse({ ok: false, code: 'missing', error: '아이디와 복구 코드를 모두 넣어 주세요.' }, 400);
+  const bad = passwordProblem(next);
+  if (bad) return jsonResponse({ ok: false, code: 'weak_password', error: bad }, 400);
+  const failMsg = '아이디 또는 복구 코드가 맞지 않습니다.';
+  const row = await env.DB.prepare('SELECT id, username FROM users WHERE username = ?').bind(username).first();
+  if (!(await ensureRecoveryTable(env))) {
+    return jsonResponse({ ok: false, code: 'db_migration', error: '복구 코드를 확인할 수 없습니다. 잠시 뒤 다시 시도해 주세요.' }, 503);
+  }
+  if (!row) {
+    await sha256Hex('recovery:none:' + normRecovery(code));
+    return jsonResponse({ ok: false, code: 'bad_recovery', error: failMsg }, 401);
+  }
+  const rc = await env.DB.prepare('SELECT code_hash, used_at FROM recovery_codes WHERE user_id = ?').bind(row.id).first();
+  if (!rc || rc.used_at) {
+    /* 이미 쓴 코드·발급한 적 없는 계정 — 같은 문구로 응답해 상태를 흘리지 않는다 */
+    await sha256Hex('recovery:used:' + normRecovery(code));
+    return jsonResponse({ ok: false, code: 'bad_recovery', error: failMsg + ' (이미 사용한 코드는 다시 쓸 수 없습니다.)' }, 401);
+  }
+  if (!safeEqual(await recoveryHash(row.id, code), rc.code_hash)) {
+    return jsonResponse({ ok: false, code: 'bad_recovery', error: failMsg }, 401);
+  }
+  await setPassword(env, Number(row.id), next);
+  /* 기존 세션 전체 폐기 + 복구 코드 1회 사용 처리 */
+  try { await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(row.id).run(); } catch (_) {}
+  try {
+    await env.DB.prepare('UPDATE recovery_codes SET used_at = ? WHERE user_id = ?').bind(nowIso(), row.id).run();
+  } catch (_) {}
+  return jsonResponse({ ok: true, reset: true, username: row.username, sessionsDropped: true, codeUsed: true });
+}
+
+async function handleDeleteAccount(request, env) {
+  if (!dbReady(env)) return noDb();
+  const s = await sessionOf(request, env);
+  if (!s) return jsonResponse({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' }, 401);
+  const body = await readJsonBody(request);
+  if (!body) return bodyError();
+  const row = await env.DB.prepare('SELECT id, password_hash, salt, iterations FROM users WHERE id = ?').bind(s.userId).first();
+  if (!row) return jsonResponse({ ok: false, code: 'unauthorized', error: '계정을 찾지 못했습니다.' }, 401);
+  if (!(await verifyPassword(row, String(body.password || '')))) {
+    return jsonResponse({ ok: false, code: 'bad_credentials', error: '비밀번호가 맞지 않아 삭제하지 않았습니다.' }, 401);
+  }
+  const uid = Number(s.userId);
+  let recoveryDropped = false;
+  if (await ensureRecoveryTable(env)) {
+    try { await env.DB.prepare('DELETE FROM recovery_codes WHERE user_id = ?').bind(uid).run(); recoveryDropped = true; } catch (_) {}
+  }
+  try {
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid),
+      env.DB.prepare('DELETE FROM workrooms WHERE user_id = ?').bind(uid),
+      env.DB.prepare('DELETE FROM users WHERE id = ?').bind(uid),
+    ]);
+  } catch (e) {
+    /* batch 미지원·부분 실패 시 순차 삭제 */
+    try { await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid).run(); } catch (_) {}
+    try { await env.DB.prepare('DELETE FROM workrooms WHERE user_id = ?').bind(uid).run(); } catch (_) {}
+    try { await env.DB.prepare('DELETE FROM users WHERE id = ?').bind(uid).run(); } catch (_) {}
+  }
+  const left = await env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(uid).first().catch(() => null);
+  if (left) return jsonResponse({ ok: false, code: 'delete_failed', error: '계정을 지우지 못했습니다. 잠시 뒤 다시 시도해 주세요.' }, 500);
+  return jsonResponse({ ok: true, deleted: true, username: s.username, recoveryDropped });
+}
+
 async function handleAuth(request, env, path) {
   if (path === '/api/auth/register') return handleRegister(request, env);
   if (path === '/api/auth/login') return handleLogin(request, env);
   if (path === '/api/auth/logout') return handleLogout(request, env);
   if (path === '/api/auth/me') return handleMe(request, env);
+  if (path === '/api/auth/change-password') return handleChangePassword(request, env);
+  if (path === '/api/auth/recovery-code') return handleRecoveryCode(request, env);
+  if (path === '/api/auth/reset-password') return handleResetPassword(request, env);
+  if (path === '/api/auth/delete') return handleDeleteAccount(request, env);
   return jsonResponse({ ok: false, error: 'Not Found' }, 404);
 }
 
@@ -912,8 +1122,117 @@ function chaptersFromText(text, from) {
   return out;
 }
 
+/* v3.3 · Innertube player API — watch HTML보다 Cloudflare IP 차단(429)이 덜하다 */
+const INNERTUBE_KEY = 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8';
+const INNERTUBE_CLIENTS = [
+  { name: 'ANDROID', version: '19.09.37', extra: { androidSdkVersion: 30 }, ua: 'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip' },
+  { name: 'IOS', version: '19.09.3', extra: { deviceModel: 'iPhone16,2' }, ua: 'com.google.ios.youtube/19.09.3 (iPhone16,2; U; CPU iOS 17_4 like Mac OS X)' },
+  { name: 'WEB', version: '2.20240304.00.00', extra: {}, ua: UA },
+];
+
+async function innertubePlayer(videoId) {
+  for (const c of INNERTUBE_CLIENTS) {
+    try {
+      const res = await fetch(`https://www.youtube.com/youtubei/v1/player?key=${INNERTUBE_KEY}&prettyPrint=false`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'user-agent': c.ua,
+          'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8',
+          'origin': 'https://www.youtube.com',
+          'cookie': 'SOCS=CAI',
+        },
+        body: JSON.stringify({
+          context: { client: Object.assign({ clientName: c.name, clientVersion: c.version, hl: 'ko', gl: 'KR' }, c.extra) },
+          videoId,
+          contentCheckOk: true,
+          racyCheckOk: true,
+        }),
+      });
+      if (!res.ok) continue;
+      const data = await res.json().catch(() => null);
+      const tracks = data && data.captions && data.captions.playerCaptionsTracklistRenderer
+        && data.captions.playerCaptionsTracklistRenderer.captionTracks;
+      if (Array.isArray(tracks) && tracks.length) return { tracks, client: c.name };
+    } catch (_) { /* 다음 클라이언트 */ }
+  }
+  return null;
+}
+
+/* captionTracks(baseUrl 포함) → 줄 단위 자막. JSON3 우선, 실패하면 XML. */
+async function transcriptLinesFromTracks(tracks) {
+  const pick = tracks.find((t) => /^ko/i.test(t.languageCode || '')) ||
+    tracks.find((t) => /^en/i.test(t.languageCode || '')) ||
+    tracks[0];
+  if (!pick || !pick.baseUrl) return { ok: false, reason: '쓸 수 있는 자막 트랙이 없습니다.' };
+  const lines = [];
+  const hdr = { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9' };
+  let fmtReason = '';
+  try {
+    const tr = await fetch(pick.baseUrl + '&fmt=json3', { headers: hdr, cf: { cacheTtl: 600 } });
+    if (!tr.ok) fmtReason = '자막 본문 응답 ' + tr.status;
+    else {
+      const txt = await tr.text();
+      if (!txt.trim()) fmtReason = '자막 본문이 비어 있습니다.';
+      else {
+        let data = null;
+        try { data = JSON.parse(txt); } catch (_) { fmtReason = 'JSON3 아님'; }
+        (data && data.events || []).forEach((ev) => {
+          if (!ev || !Array.isArray(ev.segs)) return;
+          const text = cleanText(ev.segs.map((sg) => sg.utf8 || '').join(''), 300);
+          if (!text) return;
+          const t = Math.round((ev.tStartMs || 0) / 1000);
+          if (lines.length && lines[lines.length - 1].t === t) {
+            lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
+            return;
+          }
+          lines.push({ t, text });
+        });
+      }
+    }
+  } catch (e) { fmtReason = e.message || '자막 본문 요청 실패'; }
+  if (!lines.length) {
+    try {
+      const tr2 = await fetch(pick.baseUrl, { headers: hdr, cf: { cacheTtl: 600 } });
+      if (tr2.ok) {
+        const xml = await tr2.text();
+        const re = /<text[^>]*start="([0-9.]+)"[^>]*>([\s\S]*?)<\/text>/g;
+        let mm;
+        while ((mm = re.exec(xml))) {
+          const t = Math.round(parseFloat(mm[1]) || 0);
+          const text = cleanText(mm[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'), 300);
+          if (!text) continue;
+          if (lines.length && lines[lines.length - 1].t === t) {
+            lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
+            continue;
+          }
+          lines.push({ t, text });
+        }
+      } else fmtReason += ' / XML ' + tr2.status;
+    } catch (e) { fmtReason += ' / ' + (e.message || 'XML 실패'); }
+  }
+  if (!lines.length) return { ok: false, reason: '자막 본문을 읽지 못했습니다(' + (fmtReason || '형식 불명') + ')' };
+  return {
+    ok: true,
+    language: pick.languageCode || '',
+    auto: !!pick.kind && pick.kind === 'asr',
+    lines,
+    source: (pick.kind === 'asr' ? '자동 생성 자막' : '공개 자막') + (pick.languageCode ? ' (' + pick.languageCode + ')' : ''),
+  };
+}
+
 async function fetchTranscript(videoId) {
   try {
+    /* ① Innertube player(Android/iOS/WEB) → ② watch HTML 3경로 */
+    let innertubeReason = '';
+    try {
+      const it = await innertubePlayer(videoId);
+      if (it) {
+        const r = await transcriptLinesFromTracks(it.tracks);
+        if (r.ok) return Object.assign({}, r, { via: 'innertube-' + String(it.client).toLowerCase() });
+        innertubeReason = r.reason;
+      }
+    } catch (e) { innertubeReason = e.message || 'innertube 실패'; }
     /* v3.0.1 · 자막 페이지는 호스트·헤더에 따라 차단(429)이 달라서 순서대로 시도한다.
        - www / m(모바일 UA) / nocookie 세 경로 → 실패하면 그 이유를 그대로 돌려준다. */
     const targets = [
@@ -944,12 +1263,16 @@ async function fetchTranscript(videoId) {
       if (/"captionTracks":/.test(body)) { html = body; break; }
       lastReason = '공개 자막 트랙이 없습니다(자막 미공개 또는 자동생성만 차단).';
     }
-    if (!html) return { ok: false, reason: lastReason || '자막 페이지를 읽지 못했습니다.' };
+    if (!html) return { ok: false, reason: (lastReason || '자막 페이지를 읽지 못했습니다.') + (innertubeReason ? ' / innertube: ' + innertubeReason : '') };
     const pm = html.match(/"captionTracks":(\[.*?\])/s);
     if (!pm) return { ok: false, reason: '공개 자막 트랙이 없습니다(자막 미공개 또는 자동생성만 차단).' };
     let tracks = [];
     try { tracks = JSON.parse(pm[1]); } catch (_) { return { ok: false, reason: '자막 트랙 정보를 해석하지 못했습니다.' }; }
     if (!Array.isArray(tracks) || !tracks.length) return { ok: false, reason: '자막 트랙이 비어 있습니다.' };
+    const body2 = await transcriptLinesFromTracks(tracks);
+    if (!body2.ok) return { ok: false, reason: body2.reason + (innertubeReason ? ' / innertube: ' + innertubeReason : '') };
+    return Object.assign({}, body2, { via: 'watch' });
+    /* eslint-disable no-unreachable */
     const pick = tracks.find((t) => /^ko/i.test(t.languageCode || '')) ||
       tracks.find((t) => /^en/i.test(t.languageCode || '')) ||
       tracks[0];
@@ -1107,7 +1430,7 @@ async function handleVideoContext(request, env) {
 
   return jsonResponse({
     ok: true,
-    source: 'youtube-data-api' + (transcript.ok ? ' + timedtext' : ''),
+    source: 'youtube-data-api' + (transcript.ok ? ' + timedtext(' + (transcript.via || 'watch') + ')' : ''),
     fetchedAt: new Date().toISOString(),
     video: {
       videoId,
@@ -1123,7 +1446,7 @@ async function handleVideoContext(request, env) {
       description,
     },
     chapters,
-    transcript: transcript.ok ? { lines: transcript.lines, source: transcript.source, language: transcript.language, auto: transcript.auto, count: transcript.lines.length } : null,
+    transcript: transcript.ok ? { lines: transcript.lines, source: transcript.source, language: transcript.language, auto: transcript.auto, via: transcript.via || '', count: transcript.lines.length } : null,
     transcriptReason: transcript.ok ? '' : transcript.reason,
     comments,
     commentsDisabled,
@@ -1156,21 +1479,25 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '3.2',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'tv-writer', 'cloud-sync'],
+      version: '3.3',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel'],
       db: await dbStatus(env),
-      hasKey: Boolean(env && env.GEMINI_API_KEY),
+      hasKey: geminiKeys(env).length > 0,
+      aiKeys: geminiKeys(env).length,
+      keyFallback: geminiKeys(env).length > 1,
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,
       endpoints: [
         '/api/health', '/api/generate', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context',
-        '/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me', '/api/sync/pull', '/api/sync/push'
+        '/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me',
+        '/api/auth/change-password', '/api/auth/recovery-code', '/api/auth/reset-password', '/api/auth/delete',
+        '/api/sync/pull', '/api/sync/push'
       ],
-      auth: { hash: 'PBKDF2-SHA256', iterations: PBKDF2_ITERATIONS, session: 'db-token', sessionDays: Math.round(SESSION_TTL_MS / 86400000) },
+      auth: { hash: 'PBKDF2-SHA256', iterations: PBKDF2_ITERATIONS, session: 'db-token', sessionDays: Math.round(SESSION_TTL_MS / 86400000), recovery: 'one-time-code', reset: true, delete: true },
       rateLimit: { windowSec: RL_WINDOW, generatePerMinute: RL_CAP['/api/generate'], otherPerMinute: RL_CAP.default },
     });
   }
-  if (request.method === 'POST' && (path === '/api/auth/register' || path === '/api/auth/login' || path === '/api/auth/logout')) {
+  if (request.method === 'POST' && path.indexOf('/api/auth/') === 0) {
     return handleAuth(request, env, path);
   }
   if (request.method === 'GET' && path === '/api/auth/me') {

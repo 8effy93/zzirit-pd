@@ -8,6 +8,14 @@
 > 🔗 **지금 바로 써보기 (무료 웹/앱 설치 지원)**: https://zzirit-pd.pages.dev
 > 💬 **사용해 보시고 아쉬운 점이나 "이런 기능도 있으면 좋겠다!" 싶은 아이디어가 있다면 GitHub Issues나 댓글로 편하게 남겨주세요. 하나씩 빠르게 반영하겠습니다!**
 
+> **v3.3 (2026-11-30) — 계정 관리(비번 변경·복구 코드·탈퇴) · 실제 채널 합방 · 하루 캐시 · 정직한 고지**
+> ① **🔐 클라우드 계정 관리** — 작업실 모달에서 **비밀번호 변경**, **1회성 복구 코드(`ZZR-XXXX-XXXX-XXXX`) 발급**, **복구 코드로 비밀번호 재설정**, **계정 영구 삭제(탈퇴)** 가 됩니다. 복구 코드는 별도 `recovery_codes` 테이블에 **해시만** 저장되고 원문은 응답에서 한 번만 보이며, 재설정에 쓴 코드는 즉시 만료됩니다. 재설정·탈퇴는 그 계정의 **모든 세션을 폐기**합니다.
+> ② **🌙 하루 캐시** — 홈의 **오늘의 아이디어 3선**은 같은 날·같은 채널·같은 조건·같은 스토리 결이면 **하루 한 번만** AI로 만들고, 새로고침·새 탭에서는 localStorage(+클라우드 동기화) 캐시로 즉시 뜹니다. `다시 뽑기`·`이 조건으로 다시 뽑기`만 새로 호출합니다.
+> ③ **⚡ 정직한 엔진 표시** — 공용 키가 429/503이면 `GEMINI_API_KEY_2`·`_3`으로 자동 폴백하고, 그래도 내장 엔진으로 내려가면 결과 상단에 **`⚡ 오프라인/할당량 보호 모드(내장 엔진)`** 배지와 **내 무료 Gemini 키 연결** 버튼을 띄웁니다. AI 결과인 척하지 않습니다.
+> ④ **📼 자막 추출 강화** — `/api/video-context`가 **YouTube Innertube(player) API**(Android/iOS/WEB)를 먼저 시도하고 watch HTML은 폴백으로 씁니다. 그래도 자막이 없으면 **“공개 자막을 가져오지 못해 [영상 설명·챕터·타임코드 댓글] 기준으로 분석했습니다”** 경고와 **스크립트 표시 3초 복붙 가이드**를 보여줍니다.
+> ⑤ **📊 스튜디오 지표 직접 입력** — 공개 API로 못 읽는 **평균 시청 지속·CTR·주 시청 연령·성별·유입 경로**를 `CH 내 채널 메모리`에 넣으면 PD 메모·03 시사회·S 런다운 프롬프트에 실제로 들어가고, 결과에 **“공개 영상 15개 + 직접 입력한 스튜디오 지표 기준”** 이라고 표기합니다.
+> ⑥ **🎬 05 합방 실데이터 · 03 시사회 라벨** — 상대 유튜버 **@핸들**을 넣으면 `/api/channel`로 실제 최근 영상 15개·조회·포맷을 읽어 비교 기획과 **상대 영상 제목을 인용한 DM**을 만듭니다(핸들 없으면 가상 시너지 모델이라고 명시). 03 시사회는 **“AI 페르소나 시뮬레이션(실제 트래픽 테스트 전 사전 점검)”** 임을 화면·결과에 적습니다.
+
 > **v3.2 (2026-11-30) — 클라우드 작업실: 아이디 하나로 폰·PC 자동 동기화 + 문구 정리**
 > ① **☁️ 클라우드 작업실 (Cloudflare D1)** — 상단 **클라우드** 버튼이나 **작업실 보관함**에서 아이디·비밀번호만 정하면, 채널 메모리·PD 메모·에피소드 프로젝트·최근 작업·오늘의 아이디어·프로필이 서버에 자동 저장됩니다(변경 후 1.2초 디바운스). 다른 기기에서 같은 아이디로 로그인하면 최신 작업실이 그대로 복원됩니다.
 > ② **🛡️ 기존 기록부터 지키는 병합** — 이 기기에 이미 쌓인 작업실이 있으면 처음 로그인할 때 서버 내용과 **항목 단위로 합칩니다**(최근 작업·프로젝트·PD 메모·출근일은 합집합, 프로필·설정은 나중 저장 우선 + 빈칸 채움). 어느 쪽도 지우지 않고, 두 기기가 동시에 저장하면 `409 conflict`를 받아 합친 뒤 다시 올립니다.
@@ -152,11 +160,40 @@
 모든 입력에는 **샘플 채우기** 버튼이 있어, 아무것도 타이핑하지 않고 바로 결과를 볼 수 있습니다.
 결과는 **복사**(복사되면 버튼이 ‘복사됨’으로 바뀝니다)와 **MD 저장**을 지원합니다.
 
+## 업데이트 노트 (v3.3, 2026-11-30)
+
+**1. 🔐 계정 관리 (Cloudflare D1)**
+- `POST /api/auth/change-password` — 현재 비밀번호 확인 → 새 비밀번호(PBKDF2-SHA256 10만 회 + 새 솔트)로 교체, **이 기기 세션은 유지하고 다른 기기 세션은 삭제**.
+- `POST /api/auth/recovery-code` — 로그인 상태 + 비밀번호 재확인 후 `ZZR-XXXX-XXXX-XXXX` 발급. 서버에는 `sha256('recovery:' + userId + ':' + 코드)` 만 저장하고 원문은 응답에서 1회만 반환합니다.
+- `POST /api/auth/reset-password` — 비로그인 상태에서 `username + recoveryCode + newPassword`. 성공 시 **모든 세션 폐기 + 코드 사용 처리(재사용 불가)**.
+- `POST /api/auth/delete` — 비밀번호 재확인 후 `sessions`·`workrooms`·`recovery_codes`·`users` 행을 삭제(배치 실패 시 순차 삭제)하고, 남은 행이 없는지 확인해 응답합니다.
+- `recovery_codes`는 **첫 사용 시 `CREATE TABLE IF NOT EXISTS`로 자동 생성**되므로 기존 D1에 수동 마이그레이션 없이 붙습니다(수동 적용용 SQL도 아래 배포 항목에 있음).
+
+**2. 🌙 오늘의 아이디어 3선 하루 캐시**
+- 캐시 키 = `날짜 + 채널 + 스토리 결 + 분야 + 조건 + 제외 목록`. `state.ideaCache`로 localStorage·클라우드 payload(`cloudMerge`는 더 최근 `at`)에 함께 저장됩니다.
+- 홈을 열 때 캐시가 맞으면 **AI 호출 0회**로 즉시 렌더하고(`오늘 캐시 · AI 3선 14:20` 배지), 캐시가 비었을 때만 하루 1회 자동 생성합니다. `다시 뽑기`·`이 조건으로 다시 뽑기`는 기존 2.5초 쿨다운을 유지합니다.
+
+**3. ⚡ 다중 키 폴백 · 내장 엔진 배지**
+- `GEMINI_API_KEY`·`_2`·`_3`을 순서대로 시도하고 429/503이면 다음 키로 넘어갑니다. 실패 응답에 `code:'quota'`와 안내 문구를 담습니다.
+- AI가 아닌 결과에는 **`⚡ 오프라인/할당량 보호 모드(내장 엔진)`** 배지 + **내 무료 Gemini 키 연결**(설정 모달) 버튼이 붙습니다. 오류 사유도 함께 표시합니다.
+
+**4. 📼 자막 · 🧪 라벨 · 📊 스튜디오 지표**
+- `/api/video-context`: Innertube(`youtubei/v1/player`, ANDROID → IOS → WEB) → watch HTML 3경로 순으로 시도하고 `transcript.via`에 출처를 남깁니다.
+- 10 쇼츠: 자막이 없으면 설명·챕터·타임코드 댓글 기준임을 결과 상단에 경고하고 `더보기 → 스크립트 표시 → 복사` 가이드를 제공합니다.
+- 03 시사회: “AI 페르소나 시뮬레이션” 라벨을 화면·프롬프트·결과에 넣고, 점수는 추정치임을 명시합니다.
+- 05 합방: `상대 유튜버 @핸들`(선택) 입력 → `/api/channel?handle=…&max=15` 실제 데이터를 프롬프트에 넣고 결과에 실데이터 라벨을 붙입니다.
+- CH 내 채널 메모리: `평균 시청 지속·CTR·주 시청 연령·성별·유입 경로`를 저장(`brain.studio`)하고 `brainPromptBlock`·`memoPromptBlock`이 함께 주입합니다.
+
+**5. 버전·테스트**
+- 푸터 `v3.3`, `sw.js` `zziritpd-3.3.0`, `/api/health` `"version":"3.3"` + capability `daily-cache`·`recovery-reset`·`collab-real-channel`.
+- `tests/verify_v33.py` 신규 **148/148** — 정적·워커(가짜 D1로 계정 4종·다중 키 429 폴백·Innertube 자막)·하루 캐시(새로고침 시 API 호출 0)·배지·스튜디오 지표 프롬프트 반영·시사회/합방 라벨·클라우드 UI 전체 흐름·360px.
+- 기존 회귀 전부 통과: v4 89 · v11 53 · v20 44 · v21 61 · v22 29 · v23 66 · v30 80 · v31 87 · v32 106 (**763항목**). 버전 문자열을 확인하는 셀렉터만 v3.3으로 갱신했습니다.
+
 ## 업데이트 노트 (v3.2, 2026-11-30)
 
 **1. ☁️ Cloudflare D1 클라우드 작업실**
 - Cloudflare 계정에 무료 D1 데이터베이스 `zzirit-pd-db`를 만들고 Pages 프로젝트 `zzirit-pd`에 `DB` 바인딩을 연결했습니다. 스키마는 `users`(id·username·password_hash·salt·iterations·created_at·updated_at) · `workrooms`(user_id·payload·updated_at·size) · `sessions`(token_hash·user_id·created_at·expires_at·last_seen)입니다.
-- API: `POST /api/auth/register` · `POST /api/auth/login` · `POST /api/auth/logout` · `GET /api/auth/me` · `GET /api/sync/pull` · `POST /api/sync/push`. 모두 `Authorization: Bearer <token>`로 본인 데이터만 다룹니다.
+- API: `POST /api/auth/register` · `POST /api/auth/login` · `POST /api/auth/logout` · `GET /api/auth/me` · `POST /api/auth/change-password` · `POST /api/auth/recovery-code` · `POST /api/auth/reset-password` · `POST /api/auth/delete` · `GET /api/sync/pull` · `POST /api/sync/push`. 모두 `Authorization: Bearer <token>`로 본인 데이터만 다룹니다(재설정·가입·로그인은 토큰 없이 동작).
 - 비밀번호는 `crypto.subtle.deriveBits`의 **PBKDF2-SHA256 10만 회 + 16바이트 랜덤 솔트**로 해싱하고(base64url), 로그인 검증은 길이까지 같은 상수 시간 비교를 씁니다. 없는 아이디로 로그인해도 같은 연산을 수행해 아이디 존재 여부를 흘리지 않습니다.
 - 세션은 32바이트 난수 토큰이고 DB에는 **SHA-256 해시만** 저장합니다. 로그아웃은 그 행을 지워 토큰을 즉시 무효화합니다.
 - `push`는 `baseUpdatedAt`을 함께 보내, 서버가 그 사이 바뀌었으면 **409 conflict + 서버 최신 payload**를 돌려줍니다. 앱은 이를 받아 병합 후 다시 올립니다(최대 700KB, 초과 시 413).
@@ -335,9 +372,11 @@ CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username
 CREATE TABLE IF NOT EXISTS workrooms (user_id INTEGER PRIMARY KEY, payload TEXT NOT NULL, updated_at TEXT NOT NULL, size INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, last_seen TEXT);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+-- v3.3 · 1회성 복구 코드 (워커가 첫 사용 시 자동 생성하지만, 미리 만들어 두어도 됩니다)
+CREATE TABLE IF NOT EXISTS recovery_codes (user_id INTEGER PRIMARY KEY, code_hash TEXT NOT NULL, created_at TEXT NOT NULL, used_at TEXT);
 ```
 
-배포 후 `GET /api/health`에 `"version":"3.2"`와 `"db":true`가 보이면 연결된 것입니다. `db:false`면 바인딩이 빠졌거나 테이블이 없습니다.
+배포 후 `GET /api/health`에 `"version":"3.3"`·`"db":true`·`"aiKeys"`(보조 키 개수)가 보이면 연결된 것입니다. `db:false`면 바인딩이 빠졌거나 테이블이 없습니다.
 
 **Cloudflare Worker (선택 · 별도 호스트)** — `worker-api.js`를 Worker에 붙이고 `GEMINI_API_KEY`·`YOUTUBE_API_KEY`를 비밀 변수로 넣습니다.
 - dashboard → Workers & Pages → `zzirit-pd-api` → **코드 편집** → `worker.js` 내용을 `worker-api.js`로 교체 → **배포**.
@@ -432,5 +471,5 @@ CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 
 1. **Worker 재배포 자동화** — 지금은 대시보드 코드 편집으로 `/api/channel`을 올려야 합니다(위 배포 항목). `wrangler` 토큰을 두면 GitHub 푸시만으로도 올릴 수 있습니다.
 2. **실데이터** — 유튜브 검색 API(경쟁 영상 수), 해외 트렌드 API로 07을 실제 경보로.
-3. **계정·동기화** — Supabase 무료 티어로 기획안 백업.
+3. **계정 고도화** — 이메일 인증·2단계 인증·기기별 세션 관리(현재는 아이디/비밀번호 + 1회성 복구 코드).
 4. **푸시 알림** — 설치형 PWA가 됐으니 Web Push로 “오늘의 트렌드” 알림.

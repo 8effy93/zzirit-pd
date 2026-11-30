@@ -1892,6 +1892,38 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .chip-row .chip-btn{font-size:10.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);background:var(--surface-2)}
 .chip-row .chip-btn:hover{border-color:var(--accent);color:var(--text)}
 
+/* ---- v3.3 · 엔진 배지 · 시뮬레이션 라벨 · 스튜디오 지표 · 계정 관리 ---- */
+.engine-badge{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;border:1px solid rgba(255,198,92,.38);background:linear-gradient(100deg,rgba(255,198,92,.13),rgba(255,198,92,.04));border-radius:11px;padding:10px 12px;margin-bottom:10px}
+.engine-badge .eb-i{font-size:14px;line-height:1.2}
+.engine-badge .eb-b{flex:1;min-width:200px}
+.engine-badge b{display:block;font-size:11.5px;color:var(--amber);letter-spacing:-.01em}
+.engine-badge span{display:block;font-size:10.5px;color:var(--text-2);line-height:1.55;margin-top:3px}
+.engine-badge .btn{flex:0 0 auto;font-size:10.5px;padding:5px 10px}
+.sim-label{display:flex;gap:8px;align-items:flex-start;border:1px dashed rgba(161,146,255,.45);background:rgba(161,146,255,.07);border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:10.8px;color:var(--text-2);line-height:1.55}
+.sim-label b{color:var(--accent);font-size:11px}
+.real-label{display:flex;gap:8px;align-items:flex-start;border:1px solid rgba(94,234,197,.35);background:rgba(94,234,197,.06);border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:10.8px;color:var(--text-2);line-height:1.55}
+.real-label b{color:var(--mint);font-size:11px}
+.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:8px}
+.studio-grid .field{margin:0}
+.studio-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.studio-foot .st{font-size:10.5px;color:var(--text-3)}
+.studio-foot .btn{flex:0 0 auto}
+.acct-block .studio-foot{margin-top:7px}
+.acct-block{border-top:1px dashed var(--line);margin-top:12px;padding-top:11px}
+.acct-block h4{font-size:11px;letter-spacing:-.01em;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.acct-block p{font-size:10.4px;color:var(--text-3);line-height:1.55;margin-bottom:7px}
+.acct-block .field{margin-bottom:7px}
+.acct-block .row2{display:flex;gap:7px;flex-wrap:wrap}
+.acct-block .row2 .field{flex:1;min-width:140px}
+.acct-code{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px;border-radius:9px;border:1px solid rgba(94,234,197,.4);background:rgba(94,234,197,.07);padding:9px 11px}
+.acct-code code{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--mint);font-weight:700}
+.acct-danger{border:1px solid rgba(255,110,90,.35);background:rgba(255,110,90,.05);border-radius:10px;padding:10px 11px;margin-top:10px}
+.acct-danger h4{color:var(--coral)}
+.link-btn{background:none;border:none;color:var(--accent);font-size:10.8px;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.ti-cache{font-size:9.6px;color:var(--text-3);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.ti-cache.hot{color:var(--mint);border-color:rgba(94,234,197,.35)}
+.idea-note{font-size:10.5px;color:var(--text-3);line-height:1.55;margin:2px 0 8px}
+
 /* ---- 에피소드 프로젝트 ---- */
 .ep-list{display:flex;flex-direction:column;gap:9px}
 .ep-item{border-radius:10px;border:1px solid var(--line-soft);background:var(--surface-2);padding:11px 12px}
@@ -2192,6 +2224,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div class="ti-head">
             <h2 id="todayIdeasTitle"><svg class="ic" style="width:14px;height:14px;color:var(--mint)"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선 <span class="hint">채널 메모리 · 스토리 결 · 클리셰 컷</span></h2>
             <div class="ti-acts">
+              <span class="ti-cache" id="ideaCacheTag" hidden></span>
               <button class="btn btn-sm btn-ghost" type="button" id="ideasRefresh"><svg class="ic" style="width:11px;height:11px"><use href="#i-refresh"/></svg>다시 뽑기</button>
             </div>
           </div>
@@ -2224,6 +2257,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <button class="chip-btn" type="button" data-idea-chip="가볍게 짧게">가볍게 짧게</button>
             <button class="chip-btn" type="button" data-idea-chip="댓글 토론">댓글 토론</button>
           </div>
+          <div id="ideaEngineNote" hidden></div>
           <div class="idea-grid" id="ideaGrid"></div>
           <div class="cliche-block" id="ideaCliche" hidden></div>
           <div class="idea-foot">
@@ -2261,7 +2295,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <div class="why-item"><b>③ 실시간 실데이터</b><span>국가별 인기 급상승, 영상 자막·챕터·타임코드 댓글, 썸네일 이미지 자체를 가져와 분석합니다. “최신 트렌드 알려줘” 대신 실제 목록이 근거로 붙습니다.</span></div>
             <div class="why-item"><b>④ 결과가 방송국 구성안</b><span>로그라인 → 떡밥 설계 → 콜드 오픈 → 런다운(큐시트). 화면(인서트·B롤)·음향(정적·BGM)·자막·브릿지 멘트를 나눠 촬영·편집에 바로 넘깁니다.</span></div>
             <div class="why-item"><b>⑤ 한 흐름으로 끝</b><span>아이디어 → 런다운 → 시사회 → 썸네일 → 업로드 후 복기가 한 화면에 이어집니다. 단계마다 입력이 자동으로 넘어갑니다.</span></div>
-            <div class="why-item"><b>⑥ 기록은 내 브라우저에</b><span>작업 기록·채널 기억·PD 메모는 서버 DB에 저장하지 않고 브라우저에만 둡니다. 비밀번호 암호화 백업(.zzirit)으로 직접 보관할 수 있습니다.</span></div>
+            <div class="why-item"><b>⑥ 기록은 내 자리에서</b><span>작업 기록·채널 기억·PD 메모는 <b>기본은 브라우저 저장</b>이고, <b>클라우드 작업실을 연결하면</b> 그때만 Cloudflare D1에 동기화됩니다(비밀번호는 PBKDF2 해시만). 비밀번호 암호화 백업(.zzirit)으로 직접 보관할 수도 있습니다.</span></div>
           </div>
           <div class="why-foot">분석·기획은 AI 참고 자료입니다. 조회수·수익을 보장하지 않으며, 최종 판단은 채널 주인인 당신의 몫입니다.</div>
           </div>
@@ -2355,6 +2389,38 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div class="brain-col">
             <div id="brainVideos"></div>
             <div id="brainLessons"></div>
+          </div>
+        </div>
+
+        <div class="mem-card studio-card" id="studioCard" style="margin-top:12px">
+          <h3><svg class="ic"><use href="#i-chart"/></svg>유튜브 스튜디오 핵심 지표 <span class="opt" style="font-weight:500">직접 입력 · 선택</span></h3>
+          <p class="memo-lead">공개 API로는 볼 수 없는 숫자입니다. 넣어 두면 <b>PD 메모 · 03 시사회 · S 런다운</b> 프롬프트에 실제로 들어가 “이 채널의 CTR·시청 지속 기준”으로 조언합니다. 비워 두면 공개 영상 15개 기준으로만 봅니다.</p>
+          <div class="studio-grid">
+            <div class="field">
+              <label for="st-duration">평균 시청 지속 시간</label>
+              <input id="st-duration" type="text" placeholder="예: 3:20 또는 200초 · 45%" autocomplete="off">
+              <span class="sub">스튜디오 → 콘텐츠 → 평균 시청 지속 시간. 영상 길이 대비 %도 함께 적으면 좋습니다.</span>
+            </div>
+            <div class="field">
+              <label for="st-ctr">클릭률 CTR</label>
+              <input id="st-ctr" type="text" inputmode="decimal" placeholder="예: 4.8%" autocomplete="off">
+              <span class="sub">노출 대비 클릭률. 4~6%면 평균, 8% 이상이면 강한 편입니다.</span>
+            </div>
+            <div class="field">
+              <label for="st-audience">주 시청 연령·성별</label>
+              <input id="st-audience" type="text" placeholder="예: 남 25~34 38%, 여 18~24 21%" autocomplete="off">
+              <span class="sub">스튜디오 → 시청자 → 연령·성별 상위 2개.</span>
+            </div>
+            <div class="field">
+              <label for="st-traffic">유입 경로</label>
+              <input id="st-traffic" type="text" placeholder="예: 홈 42% · 추천 31% · 검색 18%" autocomplete="off">
+              <span class="sub">홈·추천이 높으면 썸네일·알고리즘형, 검색이 높으면 검색형 채널입니다.</span>
+            </div>
+          </div>
+          <div class="studio-foot">
+            <button class="btn btn-sm btn-primary" type="button" data-studio-save>스튜디오 지표 저장</button>
+            <button class="btn btn-sm btn-ghost" type="button" data-studio-clear>지우기</button>
+            <span class="st" id="studioStatus">아직 입력한 지표가 없습니다 · 공개 영상 기준으로 분석합니다.</span>
           </div>
         </div>
 
@@ -2633,8 +2699,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="panel-num">03</span>
           <div>
             <h1>가상 시청자 100명 모의 시사회</h1>
-            <p class="lead">업로드 전에 제목·썸네일 문구·대본을 넣으면 10대부터 까칠한 평론가까지 7개 세그먼트가 먼저 봅니다. 어디서 나가고, 어디서 논란이 될지를 숫자로 찍어 드립니다.</p>
-            <div class="panel-tags"><span class="badge live-badge">● 점수 계산</span><span class="badge">이탈 타임스탬프</span><span class="badge">악플 리스크</span></div>
+            <p class="lead">업로드 전에 제목·썸네일 문구·대본을 넣으면 10대부터 까칠한 평론가까지 7개 AI 페르소나가 먼저 봅니다. 어디서 나가고, 어디서 논란이 될지를 <b>추정</b>으로 찍어 드립니다.</p>
+            <div class="panel-tags"><span class="badge live-badge">● AI 페르소나 시뮬레이션</span><span class="badge">실제 트래픽 테스트 전 사전 점검</span><span class="badge">이탈 타임스탬프</span><span class="badge">악플 리스크</span></div>
           </div>
           <div class="head-badges"><span class="badge live-badge">LIVE · 핵심</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
         </div>
@@ -2642,6 +2708,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <div class="workspace">
           <form class="card form-card" data-form="screening" novalidate>
             <h2>시험 상영할 작품</h2>
+            <div class="sim-label" style="margin-bottom:11px"><span>🧪</span><span><b>AI 페르소나 시뮬레이션</b> — 100명은 실제 사람이 아니라 AI가 연기하는 7개 세그먼트입니다. 점수·이탈 시점은 <b>업로드 전 사전 점검용 추정치</b>이고, 실제 트래픽 테스트(공개 후 24시간 지표)와는 다릅니다.</span></div>
             <div class="field">
               <label for="s-title">제목</label>
               <input id="s-title" name="title" type="text" placeholder="예: 3년 쓴 에어프라이어, 지금 바꿔야 하는 이유" autocomplete="off">
@@ -2687,7 +2754,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <div class="empty">
                 <div class="glyph"><svg class="ic"><use href="#i-users"/></svg></div>
                 <b>업로드 버튼은 한 번뿐입니다</b>
-                <p>올린 뒤에 “인트로가 길었네”를 깨닫는 대신, 올리기 전에 100명에게 먼저 보여주세요.</p>
+                <p>올린 뒤에 “인트로가 길었네”를 깨닫는 대신, 올리기 전에 AI 페르소나 100명에게 먼저 보여주세요. 결과는 실제 시청자 데이터가 아닌 <b>사전 점검 추정치</b>입니다.</p>
                 <div class="steps"><span><i>01</i>제목·썸네일 문구·대본 초안 입력</span><span><i>02</i>세그먼트별 반응과 이탈 지점 확인</span><span><i>03</i>악플 리스크 문장을 미리 수정</span></div>
               </div>
             </div>
@@ -2768,8 +2835,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="panel-num">05</span>
           <div>
             <h1>이색 합방 매칭 & 섭외 DM</h1>
-            <p class="lead">겹치지 않으면서 붙이면 터지는 분야를 찾고, 같이 찍을 기획안 3개와 바로 보낼 정중한 섭외 메시지까지. 복사해서 그대로 보내면 됩니다.</p>
-            <div class="panel-tags"><span class="badge live-badge">● 조합 생성</span><span class="badge">섭외 DM 3종</span><span class="badge">복사 버튼</span></div>
+            <p class="lead">겹치지 않으면서 붙이면 터지는 분야를 찾고, 같이 찍을 기획안 3개와 바로 보낼 정중한 섭외 메시지까지. 상대 <b>@핸들</b>을 넣으면 실제 채널 데이터로 비교합니다.</p>
+            <div class="panel-tags"><span class="badge live-badge">● 조합 생성</span><span class="badge">상대 실채널 비교</span><span class="badge">섭외 DM 3종</span><span class="badge">복사 버튼</span></div>
           </div>
           <div class="head-badges"><span class="badge live-badge">LIVE · 핵심</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
         </div>
@@ -2795,6 +2862,11 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <label for="co-name">채널명 <span class="opt">선택</span></label>
                 <input id="co-name" name="channel" type="text" placeholder="예: 자취밥상" autocomplete="off">
               </div>
+            </div>
+            <div class="field">
+              <label for="co-partner">상대 유튜버 @핸들 <span class="opt">선택 · 넣으면 실데이터</span></label>
+              <input id="co-partner" name="partner" type="text" placeholder="@상대핸들 / youtube.com/@handle" autocomplete="off" spellcheck="false">
+              <span class="sub">넣으면 <b>/api/channel</b>로 그 채널의 최근 영상 15개·조회수·길이를 방금 읽어, 내 채널과 비교한 합방 기획과 <b>실제 영상 제목을 인용한 DM</b>을 만듭니다. 비워 두면 분야·규모로 추정한 <b>가상 시너지 모델</b>입니다.</span>
             </div>
             <div class="field">
               <label for="co-style">내 강점</label>
@@ -3225,7 +3297,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v3.2 · PWA</span>
+        <span class="foot-ver">v3.3 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3517,7 +3589,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v3.2 — 클라우드 작업실(D1 동기화)</b>입니다. 아이디와 비밀번호만 정하면 작업실 전체가 서버에 자동 저장되어, 폰에서 짜던 편을 PC에서 그대로 이어갑니다. 로그인하지 않아도 지금처럼 이 브라우저에 바로 저장되고, 처음 로그인할 때는 이 기기의 기록을 서버 내용과 합처 하나도 지우지 않습니다. 비밀번호는 PBKDF2-SHA256 램덤 솔트로 해싱해 저장합니다. 화면 문구도 <b>런다운</b>·<b>편성 데스크</b> 톤으로 정리했습니다.</p>
+        <p><b>v3.3 — 계정 관리와 정직한 고지</b>입니다. 클라우드 작업실에 <b>비밀번호 변경 · 복구 코드 발급 · 비밀번호 재설정 · 계정 영구 삭제</b>가 붙었고, 홈의 <b>오늘의 아이디어 3선</b>은 하루 한 번만 AI로 만들고 새로고침에는 캐시로 바로 뜹니다(서버 AI 재호출 없음). 05 합방은 <b>상대 @핸들</b>을 넣으면 실제 채널의 최근 영상 15개를 읽어 비교하고, 내 채널 메모리에는 공개 API로 볼 수 없는 <b>스튜디오 지표(CTR·시청 지속·연령·유입)</b>를 직접 넣을 수 있습니다. AI가 아닌 결과에는 <b>내장 엔진 배지</b>를, 시사회에는 <b>AI 페르소나 시뮬레이션</b>임을 분명히 적습니다.</p>
+        <p style="margin-top:10px">v3.2에서는 아이디와 비밀번호만 정하면 작업실 전체가 서버(Cloudflare D1)에 자동 저장되어, 폰에서 짜던 편을 PC에서 그대로 이어가게 했습니다. 처음 로그인할 때는 이 기기의 기록을 서버 내용과 <b>합쳐</b> 하나도 지우지 않습니다. 비밀번호는 PBKDF2-SHA256 <b>랜덤</b> 솔트로 해싱해 저장합니다.</p>
         <p style="margin-top:10px">v3.1에서는 모든 결과에 <b>로그라인·기획의도</b>를 먼저 세우고, 0~15초는 인사 없는 <b>콜드 오픈</b>, 초반의 의문(떡밥)을 중반에 한 번 비틀고 결말에서 회수하는 <b>런다운(큐시트)</b>을 화면·음향·자막·브릿지 멘트로 나누어 썼습니다.</p>
         <p style="margin-top:10px">이전 버전(v3.0)에서는 06·07·09·10이 실제 AI·실데이터로 붙었습니다.</p> 썸네일은 Gemini Vision이 이미지를 직접 보고 시선·가독성을 진단하고, 블루오션은 YouTube 인기 급상승을 실시간으로 읽어 한국 미상륙 각도를 뽑고, 예능 작가는 지금 상황으로 돌발 미션 3개를 짜고, 쇼츠는 유튜브 URL만 넣으면 자막·챕터·댓글을 모아 바로 분석합니다. 여기에 <b>자동 학습 PD 메모</b>(취향·금기·성공 요인 누적)와 <b>비밀번호 암호화 백업(.zzirit)</b>을 더했습니다.</p>
         <p><b>v2.2 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 01 갈증 레이더는 반복 키워드를 <b>전체 댓글 원문 한 가지 기준</b>으로 세어 카드와 진단 요약에 같은 횟수를 보여줍니다. 조건을 주면 그 조건으로 다시 뽑고, 별로인 아이디어는 제외하고, 쇼츠와 롱폼을 나눠 읽고, 새 채널은 롤모델로 기억시킵니다. 03 시사회는 수익 제한(노란 딱지)·저작권까지 봅니다.</p> 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
@@ -3526,11 +3599,23 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     </div>
     <div class="modal-body">
       <div class="news-block">
+        <h3><span class="tagv">v3.3</span> 계정 관리 · 실제 채널 합방 · 하루 캐시 · 정직한 고지 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>🔐 클라우드 계정 관리</b> — 작업실 안에서 <b>비밀번호 변경</b>, <b>1회성 복구 코드(ZZR-XXXX-XXXX-XXXX) 발급</b>, <b>복구 코드로 비밀번호 재설정</b>, <b>계정 영구 삭제(탈퇴)</b>까지 됩니다. 복구 코드는 서버에 해시만 저장되고 화면에 한 번만 보이며, 재설정에 쓴 코드는 즉시 만료됩니다.</li>
+          <li><b>🌙 오늘의 아이디어 3선 하루 캐시</b> — 같은 날·같은 채널·같은 조건·같은 스토리 결이면 하루 한 번만 AI가 만들고, 새로고침해도 캐시로 즉시 뜹니다(서버 AI 재호출 0). <b>다시 뽑기</b>·<b>이 조건으로 다시 뽑기</b>를 눌렀을 때만 새로 짭니다.</li>
+          <li><b>⚡ 정직한 엔진 표시</b> — 할당량·오프라인으로 내장 엔진이 만들면 결과 위에 <b>오프라인/할당량 보호 모드</b> 배지와 <b>내 Gemini 키 연결</b> 버튼을 띄웁니다. AI 결과인 척하지 않습니다.</li>
+          <li><b>📼 자막 추출 성공률</b> — 유튜브 Innertube(Android/iOS/WEB) 경로를 먼저 시도해 429 차단을 줄였습니다. 그래도 자막을 못 읽으면 <b>“설명·챕터·타임코드 댓글 기준”</b>이라고 명시하고 <b>스크립트 표시 → 복사</b> 3초 가이드를 보여줍니다.</li>
+          <li><b>📊 스튜디오 지표 직접 입력</b> — 내 채널 메모리에 <b>평균 시청 지속·CTR·주 시청 연령·유입 경로</b>를 넣으면 PD 메모·시사회·런다운 프롬프트에 실제로 들어갑니다. 결과에는 “공개 영상 15개 + 직접 입력한 스튜디오 지표 기준”이라고 표기합니다.</li>
+          <li><b>🎬 05 합방 실데이터</b> — 상대 유튜버 @핸들을 넣으면 실제 채널의 최근 영상 15개·조회·포맷을 읽어 비교한 합방 기획과 <b>상대 영상 제목을 인용한 DM</b>을 만듭니다. 핸들이 없으면 가상 시너지 모델이라고 밝힙니다.</li>
+          <li><b>🧪 03 시사회 라벨</b> — “AI 페르소나 시뮬레이션 (실제 트래픽 테스트 전 사전 점검)”임을 화면과 결과에 표시합니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
         <h3><span class="tagv">v3.2</span> 클라우드 작업실 — 아이디 하나로 폰·PC 자동 동기화 · 문구 정리 <span class="when">2026. 11. 30</span></h3>
         <ul>
-          <li><b>☁️ 클라우드 작업실 (신간)</b> — 상단 <b>클라우드</b> 버튼이나 <b>작업실 보관함</b>에서 아이디·비밀번호만 넣으면 시작됩니다. 채널 메모리·PD 메모·에피소드 프로젝트·최근 작업·오늘의 아이디어가 서버(Cloudflare D1)에 자동으로 저장되고, 다른 기기에서 같은 아이디로 로그인하면 그대로 복원됩니다.</li>
+          <li><b>☁️ 클라우드 작업실 (신규)</b> — 상단 <b>클라우드</b> 버튼이나 <b>작업실 보관함</b>에서 아이디·비밀번호만 넣으면 시작됩니다. 채널 메모리·PD 메모·에피소드 프로젝트·최근 작업·오늘의 아이디어가 서버(Cloudflare D1)에 자동으로 저장되고, 다른 기기에서 같은 아이디로 로그인하면 그대로 복원됩니다.</li>
           <li><b>🛡️ 기존 기록부터 지킴</b> — 이 기기에 작업실이 있는 상태에서 처음 로그인하면 서버 내용과 <b>병합</b>합니다(최근 작업·프로젝트·PD 메모는 합치고, 최신 것을 남감). 어느 쪽도 지우지 않으며, 두 기기에서 동시에 저장하면 충돌을 감지해 다시 합진 뒤 저장합니다.</li>
-          <li><b>🔒 계정 보안</b> — 비밀번호는 <b>PBKDF2-SHA256(램덤 솔트)</b>로 해싱해 원문을 저장하지 않고, 로그인 세션은 폐기(로그아웃)할 수 있는 DB 토큰입니다. 30일 뒤 자동 만료됩니다.</li>
+          <li><b>🔒 계정 보안</b> — 비밀번호는 <b>PBKDF2-SHA256(랜덤 솔트)</b>로 해싱해 원문을 저장하지 않고, 로그인 세션은 폐기(로그아웃)할 수 있는 DB 토큰입니다. 30일 뒤 자동 만료됩니다.</li>
           <li><b>🧹 문구 정리</b> — S 도구 버튼을 <b>런다운 짜기</b>로 통일하고, 첫 화면을 차지하던 버전 공지 배너는 없애 업데이트 소식은 이 창에서만 보입니다.</li>
         </ul>
       </div>
@@ -3617,7 +3702,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실 → v2.1 조건·제외·백업 → v2.3 첫 화면 동선 → v3.0 실제 AI·실데이터(06·07·09·10) → v3.1 포화 시장 전제·클리셰 차단·TV 작가 런다운 → <b>v3.2 클라우드 작업실(폰·PC 동기화) · 문구 정리</b>가 더해졌습니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실 → v2.1 조건·제외·백업 → v2.3 첫 화면 동선 → v3.0 실제 AI·실데이터(06·07·09·10) → v3.1 포화 시장 전제·클리셰 차단·TV 작가 런다운 → v3.2 클라우드 작업실(폰·PC 동기화) · 문구 정리 → <b>v3.3 계정 관리(비번 변경·복구 코드·탈퇴) · 실제 채널 합방 · 하루 캐시 · 정직한 고지</b>가 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
@@ -3676,6 +3761,26 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <button class="btn btn-primary" type="button" id="cloudLogin">로그인</button>
           <button class="btn" type="button" id="cloudRegister">새 계정 만들기</button>
         </div>
+        <div style="margin-top:9px;text-align:center"><button class="link-btn" type="button" id="cloudForgot">비밀번호를 잊으셨나요? (복구 코드로 재설정)</button></div>
+        <div id="cloudReset" hidden style="margin-top:11px;border-top:1px dashed var(--line);padding-top:11px">
+          <div class="field">
+            <label for="rsUser">아이디</label>
+            <input id="rsUser" type="text" autocomplete="username" spellcheck="false" placeholder="가입할 때 쓴 아이디">
+          </div>
+          <div class="field">
+            <label for="rsCode">복구 코드</label>
+            <input id="rsCode" type="text" autocomplete="one-time-code" spellcheck="false" placeholder="ZZR-XXXX-XXXX-XXXX">
+          </div>
+          <div class="field">
+            <label for="rsPass">새 비밀번호 <span class="opt">8자 이상</span></label>
+            <input id="rsPass" type="password" autocomplete="new-password" placeholder="새로 쓸 비밀번호">
+          </div>
+          <div class="cloud-acts">
+            <button class="btn btn-primary" type="button" id="rsGo">비밀번호 재설정</button>
+            <button class="btn btn-ghost" type="button" id="rsCancel">닫기</button>
+          </div>
+          <span class="sub">재설정하면 이 계정의 <b>모든 기기 로그인이 끊기고</b>, 쓴 복구 코드는 즉시 만료됩니다. 다시 쓰려면 로그인 후 새로 발급하세요.</span>
+        </div>
         <div class="notice" style="margin-top:12px"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>비밀번호는 <b>PBKDF2-SHA256 + 랜덤 솔트</b>로 해싱해 저장하며 원문은 서버에 남지 않습니다. 이 기기에 있던 작업실(채널 메모리·PD 메모·에피소드·최근 작업)은 처음 로그인할 때 서버 내용과 <b>합쳐서</b> 어느 쪽도 지우지 않습니다.</span></div>
       </div>
       <div id="cloudOn" hidden>
@@ -3693,6 +3798,37 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <button class="btn btn-ghost" type="button" id="cloudLogout">로그아웃</button>
         </div>
         <div class="notice" style="margin-top:12px"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-upload-cloud"/></svg></span><span>작업할 때마다 <b>자동 저장</b>됩니다. 다른 기기에서 같은 아이디로 로그인하면 서버의 최신 작업실이 그대로 복원됩니다.</span></div>
+
+        <div class="acct-block">
+          <h4><svg class="ic" style="width:11px;height:11px"><use href="#i-lock"/></svg>비밀번호 변경</h4>
+          <p>현재 비밀번호를 확인한 뒤 새 비밀번호로 바꿉니다. 이 기기 로그인은 유지되고, <b>다른 기기의 로그인은 끊깁니다</b>.</p>
+          <div class="field"><label for="cpCurrent">현재 비밀번호</label><input id="cpCurrent" type="password" autocomplete="current-password"></div>
+          <div class="row2">
+            <div class="field"><label for="cpNext">새 비밀번호 <span class="opt">8자 이상</span></label><input id="cpNext" type="password" autocomplete="new-password"></div>
+            <div class="field"><label for="cpConfirm">새 비밀번호 확인</label><input id="cpConfirm" type="password" autocomplete="new-password"></div>
+          </div>
+          <div class="studio-foot"><button class="btn btn-sm btn-primary" type="button" id="cpGo">비밀번호 변경</button><span class="st" id="cpMsg"></span></div>
+        </div>
+
+        <div class="acct-block">
+          <h4>복구 코드 <span class="opt">1회성 · 비밀번호를 잊었을 때</span></h4>
+          <p>아이디 + 복구 코드로 비밀번호를 다시 정할 수 있습니다. 코드는 <b>발급 직후 한 번만</b> 보이고, 서버에는 <b>해시만</b> 저장됩니다(원문 저장 없음).</p>
+          <div class="row2" style="align-items:flex-end">
+            <div class="field"><label for="rcPass">비밀번호 확인</label><input id="rcPass" type="password" autocomplete="current-password"></div>
+            <div class="field" style="flex:0 0 auto;min-width:0"><button class="btn btn-sm" type="button" id="rcIssue">복구 코드 발급</button></div>
+          </div>
+          <div class="acct-code" id="rcOut" hidden><code id="rcCode">—</code><button class="btn btn-sm btn-ghost" type="button" id="rcCopy">복사</button><span class="st" style="font-size:9.8px;color:var(--text-3)">지금 복사해 두세요. 다시 보려면 새로 발급해야 합니다.</span></div>
+          <span class="st" id="rcMsg" style="font-size:10.4px;color:var(--text-3)"></span>
+        </div>
+
+        <div class="acct-danger">
+          <h4>계정 영구 삭제(탈퇴)</h4>
+          <p>서버의 <b>작업실 · 세션 · 복구 코드 · 계정</b>이 모두 지워지고 되돌릴 수 없습니다. 이 기기의 기록은 그대로 남습니다.</p>
+          <div class="field"><label for="delPass">비밀번호</label><input id="delPass" type="password" autocomplete="current-password"></div>
+          <div class="field"><label for="delWord">확인 문구 — 아래 칸에 <b>삭제</b>라고 입력</label><input id="delWord" type="text" placeholder="삭제" autocomplete="off"></div>
+          <button class="btn btn-sm" type="button" id="delGo" style="border-color:rgba(255,110,90,.5);color:var(--coral)">계정 영구 삭제</button>
+          <span class="st" id="delMsg" style="font-size:10.4px;color:var(--text-3);margin-left:6px"></span>
+        </div>
       </div>
       <div class="brain-status" id="cloudMsg" hidden></div>
     </div>
@@ -3974,7 +4110,8 @@ const state = {
   ideaCond: '',
   ideaChips: [],
   ideaField: '',
-  storyTone: ''
+  storyTone: '',
+  ideaCache: null
 };
 
 function save(){
@@ -3993,7 +4130,8 @@ function save(){
       ideaCond: state.ideaCond || '',
       ideaChips: state.ideaChips || [],
       ideaField: state.ideaField || '',
-      storyTone: state.storyTone || ''
+      storyTone: state.storyTone || '',
+      ideaCache: state.ideaCache || null
     }));
   }catch(e){ /* quota or private mode: prototype keeps working in memory */ }
   cloudTouch();
@@ -4017,6 +4155,7 @@ function load(){
     if (Array.isArray(o.ideaChips)) state.ideaChips = o.ideaChips.slice(0, 8);
     if (typeof o.ideaField === 'string') state.ideaField = o.ideaField.slice(0, 20);
     if (typeof o.storyTone === 'string') state.storyTone = o.storyTone.slice(0, 12);
+    if (o.ideaCache && typeof o.ideaCache === 'object' && Array.isArray(o.ideaCache.ideas)) state.ideaCache = o.ideaCache;
   }catch(e){ /* ignore corrupted storage */ }
 }
 
@@ -4063,7 +4202,7 @@ function paletteCatalog(){
     { kind: 'act', key: 'settings', label: 'AI 엔진 설정', hint: 'Gemini 키 · 모델 선택', meta: 'ACTION', icon: 'settings' },
     { kind: 'act', key: 'draw', label: '현장 미션 카드 열기', hint: '촬영 중 실시간 작가로 이동', meta: 'ACTION', icon: 'sparkles' },
     { kind: 'act', key: 'regen', label: '현재 도구 다시 생성', hint: '지금 열린 도구의 결과를 새로 뽑기', meta: 'ACTION', icon: 'refresh' },
-    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v3.2 클라우드 작업실 · 런다운 · 스토리 결', meta: 'v3.2', icon: 'sparkles' }
+    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v3.3 계정 관리 · 실제 채널 합방 · 하루 캐시', meta: 'v3.3', icon: 'sparkles' }
   );
   return rows;
 }
@@ -4167,7 +4306,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v3.2';
+const APP_VERSION = 'v3.3';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -4521,6 +4660,69 @@ async function geminiCall(prompt, opts){
 }
 
 /* ============================================================
+   v3.3 · 정직한 고지 — 엔진 배지 · 시뮬레이션 라벨 · 실데이터 라벨
+   ============================================================ */
+/** AI가 아니라 내장 엔진이 만든 결과임을 숨기지 않고 알린다. */
+function engineBadgeHtml(used, errMsg, what){
+  if (used === 'server' || used === 'gemini') return '';
+  const msg = String(errMsg || '');
+  const quota = /429|503|RESOURCE_EXHAUSTED|quota|exceed|한도|할당/i.test(msg);
+  const noKey = !String((state.settings && state.settings.apiKey) || '').trim();
+  const title = (quota || noKey) ? '⚡ 오프라인/할당량 보호 모드(내장 엔진)' : '⚡ 오프라인 보호 모드(내장 엔진)';
+  const why = quota
+    ? '공용 AI 키의 할당량이 찼거나 서버가 응답하지 않아 내장 엔진으로 만들었습니다. AI 결과가 아니라 브라우저에서 직접 계산한 값입니다.'
+    : noKey
+      ? '서버 AI에 연결하지 못해 내장 엔진으로 만들었습니다. AI 결과가 아니라 브라우저에서 직접 계산한 값입니다.'
+      : 'AI 호출이 실패해 내장 엔진으로 만들었습니다. AI 결과가 아니라 브라우저에서 직접 계산한 값입니다.';
+  const reason = msg ? ' (' + esc(msg.slice(0, 120)) + ')' : '';
+  return '<div class="engine-badge" role="note">' +
+    '<span class="eb-i">⚡</span>' +
+    '<span class="eb-b"><b>' + title + '</b><span>' + why + reason +
+    (what ? ' ' + esc(what) + ' 문장은 AI 결과와 다를 수 있습니다.' : '') +
+    ' 내 무료 Gemini 키(Google AI Studio)를 연결하면 할당량 제한 없이 즉시 AI로 전환됩니다.</span></span>' +
+    '<button class="btn btn-sm" type="button" data-connect-key>내 무료 Gemini 키 연결</button>' +
+    '</div>';
+}
+
+/** 03 시사회 · 05 합방 · 10 쇼츠의 데이터 출처를 결과 위에 밝힌다. */
+function toolHonestLabel(tool, v){
+  const val = v || {};
+  if (tool === 'screening'){
+    return '<div class="sim-label"><span>🧪</span><span><b>AI 페르소나 시뮬레이션 (실제 트래픽 테스트 전 사전 점검)</b> — 세그먼트 점수·이탈 시점·악플 확률은 100명 <b>AI 페르소나의 추정치</b>입니다. 실제 시청자 데이터가 아니므로 업로드 전 기획 점검용으로만 쓰고, 공개 후의 실제 지표(CTR·시청 지속)와는 다를 수 있습니다.</span></div>';
+  }
+  if (tool === 'collab'){
+    if (typeof collabPartner !== 'undefined' && collabPartner && collabPartner.ok){
+      const c = collabPartner.channel || {};
+      return '<div class="real-label"><span>📡</span><span><b>실제 상대 채널 데이터 기준</b> — @' + esc(String(c.handle || val.partner || '').replace(/^@/, '')) + ' · ' + esc(c.title || '') +
+        ' · 구독자 ' + (c.subscribers != null ? comma(c.subscribers) : '비공개') + ' · 최근 ' + (collabPartner.videos || []).length + '편을 방금 읽어 내 채널과 비교했습니다.</span></div>';
+    }
+    return '<div class="sim-label"><span>🧭</span><span><b>가상 시너지 모델</b> — 상대 채널을 연결하지 않아 분야·규모·강점으로 <b>시너지 유형을 추정</b>한 결과입니다. 상단에 상대 <b>@핸들</b>을 넣으면 실제 최근 영상 15개를 읽어 비교한 기획과 맞춤 DM으로 바뀝니다.</span></div>';
+  }
+  if (tool === 'shorts'){
+    const sm = (typeof shortsMeta !== 'undefined' && shortsMeta) ? shortsMeta : null;
+    if (sm && sm.video){
+      if (sm.transcript) return '';
+      return '<div class="engine-badge" role="note"><span class="eb-i">⚠️</span><span class="eb-b"><b>공개 자막을 가져오지 못해 [영상 설명·챕터·타임코드 댓글] 기준으로 분석했습니다</b><span>' +
+        '자막 사유: ' + esc(String(sm.transcriptReason || '비공개 또는 차단').slice(0, 120)) +
+        '. 유튜브에서 <b>더보기 → 스크립트 표시 → 전체 선택·복사</b>(3초) 후 대본란에 붙여넣으면 자막 기준으로 다시 분석합니다.</span></span>' +
+        '<button class="btn btn-sm" type="button" data-shorts-guide>3초 복붙 가이드</button></div>';
+    }
+  }
+  return '';
+}
+
+/** “스크립트 표시” 3초 복붙 가이드 */
+const SHORTS_GUIDE = [
+  '유튜브 앱·웹에서 그 영상를 엽니다.',
+  '설명란의 <b>“…더보기” → “스크립트 표시”</b>를 누릅니다(없으면 자막 버튼 CC → 스크립트).',
+  '<b>전체 선택 → 복사</b> 후 10번 도구의 <b>원본 대본</b> 칸에 붙여넣고 다시 뽑습니다.'
+];
+function shortsGuideHtml(){
+  return '<b>스크립트 3초 복붙</b><ol style="margin:6px 0 0 16px;padding:0;line-height:1.7">' +
+    SHORTS_GUIDE.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+}
+
+/* ============================================================
    Result plumbing
    ============================================================ */
 const SYSTEM_PROMPT = [
@@ -4544,6 +4746,8 @@ const SYSTEM_PROMPT = [
   '9. 실제로 읽을 대사는 따옴표 안에 토씨까지 쓰고, 모든 구간에 타임코드(0:00–0:03)를 붙인다. "적절히"·"자연스럽게" 같은 추상어 금지.',
   '10. 채널 프로필이 주어지면 얼굴 공개·예산·말투를 위반하는 제안(얼굴 클로즈업, 고가 장비, 다른 말투)을 절대 쓰지 않는다.'
 ].join('\n');
+
+function val(obj, key){ return (obj && obj[key] != null) ? String(obj[key]) : ''; }
 
 function setBusy(tool, busy){
   const panel = $('#panel-' + tool);
@@ -5207,6 +5411,18 @@ async function generate(tool, opts){
   const out = $('#out-' + tool);
   const old = out.innerHTML;
   const startedAt = Date.now();
+  /* v3.3 · 05 합방 — @핸들이 있으면 실제 상대 채널을 먼저 읽는다 */
+  if (tool === 'collab'){
+    const ph = String(val(v, 'partner') || '').trim();
+    collabPartner = null;
+    if (ph && state.serverAI !== false){
+      setStatus('collab', '<span class="dot on"></span><span>@' + esc(ph.replace(/^@/, '')) + ' 채널의 최근 영상을 읽는 중…</span>');
+      collabPartner = await loadPartnerChannel(ph, 15);
+      if (!collabPartner.ok){
+        toast('상대 채널을 읽지 못했습니다 · 가상 시너지 모델로 계속합니다');
+      }
+    }
+  }
   const useServer = state.serverAI !== false;
   const useKey = !!(state.settings.apiKey && state.settings.apiKey.trim());
   const willAI = !!(engine.prompt && (useServer || useKey));
@@ -5293,10 +5509,14 @@ async function generate(tool, opts){
     gp.done();
     await sleep(160);
 
-    const head = errMsg
-      ? '<div class="callout" style="border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.07);color:var(--amber)">⚠️ AI 호출에 실패해 내장 엔진으로 만들었습니다. (' + esc(errMsg.slice(0, 140)) + ')</div>'
+    const head = errMsg && used !== 'local'
+      ? '<div class="callout" style="border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.07);color:var(--amber)">⚠️ AI 호출에 실패했습니다. (' + esc(errMsg.slice(0, 140)) + ')</div>'
       : '';
-    out.innerHTML = metricsFor(tool, v, md) + head + brainNoteHtml(used) + '<article class="md">' + mdToHtml(md) + '</article>' + nextStepsHtml(tool) + resultFooter(used, md.length, extraNote, (Date.now() - startedAt) / 1000);
+    out.innerHTML = metricsFor(tool, v, md)
+      + engineBadgeHtml(used, errMsg, TOOL_META[tool] ? TOOL_META[tool].name : '')
+      + toolHonestLabel(tool, v)
+      + head + brainNoteHtml(used)
+      + '<article class="md">' + mdToHtml(md) + '</article>' + nextStepsHtml(tool) + resultFooter(used, md.length, extraNote, (Date.now() - startedAt) / 1000);
 
     state.results[tool] = md;
     state.seeds[tool] = (state.seeds[tool] || 0) + 1;
@@ -6166,6 +6386,7 @@ const ENGINES_COMMENTS = {
     prompt(v){
       return [
         '업로드 전 영상을 가상 시청자 100명에게 시사회한다. 냉정하게 평가하라.',
+        '※ 이것은 실제 사람 100명이 아니라 AI 페르소나 시뮬레이션이다. 점수·이탈 시점·악플 확률은 업로드 전 사전 점검용 추정치이며 실제 트래픽 테스트 결과가 아니다. 결과 맨 첫 줄에 “AI 페르소나 시뮬레이션(실제 트래픽 테스트 전 사전 점검) 기준 추정”이라고 한 문장으로 밝혀라.',
         '',
         '제목: ' + v.title,
         '썸네일 문구: ' + (v.thumb || '(없음)'),
@@ -6696,15 +6917,21 @@ const ENGINES_COMMENTS = {
     missingMsg: '내 채널 분야를 먼저 적어 주세요',
     thinkLabel: '겹치지 않는 시너지 조합을 찾는 중',
     prompt(v){
-      return [
-        '내 채널과 시너지가 나는 타 분야 유튜버 3유형, 합방 기획안 3개, 실제로 보낼 섭외 DM 초안 3개를 써라.',
+      const real = (typeof collabPartner !== 'undefined' && collabPartner && collabPartner.ok) ? collabPartner : null;
+      const head = [
+        real
+          ? '아래 실제 상대 채널 데이터를 읽고, 내 채널과 비교한 합방 기획 3개와 실제로 보낼 섭외 DM 초안 3개를 써라.'
+          : '내 채널과 시너지가 나는 타 분야 유튜버 3유형, 합방 기획안 3개, 실제로 보낼 섭외 DM 초안 3개를 써라.',
         '',
         '내 분야: ' + v.field,
         '채널 규모: ' + (v.size || 'micro'),
         '채널명: ' + (v.channel || '(미입력)'),
         '내 강점: ' + (v.style || 'edit'),
+        (v.partner ? '상대 핸들(입력됨): ' + v.partner : '상대 핸들: 입력 없음 — 가상 시너지 모델로 쓴다'),
+        partnerPromptBlock(),
         '',
         '출력 구조:',
+        real ? '## 상대 채널 실제 분석 (최근 영상 표: 제목 | 조회 | 길이 | 이 채널의 포맷·톤 | 내 채널과 겹침/비겹침)' : '',
         '## 시너지 3유형 (왜 붙여야 하는지, 예상 시청자 이동)',
         '## 합방 기획안 3 (제목, 포맷, 5단계 진행, 편집 포인트, 업로드 순서)',
         '## 섭외 DM 3종 (정중한 제안 / 짧은 DM / 팬심 DM) — 그대로 복사해 보낼 수 있는 완성 문장',
@@ -6712,9 +6939,10 @@ const ENGINES_COMMENTS = {
         '## 합방 촬영·편집 체크리스트 (A-roll / B-roll / 자막 포인트)',
         '## 시청자 이탈 방어 장치 (예상 이탈 지점 + 방어 장치 + 재후킹 멘트)',
         '## 섭외 예절 3',
-        '뻔한 조언 금지. DM은 실제로 보낼 수 있는 완성 문장으로, 예의는 갖추되 길게 쓰지 마라.',
-        '상대 채널의 실제 이름을 지어내지 말고 "분야 예시"로 써라.'
-      ].join('\n');
+        real ? '읽은 시점의 공개 숫자 기준이며 구독자·조회수는 변할 수 있다는 점을 결과에 한 줄 적어라.' : '상대 채널의 실제 이름을 지어내지 말고 "분야 예시"로 써라.',
+        '뻔한 조언 금지. DM은 실제로 보낼 수 있는 완성 문장으로, 예의는 갖추되 길게 쓰지 마라.'
+      ];
+      return head.filter(x => x !== '').join('\n');
     },
     local(v, ctx){
       const rnd = ctx.rnd;
@@ -7108,7 +7336,9 @@ const ENGINES_AUTOPSY = {
         '톤: ' + (v.mood || '웃음'),
         (v.url ? '원본 영상 URL: ' + v.url : ''),
         (sv ? '원본 영상: ' + sv.title + ' / ' + sv.channelTitle + ' / 길이 ' + (sv.durationLabel || '?') : ''),
-        (sm ? (sm.transcript ? '자막 출처: ' + sm.transcript.source + ' (' + sm.transcript.count + '줄)' : '자막 없음 → 챕터·설명·타임코드 댓글 기준') : ''),
+        (sm ? (sm.transcript
+          ? '자막 출처: ' + sm.transcript.source + ' (' + sm.transcript.count + '줄) — 자막 원문에 있는 타임코드와 문장만 인용하라.'
+          : '공개 자막을 가져오지 못했습니다. 아래 원본은 [영상 설명·챕터·타임코드 댓글]만으로 구성됐습니다. 결과 맨 첫 줄에 “공개 자막 없이 설명·챕터·타임코드 댓글 기준으로 분석”이라고 밝히고, 없는 대사를 지어내지 마라.') : ''),
         '원본:',
         v.script,
         '',
@@ -7346,8 +7576,73 @@ async function apiFetch(path, opts){
 const BRAIN_KEY = 'zziritpd.brain.v1';
 const brain = {
   channel: null, videos: [], stats: null, memory: null,
-  lessons: [], rejected: [], source: '', connectedAt: 0, manual: false
+  lessons: [], rejected: [], source: '', connectedAt: 0, manual: false,
+  studio: null
 };
+/* v3.3 · 유튜브 스튜디오 직접 입력 지표 (평균 시청 지속 · CTR · 주 시청자 · 유입 경로) */
+const STUDIO_FIELDS = [
+  { key: 'duration', id: '#st-duration', label: '평균 시청 지속 시간' },
+  { key: 'ctr', id: '#st-ctr', label: '클릭률 CTR' },
+  { key: 'audience', id: '#st-audience', label: '주 시청 연령·성별' },
+  { key: 'traffic', id: '#st-traffic', label: '유입 경로' }
+];
+function studioOf(){
+  const st = brain.studio || {};
+  return STUDIO_FIELDS.some(f => String(st[f.key] || '').trim()) ? st : null;
+}
+function studioLines(){
+  const st = studioOf();
+  if (!st) return [];
+  const lines = [];
+  STUDIO_FIELDS.forEach(f => {
+    const v = String(st[f.key] || '').trim();
+    if (v) lines.push('- ' + f.label + ': ' + v);
+  });
+  return lines;
+}
+function studioPromptBlock(){
+  const lines = studioLines();
+  if (!lines.length) return '';
+  return [
+    '',
+    '[직접 입력한 YouTube 스튜디오 지표 — 공개 API로 못 읽는 값. 이 채널의 실제 성과 기준으로 삼는다]',
+    lines.join('\n'),
+    '- CTR이 4% 미만이면 제목·썸네일 문제를 먼저 짚고, 6% 이상이면 시청 지속·후킹 쪽을 손본다.',
+    '- 평균 시청 지속이 영상 길이의 40% 미만이면 초반 이탈을 전제로 런다운을 다시 짠다.',
+    '- 주 시청 연령·성별과 유입 경로(홈·추천/검색)에 맞춰 말투·소재·첫 3초를 조정한다.',
+    '- 결과에 이 지표를 근거로 쓴 부분은 “스튜디오 지표 기준”이라고 한 줄 표시한다.'
+  ].join('\n');
+}
+function studioRender(){
+  STUDIO_FIELDS.forEach(f => {
+    const el = $(f.id);
+    if (el) el.value = String((brain.studio || {})[f.key] || '');
+  });
+  const st = $('#studioStatus');
+  if (!st) return;
+  const lines = studioLines();
+  st.textContent = lines.length
+    ? '저장됨 · ' + lines.length + '개 지표가 PD 메모·시사회·런다운 프롬프트에 들어갑니다' + (brain.studio && brain.studio.at ? ' (' + String(brain.studio.at).slice(0, 10) + ')' : '')
+    : '아직 입력한 지표가 없습니다 · 공개 영상 기준으로 분석합니다.';
+}
+function studioSave(){
+  const st = {};
+  STUDIO_FIELDS.forEach(f => { const el = $(f.id); const v = el ? String(el.value || '').trim().slice(0, 60) : ''; if (v) st[f.key] = v; });
+  if (!Object.keys(st).length){ brain.studio = null; brainSave(); studioRender(); toast('스튜디오 지표를 비웠습니다 · 공개 영상 기준으로 분석합니다'); return; }
+  st.at = new Date().toISOString();
+  brain.studio = st;
+  brainSave();
+  studioRender();
+  if (typeof cloudTouch === 'function') cloudTouch();
+  toast('스튜디오 지표 ' + (Object.keys(st).length - 1) + '개를 저장했습니다 · 이제 PD 메모·시사회·런다운에 들어갑니다');
+}
+function studioClear(){
+  brain.studio = null;
+  brainSave();
+  studioRender();
+  if (typeof cloudTouch === 'function') cloudTouch();
+  toast('스튜디오 지표를 지웠습니다');
+}
 const COOLDOWN = {};
 function coolDown(key, ms){
   const now = Date.now();
@@ -7410,6 +7705,7 @@ function brainLoad(){
     if (o.source) brain.source = o.source;
     if (o.connectedAt) brain.connectedAt = o.connectedAt;
     if (typeof o.manual === 'boolean') brain.manual = o.manual;
+    if (o.studio && typeof o.studio === 'object') brain.studio = o.studio;
     /* v2.1 이전 저장본은 쇼츠/롱폼 분리 통계가 없다 → 다시 계산한다 */
     if (brain.channel && brain.videos && brain.videos.length && (!brain.memory || !brain.memory.forms)){
       brain.memory = brainAnalyze(brain.channel, brain.videos);
@@ -7422,14 +7718,16 @@ function brainSave(){
       channel: brain.channel, videos: brain.videos.slice(0, 20), stats: brain.stats,
       memory: brain.memory, lessons: brain.lessons.slice(0, 20),
       rejected: (brain.rejected || []).slice(0, 40),
-      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual
+      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual,
+      studio: brain.studio || null
     }));
-  }catch(e){ /* 용걈 초과·사생활 모드: 메모리로만 동작 */ }
+  }catch(e){ /* 용량 초과·사생활 모드: 메모리로만 동작 */ }
 }
 function brainHas(){ return !!(brain.channel && brain.videos && brain.videos.length); }
 function brainReset(){
   brain.channel = null; brain.videos = []; brain.stats = null; brain.memory = null;
   brain.lessons = []; brain.rejected = []; brain.source = ''; brain.connectedAt = 0; brain.manual = false;
+  brain.studio = null;
   try{ localStorage.removeItem(BRAIN_KEY); }catch(e){}
 }
 function fmtK(n){
@@ -7613,7 +7911,7 @@ function brainAnalyze(channel, videos){
 
 /** 저장된 메모리를 AI 프롬프트에 그대로 주입한다. (v2.1: 참고 채널·쇼츠/롱폼 분리·프로필 조건) */
 function brainPromptBlock(){
-  if (!brainHas() || !brain.memory) return '';
+  if (!brainHas() || !brain.memory) return studioPromptBlock();
   const m = brain.memory;
   const isRef = brain.source === 'reference';
   const f = m.forms || { shorts: { n: 0, avg: 0, median: 0 }, long: { n: m.n, avg: m.avg, median: m.median }, unknown: 0 };
@@ -7632,8 +7930,15 @@ function brainPromptBlock(){
     '- 업로드 리듬: ' + m.cadence.text,
     '- 제목 공식: ' + m.titles.text,
     m.avoid.length ? '- 피해야 할 패턴: ' + m.avoid.map(a => a.label + ' (평균 ' + ratioStr(a.ratio) + ')').join(' / ') : '',
-    m.avoid.length ? '- 위 패턴(낮은 성과)을 반대해 이번 결과를 짠다. 예: ' + m.avoid[0].label + '은 쓰지 않는다.' : ''
+    m.avoid.length ? '- 위 패턴(낮은 성과)을 반대해 이번 결과를 짠다. 예: ' + m.avoid[0].label + '은 쓰지 않는다.' : '',
+    '- 기준: 공개 영상 ' + m.n + '편' + (studioOf() ? ' + 직접 입력한 스튜디오 지표' : ' (스튜디오 지표 미입력)')
   ];
+  const stLines = studioLines();
+  if (stLines.length){
+    lines.push('', '[직접 입력한 YouTube 스튜디오 지표 — 이 채널의 실제 성과 기준]');
+    stLines.forEach(l => lines.push(l));
+    lines.push('- CTR·시청 지속·주 시청자·유입 경로를 근거로 조언하고, 근거로 쓴 부분에 “스튜디오 지표 기준”이라고 표시하라.');
+  }
   if (brain.lessons.length){
     lines.push('- 업로드 후 복기에서 배운 것(반드시 반영):');
     brain.lessons.slice(0, 5).forEach((l, i) => {
@@ -7658,7 +7963,16 @@ function brainPromptBlock(){
 
 /** 결과 상단의 “왜 이렇게 나왔는지” 메모리 노트. */
 function brainNoteHtml(used){
-  if (!brainHas() || !brain.memory) return '';
+  if (!brainHas() || !brain.memory){
+    /* v3.3 · 채널을 연결하지 않아도 직접 입력한 스튜디오 지표는 근거로 밝힌다 */
+    const stOnly = studioLines();
+    if (!stOnly.length) return '';
+    const ai0 = used === 'server' || used === 'gemini';
+    return '<div class="brain-note"><div class="bn-h"><svg class="ic"><use href="#i-brain"/></svg>' + (ai0 ? '스튜디오 지표 기준' : '스튜디오 지표 (참고)') +
+      '<span style="font-weight:500;color:var(--text-3);font-size:9.5px;margin-left:6px">직접 입력한 스튜디오 지표 기준</span></div><ul>' +
+      '<li>' + esc(stOnly.map(l => l.replace(/^- /, '')).join(' · ')) + '</li>' +
+      '<li><span style="color:var(--text-3)">공개 영상 데이터는 아직 없습니다 — 채널 핸들을 연결하면 최근 15편과 함께 봅니다.</span></li></ul></div>';
+  }
   const m = brain.memory;
   const ai = used === 'server' || used === 'gemini';
   const bits = [];
@@ -7673,8 +7987,15 @@ function brainNoteHtml(used){
     if (m.forms && m.forms.shorts.n) bits.push('쇼츠 ' + m.forms.shorts.n + '편(평균 ' + fmtK(m.forms.shorts.avg) + ')과 롱폼 ' + m.forms.long.n + '편(평균 ' + fmtK(m.forms.long.avg) + ')을 분리해 봤습니다.');
     bits.push('<span style="color:var(--text-3)">내장 엔진 결과에는 이 기준이 문장 단위로 직접 반영되지 않습니다. 서버 AI가 연결되면 프롬프트에 들어가 결과 전체가 이 채널 기준으로 바뀝니다.</span>');
   }
+  const st = studioOf();
+  if (st){
+    const stLines = studioLines().map(l => l.replace(/^- /, '')).join(' · ');
+    bits.push('<b>직접 입력한 스튜디오 지표</b> 반영 — ' + esc(stLines) + (ai ? '.' : ' (내장 엔진은 참고만 합니다.)'));
+  }
   if (!bits.length) return '';
-  return '<div class="brain-note"><div class="bn-h"><svg class="ic"><use href="#i-brain"/></svg>' + (ai ? '내 채널 메모리 기준' : '내 채널 메모리 (참고)') + '</div><ul>' +
+  const basis = '공개 영상 ' + (m.n || 0) + '개' + (st ? ' + 직접 입력한 스튜디오 지표' : '') + ' 기준';
+  return '<div class="brain-note"><div class="bn-h"><svg class="ic"><use href="#i-brain"/></svg>' + (ai ? '내 채널 메모리 기준' : '내 채널 메모리 (참고)') +
+    '<span style="font-weight:500;color:var(--text-3);font-size:9.5px;margin-left:6px">' + esc(basis) + '</span></div><ul>' +
     bits.map(b => '<li>' + b + '</li>').join('') + '</ul></div>';
 }
 
@@ -7789,12 +8110,13 @@ function brainUseSample(){
 /* ---------------- v2.1 · 백업 / 복구 ---------------- */
 function brainExport(){
   const payload = {
-    app: 'zzirit-pd', version: '2.1', exportedAt: new Date().toISOString(),
+    app: 'zzirit-pd', version: '3.3', exportedAt: new Date().toISOString(),
     brain: {
       channel: brain.channel, videos: (brain.videos || []).slice(0, 50), stats: brain.stats,
       memory: brain.memory, lessons: (brain.lessons || []).slice(0, 50),
       rejected: (brain.rejected || []).slice(0, 40),
-      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual
+      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual,
+      studio: brain.studio || null
     },
     projects: (state.projects || []).slice(0, 8),
     profile: state.profile || {}
@@ -7828,6 +8150,7 @@ function brainImportText(txt){
     brain.source = b.source || 'manual';
     brain.connectedAt = b.connectedAt || Date.now();
     brain.manual = typeof b.manual === 'boolean' ? b.manual : true;
+    if (b.studio && typeof b.studio === 'object') brain.studio = b.studio;
     if (brain.channel && brain.videos.length && (!brain.memory || !brain.memory.forms)) brain.memory = brainAnalyze(brain.channel, brain.videos);
     brainSave();
   }
@@ -7851,6 +8174,7 @@ function brainImportFile(file){
 
 /* ---------------- 메모리 카드 렌더 ---------------- */
 function renderBrain(){
+  try{ studioRender(); }catch(e){}
   const badge = $('#brainStateBadge');
   if (badge){
     badge.textContent = brainHas() ? (brain.source === 'youtube' ? '실데이터 연결' : brain.source === 'reference' ? '롤모델 채널' : brain.source === 'sample' ? '샘플 (데모)' : '직접 입력') : '연결 안 됨';
@@ -7942,6 +8266,68 @@ function renderHomeBrainStrip(){
   if (av) av.innerHTML = '<svg class="ic"><use href="#i-brain"/></svg>';
 }
 
+/* ---------------- 오늘의 아이디어 3선 (v2.1 조건·제외 / v3.3 하루 캐시) ---------------- */
+/* v3.3 · 같은 날·같은 채널·같은 조건·같은 스토리 결이면 한 번만 AI로 만들고 캐시로 다시 쓴다. */
+function ideaSig(){
+  const ch = brain.channel ? String(brain.channel.id || brain.channel.handle || brain.channel.title || 'ch') : 'none';
+  const rej = (brain.rejected || []).slice(0, 12).map(r => String(r && r.key || '')).join(',');
+  return [dateKey(), ch, String(state.storyTone || ''), String(state.ideaField || ''), ideaCondText() || '-', rej || '-'].join('|');
+}
+function ideaCacheGet(){
+  const c = state.ideaCache;
+  if (!c || !Array.isArray(c.ideas) || !c.ideas.length) return null;
+  if (String(c.day || '') !== dateKey()) return null;
+  if (String(c.sig || '') !== ideaSig()) return null;
+  return c;
+}
+function ideaCacheSet(ideas, source){
+  if (!Array.isArray(ideas) || !ideas.length) return;
+  state.ideaCache = { sig: ideaSig(), day: dateKey(), at: new Date().toISOString(), source: source || 'local', ideas: ideas.slice(0, 3) };
+  try{ save(); }catch(e){}
+}
+function ideaTag(kind){
+  const el = $('#ideaCacheTag');
+  if (!el) return;
+  const c = state.ideaCache;
+  if (kind === 'off'){ el.hidden = true; el.textContent = ''; el.className = 'ti-cache'; return; }
+  el.hidden = false;
+  if (kind === 'fresh'){
+    el.className = 'ti-cache hot';
+    el.textContent = '방금 새로 뽑음';
+    el.title = '방금 새로 만든 3선입니다. 이제 이 조합은 오늘 캐시로 남아 새로고침해도 AI를 다시 부르지 않습니다.';
+    return;
+  }
+  el.className = 'ti-cache' + (kind === 'cache' ? ' hot' : '');
+  const src = c && c.source === 'ai' ? 'AI 3선' : '내장 엔진';
+  const t = c && c.at ? new Date(c.at) : null;
+  const hh = t ? String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') : '';
+  el.textContent = '오늘 캐시 · ' + src + (hh ? ' ' + hh : '');
+  el.title = '같은 날·같은 채널·같은 조건·같은 스토리 결이면 이 3선을 그대로 씁니다(서버 AI 재호출 없음). 다시 뽑기를 누르면 새로 짭니다.';
+}
+/** 홈을 열 때: 캐시가 있으면 그대로, 없으면 오늘 한 번만 AI로 채운다. */
+function ideasBoot(retried){
+  const c = ideaCacheGet();
+  if (c){
+    state.ideas = c.ideas;
+    renderIdeasGrid();
+    ideaTag('cache');
+    return;
+  }
+  if (state.serverAI === null && !retried){
+    /* 서버 AI 확인이 끝난 뒤 한 번만 다시 판단한다 */
+    setTimeout(() => ideasBoot(true), 800);
+    return;
+  }
+  if (state.serverAI === true){
+    refreshIdeas({ auto: true });
+    return;
+  }
+  state.ideas = brainIdeas(false);
+  renderIdeasGrid();
+  ideaCacheSet(state.ideas, 'local');
+  ideaTag('cache');
+}
+
 /* ---------------- 오늘의 아이디어 3선 (v2.1 조건·제외) ---------------- */
 function titleKwOf(title){
   let t = String(title || '').replace(/[—–|].*$/, '');
@@ -7991,7 +8377,9 @@ function rejectIdea(idx){
   brainSave();
   memoAdd('“' + String(it.kw || it.title || '').slice(0, 30) + '” 방향은 별로 — 다시 제안하지 않는다', 'taboo', 'auto', { weight: 3 });
   state.ideas = brainIdeas(true);
+  ideaCacheSet(state.ideas, 'local');
   renderIdeasGrid();
+  ideaTag('cache');
   toast('이 방향은 다시 나오지 않습니다 · 제외 ' + brain.rejected.length + '건');
 }
 function renderRejected(){
@@ -8528,9 +8916,22 @@ function ensureIdeaStory(list, base){
     return it;
   });
 }
-async function refreshIdeas(){
-  const cd = coolDown('ideas', 2500);
-  if (cd){ toast('잠깐만요 · ' + cd + '초 뒤에 다시 뽑을 수 있습니다'); return; }
+function ideaEngineNote(kind, errMsg){
+  const box = $('#ideaEngineNote');
+  if (!box) return;
+  if (kind === 'off'){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = engineBadgeHtml('local', errMsg || '', '아이디어 3선');
+}
+
+/** opts.auto = 홈을 열 때의 자동 채우기(캐시가 비었을 때 하루 1회) */
+async function refreshIdeas(opts){
+  const o = (opts && typeof opts === 'object') ? opts : {};
+  /* 자동 채우기는 쿨다운을 쓰지 않는다 — 사용자가 바로 조건을 바꿔도 막히지 않게 */
+  if (!o.auto){
+    const cd = coolDown('ideas', 2500);
+    if (cd){ toast('잠깐만요 · ' + cd + '초 뒤에 다시 뽑을 수 있습니다'); return; }
+  }
   const prev = (state.ideas || []).map(i => i.title).filter(Boolean);
   state.ideaSeed = (state.ideaSeed || 0) + 1;
   const local = brainIdeas(false);
@@ -8540,7 +8941,8 @@ async function refreshIdeas(){
   const condTxt = ideaCondText();
   if (state.serverAI !== false && grid){
     if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 새로 짜는 중'; }
-    grid.innerHTML = '<div class="idea-card loading" aria-busy="true"><b>조건과 제외 목록을 반영해 새 3선을 짜는 중…</b><span style="font-size:10.5px;color:var(--text-3)">보통 5~20초 걸립니다. 기다리지 않아도 내장 엔진 결과로 바로 바뀝니다.</span></div>';
+    grid.innerHTML = '<div class="idea-card loading" aria-busy="true"><b>' + (o.auto ? '오늘의 아이디어 3선을 준비하는 중…' : '조건과 제외 목록을 반영해 새 3선을 짜는 중…') + '</b><span style="font-size:10.5px;color:var(--text-3)">보통 5~20초 걸립니다. 기다리지 않아도 내장 엔진 결과로 바로 바뀝니다. 오늘 이 조합은 한 번만 만들고 캐시로 다시 씁니다.</span></div>';
+    ideaTag('off');
     try{
       const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 2600, timeoutMs: 26000 });
       const arr = parseIdeaJson(r && r.text);
@@ -8566,11 +8968,17 @@ async function refreshIdeas(){
         local.forEach(x => { if (state.ideas.length < 3) state.ideas.push(x); });
         state.ideas = state.ideas.slice(0, 3).map((x, i) => Object.assign({}, x, { idx: i + 1 }));
       }
+      ideaCacheSet(state.ideas, 'ai');
+      ideaEngineNote('off');
       renderIdeasGrid();
-      toast('조건·제외 목록을 반영해 새 3선을 뽑았습니다');
+      ideaTag('fresh');
+      toast('조건·제외 목록을 반영해 새 3선을 뽑았습니다 · 오늘은 캐시로 다시 씁니다');
     }catch(err){
       state.ideas = local;
+      ideaCacheSet(local, 'local');
       renderIdeasGrid();
+      ideaTag('cache');
+      ideaEngineNote('on', String((err && err.message) || err));
       toast('AI 대신 내장 엔진으로 새 3선을 뽑았습니다');
     }finally{
       if (btn){ btn.disabled = false; btn.innerHTML = label; }
@@ -8578,7 +8986,9 @@ async function refreshIdeas(){
     return;
   }
   state.ideas = local;
+  ideaCacheSet(local, 'local');
   renderIdeasGrid();
+  ideaTag('cache');
   toast('새 3선을 뽑았습니다');
 }
 
@@ -9444,6 +9854,50 @@ function aiUnavailableMsg(what){
 }
 
 /* ============================================================
+   v3.3 · 05 합방 — 실제 상대 채널 읽기
+   ============================================================ */
+let collabPartner = null;
+async function loadPartnerChannel(handle, max){
+  const raw = String(handle || '').trim();
+  if (!raw) return { ok: false, reason: '핸들이 비어 있습니다.' };
+  try{
+    const res = await apiFetch('/api/channel?handle=' + encodeURIComponent(raw) + '&max=' + (max || 15), { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) return { ok: false, reason: (data && data.error) || ('HTTP ' + res.status) };
+    const ch = data.channel || {};
+    const vids = (data.videos || []).slice(0, 15);
+    return { ok: true, channel: ch, videos: vids, fetchedAt: new Date().toISOString() };
+  }catch(e){
+    return { ok: false, reason: String((e && e.message) || e) };
+  }
+}
+function partnerPromptBlock(){
+  const p = (typeof collabPartner !== 'undefined' && collabPartner && collabPartner.ok) ? collabPartner : null;
+  if (!p) return '';
+  const c = p.channel || {};
+  const vids = p.videos || [];
+  const fmtK = n => (Number(n) >= 10000 ? (Number(n) / 10000).toFixed(1).replace(/\.0$/, '') + '만' : comma(Number(n) || 0));
+  const lines = [
+    '',
+    '[실제 상대 채널 — 서버가 /api/channel로 방금 읽은 실데이터. 지어내지 말고 아래 값만 인용한다]',
+    '- 채널: ' + (c.title || '(제목 비공개)') + (c.handle ? ' (' + c.handle + ')' : '') +
+      (c.subscribers != null ? ' / 구독자 ' + comma(c.subscribers) : ' / 구독자 비공개') +
+      (c.videoCount ? ' / 영상 ' + comma(c.videoCount) + '개' : '') +
+      (c.views != null ? ' / 누적 조회 ' + comma(c.views) : ''),
+    '- 최근 ' + vids.length + '편:',
+  ];
+  vids.forEach((v, i) => {
+    lines.push('  ' + (i + 1) + ') ' + String(v.title || '').slice(0, 80) +
+      ' | ' + fmtK(v.views) + '회' + (v.likes ? ' · 좋아요 ' + fmtK(v.likes) : '') +
+      (v.durationLabel ? ' | ' + v.durationLabel : '') + (v.publishedAt ? ' | ' + v.publishedAt : ''));
+  });
+  lines.push('- 위 실제 영상 중 조회가 높은 것과 낮은 것을 비교해 이 채널의 포맷·톤·길이를 읽고, 내 채널과 무엇이 겹치고 무엇이 안 겹치는지 표로 정리하라.');
+  lines.push('- 섭외 DM 3종에는 상대 채널의 실제 영상 제목을 최소 1개씩 인용하라(없는 제목을 만들지 마라).');
+  lines.push('- 이 비교는 읽은 시점의 공개 숫자 기준이며 구독자·조회수는 변할 수 있다고 결과에 한 줄 적어라.');
+  return lines.join('\n');
+}
+
+/* ============================================================
    v3.0 · 06 썸네일 — Gemini Vision 실제 이미지 분석
    ============================================================ */
 function thumbImagePayload(){
@@ -9942,12 +10396,13 @@ async function loadShortsVideo(){
     const parts = [];
     parts.push('<b>' + esc(v.title || '영상') + '</b> · ' + esc(v.channelTitle || '') + ' · ' + esc(v.durationLabel || '') + ' · 조회 ' + fmtK(v.views));
     const trReason = String(data.transcriptReason || '');
-    const trText = tr ? ('자막: <b>' + esc(tr.source) + '</b> ' + tr.count + '줄')
+    const trText = tr ? ('자막: <b>' + esc(tr.source) + '</b> ' + tr.count + '줄' + (tr.via ? ' · ' + esc(tr.via) : ''))
       : (/429|차단|blocked/i.test(trReason) ? '자막 없음 — 서버에서 자막 페이지 접근이 제한됨 → 챕터·설명·댓글 타임코드로 대체'
-        : '자막 없음 — ' + esc(trReason.slice(0, 50)) + ' → 챕터·설명·댓글 타임코드로 대체');
+        : '자막 없음 — ' + esc(trReason.slice(0, 60)) + ' → 챕터·설명·댓글 타임코드로 대체');
     parts.push(trText);
     parts.push('챕터 ' + ((data.chapters || []).length) + '개 · 댓글 ' + ((data.comments || []).length) + '개');
-    if (info) info.innerHTML = parts.join(' · ') + '<br><span style="color:var(--text-3)">대본란을 채웠습니다. 이 원본으로 바로 도파민 구간을 뽑습니다…</span>';
+    const warn = tr ? '' : '<div class="engine-badge" style="margin:8px 0 0"><span class="eb-i">⚠️</span><span class="eb-b"><b>공개 자막을 가져오지 못해 [영상 설명·챕터·타임코드 댓글] 기준으로 분석합니다</b><span>자막이 비공개이거나 서버 IP가 차단된 경우입니다. 아래 가이드로 스크립트를 3초 만에 붙여넣으면 자막 기준으로 다시 분석합니다.</span>' + shortsGuideHtml() + '</span></div>';
+    if (info) info.innerHTML = parts.join(' · ') + warn + '<br><span style="color:var(--text-3)">대본란을 채웠습니다. 이 원본으로 바로 도파민 구간을 뽑습니다…</span>';
     toast('원본을 불러왔습니다 · 바로 분석합니다');
     setTimeout(() => { generate('shorts'); }, 700);
   }catch(err){
@@ -9964,19 +10419,21 @@ async function loadShortsVideo(){
    ============================================================ */
 function workroomPayload(){
   return {
-    app: 'zzirit-pd', kind: 'workroom', version: '3.2', exportedAt: new Date().toISOString(),
+    app: 'zzirit-pd', kind: 'workroom', version: '3.3', exportedAt: new Date().toISOString(),
     profile: state.profile || {},
     brain: {
       channel: brain.channel, videos: (brain.videos || []).slice(0, 50), stats: brain.stats,
       memory: brain.memory, lessons: (brain.lessons || []).slice(0, 50),
       rejected: (brain.rejected || []).slice(0, 40),
-      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual
+      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual,
+      studio: brain.studio || null
     },
     projects: (state.projects || []).slice(0, 8),
     history: state.history.slice(0, 12),
     questLog: state.questLog.slice(0, 30),
     days: state.days.slice(-120),
     ideas: state.ideas || null,
+    ideaCache: state.ideaCache || null,
     ideaCond: state.ideaCond || '',
     ideaChips: state.ideaChips || [],
     ideaField: state.ideaField || '',
@@ -10008,6 +10465,7 @@ function workroomApply(o, opts){
       brain.source = o.brain.source || 'manual';
       brain.connectedAt = o.brain.connectedAt || Date.now();
       brain.manual = typeof o.brain.manual === 'boolean' ? o.brain.manual : true;
+      if (o.brain.studio && typeof o.brain.studio === 'object') brain.studio = o.brain.studio;
       brainSave();
     }
     if (Array.isArray(o.projects) && o.projects.length){
@@ -10019,6 +10477,7 @@ function workroomApply(o, opts){
     if (Array.isArray(o.days)) state.days = o.days.slice(-120);
     if (o.profile && typeof o.profile === 'object') state.profile = Object.assign({}, state.profile, o.profile);
     if (o.ideas) state.ideas = o.ideas;
+    if (o.ideaCache && Array.isArray(o.ideaCache.ideas) && o.ideaCache.ideas.length) state.ideaCache = o.ideaCache;
     if (typeof o.ideaCond === 'string') state.ideaCond = o.ideaCond;
     if (Array.isArray(o.ideaChips)) state.ideaChips = o.ideaChips;
     if (typeof o.ideaField === 'string') state.ideaField = o.ideaField;
@@ -10362,17 +10821,18 @@ function memoSorted(){
   return memo.items.slice().sort((a, b) => (b.weight || 1) - (a.weight || 1) || (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 function memoPromptBlock(){
-  if (!memo.items.length) return '';
+  const studio = studioPromptBlock();
+  if (!memo.items.length) return studio;
   /* 한 번 스친 추측(weight 1)은 프롬프트에 넣지 않는다. 반복·직접입력·확인된 기억만. */
   const strong = memoSorted().filter(it => (it.weight || 1) >= 2).slice(0, 10);
-  if (!strong.length) return '';
+  if (!strong.length) return studio;
   const lines = ['', '[PD 메모 — 이 채널에서 계속 학습된 장기 기억. 아래 내용을 어기면 안 된다]'];
   strong.forEach(it => {
     lines.push('- [' + (MEMO_KIND[it.kind] || '메모') + '] ' + it.text);
   });
   lines.push('- 위 기억과 충돌하는 제안은 하지 않는다.');
   lines.push('- 이번 요청과 무관한 기억은 억지로 끌어오지 말고 조용히 무시한다. 관련 있을 때만 근거로 인용한다.');
-  return lines.join('\n');
+  return lines.join('\n') + studio;
 }
 function memoTime(ts){
   const d = new Date(ts || Date.now());
@@ -10759,18 +11219,26 @@ function cloudMsg(kind, text){
 }
 function cloudOpen(){
   cloudMsg('', '');
+  const reset = $('#cloudReset'); if (reset) reset.hidden = true;
+  ['#cpMsg', '#rcMsg', '#delMsg'].forEach(sel => { const el = $(sel); if (el) el.textContent = ''; });
   cloudRender();
   const m = $('#cloudModal');
   if (!m) return;
   m.hidden = false;
   setTimeout(() => { const f = cloudIsOn() ? $('#cloudSyncNow') : $('#cloudUser'); if (f) { try{ f.focus(); }catch(e){} } }, 60);
 }
-function cloudClose(){ const m = $('#cloudModal'); if (m) m.hidden = true; const p = $('#cloudPass'); if (p) p.value = ''; }
+function cloudClose(){
+  const m = $('#cloudModal'); if (m) m.hidden = true;
+  ['#cloudPass', '#cpCurrent', '#cpNext', '#cpConfirm', '#rcPass', '#delPass', '#delWord'].forEach(sel => { const el = $(sel); if (el) el.value = ''; });
+  const box = $('#rcOut'); if (box) box.hidden = true;
+  const code = $('#rcCode'); if (code) code.textContent = '—';
+  const reset = $('#cloudReset'); if (reset) reset.hidden = true;
+}
 
 /* 이 기기의 작업실 전체를 서버에 올릴 형태로 만든다 */
 function cloudPayload(){
   const p = workroomPayload();
-  p.version = '3.2';
+  p.version = '3.3';
   p.clientAt = new Date().toISOString();
   p.memo = { items: (memo.items || []).slice(0, MEMO_MAX), auto: !!memo.auto };
   p.storyTone = state.storyTone || '';
@@ -10814,7 +11282,7 @@ function cloudMerge(local, remote){
     return fallback;
   };
   const out = {
-    app: 'zzirit-pd', kind: 'workroom', version: '3.2', exportedAt: new Date().toISOString(), clientAt: first.clientAt || second.clientAt || '',
+    app: 'zzirit-pd', kind: 'workroom', version: '3.3', exportedAt: new Date().toISOString(), clientAt: first.clientAt || second.clientAt || '',
     history: union(L.history, R.history, ['id', 'ts'], it => Number(it.ts) || 0, 12),
     projects: union(L.projects, R.projects, ['id', 'createdAt'], it => cloudTime(it.updatedAt || it.createdAt), 8),
     questLog: union(L.questLog, R.questLog, ['id', 'ts'], it => Number(it.ts) || 0, 30),    days: Array.from(new Set([].concat(Array.isArray(L.days) ? L.days : [], Array.isArray(R.days) ? R.days : []))).sort(),
@@ -10823,6 +11291,13 @@ function cloudMerge(local, remote){
       auto: (typeof (L.memo || {}).auto === 'boolean') ? L.memo.auto : !!(R.memo || {}).auto
     },
     ideas: scalar('ideas', null),
+    ideaCache: (() => {
+      const a = (L.ideaCache && Array.isArray(L.ideaCache.ideas) && L.ideaCache.ideas.length) ? L.ideaCache : null;
+      const b = (R.ideaCache && Array.isArray(R.ideaCache.ideas) && R.ideaCache.ideas.length) ? R.ideaCache : null;
+      if (!a) return b;
+      if (!b) return a;
+      return (cloudTime(b.at) > cloudTime(a.at)) ? b : a;
+    })(),
     ideaCond: scalar('ideaCond', ''),
     ideaChips: scalar('ideaChips', []),
     ideaField: scalar('ideaField', ''),
@@ -10848,7 +11323,8 @@ function cloudMerge(local, remote){
     rejected: union(lb.rejected, rb.rejected, ['key', 'title'], it => cloudTime(it.at), 40),
     source: pick.source || '',
     connectedAt: pick.connectedAt || 0,
-    manual: !!(lb.manual || rb.manual)
+    manual: !!(lb.manual || rb.manual),
+    studio: (pick.studio && Object.keys(pick.studio).length ? pick.studio : (lb.studio || rb.studio || null))
   };
   if (!out.brain.channel && !out.brain.videos.length && !out.brain.memory){ out.brain = {}; }
   return out;
@@ -10987,6 +11463,130 @@ async function cloudAuth(mode){
   }finally{
     if (btn){ btn.disabled = false; btn.innerHTML = old; }
     cloudRender();
+  }
+}
+
+/* v3.3 · 계정 관리 — 비밀번호 변경 · 복구 코드 · 재설정 · 탈퇴 */
+async function cloudChangePassword(){
+  const cur = ($('#cpCurrent') || {}).value || '';
+  const next = ($('#cpNext') || {}).value || '';
+  const conf = ($('#cpConfirm') || {}).value || '';
+  const msg = $('#cpMsg');
+  const put = (kind, text) => { if (msg){ msg.textContent = text; msg.style.color = kind === 'err' ? 'var(--coral)' : kind === 'ok' ? 'var(--mint)' : 'var(--text-3)'; } };
+  if (!cur || !next){ put('err', '현재·새 비밀번호를 모두 넣어 주세요.'); return; }
+  if (next.length < 8){ put('err', '새 비밀번호는 8자 이상으로 정해 주세요.'); return; }
+  if (next !== conf){ put('err', '새 비밀번호 확인이 다릅니다.'); return; }
+  const btn = $('#cpGo'); const old = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.textContent = '바꾸는 중…'; }
+  put('info', '비밀번호를 바꾸는 중…');
+  try{
+    const res = await apiFetch('/api/auth/change-password', {
+      method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, cloudHeaders()),
+      body: JSON.stringify({ currentPassword: cur, newPassword: next })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && data && data.code === 'unauthorized'){ cloudSessionLost(); return; }
+    if (!res.ok || !data.ok){ put('err', data.error || ('서버 응답 ' + res.status)); toast('비밀번호를 바꾸지 못했습니다'); return; }
+    ['#cpCurrent', '#cpNext', '#cpConfirm'].forEach(sel => { const el = $(sel); if (el) el.value = ''; });
+    put('ok', '변경 완료 · 다른 기기 로그인은 정리했습니다.');
+    toast('비밀번호를 바꿨습니다 · 이 기기 로그인은 유지됩니다');
+  }catch(e){
+    put('err', '연결 실패 · ' + String((e && e.message) || e));
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+
+async function cloudIssueRecovery(){
+  const pw = ($('#rcPass') || {}).value || '';
+  const msg = $('#rcMsg');
+  const box = $('#rcOut'), codeEl = $('#rcCode');
+  if (msg){ msg.textContent = ''; msg.style.color = 'var(--text-3)'; }
+  if (!pw){ if (msg){ msg.textContent = '비밀번호를 먼저 넣어 주세요.'; msg.style.color = 'var(--coral)'; } return; }
+  const btn = $('#rcIssue'); const old = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.textContent = '만드는 중…'; }
+  try{
+    const res = await apiFetch('/api/auth/recovery-code', {
+      method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, cloudHeaders()),
+      body: JSON.stringify({ password: pw })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && data && data.code === 'unauthorized'){ cloudSessionLost(); return; }
+    if (!res.ok || !data.ok){
+      if (msg){ msg.textContent = data.error || ('서버 응답 ' + res.status); msg.style.color = 'var(--coral)'; }
+      toast('복구 코드를 만들지 못했습니다');
+      return;
+    }
+    if (codeEl) codeEl.textContent = data.recoveryCode || '';
+    if (box) box.hidden = false;
+    if (msg){ msg.textContent = '발급 완료 · 이 화면을 닫으면 다시 볼 수 없습니다.'; msg.style.color = 'var(--mint)'; }
+    const inp = $('#rcPass'); if (inp) inp.value = '';
+    toast('복구 코드를 발급했습니다 · 지금 복사해 두세요');
+  }catch(e){
+    if (msg){ msg.textContent = '연결 실패 · ' + String((e && e.message) || e); msg.style.color = 'var(--coral)'; }
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+
+async function cloudResetPassword(){
+  const u = ($('#rsUser') || {}).value || '';
+  const code = ($('#rsCode') || {}).value || '';
+  const pass = ($('#rsPass') || {}).value || '';
+  if (!u || !code || !pass){ cloudMsg('err', '아이디·복구 코드·새 비밀번호를 모두 넣어 주세요.'); return; }
+  if (pass.length < 8){ cloudMsg('err', '새 비밀번호는 8자 이상으로 정해 주세요.'); return; }
+  const btn = $('#rsGo'); const old = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.textContent = '재설정 중…'; }
+  cloudMsg('info', '복구 코드를 확인하는 중…');
+  try{
+    const res = await apiFetch('/api/auth/reset-password', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ username: u, recoveryCode: code, newPassword: pass })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok){ cloudMsg('err', data.error || ('서버 응답 ' + res.status)); return; }
+    const lu = $('#cloudUser'); if (lu) lu.value = data.username || u;
+    ['#rsCode', '#rsPass'].forEach(sel => { const el = $(sel); if (el) el.value = ''; });
+    const rs = $('#cloudReset'); if (rs) rs.hidden = true;
+    cloudMsg('ok', '비밀번호를 다시 정했습니다 · 위에서 새 비밀번호로 로그인해 주세요. 쓴 복구 코드는 만료됐습니다.');
+    toast('비밀번호를 재설정했습니다 · 새 비밀번호로 로그인하세요');
+    const up = $('#cloudPass'); if (up){ up.value = ''; try{ up.focus(); }catch(e){} }
+  }catch(e){
+    cloudMsg('err', '연결 실패 · ' + String((e && e.message) || e));
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+
+async function cloudDeleteAccount(){
+  const pw = ($('#delPass') || {}).value || '';
+  const word = ($('#delWord') || {}).value || '';
+  const msg = $('#delMsg');
+  const put = (kind, text) => { if (msg){ msg.textContent = text; msg.style.color = kind === 'err' ? 'var(--coral)' : 'var(--mint)'; } };
+  if (word.trim() !== '삭제'){ put('err', '확인 칸에 “삭제”라고 정확히 입력해 주세요.'); return; }
+  if (!pw){ put('err', '비밀번호를 넣어 주세요.'); return; }
+  if (typeof window !== 'undefined' && window.confirm && !window.confirm('서버의 작업실·계정을 영구 삭제합니다. 되돌릴 수 없습니다. 계속할까요?')) return;
+  const btn = $('#delGo'); const old = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.textContent = '삭제 중…'; }
+  put('info', '계정을 지우는 중…');
+  try{
+    const res = await apiFetch('/api/auth/delete', {
+      method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, cloudHeaders()),
+      body: JSON.stringify({ password: pw })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && data && data.code === 'unauthorized'){ cloudSessionLost(); return; }
+    if (!res.ok || !data.ok){ put('err', data.error || ('서버 응답 ' + res.status)); return; }
+    ['#delPass', '#delWord'].forEach(sel => { const el = $(sel); if (el) el.value = ''; });
+    cloud.token = ''; cloud.username = ''; cloud.updatedAt = '';
+    cloud.status = 'off'; cloud.savedAt = 0; cloud.pulledAt = 0; cloud.size = 0; cloud.error = '';
+    cloudStore(); cloudRender();
+    cloudMsg('ok', '계정을 삭제했습니다 · 서버의 작업실·세션·복구 코드가 모두 지워졌습니다. 이 기기의 기록은 그대로 남아 있습니다.');
+    toast('클라우드 계정을 삭제했습니다 · 이 기기 기록은 남아 있습니다');
+  }catch(e){
+    put('err', '연결 실패 · ' + String((e && e.message) || e));
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = old; }
   }
 }
 
@@ -11405,7 +12005,7 @@ function init(){
   // v2.0 · 채널 메모리 · 오늘의 아이디어 · 에피소드 파이프라인
   brainLoad();
   renderBrain();
-  renderIdeas(false);
+  ideasBoot();
   renderEpisode();
   $('#brainForm') && $('#brainForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -11441,7 +12041,10 @@ function init(){
     if (ref){
       if (!brainHas()){ toast('먼저 채널을 연결해 주세요'); return; }
       brain.memory = brainAnalyze(brain.channel, brain.videos);
-      brainSave(); renderBrain(); renderIdeas(true);
+      brainSave(); renderBrain();
+      state.ideas = brainIdeas(true);
+      ideaCacheSet(state.ideas, 'local');
+      renderIdeasGrid(); ideaTag('cache');
       toast('채널 메모리를 다시 계산했습니다');
       return;
     }
@@ -11453,6 +12056,8 @@ function init(){
       return;
     }
     if (t.closest('[data-brain-manual-save]')){ brainManualSave(); return; }
+    if (t.closest('[data-studio-save]')){ studioSave(); return; }
+    if (t.closest('[data-studio-clear]')){ studioClear(); return; }
     if (t.closest('[data-brain-export]')){ brainExport(); return; }
     if (t.closest('[data-brain-import]')){ const f = $('#brainImportFile'); if (f) f.click(); return; }
     if (t.closest('[data-ref-connect]')){ brainConnect(($('#refInput') || {}).value || '', true); return; }
@@ -11466,7 +12071,9 @@ function init(){
       brain.rejected = [];
       brainSave();
       state.ideas = brainIdeas(true);
+      ideaCacheSet(state.ideas, 'local');
       renderIdeasGrid();
+      ideaTag('cache');
       toast('제외 목록을 비웠습니다');
       return;
     }
@@ -11476,7 +12083,9 @@ function init(){
       state.ideaField = (String(state.ideaField || '') === v) ? '' : v;
       save();
       state.ideas = brainIdeas(true);
+      ideaCacheSet(state.ideas, 'local');
       renderIdeasGrid();
+      ideaTag('cache');
       toast(state.ideaField ? state.ideaField + ' 분야 예시로 다시 뽑았습니다' : '분야 선택을 해제했습니다');
       return;
     }
@@ -11490,7 +12099,9 @@ function init(){
       chip.classList.toggle('on', at < 0);
       save();
       state.ideas = brainIdeas(true);
+      ideaCacheSet(state.ideas, 'local');
       renderIdeasGrid();
+      ideaTag('cache');
       toast(at >= 0 ? '조건에서 뺐습니다: ' + v : '조건을 넣었습니다: ' + v);
       return;
     }
@@ -11824,6 +12435,18 @@ function init(){
     toast(ok ? '공유 링크를 복사했습니다' : '복사가 막혔습니다 · 주소를 직접 선택해 복사해 주세요');
   });
   $('#shareSave') && $('#shareSave').addEventListener('click', saveSharedPlan);
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-connect-key]')){ e.preventDefault(); openSettings(); return; }
+    if (t.closest('[data-shorts-guide]')){
+      e.preventDefault();
+      const ta = $('#sh-script');
+      toast('더보기 → 스크립트 표시 → 전체 선택·복사 → 대본란에 붙여넣기');
+      if (ta && typeof ta.scrollIntoView === 'function'){ try{ ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus(); }catch(err){} }
+      return;
+    }
+  });
   handleShareHash();
 
   // v3.2 · 클라우드 작업실
@@ -11836,6 +12459,24 @@ function init(){
   $('#cloudRegister') && $('#cloudRegister').addEventListener('click', () => cloudAuth('register'));
   $('#cloudSyncNow') && $('#cloudSyncNow').addEventListener('click', () => cloudSyncNow());
   $('#cloudLogout') && $('#cloudLogout').addEventListener('click', cloudLogout);
+  $('#cloudForgot') && $('#cloudForgot').addEventListener('click', () => {
+    const box = $('#cloudReset');
+    if (box){ box.hidden = !box.hidden; if (!box.hidden){ const u = $('#rsUser'); if (u){ u.value = ($('#cloudUser') || {}).value || ''; try{ u.focus(); }catch(e){} } } }
+    cloudMsg('', '');
+  });
+  $('#rsCancel') && $('#rsCancel').addEventListener('click', () => { const b = $('#cloudReset'); if (b) b.hidden = true; });
+  $('#rsGo') && $('#rsGo').addEventListener('click', cloudResetPassword);
+  $('#cpGo') && $('#cpGo').addEventListener('click', cloudChangePassword);
+  $('#rcIssue') && $('#rcIssue').addEventListener('click', cloudIssueRecovery);
+  $('#rcCopy') && $('#rcCopy').addEventListener('click', async () => {
+    const code = (($('#rcCode') || {}).textContent || '').trim();
+    if (!code || code === '—') return;
+    const ok = await copyText(code);
+    toast(ok ? '복구 코드를 복사했습니다 · 안전한 곳에 두세요' : '복사가 막혔습니다 · 코드를 직접 선택해 복사해 주세요');
+  });
+  $('#delGo') && $('#delGo').addEventListener('click', cloudDeleteAccount);
+  $('#rcPass') && $('#rcPass').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); cloudIssueRecovery(); } });
+  $('#rsPass') && $('#rsPass').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); cloudResetPassword(); } });
   ['#cloudUser', '#cloudPass'].forEach(sel => {
     const f = $(sel);
     if (f) f.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); cloudAuth('login'); } });
@@ -11855,7 +12496,9 @@ function init(){
       open: cloudOpen, close: cloudClose, push: cloudPush, sync: cloudSyncNow, tick: cloudSyncTick,
       payload: cloudPayload, merge: cloudMerge, isOn: cloudIsOn, login: cloudAuth, logout: cloudLogout,
       state: () => ({ username: cloud.username, hasToken: !!cloud.token, updatedAt: cloud.updatedAt, status: cloud.status, savedAt: cloud.savedAt, pulledAt: cloud.pulledAt, size: cloud.size, error: cloud.error }),
-      statusText: cloudStatusText
+      statusText: cloudStatusText,
+      changePassword: cloudChangePassword, issueRecovery: cloudIssueRecovery,
+      resetPassword: cloudResetPassword, deleteAccount: cloudDeleteAccount
     };
   }
 }

@@ -1,0 +1,3 @@
+tools/patch_v33_*.py
+tools/smoke_auth.py
+tools/check_syntax.py
