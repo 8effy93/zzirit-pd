@@ -609,12 +609,37 @@ function chaptersFromText(text, from) {
 
 async function fetchTranscript(videoId) {
   try {
-    const res = await fetch('https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + '&hl=ko&has_verified=1&bpctr=9999999999', {
-      headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8' },
-      cf: { cacheTtl: 600 },
-    });
-    if (!res.ok) return { ok: false, reason: 'watch 페이지 응답 ' + res.status };
-    const html = await res.text();
+    /* v3.0.1 · 자막 페이지는 호스트·헤더에 따라 차단(429)이 달라서 순서대로 시도한다.
+       - www / m(모바일 UA) / nocookie 세 경로 → 실패하면 그 이유를 그대로 돌려준다. */
+    const targets = [
+      { url: 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + '&hl=ko', ua: UA },
+      { url: 'https://m.youtube.com/watch?v=' + encodeURIComponent(videoId) + '&hl=ko', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' },
+      { url: 'https://www.youtube-nocookie.com/watch?v=' + encodeURIComponent(videoId) + '&hl=ko', ua: UA },
+    ];
+    let html = '';
+    let lastReason = '';
+    for (const t of targets) {
+      let res;
+      try {
+        res = await fetch(t.url, {
+          headers: {
+            'user-agent': t.ua,
+            'accept': 'text/html,application/xhtml+xml',
+            'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8',
+            'cookie': 'SOCS=CAI',
+          },
+          cf: { cacheTtl: 600 },
+        });
+      } catch (e) {
+        lastReason = (e.message || 'network error');
+        continue;
+      }
+      if (!res.ok) { lastReason = 'watch 페이지 응답 ' + res.status; continue; }
+      const body = await res.text();
+      if (/"captionTracks":/.test(body)) { html = body; break; }
+      lastReason = '공개 자막 트랙이 없습니다(자막 미공개 또는 자동생성만 차단).';
+    }
+    if (!html) return { ok: false, reason: lastReason || '자막 페이지를 읽지 못했습니다.' };
     const pm = html.match(/"captionTracks":(\[.*?\])/s);
     if (!pm) return { ok: false, reason: '공개 자막 트랙이 없습니다(자막 미공개 또는 자동생성만 차단).' };
     let tracks = [];
@@ -624,27 +649,54 @@ async function fetchTranscript(videoId) {
       tracks.find((t) => /^en/i.test(t.languageCode || '')) ||
       tracks[0];
     if (!pick || !pick.baseUrl) return { ok: false, reason: '쓸 수 있는 자막 트랙이 없습니다.' };
-    const tr = await fetch(pick.baseUrl + '&fmt=json3', {
-      headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9' },
-      cf: { cacheTtl: 600 },
-    });
-    if (!tr.ok) return { ok: false, reason: '자막 본문 응답 ' + tr.status };
-    const txt = await tr.text();
-    let data = {};
-    try { data = JSON.parse(txt); } catch (_) { return { ok: false, reason: '자막 본문이 JSON3 형식이 아닙니다.' }; }
     const lines = [];
-    (data.events || []).forEach((ev) => {
-      if (!ev || !Array.isArray(ev.segs)) return;
-      const text = cleanText(ev.segs.map((s) => s.utf8 || '').join(''), 300);
-      if (!text) return;
-      const t = Math.round((ev.tStartMs || 0) / 1000);
-      if (lines.length && lines[lines.length - 1].t === t) {
-        lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
-        return;
+    const hdr = { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9' };
+    /* ① JSON3 → ② XML(기본 timedtext) → ③ 실패 사유 */
+    let fmtReason = '';
+    try {
+      const tr = await fetch(pick.baseUrl + '&fmt=json3', { headers: hdr, cf: { cacheTtl: 600 } });
+      if (!tr.ok) fmtReason = '자막 본문 응답 ' + tr.status;
+      else {
+        const txt = await tr.text();
+        if (!txt.trim()) fmtReason = '자막 본문이 비어 있습니다.';
+        else {
+          let data = null;
+          try { data = JSON.parse(txt); } catch (_) { fmtReason = 'JSON3 아님'; }
+          (data && data.events || []).forEach((ev) => {
+            if (!ev || !Array.isArray(ev.segs)) return;
+            const text = cleanText(ev.segs.map((sg) => sg.utf8 || '').join(''), 300);
+            if (!text) return;
+            const t = Math.round((ev.tStartMs || 0) / 1000);
+            if (lines.length && lines[lines.length - 1].t === t) {
+              lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
+              return;
+            }
+            lines.push({ t, text });
+          });
+        }
       }
-      lines.push({ t, text });
-    });
-    if (!lines.length) return { ok: false, reason: '자막 줄이 비어 있습니다.' };
+    } catch (e) { fmtReason = e.message || '자막 본문 요청 실패'; }
+    if (!lines.length) {
+      try {
+        const tr2 = await fetch(pick.baseUrl, { headers: hdr, cf: { cacheTtl: 600 } });
+        if (tr2.ok) {
+          const xml = await tr2.text();
+          const re = /<text[^>]*start="([0-9.]+)"[^>]*>([\s\S]*?)<\/text>/g;
+          let mm;
+          while ((mm = re.exec(xml))) {
+            const t = Math.round(parseFloat(mm[1]) || 0);
+            const text = cleanText(mm[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'), 300);
+            if (!text) continue;
+            if (lines.length && lines[lines.length - 1].t === t) {
+              lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
+              continue;
+            }
+            lines.push({ t, text });
+          }
+        } else fmtReason += ' / XML ' + tr2.status;
+      } catch (e) { fmtReason += ' / ' + (e.message || 'XML 실패'); }
+    }
+    if (!lines.length) return { ok: false, reason: '자막 본문을 읽지 못했습니다(' + (fmtReason || '형식 불명') + ')' };
     return {
       ok: true,
       language: pick.languageCode || '',

@@ -9199,7 +9199,7 @@ async function oceanAi(cat){
     }));
     oceanState.aiError = '';
     oceanState.aiAt = new Date().toISOString();
-    memoLearn('ocean', { cat: cat }, oceanBriefText(oceanState.cards), 'server');
+    /* 탐색(07)에서 나온 AI 제안은 채널 취향이 아니므로 기억에 넣지 않는다. */
     oceanPaint();
     const n = oceanState.cards.length;
     setOceanBar('', 'YouTube 인기 급상승 <b>' + oceanItems().length + '개</b> · AI 빈틈 각도 <b>' + n + '개</b> · ' + new Date(oceanState.fetchedAt || Date.now()).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 기준');
@@ -9451,7 +9451,7 @@ function useMission(i){
   state.questLog = state.questLog.slice(0, 30);
   save(); renderQuestLog();
   if (state.questTimer > 0) startQuestTimer(state.questTimer);
-  memoAdd('예능 미션 “' + m.title.slice(0, 30) + '”을 실제로 씀', 'format', 'auto');
+  memoAdd('예능 미션 “' + m.title.slice(0, 30) + '”을 실제로 씀', 'format', 'auto', { weight: 1 });
   if (activeProject()) epStepDone('quest', { title: m.title }, '예능 작가 미션: ' + m.title);
   toast('미션을 카드에 올렸습니다 · 실행해 보세요');
   const c = $('#questCard'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -9483,7 +9483,11 @@ async function loadShortsVideo(){
     const tr = data.transcript;
     const parts = [];
     parts.push('<b>' + esc(v.title || '영상') + '</b> · ' + esc(v.channelTitle || '') + ' · ' + esc(v.durationLabel || '') + ' · 조회 ' + fmtK(v.views));
-    parts.push(tr ? ('자막: <b>' + esc(tr.source) + '</b> ' + tr.count + '줄') : ('자막 없음 — ' + esc(String(data.transcriptReason || '').slice(0, 60)) + ' → 챕터·설명·타임코드 댓글로 대체'));
+    const trReason = String(data.transcriptReason || '');
+    const trText = tr ? ('자막: <b>' + esc(tr.source) + '</b> ' + tr.count + '줄')
+      : (/429|차단|blocked/i.test(trReason) ? '자막 없음 — 서버에서 자막 페이지 접근이 제한됨 → 챕터·설명·댓글 타임코드로 대체'
+        : '자막 없음 — ' + esc(trReason.slice(0, 50)) + ' → 챕터·설명·댓글 타임코드로 대체');
+    parts.push(trText);
     parts.push('챕터 ' + ((data.chapters || []).length) + '개 · 댓글 ' + ((data.comments || []).length) + '개');
     if (info) info.innerHTML = parts.join(' · ') + '<br><span style="color:var(--text-3)">대본란을 채웠습니다. 이 원본으로 바로 도파민 구간을 뽑습니다…</span>';
     toast('원본을 불러왔습니다 · 바로 분석합니다');
@@ -9894,8 +9898,11 @@ function memoSorted(){
 }
 function memoPromptBlock(){
   if (!memo.items.length) return '';
+  /* 한 번 스친 추측(weight 1)은 프롬프트에 넣지 않는다. 반복·직접입력·확인된 기억만. */
+  const strong = memoSorted().filter(it => (it.weight || 1) >= 2).slice(0, 10);
+  if (!strong.length) return '';
   const lines = ['', '[PD 메모 — 이 채널에서 계속 학습된 장기 기억. 아래 내용을 어기면 안 된다]'];
-  memoSorted().slice(0, 14).forEach(it => {
+  strong.forEach(it => {
     lines.push('- [' + (MEMO_KIND[it.kind] || '메모') + '] ' + it.text);
   });
   lines.push('- 위 기억과 충돌하는 제안은 하지 말고, 근거를 쓸 때 이 기억을 인용한다.');
@@ -9918,10 +9925,10 @@ function memoRender(){
     '<li class="memo-item" data-memo-id="' + it.id + '">' +
       '<span class="mk ' + esc(it.kind) + '">' + esc(MEMO_KIND[it.kind] || '메모') + '</span>' +
       '<span class="mt" data-memo-text="' + it.id + '">' + esc(it.text) + '</span>' +
-      '<span class="ms">' + (it.src === 'user' ? '직접' : it.src === 'ai' ? 'AI 학습' : '자동') + '<br>' + memoTime(it.updatedAt) + (it.hits > 1 ? ' · ' + it.hits + '회' : '') + '</span>' +
+      '<span class="ms">' + (it.src === 'user' ? '직접' : it.src === 'ai' ? 'AI 학습' : '자동') + '<br>' + memoTime(it.updatedAt) + (it.hits > 1 ? ' · ' + it.hits + '회' : '') + ((it.weight || 1) < 2 ? '<br>참고' : '') + '</span>' +
       '<span class="ma"><button type="button" data-memo-edit="' + it.id + '">수정</button><button type="button" data-memo-del="' + it.id + '">삭제</button></span>' +
     '</li>').join('');
-  if (foot) foot.innerHTML = '총 <b>' + memo.items.length + '</b>개 · 최근 업데이트 ' + new Date(memo.updatedAt || Date.now()).toLocaleString('ko-KR') + ' · 자동 학습 ' + (memo.auto ? '<b>켜짐</b>' : '꺼짐') + ' · 상위 14개가 모든 AI 프롬프트에 들어갑니다.';
+  if (foot) foot.innerHTML = '총 <b>' + memo.items.length + '</b>개 · 최근 업데이트 ' + new Date(memo.updatedAt || Date.now()).toLocaleString('ko-KR') + ' · 자동 학습 ' + (memo.auto ? '<b>켜짐</b>' : '꺼짐') + ' · 반복·직접입력으로 확인된 상위 10개가 모든 AI 프롬프트에 들어갑니다(한 번 스친 추측은 ‘참고’로만 남습니다).';
 }
 function memoEditStart(id){
   const el = document.querySelector('[data-memo-text="' + id + '"]');
@@ -9974,6 +9981,8 @@ function memoLearn(tool, v, md, used){
 }
 function memoLearnAI(tool, v, md){
   if (!memo.auto) return;
+  /* 탐색형 도구(07 트렌드·09 미션 아이디어)는 채널의 취향이 아니므로 학습하지 않는다. */
+  if (tool === 'ocean' || tool === 'quest') return;
   if (Date.now() - (memo.lastAiAt || 0) < 45000) return;
   if (String(md || '').length < 140) return;
   if (!hasAIPath()) return;
@@ -9994,6 +10003,8 @@ function memoLearnAI(tool, v, md){
     '',
     '규칙:',
     '- 이번 한 편에만 해당하는 수치·제목은 버린다.',
+    '- 사용자가 직접 넣은 입력(주제·톤·길이·조건)과 결과에서 “이 채널의 방식”으로 반복될 만한 것만 남긴다.',
+    '- AI가 예시로 지어낸 아이디어·소재는 채널 취향으로 기록하지 않는다.',
     '- 취향(taste)·금기(taboo)·성공 요인(success)·선호 포맷(format)·시청자(audience) 중 하나로만 분류한다.',
     '- 한 문장 45자 이내, 명령형(“~한다”)으로 쓴다. 새 정보가 없으면 {"items":[]}를 출력한다.',
     '출력은 JSON 하나만: {"items":[{"kind":"taste","text":"..."}]}'
@@ -10031,7 +10042,8 @@ async function memoAiCurate(){
       '[이미 저장된 기억 — 중복 금지]',
       memoSorted().slice(0, 14).map(it => '- ' + it.text).join('\n') || '(없음)',
       '',
-      '한 문장 45자 이내, 명령형. JSON만: {"items":[{"kind":"taste|taboo|success|format|audience","text":"..."}]}'
+      '한 문장 45자 이내, 명령형. AI가 지어낸 소재가 아니라 사용자의 선택·입력·측정에서 확인되는 것만 남긴다.',
+      'JSON만: {"items":[{"kind":"taste|taboo|success|format|audience","text":"..."}]}'
     ].join('\n');
     const r = await serverGenerate(prompt, { temperature: 0.4, maxOutputTokens: 700, timeoutMs: 45000 });
     const o = parseJsonObj(r && r.text);
