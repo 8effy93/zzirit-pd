@@ -5145,7 +5145,7 @@ async function generate(tool, opts){
       const prompt = engine.prompt(v, rnd) + profilePromptBlock() + brainPromptBlock() + memoPromptBlock();
       if (useServer){
         try{
-          const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null });
+          const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: tool === 'script' ? 3400 : 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null, timeoutMs: tool === 'script' ? 60000 : undefined });
           if (r && r.text && r.text.length > 60){ md = r.text; used = 'server'; }
           else throw new Error('응답이 너무 짧습니다');
         }catch(err){
@@ -8396,14 +8396,30 @@ function ideaAiPrompt(prevTitles){
 }
 function parseIdeaJson(text){
   let t = String(text || '').trim();
-  t = t.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
-  const a = t.indexOf('['), b = t.lastIndexOf(']');
-  if (a < 0 || b <= a) return null;
-  try{
-    const arr = JSON.parse(t.slice(a, b + 1));
-    if (!Array.isArray(arr)) return null;
-    return arr.filter(x => x && x.title).slice(0, 3);
-  }catch(e){ return null; }
+  t = t.replace(/```json/gi, '```').replace(/```/g, '').trim();
+  const a = t.indexOf('[');
+  if (a < 0) return null;
+  const body = t.slice(a);
+  const b = body.lastIndexOf(']');
+  const pick = raw => {
+    try{
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return null;
+      const ok = arr.filter(x => x && x.title).slice(0, 3);
+      return ok.length ? ok : null;
+    }catch(e){ return null; }
+  };
+  const tries = [];
+  if (b > 0) tries.push(body.slice(0, b + 1));
+  tries.push(body);
+  tries.push(body.replace(/,\s*$/, '') + ']');
+  const cut = body.lastIndexOf('}');
+  if (cut > 0) tries.push(body.slice(0, cut + 1) + ']');
+  for (let i = 0; i < tries.length; i++){
+    const ok = pick(tries[i]);
+    if (ok) return ok;
+  }
+  return null;
 }
 function ensureIdeaStory(list, base){
   return (list || []).map((it, i) => {
@@ -8428,7 +8444,7 @@ async function refreshIdeas(){
     if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 새로 짜는 중'; }
     grid.innerHTML = '<div class="idea-card loading" aria-busy="true"><b>조건과 제외 목록을 반영해 새 3선을 짜는 중…</b><span style="font-size:10.5px;color:var(--text-3)">보통 5~20초 걸립니다. 기다리지 않아도 내장 엔진 결과로 바로 바뀝니다.</span></div>';
     try{
-      const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 1600 });
+      const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 2600, timeoutMs: 26000 });
       const arr = parseIdeaJson(r && r.text);
       if (!arr || !arr.length) throw new Error('형식을 읽지 못했습니다');
       const src = '내 채널 기억 + 조건';
@@ -8447,6 +8463,11 @@ async function refreshIdeas(){
         device: String(x.device || '').trim(),
         why: String(x.why || '').trim() + (condTxt ? ' · 조건 반영: ' + condTxt.slice(0, 40) : '')
       })), local);
+      /* 잘린 응답으로 2개만 남으면 내장 엔진 결과로 3선을 채운다 */
+      if (state.ideas.length && state.ideas.length < 3){
+        local.forEach(x => { if (state.ideas.length < 3) state.ideas.push(x); });
+        state.ideas = state.ideas.slice(0, 3).map((x, i) => Object.assign({}, x, { idx: i + 1 }));
+      }
       renderIdeasGrid();
       toast('조건·제외 목록을 반영해 새 3선을 뽑았습니다');
     }catch(err){

@@ -242,6 +242,30 @@ def run():
         check("AI 응답에 클리셰 없어도 표 채움", "왜 버렸나" in pg.inner_text("#ideaCliche"))
         pg.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v31-home-local.png"))
 
+        print("\n[3b] 잘린 AI 응답(JSON)에서도 3선 유지")
+        pg4 = ctx.new_page()
+
+        def api_trunc(route):
+            if route.request.method == "GET":
+                route.fulfill(status=200, content_type="application/json",
+                              body=json.dumps({"ok": True, "hasKey": True, "hasYoutubeKey": True}))
+                return
+            route.fulfill(status=200, content_type="application/json",
+                          body=json.dumps({"ok": True, "text": '[{"kw":"낡은 의자","title":"낡은 의자를 버리지 못하는 이유",'
+                                                               '"format":"숨은 인과 추적","device":"0원","thumb":"의자 한 컷",'
+                                                               '"hook":"이 의자, 버리면 안 됩니다.","target":"자취 5년차","why":"전후 비교가 강한 채널"}',
+                                           "model": "gemini-3.1-flash-lite"}, ensure_ascii=False))
+
+        pg4.route("**/api/**", api_trunc)
+        pg4.goto(base + "?server=1&trunc=1", wait_until="load")
+        pg4.wait_for_timeout(900)
+        pg4.click("#ideasRefresh")
+        pg4.wait_for_timeout(2500)
+        check("잘린 JSON이어도 카드 3개", pg4.locator("#ideaGrid .idea-card").count() == 3, pg4.inner_text("#ideaGrid")[:160])
+        check("잘린 JSON 1번 항목은 AI 제목 유지", "낡은 의자를 버리지 못하는 이유" in pg4.inner_text("#ideaGrid"))
+        check("잘린 JSON에서도 클리셰 표 3줄", pg4.locator("#ideaCliche tbody tr").count() == 3)
+        pg4.close()
+
         print("\n[4] S 런다운 — 프롬프트 + AI 응답 클리셰 컷 보강")
         pg.click('.rail [data-nav="script"]')
         pg.wait_for_timeout(400)
