@@ -1175,6 +1175,10 @@ textarea{min-height:76px}
 .metric-bars i.warn b{background:var(--amber)}
 .metric-bars i.bad b{background:var(--coral)}
 .metric-foot{display:flex;justify-content:space-between;font-size:8.5px;color:var(--text-3);margin-top:3px;font-family:var(--mono)}
+.kw-counts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.kw-chip{display:inline-flex;align-items:baseline;gap:4px;padding:2px 6px;border:1px solid var(--line-soft);border-radius:5px;background:var(--surface);font-size:9px;line-height:1.5;max-width:100%}
+.kw-chip b{color:var(--text-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kw-chip i{font-style:normal;color:var(--accent);font-family:var(--mono);font-size:8.5px;flex:0 0 auto}
 .gauge{width:46px;height:46px;flex:0 0 46px;transform:rotate(-90deg)}
 .gauge circle{fill:none;stroke-width:4;stroke-linecap:round}
 .gauge .track{stroke:var(--surface-3)}
@@ -1999,7 +2003,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
 
         <div class="ver-strip" id="verStrip">
-          <span class="tag">v2.1</span>
+          <span class="tag">v2.2</span>
           <p><b>아이디어 조건·제외</b> 반영 다시 뽑기 · <b>쇼츠/롱폼 분리 통계</b> · 새 채널은 <b>롤모델 채널</b>로 · <b>기억 백업(.json)</b> · 시사회에 <b>수익 제한·저작권 점검</b></p>
           <button class="btn btn-sm" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg> 무엇이 바뀌었나</button>
         </div>
@@ -2991,7 +2995,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v2.1 · PWA</span>
+        <span class="foot-ver">v2.2 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3279,13 +3283,21 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v2.1 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 조건을 주면 그 조건으로 다시 뽑고, 별로인 아이디어는 제외하고, 쇼츠와 롱폼을 나눠 읽고, 새 채널은 롤모델로 기억시킵니다. 03 시사회는 수익 제한(노란 딱지)·저작권까지 봅니다.</p> 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
+        <p><b>v2.2 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 01 갈증 레이더는 반복 키워드를 <b>전체 댓글 원문 한 가지 기준</b>으로 세어 카드와 진단 요약에 같은 횟수를 보여줍니다. 조건을 주면 그 조건으로 다시 뽑고, 별로인 아이디어는 제외하고, 쇼츠와 롱폼을 나눠 읽고, 새 채널은 롤모델로 기억시킵니다. 03 시사회는 수익 제한(노란 딱지)·저작권까지 봅니다.</p> 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
       </div>
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="news-block">
-        <h3><span class="tagv">v2.1</span> 이번 업데이트 — 조건·제외, 쇼츠/롱폼, 롤모델, 백업 <span class="when">2026. 11. 30</span></h3>
+        <h3><span class="tagv">v2.2</span> 이번 업데이트 — 댓글 키워드 집계를 한 기준으로 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>📊 반복 키워드 숫자 통일</b> — 상단 카드와 진단 요약이 서로 다른 숫자를 보여주던 문제를 고쳤습니다. 이제 <b>전체 댓글 원문</b>에서 그 단어가 나온 횟수를 한 가지 방식으로 세어, 카드와 진단 요약에 <b>같은 횟수</b>가 나옵니다(예: `배터리` 4회).</li>
+          <li><b>🔢 기준을 화면에 표시</b> — 카드 이름을 <b>반복 키워드 상위 5개</b>로 바꾸고, 단어마다 횟수 칩과 “전체 댓글 20개 원문 기준 · 단어가 나온 횟수(조사 제외)” 설명을 붙였습니다.</li>
+          <li><b>🤖 AI 결과도 같은 숫자</b> — AI에게 미리 센 상위 키워드와 횟수를 함께 전달하고, 진단 요약의 반복 키워드 줄은 카드와 같은 집계로 맞춥니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">v2.1</span> 이전 업데이트 — 조건·제외, 쇼츠/롱폼, 롤모델, 백업 <span class="when">2026. 11. 30</span></h3>
         <ul>
           <li><b>🎯 아이디어 조건·제외</b> — “돈 드는 건 빼고 / 얼굴 안 나오게” 같은 조건과 빠른 칩(무예산 0원·얼굴 비공개·실내 촬영·가볍게 짧게·댓글 토론)을 넣으면 그 조건으로 3선을 다시 뽑습니다. 카드의 <b>별로</b>를 누르면 제외 목록에 쌓이고, 다시 뽑을 때 이전 3선과 함께 AI 프롬프트에 들어가 완전히 다른 3선이 나옵니다.</li>
           <li><b>📊 쇼츠 / 롱폼 분리 통계</b> — 최근 15편을 60초 이하와 그 이상으로 나눠 편수·평균·중간값을 따로 계산합니다. 쇼츠 때문에 롱폼 평균이 왜곡되지 않게 배율은 롱폼 기준으로, 중간값도 함께 봅니다.</li>
@@ -3327,7 +3339,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)에 v2.1의 조건·제외·백업·정책 점검이 더해졌습니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)에 v2.1의 조건·제외·백업·정책 점검에 v2.2의 댓글 키워드 집계 통일이 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
@@ -4259,14 +4271,95 @@ function barsSvg(vals, labels, tone, fixedMax){
   return '<div class="metric-bars">' + bars + '</div>' +
     '<div class="metric-foot"><span>' + esc(labels[0] || '') + '</span><span>' + esc(labels[labels.length - 1] || '') + '</span></div>';
 }
-function wordCounts(text, n){
-  const toks = String(text || '').toLowerCase().match(/[가-힣]{2,}|[a-z]{2,}/g) || [];
-  const stop = new Set(('그리고,근데,그래서,진짜,너무,정말,이거,저거,그거,영상,댓글,유튜브,채널,생각,부분,때문,그냥,다시,우리,제가,저는,완전,약간,이런,그런,저런,어떻게,무슨,언제,다음,이번,오늘,내일,사람,것같,있어요,없어요,해주세요,해줘요,입니다,습니다,하는데,그게,이게,저게,정도,부터,까지,이제,먼저,다른,같은,많이,조금,아주,했어요,같아요,하는,에서,으로,하고,입니다').split(','));
-  const map = {};
-  toks.forEach(t => { if (t.length < 2 || stop.has(t)) return; map[t] = (map[t] || 0) + 1; });
-  let list = Object.keys(map).map(k => ({ w: k, v: map[k] })).sort((a, b) => (b.v - a.v) || (b.w.length - a.w.length));
-  const repeat = list.filter(x => x.v > 1);
-  return (repeat.length ? repeat : list).slice(0, n || 6);
+const KW_TOP_N = 5;
+const KW_VERB_RE = /(다|요|고|며|면|서|게|지|던|니까|는데|지만|하|해|했|됐|같|싶|든|쯤|되|려|러|줘|냐|래|대|죠|네|오|와)$/;
+const KW_NOISE = new Set('그것,이것,저것,거기,여기,저기,우리,남들,느낌,경우,얘기,이야기,친구,궁금,알려,해주,해줘,부탁,주세요,하세요,보세요,어때,될까,인가,일까,인데,는데,만약,그때'.split(','));
+function countOccurrences(text, w){
+  const t = String(text || '').toLowerCase();
+  if (!w) return 0;
+  if (/^[a-z]/.test(w)){
+    const re = new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^a-z0-9])', 'g');
+    let m, c = 0;
+    while ((m = re.exec(t))){ c++; re.lastIndex = m.index + 1; }
+    return c;
+  }
+  let c = 0, i = t.indexOf(w);
+  while (i >= 0){ c++; i = t.indexOf(w, i + w.length); }
+  return c;
+}
+/* 01 갈증 레이더 — 카드와 진단 요약이 같은 숫자를 쓰도록 한 곳에서 센다.
+   기준: 붙여넣은 댓글 원문 전체에서 그 단어가 나온 횟수(조사·어미 제거 후). */
+function keywordStats(comments, n){
+  n = n || KW_TOP_N;
+  const lines = Array.isArray(comments) ? comments.filter(s => String(s).trim()) : String(comments || '').split(/\n+/).filter(s => s.trim());
+  const raw = lines.join('\n');
+  if (!raw.trim()) return [];
+  const toks = raw.match(/[가-힣]{2,}|[A-Za-z][A-Za-z0-9+.#-]{1,}/g) || [];
+  const cand = new Map();
+  toks.forEach(t => {
+    const w = stripJosa(t.toLowerCase());
+    if (w.length < 2) return;
+    if (STOPWORDS.has(w) || KW_NOISE.has(w)) return;
+    if (/^[0-9]+$/.test(w)) return;
+    if (/^(초에|분에|개에|년에|월에|일에|때에|것을|것이|수가|수도|줄을|만에|원에|번에|살에)$/.test(w)) return;
+    let score = (cand.get(w) || 0) + 1 + w.length * 0.08;
+    if (new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(은|는|이|가|을|를|의|에|에서|로|와|과|도|만|부터|까지|처럼|보다)').test(raw)) score += 1.1;
+    if (KW_VERB_RE.test(w)) score -= 1.4;
+    cand.set(w, score);
+  });
+  const list = Array.from(cand.entries())
+    .map(pair => ({ w: pair[0], score: pair[1], v: countOccurrences(raw, pair[0]) }))
+    .filter(x => x.v > 0 && !(x.v === 1 && KW_VERB_RE.test(x.w)))
+    .sort((a, b) => (b.score - a.score) || (b.v - a.v) || (b.w.length - a.w.length));
+  const kept = [];
+  list.forEach(x => {
+    if (kept.length >= n * 3) return;
+    if (kept.some(k => k.w === x.w)) return;
+    if (kept.some(k => k.w.indexOf(x.w) >= 0 || x.w.indexOf(k.w) >= 0)) return;
+    kept.push(x);
+  });
+  const repeat = kept.filter(x => x.v > 1);
+  return (repeat.length >= 3 ? repeat : kept).slice(0, n);
+}
+function kwBarsHtml(stats){
+  const mx = Math.max.apply(null, stats.map(k => k.v).concat([1]));
+  return '<div class="metric-bars">' + stats.map(k => '<i title="' + esc(k.w + ' · ' + k.v + '회') + '"><b style="height:' + Math.max(8, Math.round(k.v / mx * 100)) + '%"></b></i>').join('') + '</div>';
+}
+function kwChipsHtml(stats){
+  return '<div class="kw-counts">' + stats.map(k => '<span class="kw-chip"><b>' + esc(k.w) + '</b><i>' + k.v + '회</i></span>').join('') + '</div>';
+}
+function kwPromptBlock(v){
+  const lines = String((v && v.comments) || '').split(/\n+/).filter(s => s.trim());
+  const stats = keywordStats(lines, KW_TOP_N);
+  if (!lines.length || !stats.length){
+    return ['## 반복 키워드 집계', '- (댓글이 없어 집계값이 없음. 진단 요약의 반복 키워드는 "—"로 쓰고 횟수를 만들지 마라.)'].join('\n');
+  }
+  return [
+    '## 반복 키워드 사전 집계 (앱이 댓글 원문에서 직접 센 값 — 이 숫자만 써라)',
+    stats.map(k => '- ' + k.w + ': ' + k.v + '회').join('\n'),
+    '기준: 붙여넣은 댓글 ' + lines.length + '개 전체 원문에서 그 단어가 나온 횟수(조사 제외). 상위 ' + stats.length + '개만 집계했다.',
+    '진단 요약의 반복 키워드 항목은 위 목록의 단어와 횟수를 그대로 옮겨 적어라. 예: `' + stats[0].w + '` ' + stats[0].v + '회' + (stats[1] ? ' · `' + stats[1].w + '` ' + stats[1].v + '회' : '') + '. 직접 다시 세어 다른 숫자를 만들지 마라.'
+  ].join('\n');
+}
+/* AI가 다른 숫자를 세어 썼더라도, 진단 요약의 반복 키워드 줄만은 카드와 같은 집계로 맞춘다. */
+function reconcileCommentsKeywords(md, v){
+  const lines = String((v && v.comments) || '').split(/\n+/).filter(s => s.trim());
+  const stats = keywordStats(lines, KW_TOP_N);
+  if (!stats.length) return md;
+  const cell = stats.map(k => '`' + k.w + '` ' + k.v + '회').join(' · ');
+  const label = '반복 키워드 (상위 ' + stats.length + '개 · 전체 댓글 기준)';
+  let out = String(md || '');
+  out = out.replace(/^\|\s*\**\s*반복\s*키워드[^|\n]*\|[^\n]*$/gm, function(line){
+    const body = line.replace(/^\|/, '').replace(/\|\s*$/, '');
+    const cols = Math.max(2, body.split('|').length);
+    const cells = [label, cell];
+    while (cells.length < cols) cells.push('—');
+    return '| ' + cells.join(' | ') + ' |';
+  });
+  out = out.replace(/^(\s*[-*]\s*)\**\s*반복\s*키워드[^:\n]*:\s*[^\n]*$/gm, function(_, pre){
+    return pre + label + ': ' + cell;
+  });
+  return out;
 }
 
 function metricsFor(tool, v, md){
@@ -4293,15 +4386,15 @@ function metricsComments(v, md){
   const qCount = qm ? parseInt(qm[1].replace(/,/g, ''), 10) : (cm.length ? qComputed : null);
   const pct = qm ? parseInt(qm[2], 10) : (cm.length ? Math.round(qComputed / cm.length * 100) : 0);
   const tone = !cm.length ? '' : pct >= 55 ? 'good' : pct >= 30 ? 'warn' : 'bad';
-  const kws = wordCounts(cm.length ? cm.join('\n') : md, 6);
-  const kwChart = kws.length
-    ? barsSvg(kws.map(k => k.v), kws.map(k => k.w))
+  const kwStats = keywordStats(cm, KW_TOP_N);
+  const kwChart = kwStats.length
+    ? kwBarsHtml(kwStats) + kwChipsHtml(kwStats)
     : '<div class="metric-sub" style="margin-top:8px">댓글을 붙이면 반복 키워드 빈도가 여기에 그려집니다.</div>';
   return '<div class="metrics">' +
     mCard('분석한 댓글', 'radar', mValue(count ? comma(count) : '—', '개'), '질문·요청 <b>' + (qCount != null ? comma(qCount) + '개' : '—') + '</b>') +
     mCard('빈틈 주제', 'target', mValue(gapCount, '개'), '근거 인용 · 추천 제목 3') +
     gaugeCard('수요 신호', 'zap', pct, cm.length ? pct + '<span style="font-size:9px;color:var(--text-3)">%</span>' : '—', cm.length ? '질문·요청 비중' : '댓글 없음', tone) +
-    mWide('반복 키워드', 'chart', kwChart, cm.length ? '시청자가 직접 쓴 단어 순서' : '저장된 결과 문장에서 추출') +
+    mWide('반복 키워드 상위 ' + (kwStats.length || KW_TOP_N) + '개', 'chart', kwChart, cm.length ? '전체 댓글 ' + comma(count) + '개 원문 기준 · 단어가 나온 횟수(조사 제외)' : '댓글을 붙이면 전체 댓글 기준으로 집계합니다') +
   '</div>';
 }
 function metricsFormat(v, md){
@@ -4759,6 +4852,7 @@ async function generate(tool, opts){
       await sleep(520 + Math.random() * 420);
       md = engine.local(v, { rnd, seed: seedBase });
     }
+    if (tool === 'comments') md = reconcileCommentsKeywords(md, v);
     gp.phase(2, '결과 카드와 지표를 정리하고 있습니다.');
     await sleep(200);
     gp.done();
@@ -5182,8 +5276,10 @@ const ENGINES_COMMENTS = {
         '댓글 원문:',
         (v.comments || '(댓글 없음 — 주제만으로 추정)'),
         '',
+        kwPromptBlock(v),
+        '',
         '출력 구조:',
-        '## 진단 요약 (댓글 수, 반복 키워드, 감정 온도, 한 줄 결론)',
+        '## 진단 요약 (댓글 수, 반복 키워드 — 위 사전 집계와 같은 숫자, 감정 온도, 한 줄 결론)',
         '## 빈틈 주제 3 (각각: 근거 댓글 인용 1~2개 / 왜 빈틈인지 / 예상 클릭 포인트 / 제작 난이도 / 이 주제로 찍을 때 첫 15초)',
         '## 추천 제목 3개 (제목 + 왜 클릭하는지 + 예상 반응)',
         '## 촬영 첫 15초 오프닝 멘트 (0:00–0:03 / 0:03–0:07 / 0:07–0:12 / 0:12–0:15, 따옴표 안 토씨 그대로)',
@@ -5201,7 +5297,8 @@ const ENGINES_COMMENTS = {
       const tone = v.tone || '정보';
       const lines = String(v.comments || '').split('\n').map(s => s.trim()).filter(s => s.length > 1);
       const all = (v.topic || '') + ' ' + (v.comments || '');
-      const kws = extractKeywords(all, 10);
+      const kwStats = keywordStats(lines, KW_TOP_N);
+      const kws = kwStats.length ? kwStats.map(k => k.w) : extractKeywords(all, 10);
       const q = lines.filter(s => /(\?|？|나요|가요|까요|언제|왜|어떻게|궁금|해주|해줘|알려|다뤄|찍어|올려|부탁)/.test(s));
       const pos = lines.filter(s => /(좋아|최고|감사|웃겨|유익|잘 봤|도움|재밌|기대)/.test(s));
       const neg = lines.filter(s => /(별로|실망|노잼|광고|아쉽|지루|뻔하|싫)/.test(s));
@@ -5364,7 +5461,7 @@ const ENGINES_COMMENTS = {
         '| 항목 | 값 |',
         '|---|---|',
         '| 분석한 댓글 | **' + comma(lines.length) + '개** · 공백 제외 ' + comma(charCount) + '자 |',
-        '| 반복 키워드 | ' + (kws.length ? kws.slice(0, 6).map(k => '`' + k + '`').join(' · ') : '—') + ' |',
+        '| 반복 키워드 (상위 ' + (kwStats.length || KW_TOP_N) + '개 · 전체 댓글 기준) | ' + (kwStats.length ? kwStats.map(k => '`' + k.w + '` ' + k.v + '회').join(' · ') : '— (댓글을 붙이면 집계)') + ' |',
         '| 질문·요청 댓글 | ' + comma(q.length) + '개 (' + (lines.length ? Math.round(q.length / lines.length * 100) : 0) + '%) |',
         '| 감정 온도 | ' + temp + ' |',
         '| 톤 적합도 | ' + tone + ' 채널 기준 — ' + toneAdvice,

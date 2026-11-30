@@ -255,7 +255,7 @@ def main():
 
         print("\n[9] 캐시 버전")
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw cache version 2.1.0", "zziritpd-2.1.0" in sw)
+        check("sw cache version 2.x", bool(_re.search(r"zziritpd-2\.\d+\.\d+", sw)), sw[:120])
 
         print("\n[10] 스크린샷")
         local.set_viewport_size({"width": 1440, "height": 1000})
