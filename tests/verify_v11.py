@@ -68,8 +68,8 @@ def main():
               ["%02d" % n for n in range(1, 11)])
         strip = page.locator("#verStrip").inner_text()
         import re as _re
-        check("version strip v2.x", bool(_re.search(r"v2\.\d", strip)), strip[:80])
-        check("footer version v2.x", bool(_re.search(r"v2\.\d", page.locator(".foot-ver").inner_text())))
+        check("version strip v3.x", bool(_re.search(r"v3\.\d", strip)), strip[:80])
+        check("footer version v3.x", bool(_re.search(r"v3\.\d", page.locator(".foot-ver").inner_text())))
 
         page.click("#verStrip [data-news]")
         page.wait_for_timeout(300)
@@ -255,7 +255,7 @@ def main():
 
         print("\n[9] 캐시 버전")
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw cache version 2.x", bool(_re.search(r"zziritpd-2\.\d+\.\d+", sw)), sw[:120])
+        check("sw cache version 3.x", bool(_re.search(r"zziritpd-3\.\d+\.\d+", sw)), sw[:120])
 
         print("\n[10] 스크린샷")
         local.set_viewport_size({"width": 1440, "height": 1000})

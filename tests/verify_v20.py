@@ -185,7 +185,7 @@ def run():
         cards = pg.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.querySelector('.tc-num').textContent)")
         check("홈 10개 도구 카드가 01~10 순서", cards == [f"{i:02d}" for i in range(1, 11)], cards)
         import re as _re
-        check("v2.x 배너 표시", bool(_re.search(r"v2\.\d", pg.inner_text("#verStrip"))), pg.inner_text("#verStrip")[:60])
+        check("v3.x 배너 표시", bool(_re.search(r"v3\.\d", pg.inner_text("#verStrip"))), pg.inner_text("#verStrip")[:60])
         navs = pg.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
         check("Brain 작업실 메뉴 3종(채널·에피소드·방송 구성)", all(k in navs for k in ("channel", "episode", "script")), navs)
 

@@ -2,9 +2,11 @@
  * 찌릿PD 통합 API 서버 (Cloudflare Worker)
  * 엔드포인트:
  *   GET  /api/health   -> 상태 및 키 존재 여부
- *   POST /api/generate -> Gemini API 서버 프록시 (모델 자동 폴백)
+ *   POST /api/generate -> Gemini API 서버 프록시 (모델 자동 폴백 · 이미지 멀티모달)
  *   POST /api/youtube  -> YouTube Data API v3 영상 정보 + 인기 댓글 최대 100개
  *   GET/POST /api/channel -> YouTube Data API v3 채널 정보 + 최근 업로드 12~15개
+ *   GET  /api/trends   -> YouTube 인기 급상승(videos.chart=mostPopular) 국가·카테고리별
+ *   GET  /api/video-context -> 영상 제목·설명·챕터·자막 시도·타임코드 댓글 한 번에
  */
 
 const CORS_HEADERS = {
@@ -97,6 +99,25 @@ async function handleGenerate(request, env) {
   if (!prompt) return jsonResponse({ ok: false, error: 'prompt가 비어 있습니다.' }, 400);
   if (prompt.length > 30000) return jsonResponse({ ok: false, error: '입력이 너무 깁니다.' }, 400);
 
+  /* v3.0 · 썸네일 같은 이미지를 Gemini Vision에 함께 보낸다.
+     body.image = { mimeType, data } 또는 body.images = [{mimeType, data}, ...]
+     data는 data URL 접두사가 있어도 되고 없어도 된다. */
+  const rawImages = Array.isArray(body.images) ? body.images : (body.image ? [body.image] : []);
+  const imageParts = [];
+  for (const img of rawImages.slice(0, 2)) {
+    let mime = String((img && (img.mimeType || img.mime)) || 'image/jpeg').toLowerCase();
+    let data = String((img && (img.data || img.base64)) || '').trim();
+    const dm = data.match(/^data:([^;]+);base64,(.*)$/s);
+    if (dm) { mime = dm[1].toLowerCase(); data = dm[2]; }
+    data = data.replace(/\s+/g, '');
+    if (!/^image\/(jpeg|jpg|png|webp|gif)$/.test(mime)) {
+      return jsonResponse({ ok: false, error: '이미지는 JPEG·PNG·WEBP만 보낼 수 있습니다.' }, 400);
+    }
+    if (!data) return jsonResponse({ ok: false, error: '이미지 데이터가 비어 있습니다.' }, 400);
+    if (data.length > 5600000) return jsonResponse({ ok: false, error: '이미지가 너무 큽니다. 4MB 이하로 줄여 주세요.' }, 413);
+    imageParts.push({ inlineData: { mimeType: mime === 'image/jpg' ? 'image/jpeg' : mime, data } });
+  }
+
   const preferred = String(body.model || '').trim();
   const candidates = MODEL_CHAIN.includes(preferred)
     ? [preferred, ...MODEL_CHAIN.filter((m) => m !== preferred)]
@@ -116,7 +137,7 @@ async function handleGenerate(request, env) {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
+          contents: [{ parts: [{ text: prompt }, ...imageParts] }],
           generationConfig: { temperature, maxOutputTokens: 2800 },
         }),
       });
@@ -127,7 +148,7 @@ async function handleGenerate(request, env) {
           .join('')
           .trim();
         if (text) {
-          return jsonResponse({ ok: true, text, model, via: 'server' });
+          return jsonResponse({ ok: true, text, model, via: 'server', images: imageParts.length });
         }
       }
       lastStatus = res.status;
@@ -447,6 +468,313 @@ async function handleChannel(request, env) {
   });
 }
 
+/* ------------------------------------------------------------------
+   v3.0 · /api/trends — YouTube 인기 급상승(chart=mostPopular)
+   - 국가(US·JP·KR 등)와 카테고리를 한 번에 받아 온다.
+   - 카테고리 ID는 지역마다 다를 수 있어 videoCategories로 이름을 함께 붙인다.
+   - 15분 캐시(cf.cacheTtl)로 쿼터를 아낀다.
+   ------------------------------------------------------------------ */
+const TREND_CACHE_TTL = 900;
+
+function cleanText(s, n) {
+  return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n || 300);
+}
+
+async function ytJson(path, apiKey, ttl) {
+  try {
+    const res = await fetch('https://www.googleapis.com/youtube/v3/' + path, { cf: { cacheTtl: ttl || TREND_CACHE_TTL } });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  } catch (e) {
+    return { ok: false, status: 502, data: { error: { message: e.message || 'network error' } } };
+  }
+}
+
+async function categoryMap(region, apiKey) {
+  const r = await ytJson(`videoCategories?part=snippet&regionCode=${encodeURIComponent(region)}&key=${encodeURIComponent(apiKey)}`, apiKey);
+  const map = {};
+  if (r.ok && Array.isArray(r.data.items)) {
+    r.data.items.forEach((it) => {
+      if (it && it.id) map[String(it.id)] = cleanText(it.snippet && it.snippet.title, 40);
+    });
+  }
+  return map;
+}
+
+async function handleTrends(request, env) {
+  const apiKey = (env && env.YOUTUBE_API_KEY) || '';
+  if (!apiKey) {
+    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '서버에 YOUTUBE_API_KEY가 없습니다.' }, 501);
+  }
+  const u = new URL(request.url);
+  const rawRegions = String(u.searchParams.get('region') || u.searchParams.get('regions') || 'US,JP,KR');
+  const regions = Array.from(new Set(rawRegions.split(',').map((x) => x.trim().toUpperCase()).filter((x) => /^[A-Z]{2}$/.test(x)))).slice(0, 4);
+  if (!regions.length) return jsonResponse({ ok: false, error: 'region은 US, JP, KR 같은 두 글자 국가 코드입니다.' }, 400);
+  let max = parseInt(u.searchParams.get('max') || '20', 10) || 20;
+  max = Math.max(5, Math.min(50, max));
+
+  const out = {};
+  const errors = [];
+  let quotaExceeded = false;
+  for (const region of regions) {
+    const cats = await categoryMap(region, apiKey);
+    const r = await ytJson(
+      `videos?part=snippet,statistics&chart=mostPopular&maxResults=${max}&regionCode=${encodeURIComponent(region)}&key=${encodeURIComponent(apiKey)}`,
+      apiKey
+    );
+    if (!r.ok) {
+      const reason = r.data && r.data.error && (r.data.error.errors || [])[0] && r.data.error.errors[0].reason;
+      if (reason === 'quotaExceeded') quotaExceeded = true;
+      errors.push({ region, status: r.status, message: (r.data && r.data.error && r.data.error.message) || `HTTP ${r.status}` });
+      out[region] = { region, items: [], ok: false, error: errors[errors.length - 1].message };
+      continue;
+    }
+    const items = (r.data.items || []).map((v) => {
+      const sn = v.snippet || {};
+      const st = v.statistics || {};
+      const cid = String(sn.categoryId || '');
+      return {
+        region,
+        videoId: v.id || '',
+        url: 'https://www.youtube.com/watch?v=' + (v.id || ''),
+        title: cleanText(sn.title, 140),
+        channelTitle: cleanText(sn.channelTitle, 60),
+        categoryId: cid,
+        category: cats[cid] || ('카테고리 ' + (cid || '?')),
+        publishedAt: String(sn.publishedAt || '').slice(0, 10),
+        views: Number(st.viewCount || 0),
+        likes: Number(st.likeCount || 0),
+        comments: Number(st.commentCount || 0),
+        tags: (sn.tags || []).slice(0, 6).map((t) => cleanText(t, 24)),
+        description: cleanText(sn.description, 220),
+      };
+    });
+    out[region] = {
+      region,
+      ok: true,
+      items,
+      categories: Object.keys(cats).map((id) => ({ id, name: cats[id] })).sort((a, b) => a.name.localeCompare(b.name)),
+    };
+  }
+
+  const total = Object.keys(out).reduce((a, k) => a + out[k].items.length, 0);
+  if (!total) {
+    return jsonResponse({
+      ok: false,
+      code: quotaExceeded ? 'quota_exceeded' : 'youtube_failed',
+      error: quotaExceeded
+        ? 'YouTube API 일일 할당량이 소진되었습니다. 할당량이 회복되면 실제 트렌드를 다시 불러옵니다.'
+        : ('YouTube 인기 영상을 불러오지 못했습니다. ' + (errors[0] ? errors[0].message : '')),
+      errors,
+    }, quotaExceeded ? 429 : 502);
+  }
+  return jsonResponse({
+    ok: true,
+    source: 'youtube-data-api · videos.chart=mostPopular',
+    fetchedAt: new Date().toISOString(),
+    regions: out,
+    total,
+    discontinuities: errors,
+  });
+}
+
+/* ------------------------------------------------------------------
+   v3.0 · /api/video-context — 유튜브 URL 하나로 대본 재료를 모은다
+   ① 영상 제목·설명·길이·통계(YouTube Data API)
+   ② 공개 자막(youtube.com/watch 페이지의 captionTracks → timedtext) 시도
+   ③ 실패하면 설명·고정 타임스탬프 라인의 챕터와 인기 댓글의 타임코드로 대체
+   ------------------------------------------------------------------ */
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
+
+function tsToSec(ts) {
+  const p = String(ts || '').split(':').map((x) => parseInt(x, 10));
+  if (p.some((n) => isNaN(n))) return 0;
+  if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
+  if (p.length === 2) return p[0] * 60 + p[1];
+  return p[0] || 0;
+}
+
+function chaptersFromText(text, from) {
+  const lines = String(text || '').split(/\r?\n/);
+  const out = [];
+  lines.forEach((line) => {
+    const m = line.match(/^\s*[\(\[\-–•]?\s*(\d{1,2}:\d{2}(?::\d{2})?)\s*[\)\]\-–—:]?\s*(.+)$/);
+    if (!m) return;
+    const label = cleanText(m[2], 90);
+    if (!label) return;
+    out.push({ t: tsToSec(m[1]), label, from: from || '설명' });
+  });
+  return out;
+}
+
+async function fetchTranscript(videoId) {
+  try {
+    const res = await fetch('https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + '&hl=ko&has_verified=1&bpctr=9999999999', {
+      headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8' },
+      cf: { cacheTtl: 600 },
+    });
+    if (!res.ok) return { ok: false, reason: 'watch 페이지 응답 ' + res.status };
+    const html = await res.text();
+    const pm = html.match(/"captionTracks":(\[.*?\])/s);
+    if (!pm) return { ok: false, reason: '공개 자막 트랙이 없습니다(자막 미공개 또는 자동생성만 차단).' };
+    let tracks = [];
+    try { tracks = JSON.parse(pm[1]); } catch (_) { return { ok: false, reason: '자막 트랙 정보를 해석하지 못했습니다.' }; }
+    if (!Array.isArray(tracks) || !tracks.length) return { ok: false, reason: '자막 트랙이 비어 있습니다.' };
+    const pick = tracks.find((t) => /^ko/i.test(t.languageCode || '')) ||
+      tracks.find((t) => /^en/i.test(t.languageCode || '')) ||
+      tracks[0];
+    if (!pick || !pick.baseUrl) return { ok: false, reason: '쓸 수 있는 자막 트랙이 없습니다.' };
+    const tr = await fetch(pick.baseUrl + '&fmt=json3', {
+      headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9' },
+      cf: { cacheTtl: 600 },
+    });
+    if (!tr.ok) return { ok: false, reason: '자막 본문 응답 ' + tr.status };
+    const txt = await tr.text();
+    let data = {};
+    try { data = JSON.parse(txt); } catch (_) { return { ok: false, reason: '자막 본문이 JSON3 형식이 아닙니다.' }; }
+    const lines = [];
+    (data.events || []).forEach((ev) => {
+      if (!ev || !Array.isArray(ev.segs)) return;
+      const text = cleanText(ev.segs.map((s) => s.utf8 || '').join(''), 300);
+      if (!text) return;
+      const t = Math.round((ev.tStartMs || 0) / 1000);
+      if (lines.length && lines[lines.length - 1].t === t) {
+        lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
+        return;
+      }
+      lines.push({ t, text });
+    });
+    if (!lines.length) return { ok: false, reason: '자막 줄이 비어 있습니다.' };
+    return {
+      ok: true,
+      language: pick.languageCode || '',
+      auto: !!pick.kind && pick.kind === 'asr',
+      lines,
+      source: (pick.kind === 'asr' ? '자동 생성 자막' : '공개 자막') + (pick.languageCode ? ' (' + pick.languageCode + ')' : ''),
+    };
+  } catch (e) {
+    return { ok: false, reason: e.message || '자막 요청 실패' };
+  }
+}
+
+async function handleVideoContext(request, env) {
+  const apiKey = (env && env.YOUTUBE_API_KEY) || '';
+  if (!apiKey) {
+    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '서버에 YOUTUBE_API_KEY가 없습니다.' }, 501);
+  }
+  let rawUrl = '';
+  if (request.method === 'GET') {
+    const u = new URL(request.url);
+    rawUrl = u.searchParams.get('url') || u.searchParams.get('videoId') || '';
+  } else {
+    let body = {};
+    try { body = await request.json(); } catch (_) { return jsonResponse({ ok: false, error: '잘못된 JSON 요청입니다.' }, 400); }
+    rawUrl = body.url || body.videoId || '';
+  }
+  const videoId = extractVideoId(rawUrl);
+  if (!videoId) return jsonResponse({ ok: false, error: '올바른 유튜브 영상 URL이 아닙니다. 예: https://youtu.be/xxxxxxx' }, 400);
+
+  const v = await ytJson(
+    `videos?part=snippet,contentDetails,statistics&id=${encodeURIComponent(videoId)}&key=${encodeURIComponent(apiKey)}`,
+    apiKey
+  );
+  if (!v.ok) return jsonResponse({ ok: false, error: (v.data && v.data.error && v.data.error.message) || ('YouTube API ' + v.status) }, v.status);
+  const item = v.data && v.data.items && v.data.items[0];
+  if (!item) return jsonResponse({ ok: false, error: '영상을 찾을 수 없습니다. 공개 영상인지 확인해 주세요.' }, 404);
+
+  const sn = item.snippet || {};
+  const st = item.statistics || {};
+  const dur = parseDuration(item.contentDetails && item.contentDetails.duration);
+
+  let comments = [];
+  let commentsDisabled = false;
+  const c = await ytJson(
+    `commentThreads?part=snippet&videoId=${encodeURIComponent(videoId)}&order=relevance&maxResults=100&textFormat=plainText&key=${encodeURIComponent(apiKey)}`,
+    apiKey
+  );
+  if (c.ok && Array.isArray(c.data.items)) {
+    comments = c.data.items
+      .map((it) => cleanText(it && it.snippet && it.snippet.topLevelComment && it.snippet.topLevelComment.snippet && it.snippet.topLevelComment.snippet.textDisplay, 400))
+      .filter(Boolean);
+  } else if (c.data && c.data.error && (c.data.error.errors || [])[0] && c.data.error.errors[0].reason === 'commentsDisabled') {
+    commentsDisabled = true;
+  }
+
+  const description = String(sn.description || '');
+  const descChapters = chaptersFromText(description, '설명');
+  const commentChapters = [];
+  comments.forEach((txt) => {
+    const found = chaptersFromText(txt, '댓글');
+    found.forEach((f) => { if (commentChapters.length < 20) commentChapters.push(f); });
+  });
+  let chapters = descChapters.slice(0, 40);
+  const seen = new Set(chapters.map((x) => x.t + '|' + x.label));
+  commentChapters.forEach((x) => {
+    const k = x.t + '|' + x.label;
+    if (!seen.has(k) && chapters.length < 40) { seen.add(k); chapters.push(x); }
+  });
+  chapters.sort((a, b) => a.t - b.t);
+
+  const transcript = await fetchTranscript(videoId);
+
+  const mmss = (sec) => {
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+  };
+
+  const ctx = [];
+  ctx.push('[영상] ' + cleanText(sn.title, 140));
+  ctx.push('[채널] ' + cleanText(sn.channelTitle, 60) + ' · ' + String(sn.publishedAt || '').slice(0, 10) + ' · 길이 ' + (dur ? mmss(dur) : '?') + ' · 조회 ' + Number(st.viewCount || 0).toLocaleString('en-US'));
+  if (description.trim()) {
+    ctx.push('');
+    ctx.push('[설명]');
+    ctx.push(description.slice(0, 3000));
+  }
+  if (chapters.length) {
+    ctx.push('');
+    ctx.push('[챕터·타임코드]');
+    chapters.forEach((ch) => ctx.push(mmss(ch.t) + ' ' + ch.label + ' (' + ch.from + ')'));
+  }
+  if (transcript.ok) {
+    ctx.push('');
+    ctx.push('[자막 — ' + transcript.source + ']');
+    transcript.lines.forEach((l) => ctx.push(mmss(l.t) + ' ' + l.text));
+  }
+  if (comments.length) {
+    ctx.push('');
+    ctx.push('[인기 댓글 중 타임코드·반응이 있는 것]');
+    comments.slice(0, 30).forEach((txt) => ctx.push('- ' + cleanText(txt, 200)));
+  }
+  let contextText = ctx.join('\n');
+  if (contextText.length > 16000) contextText = contextText.slice(0, 16000) + '\n…(이하 생략)';
+
+  return jsonResponse({
+    ok: true,
+    source: 'youtube-data-api' + (transcript.ok ? ' + timedtext' : ''),
+    fetchedAt: new Date().toISOString(),
+    video: {
+      videoId,
+      url: 'https://www.youtube.com/watch?v=' + videoId,
+      title: sn.title || '',
+      channelTitle: sn.channelTitle || '',
+      publishedAt: String(sn.publishedAt || '').slice(0, 10),
+      duration: dur,
+      durationLabel: dur ? mmss(dur) : '',
+      views: Number(st.viewCount || 0),
+      likes: Number(st.likeCount || 0),
+      comments: Number(st.commentCount || 0),
+      description,
+    },
+    chapters,
+    transcript: transcript.ok ? { lines: transcript.lines, source: transcript.source, language: transcript.language, auto: transcript.auto, count: transcript.lines.length } : null,
+    transcriptReason: transcript.ok ? '' : transcript.reason,
+    comments,
+    commentsDisabled,
+    commentHighlights: comments.filter((t) => /\d{1,2}:\d{2}/.test(t)).slice(0, 10),
+    contextText,
+  });
+}
+
 /** API 라우터 — Worker와 Pages(_worker.js) 양쪽에서 같은 함수를 쓴다. */
 async function handleApi(request, env) {
   if (request.method === 'OPTIONS') {
@@ -471,11 +799,12 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '2.3',
+      version: '3.0',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript'],
       hasKey: Boolean(env && env.GEMINI_API_KEY),
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,
-      endpoints: ['/api/health', '/api/generate', '/api/youtube', '/api/channel'],
+      endpoints: ['/api/health', '/api/generate', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context'],
       rateLimit: { windowSec: RL_WINDOW, generatePerMinute: RL_CAP['/api/generate'], otherPerMinute: RL_CAP.default },
     });
   }
@@ -487,6 +816,12 @@ async function handleApi(request, env) {
   }
   if ((request.method === 'GET' || request.method === 'POST') && path === '/api/channel') {
     return handleChannel(request, env);
+  }
+  if (request.method === 'GET' && path === '/api/trends') {
+    return handleTrends(request, env);
+  }
+  if ((request.method === 'GET' || request.method === 'POST') && path === '/api/video-context') {
+    return handleVideoContext(request, env);
   }
   return jsonResponse({ ok: false, error: 'Not Found' }, 404);
 }

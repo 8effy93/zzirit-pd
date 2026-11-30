@@ -647,6 +647,77 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .oc-foot .tag{font-size:9px;color:var(--text-3);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
 .oc-foot .btn{margin-left:auto}
 
+
+
+/* v3.0 · PD 메모(자동 장기 기억) */
+.memo-card .memo-count{font-family:var(--mono);font-size:9.5px;color:var(--text-3);border:1px solid var(--line);border-radius:20px;padding:1px 7px;font-weight:400}
+.memo-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--text-2);font-weight:400;cursor:pointer}
+.memo-toggle input{width:14px;height:14px;accent-color:var(--accent)}
+.memo-lead{font-size:10.8px;color:var(--text-2);line-height:1.65;margin:7px 0 11px}
+.memo-add{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.memo-add select,.memo-add input{background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--text)}
+.memo-add select{flex:0 0 auto}
+.memo-add input{flex:1 1 220px;min-width:0}
+.memo-list{list-style:none;display:flex;flex-direction:column;gap:7px;max-height:320px;overflow:auto}
+.memo-item{display:flex;gap:8px;align-items:flex-start;background:var(--bg-2);border:1px solid var(--line-soft);border-radius:10px;padding:9px 10px}
+.memo-item .mk{flex:0 0 auto;font-size:9px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--text-3);margin-top:1px}
+.memo-item .mk.taste{color:var(--mint);border-color:rgba(69,227,174,.3)}
+.memo-item .mk.taboo{color:var(--coral);border-color:rgba(255,110,90,.3)}
+.memo-item .mk.success{color:var(--amber);border-color:rgba(255,198,92,.3)}
+.memo-item .mk.format{color:var(--violet);border-color:rgba(161,146,255,.3)}
+.memo-item .mt{flex:1 1 auto;font-size:11px;line-height:1.55;min-width:0;word-break:break-word}
+.memo-item .mt input{width:100%;background:var(--surface);border:1px solid var(--accent);border-radius:7px;padding:5px 7px;font-size:11px;color:var(--text)}
+.memo-item .ms{flex:0 0 auto;font-size:8.5px;color:var(--text-3);font-family:var(--mono);text-align:right;line-height:1.5}
+.memo-item .ma{flex:0 0 auto;display:flex;gap:3px}
+.memo-item .ma button{font-size:9.5px;color:var(--text-3);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.memo-item .ma button:hover{color:var(--text);border-color:var(--text-3)}
+.memo-foot{font-size:9.8px;color:var(--text-3);line-height:1.6;margin-top:10px}
+
+
+/* v3.0 · 왜 이 앱인가 */
+.why-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;margin-top:14px;background:
+  radial-gradient(600px 200px at 0% 0%, rgba(161,146,255,.07), transparent 70%), var(--surface)}
+.why-head h2{font-size:13px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.why-head .why-sub{display:block;margin-top:6px;font-size:10.8px;color:var(--text-2);line-height:1.6}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.why-item{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:10px;padding:10px 11px}
+.why-item b{display:block;font-size:11px;margin-bottom:4px;color:var(--text)}
+.why-item span{font-size:10.2px;color:var(--text-2);line-height:1.6}
+.why-foot{font-size:9.8px;color:var(--text-3);margin-top:10px;line-height:1.6}
+
+/* ============================================================
+   v3.0 · 실데이터 UI (썸네일 AI · 트렌드 · 미션 · 공유)
+   ============================================================ */
+.url-row{display:flex;gap:7px;align-items:stretch}
+.url-row input{flex:1 1 auto;min-width:0}
+.url-row .btn{flex:0 0 auto;padding:0 13px}
+.ocean-livebar{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-2);
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:12px;line-height:1.5}
+.ocean-livebar .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);flex:0 0 auto;box-shadow:0 0 0 3px rgba(69,227,174,.14)}
+.ocean-livebar.warn .dot{background:var(--amber);box-shadow:0 0 0 3px rgba(255,198,92,.14)}
+.ocean-livebar.bad .dot{background:var(--coral);box-shadow:0 0 0 3px rgba(255,110,90,.14)}
+.ocean-card .ev-src{display:block;margin-top:7px;font-size:9.5px;color:var(--text-3);line-height:1.45;
+  border-left:2px solid var(--line);padding-left:7px}
+.ocean-card .ev-src a{color:var(--accent);text-decoration:none}
+.ocean-card .ev-src a:hover{text-decoration:underline}
+.ai-missions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px;width:100%;position:relative;z-index:2;text-align:left}
+.ai-mission{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.ai-mission .am-top{display:flex;align-items:center;gap:7px;font-size:9.5px;color:var(--text-3);font-family:var(--mono)}
+.ai-mission .am-top b{color:var(--accent);font-family:inherit}
+.ai-mission .am-t{font-size:12.5px;font-weight:700;line-height:1.4}
+.ai-mission .am-d{font-size:10.5px;color:var(--text-2);line-height:1.55}
+.ai-mission .am-meta{display:flex;gap:7px;flex-wrap:wrap;font-size:9px;color:var(--text-3)}
+.ai-mission .btn{align-self:flex-start;margin-top:2px}
+.workroom{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px 17px;margin-top:14px}
+.workroom h2{font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.workroom p{font-size:10.5px;color:var(--text-2);line-height:1.6;margin:7px 0 11px}
+.workroom .wr-acts{display:flex;gap:7px;flex-wrap:wrap}
+.workroom .wr-note{font-size:9.5px;color:var(--text-3);margin-top:9px;line-height:1.55}
+.share-plan{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-2);margin-top:10px}
+.share-plan .md{font-size:12px}
+.ai-score{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-weight:800;font-size:20px;color:var(--accent)}
+.ai-score small{font-size:10px;color:var(--text-3);font-weight:400;font-family:var(--sans)}
+
 /* ============================================================
    Quest tool
    ============================================================ */
@@ -1911,18 +1982,17 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
       <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
       <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span></button>
-      <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–05 · 08 · 10</em></div>
+      <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–10</em></div>
       <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
       <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
       <button class="nav-item" data-nav="screening" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span></button>
       <button class="nav-item" data-nav="series" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-map"/></svg></span><span class="lbl"><b>3개월 세계관 설계자</b><i>6부작 시리즈 기획</i></span><span class="idx">04</span></button>
       <button class="nav-item" data-nav="collab" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-link"/></svg></span><span class="lbl"><b>합방 매칭 & 섭외 DM</b><i>시너지 조합 · 문자 초안</i></span><span class="idx">05</span></button>
+      <button class="nav-item" data-nav="thumbnail" title="썸네일 이미지를 Gemini Vision이 실제로 보고 시선·가독성을 진단"><span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸</b><i>AI 시선·가독성 분석</i></span><span class="idx">06</span></button>
+      <button class="nav-item" data-nav="ocean" title="YouTube 인기 급상승 실데이터로 한국 미상륙 각도를 찾습니다"><span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션</b><i>실시간 트렌드 선점</i></span><span class="idx">07</span></button>
       <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
+      <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span><span class="idx">09</span></button>
       <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
-      <div class="nav-sec lab-sec"><span>LAB · 시뮬레이터</span><em class="sec-tag">06 · 07 · 09</em></div>
-      <button class="nav-item" data-nav="thumbnail" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸 <em class="mtag lab">LAB</em></b><i>모바일 홈 실전 배치</i></span><span class="idx">06</span></button>
-      <button class="nav-item" data-nav="ocean" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션 <em class="mtag lab">LAB</em></b><i>미상륙 트렌드 선점</i></span><span class="idx">07</span></button>
-      <button class="nav-item" data-nav="quest" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가 <em class="mtag lab">LAB</em></b><i>촬영 중 돌발 퀘스트</i></span><span class="idx">09</span></button>
     </nav>
 
     <div class="rail-foot">
@@ -2005,8 +2075,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
 
         <div class="ver-strip" id="verStrip">
-          <span class="tag">v2.3</span>
-          <p>첫 화면을 <b>채널 → 아이디어 3선 → 도구</b> 순서로 정리 · 채널이 없어도 <b>분야 빠른 선택</b>으로 바로 쓸 수 있는 아이디어 · 카드마다 <b>다른 타겟·근거</b> · <b>08·10 LIVE 승격</b> · 푸터 데이터 처리 문구 <b>실제 구조로 정정</b></p>
+          <span class="tag">v3.0</span>
+          <p><b>06 썸네일 AI 시선 진단</b> · <b>07 유튜브 실시간 트렌드</b> · <b>09 AI 돌발 미션</b> · <b>10 유튜브 URL 자동 추출</b> · <b>자동 학습 PD 메모</b> · <b>비밀번호 암호화 백업</b></p>
           <button class="btn btn-sm" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg> 무엇이 바뀌었나</button>
         </div>
 
@@ -2079,21 +2149,51 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 
         <div class="home-step-head">
           <span class="hs-n">03</span><b>도구 실행 · 최근 작업</b>
-          <span class="hs-hint">번호 옆 LIVE는 서버 AI가 실제 분석, LAB은 화면 시뮬레이터입니다</span>
+          <span class="hs-hint">10개 도구 모두 서버 AI·실데이터로 분석합니다 (LIVE)</span>
         </div>
 
         <section class="all-tools" aria-labelledby="allToolsTitle">
           <div class="at-head">
             <h2 id="allToolsTitle">전체 10개 도구 <span class="hint">한눈에 보기</span></h2>
-            <span class="at-sub">01–05·08·10 서버 AI 실제 분석(LIVE) · 06·07·09 시뮬레이터(LAB)</span>
+            <span class="at-sub">01–10 전부 실제 분석(LIVE) · 06 이미지 AI 진단 · 07 유튜브 실시간 트렌드 · 09 AI 돌발 미션</span>
           </div>
           <div class="tool-grid" id="toolGrid"></div>
+        </section>
+
+        <section class="why-card" aria-labelledby="whyTitle">
+          <div class="why-head">
+            <h2 id="whyTitle">ChatGPT 대신 찌릿PD를 쓰는 이유</h2>
+            <span class="why-sub">대화형 AI로도 기획은 나옵니다. 찌릿PD는 <b>내 채널 데이터를 매번 붙여넣고, 프롬프트를 짜고, 답을 다시 표로 옮기는 왕복</b>을 없앤 작업대입니다.</span>
+          </div>
+          <div class="why-grid">
+            <div class="why-item"><b>① 내 채널을 실제 숫자로 기억</b><span>YouTube Data API로 최근 15편의 조회·좋아요·댓글·길이를 읽어 “이 채널에서 터지는 포맷”을 계산합니다. 채팅창에 성과를 붙여넣지 않아도 됩니다.</span></div>
+            <div class="why-item"><b>② 쓸수록 쌓이는 PD 메모</b><span>도구 실행·아이디어 선택·별로·성과 복기에서 취향·금기·성공 요인을 자동으로 남기고, 다음 모든 프롬프트에 넣습니다. 같은 설명을 반복하지 않아도 됩니다.</span></div>
+            <div class="why-item"><b>③ 실시간 실데이터</b><span>국가별 인기 급상승, 영상 자막·챕터·타임코드 댓글, 썸네일 이미지 자체를 가져와 분석합니다. “최신 트렌드 알려줘” 대신 실제 목록이 근거로 붙습니다.</span></div>
+            <div class="why-item"><b>④ 결과가 바로 촬영물</b><span>0~15초 훅부터 반전·결말까지 시간대별 구성표, 쇼츠 타임코드, 썸네일 수정 3가지, 3일 촬영 가이드. 복사·MD 저장·공유 링크로 바로 넘깁니다.</span></div>
+            <div class="why-item"><b>⑤ 한 흐름으로 끝</b><span>아이디어 → 방송 구성 → 시사회 → 썸네일 → 업로드 후 복기가 한 화면에 이어집니다. 단계마다 입력이 자동으로 넘어갑니다.</span></div>
+            <div class="why-item"><b>⑥ 기록은 내 브라우저에</b><span>작업 기록·채널 기억·PD 메모는 서버 DB에 저장하지 않고 브라우저에만 둡니다. 비밀번호 암호화 백업(.zzirit)으로 직접 보관할 수 있습니다.</span></div>
+          </div>
+          <div class="why-foot">분석·기획은 AI 참고 자료입니다. 조회수·수익을 보장하지 않으며, 최종 판단은 채널 주인인 당신의 몫입니다.</div>
         </section>
 
         <div class="home-panel recent-panel">
           <h2>최근 작업 <span class="hint" id="homeCount">0건</span></h2>
           <ul class="hist" id="recentList"></ul>
           <div class="hist-empty" id="recentEmpty">아직 생성한 기획안이 없습니다. 위 도구에서 <b>샘플 채우기 → 생성</b>을 눌러 보세요. 결과는 이 브라우저에만 저장됩니다.</div>
+        </div>
+
+        <div class="workroom" id="workroom">
+          <h2><svg class="ic" style="width:13px;height:13px;color:var(--mint)"><use href="#i-lock"/></svg>작업실 보관함 · 공유 · 암호화 백업</h2>
+          <p>기록은 이 브라우저(localStorage)에만 남습니다. 브라우저를 지우거나 기기를 바꾸면 사라지므로, <b>JSON 백업</b>이나 <b>비밀번호 암호화 백업(.zzirit)</b>으로 직접 보관하세요. 암호화 백업은 AES-GCM 256 + PBKDF2로 잠가, 파일이 새어도 비밀번호 없이는 열리지 않습니다.</p>
+          <div class="wr-acts">
+            <button class="btn btn-sm" type="button" id="wrExport"><svg class="ic" style="width:11px;height:11px"><use href="#i-download"/></svg>전체 백업 (JSON)</button>
+            <button class="btn btn-sm btn-primary" type="button" id="wrEncrypt"><svg class="ic" style="width:11px;height:11px"><use href="#i-lock"/></svg>암호화 백업 (.zzirit)</button>
+            <button class="btn btn-sm" type="button" id="wrImportBtn"><svg class="ic" style="width:11px;height:11px"><use href="#i-upload-cloud"/></svg>백업 복원</button>
+            <input type="file" id="wrImportFile" accept="application/json,.json,.zzirit,application/octet-stream" hidden>
+            <button class="btn btn-sm btn-ghost" type="button" id="wrShareLatest"><svg class="ic" style="width:11px;height:11px"><use href="#i-link"/></svg>최근 기획안 공유 링크</button>
+            <button class="btn btn-sm btn-ghost" type="button" data-nav="channel">PD 메모 보기</button>
+          </div>
+          <div class="wr-note" id="wrStatus">최근 백업: 아직 없음 · 저장된 최근 작업 <b id="wrCount">0</b>건 · 프로젝트 <b id="wrProjects">0</b>편 · PD 메모 <b id="wrMemo">0</b>개</div>
         </div>
 
         <details class="home-more">
@@ -2198,6 +2298,31 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <div id="brainVideos"></div>
             <div id="brainLessons"></div>
           </div>
+        </div>
+
+        <div class="mem-card memo-card" id="memoCard" style="margin-top:12px">
+          <h3><svg class="ic"><use href="#i-brain"/></svg>자동 학습된 기억 · PD 메모
+            <span class="memo-count" id="memoCount">0</span>
+            <label class="memo-toggle" title="도구를 실행할 때마다 이 채널의 취향·금기·성공 요인을 자동으로 기억합니다">
+              <input type="checkbox" id="memoAuto" checked> 자동 학습
+            </label>
+          </h3>
+          <p class="memo-lead">도구를 실행하고, 아이디어를 고르고, <b>별로</b>를 누르고, 성과를 복기할 때마다 이 채널의 <b>취향 · 금기 · 성공 요인 · 선호 포맷</b>을 자동으로 뽑아 쌓습니다. 쌓인 기억은 <b>모든 AI 프롬프트에 자동으로 들어가고</b>, 아래에서 직접 추가·수정·삭제할 수 있습니다. 이 브라우저에만 저장되며 서버로 보내지 않습니다.</p>
+          <div class="memo-add">
+            <select id="memoKind" aria-label="기억 종류">
+              <option value="taste">취향</option>
+              <option value="taboo">금기</option>
+              <option value="success">성공 요인</option>
+              <option value="format">선호 포맷</option>
+              <option value="audience">시청자</option>
+              <option value="note">메모</option>
+            </select>
+            <input id="memoText" type="text" placeholder="예: 20만 원 이하 실험만 한다 / 얼굴 클로즈업은 싫다" autocomplete="off">
+            <button class="btn btn-sm btn-primary" type="button" id="memoAddBtn">기억 추가</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="memoAi">AI로 정리</button>
+          </div>
+          <ul class="memo-list" id="memoList"></ul>
+          <div class="memo-foot" id="memoFoot">아직 쌓인 기억이 없습니다. 도구를 한 번 실행하면 자동으로 쌓입니다.</div>
         </div>
       </section>
 
@@ -2644,15 +2769,15 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="panel-num">06</span>
           <div>
             <h1>모바일 홈 화면 썸네일 배틀룸</h1>
-            <p class="lead">내 썸네일을 실제 유튜브 모바일 홈처럼 경쟁 영상 4개 사이에 세웁니다. 작은 화면에서 글자가 뭉개지는지, 시선이 어디로 가는지를 즉시 비교하세요.</p>
-            <div class="panel-tags"><span class="badge sim">시뮬레이터</span><span class="badge">이미지 픽셀 분석</span><span class="badge">0.3초 스캔 테스트</span></div>
+            <p class="lead">썸네일을 올리면 Gemini Vision이 이미지를 실제로 보고, 모바일 작은 화면 가독성·시선이 먼저 가는 곳·배경에 묻히는 텍스트를 진단합니다. 배치 시뮬레이터와 함께 쓰세요.</p>
+            <div class="panel-tags"><span class="badge live-badge">● AI 이미지 분석</span><span class="badge">픽셀 진단</span><span class="badge">0.3초 스캔 테스트</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터(예시)</span></div>
+          <div class="head-badges"><span class="badge live-badge">● LIVE · AI 시선·가독성 분석</span></div>
         </div>
 
         <div class="battle-grid">
           <form class="card form-card" data-form="thumbnail" novalidate style="position:static">
-            <h2>내 썸네일 <span class="hint">이미지 없이도 체험 가능</span></h2>
+            <h2>내 썸네일 <span class="hint">이미지를 올리면 AI가 직접 봅니다</span></h2>
             <div class="upload-zone" id="uploadZone">
               <span class="uz-ico"><svg class="ic"><use href="#i-upload"/></svg></span>
               <b>썸네일 이미지 올리기</b>
@@ -2693,8 +2818,12 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             </div>
             <div class="form-actions">
               <button type="button" class="btn btn-ghost" data-sample>샘플 채우기</button>
-              <button type="button" class="btn btn-primary" id="analyzeThumb">홈에 배치하기</button>
+              <button type="button" class="btn" id="analyzeThumb">홈에 배치하기</button>
+              <button type="button" class="btn btn-primary" id="aiThumb">
+                <svg class="ic" style="width:12px;height:12px"><use href="#i-sparkles"/></svg> AI 시선·가독성 분석
+              </button>
             </div>
+            <p class="sub" style="margin:8px 0 0;font-size:10.5px;color:var(--text-3)">AI 분석은 업로드한 이미지를 서버를 거쳐 Gemini Vision으로 보냅니다. 저장하지 않습니다.</p>
           </form>
 
           <div style="display:flex;flex-direction:column;gap:12px">
@@ -2741,8 +2870,25 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <div class="diag-card"><div class="lab">복잡도</div><div class="val" id="dComplex">–</div><div class="meter"><i id="dBar3" style="width:0%"></i></div></div>
               </div>
               <ul class="diag-list" id="diagList">
-                <li><span class="tag good">TIP</span><span>이미지를 올리면 밝기·대비·복잡도를 실제 픽셀로 계산해 모바일에서 읽히는지 알려 드립니다. 이미지가 없어도 샘플 썸네일로 배치를 체험할 수 있습니다.</span></li>
+                <li><span class="tag good">TIP</span><span>왼쪽 진단은 픽셀 계산입니다. 아래 <b>AI 시선·가독성 분석</b>은 Gemini Vision이 이미지를 직접 보고 판단합니다.</span></li>
               </ul>
+            </div>
+
+            <div class="card result-card" id="thumbAiCard">
+              <div class="result-bar">
+                <div class="status"><span class="dot" id="thumbAiDot"></span><span data-status id="thumbAiStatus">대기 중 · 썸네일 이미지를 올리고 AI 분석을 눌러 주세요</span></div>
+                <button class="btn btn-sm btn-ghost" data-act="copy" data-tool="thumbnail" disabled>복사</button>
+                <button class="btn btn-sm btn-ghost" data-act="download" data-tool="thumbnail" disabled>MD 저장</button>
+                <button class="btn btn-sm btn-ghost" id="aiThumbAgain" disabled>다시 분석</button>
+              </div>
+              <div class="result-body" id="out-thumbnail">
+                <div class="empty">
+                  <div class="glyph"><svg class="ic"><use href="#i-image"/></svg></div>
+                  <b>내 썸네일을 AI가 직접 보고 진단합니다</b>
+                  <p>① 모바일 작은 화면 가독성 점수 ② 시선이 먼저 가는 곳과 배경에 묻히는 텍스트 ③ 클릭률을 높일 수정 3가지를 실제 이미지에서 찾아냅니다.</p>
+                  <div class="steps"><span><i>01</i>썸네일 이미지 업로드</span><span><i>02</i>AI 시선·가독성 분석</span><span><i>03</i>수정 3가지 적용</span></div>
+                </div>
+              </div>
             </div>
 
           </div>
@@ -2755,10 +2901,10 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="panel-num">07</span>
           <div>
             <h1>한국 미상륙 48시간 블루오션 경보기</h1>
-            <p class="lead">해외에서 막 불붙었는데 한국 유튜브에는 아직 영상이 거의 없는 주제만 모았습니다. 카테고리를 고르면 3일 안에 선점 촬영할 가이드까지 나옵니다.</p>
-            <div class="panel-tags"><span class="badge sim">시뮬레이터 · 데모 데이터</span><span class="badge">카테고리 5종</span><span class="badge">3일 선점 가이드</span></div>
+            <p class="lead">미국·일본 유튜브에서 지금 실제로 급상승 중인 영상을 YouTube 인기 차트에서 가져와, 한국 인기 차트에 아직 없는 빈틈 각도와 3일 선점 촬영 가이드를 AI가 뽑습니다.</p>
+            <div class="panel-tags"><span class="badge live-badge">● YouTube 실시간</span><span class="badge">US · JP · KR</span><span class="badge">3일 선점 가이드</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터(예시)</span></div>
+          <div class="head-badges"><span class="badge live-badge">● LIVE · 유튜브 실시간 트렌드</span></div>
         </div>
 
         <div class="ocean-top">
@@ -2772,10 +2918,17 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           </div>
           <div class="ocean-meta"><span id="oceanCount">–</span><button class="btn btn-sm btn-ghost" id="oceanRefresh">새로고침 ↻</button></div>
         </div>
+        <div class="ocean-livebar" id="oceanLiveBar">
+          <span class="dot"></span><span id="oceanLiveText">YouTube 인기 급상승을 불러오는 중입니다…</span>
+        </div>
         <div class="ocean-sum" id="oceanSum"></div>
         <div class="ocean-grid" id="oceanGrid"></div>
+        <div class="oauth-acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-sm" id="oceanAiAgain" type="button" disabled>AI로 각도 다시 뽑기</button>
+          <button class="btn btn-sm btn-ghost" id="oceanCopyAll" type="button" disabled>카드 전체 복사</button>
+        </div>
         <div class="footer-note">
-          <span><b>데모 데이터 안내</b> — 지금 카드의 키워드·수치는 실제 서비스에서 해외 트렌드 API와 유튜브 검색 API로 채워질 자리입니다. 시제품에서는 “이런 판단을 이렇게 보여준다”를 확인하는 용도로, 최근 흐름을 참고해 만든 샘플입니다.</span>
+          <span><b>데이터 안내</b> — 카드의 근거는 YouTube Data API의 국가별 인기 영상(<b>chart=mostPopular</b>) 실제 제목·조회수이며, 불러온 시각을 함께 표시합니다. “한국 인기 차트에 없음”은 그 시각의 한국 인기 목록과 비교한 결과입니다. API가 실패하면 예시로 채우지 않고 실패 이유를 그대로 보여줍니다.</span>
         </div>
       </section>
 
@@ -2861,10 +3014,10 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="panel-num">09</span>
           <div>
             <h1>촬영 중 실시간 예능 작가</h1>
-            <p class="lead">브이로그가 늘어지고, 라이브에 댓글이 끊기기 직전. 버튼 한 번이면 옆에서 작가가 “지금 편의점 가서 제일 이상한 거 사 오세요”를 던집니다.</p>
-            <div class="panel-tags"><span class="badge sim">실전 도구</span><span class="badge">퀘스트 40+</span><span class="badge">기록 · 타이머</span></div>
+            <p class="lead">브이로그가 늘어지고, 라이브에 댓글이 끊기기 직전. 지금 상황을 한 줄 넣으면 서버 AI가 그 자리에서 쓸 돌발 미션 3개를 짜고, 버튼 한 번이면 옆에서 작가가 던집니다.</p>
+            <div class="panel-tags"><span class="badge live-badge">● AI 미션 3개</span><span class="badge">내장 덱 39개</span><span class="badge">기록 · 타이머</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터(예시)</span></div>
+          <div class="head-badges"><span class="badge live-badge">● LIVE · 서버 AI 돌발 미션</span></div>
         </div>
 
         <div class="quest-stage">
@@ -2882,8 +3035,12 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <div class="qc-desc" id="qDesc">촬영이 늘어지거나 대화가 끊겼을 때, 지금 이 순간 쓸 수 있는 미션을 뽑아 드립니다.</div>
               <div class="qc-stats" id="qStats"><span>난이도 <b>—</b></span><span>소요 <b>—</b></span><span>준비물 <b>—</b></span></div>
             </div>
-            <button class="btn draw-btn" id="drawQuest"><svg class="ic" style="width:15px;height:15px"><use href="#i-sparkles"/></svg> 퀘스트 뽑기</button>
+            <div class="form-actions" style="justify-content:center;margin-top:12px">
+              <button class="btn" id="aiQuest"><svg class="ic" style="width:13px;height:13px"><use href="#i-sparkles"/></svg> 지금 상황으로 AI 미션 3개</button>
+              <button class="btn btn-primary draw-btn" id="drawQuest"><svg class="ic" style="width:15px;height:15px"><use href="#i-sparkles"/></svg> 내장 덱에서 뽑기</button>
+            </div>
             <div class="quest-hint">스페이스바로도 뽑을 수 있어요 · 촬영 중 폰을 옆에 두고 쓰세요</div>
+            <div class="ai-missions" id="aiMissions" hidden></div>
           </div>
 
           <div class="quest-side">
@@ -2936,11 +3093,19 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 
         <div class="workspace">
           <form class="card form-card" data-form="shorts" novalidate>
-            <h2>원본 대본·타임라인</h2>
+            <h2>원본 영상 · 대본</h2>
             <div class="field">
-              <label for="sh-script">대본 또는 타임라인</label>
+              <label for="sh-url">유튜브 영상 URL <span class="opt">권장</span></label>
+              <div class="url-row">
+                <input id="sh-url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=… 또는 youtu.be/…" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn btn-primary" id="shLoad">영상 불러오기</button>
+              </div>
+              <span class="sub" id="shLoadInfo">URL을 넣으면 제목·설명·챕터·공개 자막(가능한 경우)·타임코드 댓글을 모아 대본란을 채우고 바로 분석합니다.</span>
+            </div>
+            <div class="field">
+              <label for="sh-script">대본 또는 타임라인 <span class="opt">직접 붙여넣어도 됩니다</span></label>
               <textarea id="sh-script" name="script" rows="11" placeholder="00:12 오늘은 진짜 특별한 걸 준비했어요&#10;00:40 근데 이게 실패하면 어떡하죠&#10;01:20 아니 이게 왜 이래!&#10;…&#10;타임스탬프가 없어도 문장으로 계산합니다."></textarea>
-              <span class="sub">타임스탬프(00:00)가 있으면 그 기준, 없으면 글자 수로 시간을 추정합니다.</span>
+              <span class="sub">타임스탬프(00:00)가 있으면 그 기준, 없으면 글자 수로 시간을 추정합니다. URL로 불러오면 실제 자막 타임코드로 계산합니다.</span>
             </div>
             <div class="row">
               <div class="field">
@@ -2993,7 +3158,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v2.3 · PWA</span>
+        <span class="foot-ver">v3.0 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3008,7 +3173,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
-          <p><b>데이터 처리</b> — 기본 상태에서는 입력한 대본·데이터가 찌릿PD 서버를 거쳐 Google Gemini API로 전송되어 분석됩니다(별도 DB에 저장하지 않습니다). 작업 기록과 채널 메모리는 브라우저에만 저장됩니다. Gemini 키를 직접 연결하면 그 키로 Google API에 바로 전송됩니다.</p>
+          <p><b>데이터 처리</b> — 서버 AI를 쓰면 입력한 대본·이미지·영상 정보가 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 <b>별도 DB에 저장하지 않습니다</b>. 작업 기록·PD 메모·채널 메모리는 <b>이 브라우저(localStorage)에만</b> 남고, 백업 파일은 사용자가 직접 내려받아 보관합니다. <b>암호화 백업(.zzirit)</b>은 브라우저에서 AES-GCM 256 + PBKDF2로 잠그며 비밀번호는 저장·전송하지 않습니다.</p>
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-bulb"/></svg></span>
@@ -3039,18 +3204,17 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
     <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
     <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span></button>
-    <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–05 · 08 · 10</em></div>
+    <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–10</em></div>
     <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
     <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
     <button class="nav-item" data-nav="screening" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span></button>
     <button class="nav-item" data-nav="series" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-map"/></svg></span><span class="lbl"><b>3개월 세계관 설계자</b><i>6부작 시리즈 기획</i></span><span class="idx">04</span></button>
     <button class="nav-item" data-nav="collab" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-link"/></svg></span><span class="lbl"><b>합방 매칭 & 섭외 DM</b><i>시너지 조합 · 문자 초안</i></span><span class="idx">05</span></button>
+    <button class="nav-item" data-nav="thumbnail" title="썸네일 이미지를 Gemini Vision이 실제로 보고 시선·가독성을 진단"><span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸</b><i>AI 시선·가독성 분석</i></span><span class="idx">06</span></button>
+    <button class="nav-item" data-nav="ocean" title="YouTube 인기 급상승 실데이터로 한국 미상륙 각도를 찾습니다"><span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션</b><i>실시간 트렌드 선점</i></span><span class="idx">07</span></button>
     <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
+    <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span><span class="idx">09</span></button>
     <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
-    <div class="nav-sec lab-sec"><span>LAB · 시뮬레이터</span><em class="sec-tag">06 · 07 · 09</em></div>
-    <button class="nav-item" data-nav="thumbnail" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸 <em class="mtag lab">LAB</em></b><i>모바일 홈 실전 배치</i></span><span class="idx">06</span></button>
-    <button class="nav-item" data-nav="ocean" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션 <em class="mtag lab">LAB</em></b><i>미상륙 트렌드 선점</i></span><span class="idx">07</span></button>
-    <button class="nav-item" data-nav="quest" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가 <em class="mtag lab">LAB</em></b><i>촬영 중 돌발 퀘스트</i></span><span class="idx">09</span></button>
   </nav>
 
   <div class="drawer-foot">
@@ -3249,7 +3413,11 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
-          <p><b>데이터 처리</b> — 서버 AI를 쓰는 경우 입력한 대본·댓글·제목 등이 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 별도 DB에 저장하지 않으며, 외부 학습에 사용하지 않습니다. 내장 엔진으로 도는 도구의 입력은 브라우저 안에서만 계산됩니다. 작업 기록·채널 메모리·프로필은 브라우저(localStorage)에만 저장되고, Gemini 키를 직접 연결하면 입력이 그 키로 Google API에 전송되며 처리는 Google 정책을 따릅니다.</p>
+          <p><b>데이터 처리</b> — 서버 AI를 쓰는 경우 입력한 대본·댓글·제목·<b>썸네일 이미지</b>·영상 정보가 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 별도 DB에 저장하지 않으며, 외부 학습에 사용하지 않습니다. 내장 엔진으로 도는 도구의 입력은 브라우저 안에서만 계산됩니다. 작업 기록·채널 메모리·<b>PD 메모(자동 학습된 장기 기억)</b>·프로필은 브라우저(localStorage)에만 저장되고, Gemini 키를 직접 연결하면 입력이 그 키로 Google API에 전송되며 처리는 Google 정책을 따릅니다.</p>
+        </div>
+        <div class="legal-item">
+          <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
+          <p><b>보안 · 암호화 백업</b> — 기록은 기본적으로 <b>서버에 보내지 않고</b> 내 브라우저에만 저장합니다. 기기 변경·브라우저 초기화에 대비해 <b>JSON 백업</b> 또는 <b>비밀번호 암호화 백업(.zzirit)</b>을 제공합니다. 암호화는 Web Crypto API의 <b>AES-GCM 256</b>과 <b>PBKDF2-SHA256 15만 회</b>로 이 기기 안에서 수행하며, 비밀번호는 어디에도 저장·전송하지 않습니다. 따라서 비밀번호를 잊으면 복원할 수 없습니다. 공유 링크에는 해당 기획안 내용이 주소에 담기므로, 민감한 채널 전략은 공유 링크 대신 암호화 백업을 쓰세요.</p>
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-bulb"/></svg></span>
@@ -3282,14 +3450,26 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v2.3 — 첫 화면 3단 동선과 정직한 배지</b>입니다. 채널 → 오늘의 아이디어 3선 → 도구 순서로 첫 화면을 정리했고, 채널이 없어도 분야를 고르면 실제로 찍을 수 있는 아이디어 3개가 나옵니다. 08 해부·10 쇼츠는 서버 AI로 실제 분석하는 LIVE로 승격했고, 아직 예시 데이터인 06·07·09는 LAB으로 표시합니다. 푸터의 데이터 처리 문구도 실제 구조에 맞게 고쳤습니다.</p>
+        <p><b>v3.0 — 06·07·09·10이 실제 AI·실데이터로 붙은 버전</b>입니다. 썸네일은 Gemini Vision이 이미지를 직접 보고 시선·가독성을 진단하고, 블루오션은 YouTube 인기 급상승을 실시간으로 읽어 한국 미상륙 각도를 뽑고, 예능 작가는 지금 상황으로 돌발 미션 3개를 짜고, 쇼츠는 유튜브 URL만 넣으면 자막·챕터·댓글을 모아 바로 분석합니다. 여기에 <b>자동 학습 PD 메모</b>(취향·금기·성공 요인 누적)와 <b>비밀번호 암호화 백업(.zzirit)</b>을 더했습니다.</p>
         <p><b>v2.2 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 01 갈증 레이더는 반복 키워드를 <b>전체 댓글 원문 한 가지 기준</b>으로 세어 카드와 진단 요약에 같은 횟수를 보여줍니다. 조건을 주면 그 조건으로 다시 뽑고, 별로인 아이디어는 제외하고, 쇼츠와 롱폼을 나눠 읽고, 새 채널은 롤모델로 기억시킵니다. 03 시사회는 수익 제한(노란 딱지)·저작권까지 봅니다.</p> 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
       </div>
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="news-block">
-        <h3><span class="tagv">v2.3</span> 이번 업데이트 — 첫 화면 3단 동선 · LIVE/LAB 구분 <span class="when">2026. 11. 30</span></h3>
+        <h3><span class="tagv">v3.0</span> 이번 업데이트 — 실제 AI·실데이터로 06·07·09·10 승격 + 자동 기억 + 암호화 백업 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>🖼️ 06 썸네일 AI 시선 진단 (LIVE)</b> — 업로드한 썸네일을 Gemini Vision에 그대로 보내 ① 340px 모바일 가독성 점수 ② 시선이 먼저 가는 곳 ③ 배경에 묻히는 텍스트 ④ 클릭률을 높일 수정 3가지를 실제 이미지에서 짚습니다. 기존 픽셀 계산은 보조 진단으로 남겼습니다.</li>
+          <li><b>🌊 07 유튜브 실시간 블루오션 (LIVE)</b> — 예시 카드를 지우고 YouTube Data API의 국가별 인기 급상승(<b>chart=mostPopular</b>) 실제 제목·조회수를 불러옵니다. AI가 미국·일본 인기와 한국 인기 목록을 비교해 <b>한국에 아직 없는 각도 + 3일 선점 가이드</b>를 카드로 만들고, 근거 영상 링크를 함께 답니다. API가 실패하면 예시로 채우지 않고 실패 이유를 그대로 보여줍니다.</li>
+          <li><b>🎬 09 AI 돌발 미션 (LIVE)</b> — 촬영 상황을 한 줄 넣으면 서버 AI가 유형이 다른 돌발 미션 3개(실행법·첫 대사·난이도·준비물·왜 먹히는지)를 짭니다. 내장 덱 39개는 오프라인용으로 그대로 남겼습니다.</li>
+          <li><b>🔗 10 유튜브 URL 자동 추출 (LIVE 강화)</b> — 영상 URL만 넣으면 제목·설명·챕터·<b>공개 자막(timedtext)</b>·타임코드 댓글을 서버가 모아 대본란을 채우고 바로 도파민 3구간·2초 자막 3안을 뽑습니다. 자막이 없으면 챕터·설명·댓글로 대체하며 그 사실을 숨기지 않습니다.</li>
+          <li><b>🧠 자동 학습 PD 메모</b> — 도구 실행·아이디어 선택·별로·성과 복기에서 이 채널의 취향·금기·성공 요인·선호 포맷을 자동으로 뽑아 누적합니다. 내 채널 메모리에서 직접 추가·수정·삭제할 수 있고, 상위 기억이 <b>모든 AI 프롬프트에 자동 주입</b>됩니다.</li>
+          <li><b>🔐 비밀번호 암호화 백업(.zzirit)</b> — 작업실 전체를 Web Crypto의 <b>AES-GCM 256 + PBKDF2-SHA256 15만 회</b>로 이 기기에서 암호화합니다. 비밀번호는 저장·전송하지 않아 파일이 새도 내용이 보이지 않습니다. JSON 백업·복원도 그대로 있습니다.</li>
+          <li><b>↗ 기획안 공유 링크</b> — 결과 카드마다 <b>공유 링크</b>가 생겼습니다. 링크를 받으면 서버를 거치지 않고 바로 열람하고 내 작업실에 저장할 수 있습니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">v2.3</span> 이전 업데이트 — 첫 화면 3단 동선 · LIVE/LAB 구분 <span class="when">2026. 11. 30</span></h3>
         <ul>
           <li><b>🧭 첫 화면 정리</b> — 히어로 아래를 <b>① 채널 기억시키기 → ② 오늘의 아이디어 3선 → ③ 도구 실행·최근 작업</b> 세 단으로 묶었습니다. 같은 도구를 네 번 알려 주던 큰 카드 묶음과 긴 루틴 블록은 접거나 없애 스크롤이 짧아졌습니다.</li>
           <li><b>🎲 분야 빠른 선택</b> — 채널을 아직 연결하지 않았어도 <b>게임 / 일상·브이로그 / 테크·리뷰 / 정보·썰 / 요리·먹방</b> 중 하나를 고르면, “첫 영상” 같은 어색한 문구 대신 실제로 찍을 수 있는 구체적 주제 3개가 나옵니다.</li>
@@ -3350,11 +3530,67 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)에 v2.1의 조건·제외·백업·정책 점검에 v2.2의 댓글 키워드 집계 통일, v2.3의 첫 화면 동선 정리와 LIVE/LAB 구분이 더해졌습니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실 → v2.1 조건·제외·백업 → v2.2 키워드 집계 통일 → v2.3 첫 화면 동선 → <b>v3.0 실제 AI·실데이터(06·07·09·10) + 자동 학습 PD 메모 + 암호화 백업</b>이 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
       <button class="btn btn-primary" id="newsClose" type="button" style="flex:0 0 auto">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHARE PLAN ============ -->
+<div class="modal-back" id="shareModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="shareTitle">공유된 기획안</h2>
+        <p id="shareMeta"></p>
+      </div>
+      <button class="icon-btn" id="shareClose" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="shareLinkText">공유 링크</label>
+        <textarea id="shareLinkText" rows="3" readonly spellcheck="false"></textarea>
+        <span class="sub">링크 안에 기획안이 들어 있습니다(서버 저장 없음). 받은 사람은 열람만 하거나 자기 작업실로 저장할 수 있습니다. 민감한 내용이면 아무에게나 보내지 말고 <b>암호화 백업</b>을 쓰세요.</span>
+      </div>
+      <div class="share-plan" id="shareBody"></div>
+    </div>
+    <div class="modal-foot">
+      <span class="note">받은 링크는 서버를 거치지 않고 주소에 담겨 열립니다.</span>
+      <button class="btn btn-sm" id="shareCopy" type="button">링크 복사</button>
+      <button class="btn btn-primary" id="shareSave" type="button">내 작업실에 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ENCRYPTED BACKUP ============ -->
+<div class="modal-back" id="encModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="encTitle" style="max-width:460px">
+    <div class="modal-head">
+      <div>
+        <h2 id="encTitle">암호화 백업</h2>
+        <p id="encLead">작업실 전체를 비밀번호로 잠급니다.</p>
+      </div>
+      <button class="icon-btn" id="encClose" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="encPw">비밀번호 <span class="opt">8자 이상</span></label>
+        <input type="password" id="encPw" autocomplete="new-password" placeholder="이 백업에만 쓰는 비밀번호">
+      </div>
+      <div class="field" id="encPw2Field">
+        <label for="encPw2">비밀번호 확인</label>
+        <input type="password" id="encPw2" autocomplete="new-password">
+      </div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>AES-GCM 256 + PBKDF2(SHA-256, 15만 회)로 이 기기에서 암호화합니다. 비밀번호는 어디에도 저장·전송되지 않으며, <b>잊으면 복원할 수 없습니다</b>.</span></div>
+      <div class="brain-status" id="encStatus" hidden></div>
+    </div>
+    <div class="modal-foot">
+      <span class="note" id="encNote">.zzirit 파일로 저장됩니다.</span>
+      <button class="btn btn-ghost" id="encCancel" type="button">취소</button>
+      <button class="btn btn-primary" id="encGo" type="button">암호화 백업 만들기</button>
     </div>
   </div>
 </div>
@@ -3780,25 +4016,25 @@ const TOOL_META = {
   screening: { num: '03', name: '가상 시청자 시사회', title: '가상 시청자 100명 모의 시사회', icon: 'users', hint: '업로드 전 100명 검증', stage: 'Stage 1 · 기획 엔진' },
   series:    { num: '04', name: '세계관 설계자', title: '3개월 연속 세계관 설계자', icon: 'map', hint: '6부작 시리즈 기획', stage: 'Stage 1 · 기획 엔진' },
   collab:    { num: '05', name: '합방 매칭', title: '이색 합방 매칭 & 섭외 DM', icon: 'link', hint: '시너지 조합 · 문자 초안', stage: 'Stage 1 · 기획 엔진' },
-  thumbnail: { num: '06', name: '썸네일 배틀룸', title: '모바일 홈 화면 썸네일 배틀룸', icon: 'image', hint: '모바일 홈 실전 배치', stage: 'Stage 2 · 시뮬레이터', mode: 'lab' },
-  ocean:     { num: '07', name: '블루오션 경보기', title: '한국 미상륙 48시간 블루오션', icon: 'trend', hint: '미상륙 트렌드 선점', stage: 'Stage 2 · 시뮬레이터', mode: 'lab' },
+  thumbnail: { num: '06', name: '썸네일 배틀룸', title: '모바일 홈 화면 썸네일 배틀룸', icon: 'image', hint: 'AI 시선·가독성 분석', stage: 'Stage 2 · 실제 분석' },
+  ocean:     { num: '07', name: '블루오션 경보기', title: '한국 미상륙 48시간 블루오션', icon: 'trend', hint: '실시간 트렌드 선점', stage: 'Stage 2 · 실제 분석' },
   autopsy:   { num: '08', name: '망한 vs 떡상 해부', title: '망한 vs 떡상 해부 PD', icon: 'chart', hint: '내 채널 성공 공식', stage: 'Stage 2 · 실제 분석' },
-  quest:     { num: '09', name: '실시간 예능 작가', title: '촬영 중 실시간 예능 작가', icon: 'sparkles', hint: '촬영 중 돌발 퀘스트', stage: 'Stage 2 · 시뮬레이터', mode: 'lab' },
+  quest:     { num: '09', name: '실시간 예능 작가', title: '촬영 중 실시간 예능 작가', icon: 'sparkles', hint: 'AI 돌발 미션 3개', stage: 'Stage 2 · 실제 분석' },
   shorts:    { num: '10', name: '쇼츠 낚시꾼', title: '긴 원본 → 쇼츠 떡상 구간', icon: 'scissors', hint: '도파민 3구간 추출', stage: 'Stage 2 · 실제 분석' }
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v2.3';
+const APP_VERSION = 'v3.0';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
   screening: '업로드 전 100명 반응·이탈 지점·악플 리스크',
   series: '1~6화 시리즈·소품 체크리스트·예산 배분',
   collab: '시너지 3유형·합방 기획안·바로 보낼 DM',
-  thumbnail: '내 썸네일을 실제 모바일 홈에 세워 픽셀 진단',
-  ocean: '한국에 아직 없는 해외 트렌드 카드 3일 가이드',
+  thumbnail: 'AI가 내 썸네일 시선·가독성을 실제로 진단',
+  ocean: '해외 실시간 인기에서 한국 미상륙 각도 3일 가이드',
   autopsy: '두 영상 비교로 내 채널 성공 공식 추출',
-  quest: '촬영 중 바로 쓰는 돌발 미션·위기 탈출',
+  quest: '촬영 상황 넣으면 AI가 돌발 미션 3개',
   shorts: '15~45초 도파민 구간 3곳 + 2초 자막 3안'
 };
 function svgIcon(name, cls, size){
@@ -3828,10 +4064,10 @@ function showView(key, opts){
   try{ history.replaceState(null, '', '#' + key); }catch(e){ /* file:// may restrict */ }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (key === 'home') renderHome();
-  if (key === 'ocean') renderOcean();
+  if (key === 'ocean'){ renderOcean(); if (!oceanState.trends && !oceanState.loading) loadOcean(); }
   if (key === 'thumbnail') initBattle();
   if (key === 'format' || key === 'series' || key === 'collab') applyProfileDefaults(key);
-  if (key === 'channel') renderBrain();
+  if (key === 'channel'){ renderBrain(); memoRender(); }
   if (key === 'episode') renderEpisode();
   if (key === 'home' || key === 'episode') renderIdeas(false);
   applyProjectPrefill(key);
@@ -3937,6 +4173,10 @@ function saveProfile(){
     return;
   }
   state.profile = p;
+  if (String(p.taboo || '').trim()) memoAdd('금기: ' + String(p.taboo).trim(), 'taboo', 'auto');
+  if (String(p.limit || '').trim()) memoAdd('촬영 제약: ' + String(p.limit).trim(), 'note', 'auto');
+  if (String(p.budget || '').trim()) memoAdd('1편 예산 ' + String(p.budget).trim() + '만 원 이하', 'note', 'auto');
+  if (String(p.tone || '').trim() && TONE_LABEL[p.tone]) memoAdd('말투: ' + TONE_LABEL[p.tone], 'taste', 'auto');
   save();
   renderProfileUI();
   applyProfileAll();
@@ -4069,13 +4309,13 @@ async function serverGenerate(prompt, opts){
     res = await apiFetch('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+      body: JSON.stringify(Object.assign({
         prompt: prompt,
         system: o.system || '',
         model: activeModel(),
         temperature: typeof o.temperature === 'number' ? o.temperature : 0.9,
         maxOutputTokens: o.maxOutputTokens || 2600
-      }),
+      }, o.images && o.images.length ? { images: o.images } : {})),
       signal: ctrl ? ctrl.signal : undefined
     });
   }catch(e){
@@ -4098,7 +4338,7 @@ async function serverGenerate(prompt, opts){
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.text) throw new Error(data.error || ('서버 AI 오류 HTTP ' + res.status));
-  return { text: data.text, model: data.model || '' };
+  return { text: data.text, model: data.model || '', images: data.images || 0 };
 }
 
 async function geminiCall(prompt, opts){
@@ -4107,8 +4347,12 @@ async function geminiCall(prompt, opts){
   if (!key) throw new Error('no-key');
   const model = activeModel();
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+  const parts = [{ text: prompt }];
+  if (o.images && o.images.length){
+    o.images.forEach(im => { if (im && im.data) parts.push({ inlineData: { mimeType: im.mimeType || 'image/jpeg', data: im.data } }); });
+  }
   const body = {
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    contents: [{ role: 'user', parts: parts }],
     generationConfig: {
       temperature: typeof o.temperature === 'number' ? o.temperature : 0.85,
       topP: 0.95,
@@ -4845,7 +5089,7 @@ async function generate(tool, opts){
       gp.phase(1, (useServer
         ? '서버 AI(Gemini)에 기획을 요청했습니다. '
         : 'Gemini에 기획을 요청했습니다. ') + '첫 응답까지 보통 5~20초 걸립니다.');
-      const prompt = engine.prompt(v, rnd) + profilePromptBlock() + brainPromptBlock();
+      const prompt = engine.prompt(v, rnd) + profilePromptBlock() + brainPromptBlock() + memoPromptBlock();
       if (useServer){
         try{
           const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null });
@@ -4897,6 +5141,7 @@ async function generate(tool, opts){
 
     state.results[tool] = md;
     state.seeds[tool] = (state.seeds[tool] || 0) + 1;
+    memoLearn(tool, v, md, used);
     if (PIPE.some(s => s.tool === tool)) epStepDone(tool, v, md);
     enableResultActions(tool, true);
     setStatus(tool, '<span class="dot ' + (used === 'local' ? '' : 'on') + '"></span><span>' +
@@ -4950,6 +5195,10 @@ document.addEventListener('click', async function(e){
     const tool = btn.getAttribute('data-tool');
     const md = state.results[tool];
     if (!md) return;
+    if (act === 'share'){
+      sharePlan(tool);
+      return;
+    }
     if (act === 'copy'){
       const ok = await copyText(plainForCopy(md));
       if (ok){
@@ -6653,11 +6902,16 @@ const ENGINES_AUTOPSY = {
     missingMsg: '원본 대본이나 타임라인을 붙여넣어 주세요',
     thinkLabel: '반응이 터질 구간을 스코어링하는 중',
     prompt(v){
+      const sm = (typeof shortsMeta !== 'undefined' && shortsMeta) ? shortsMeta : null;
+      const sv = sm && sm.video ? sm.video : null;
       return [
         '긴 원본 대본/타임라인에서 쇼츠로 뜯어낼 15~45초 도파민 구간 3곳과 초반 2초 자막 3안을 뽑아라.',
         '',
         '목표 길이: ' + (v.length || 30) + '초',
         '톤: ' + (v.mood || '웃음'),
+        (v.url ? '원본 영상 URL: ' + v.url : ''),
+        (sv ? '원본 영상: ' + sv.title + ' / ' + sv.channelTitle + ' / 길이 ' + (sv.durationLabel || '?') : ''),
+        (sm ? (sm.transcript ? '자막 출처: ' + sm.transcript.source + ' (' + sm.transcript.count + '줄)' : '자막 없음 → 챕터·설명·타임코드 댓글 기준') : ''),
         '원본:',
         v.script,
         '',
@@ -7535,6 +7789,7 @@ function rejectIdea(idx){
   brain.rejected.unshift({ key: key, title: it.title, kw: it.kw, format: fmtName, at: new Date().toISOString() });
   brain.rejected = brain.rejected.slice(0, 40);
   brainSave();
+  memoAdd('“' + String(it.kw || it.title || '').slice(0, 30) + '” 방향은 별로 — 다시 제안하지 않는다', 'taboo', 'auto');
   state.ideas = brainIdeas(true);
   renderIdeasGrid();
   toast('이 방향은 다시 나오지 않습니다 · 제외 ' + brain.rejected.length + '건');
@@ -7844,7 +8099,7 @@ function ideaAiPrompt(prevTitles){
     '제목은 “OO N번 실험” 같은 기계적 문구를 쓰지 말고, 실제로 말할 법한 자연스러운 문장으로 써라.',
     'target(주 시청자)과 why(근거)는 3개가 서로 다른 사람·다른 이유여야 한다. 같은 문장을 복사하지 마라.'
   ];
-  return brainPromptBlock() + '\n' + lines.filter(Boolean).join('\n');
+  return brainPromptBlock() + memoPromptBlock() + '\n' + lines.filter(Boolean).join('\n');
 }
 function parseIdeaJson(text){
   let t = String(text || '').trim();
@@ -7933,6 +8188,7 @@ function startEpisode(idea){
   };
   state.projects = [p].concat((state.projects || []).filter(x => x.id !== p.id)).slice(0, 8);
   state.projectId = p.id;
+  memoAdd('“' + String(p.title || p.topic || '아이디어').slice(0, 40) + '”를 실제 제작으로 고름', 'format', 'auto');
   save();
   toast('에피소드 프로젝트를 열었습니다 · 방송 구성부터 시작합니다');
   showView('script', { force: true });
@@ -8188,6 +8444,7 @@ function applyRetro(p, stats){
   p.retro = { views: stats.views || 0, likes: stats.likes || 0, comments: stats.comments || 0, url: stats.url || '', title: stats.title || p.title, ratio: ratio, verdict: verdict, causes: causes, lesson: lesson, at: new Date().toISOString() };
   brain.lessons = [{ date: dateKey(), title: String(stats.title || p.title || '').slice(0, 60), ratio: ratio, verdict: verdict, lesson: lesson, causes: causes.slice(0, 3) }].concat(brain.lessons || []).slice(0, 20);
   brainSave();
+  memoAdd('복기 교훈: ' + String(lesson).slice(0, 80), ratio != null && ratio < 0.8 ? 'taboo' : 'success', 'auto');
   save();
   renderEpisode();
   renderBrain();
@@ -8712,83 +8969,381 @@ function refreshMine(){
 }
 
 /* ============================================================
-   07 · 48시간 블루오션 경보기
+   v3.0 공통 — JSON 응답 파서 · AI 준비 확인
    ============================================================ */
-const OCEAN = [
-  { cat: '테크', kw: 'AI 음성 메모 요약', sub: '회의 녹음을 3분 만에 회의록으로 — 한국어 정확도 비교', src: '미국 · Reddit r/productivity', heat: '×4.1', kr: 1, why: '해외 생산성 커뮤니티에서 “한국어도 되나” 질문이 반복되지만 한국어 실사용 영상이 거의 없습니다.', g: ['1일: 폰 기본 녹음앱으로 30분 회의 녹음 → 3개 앱에 넣어 결과 비교', '2일: 오역·누락 사례 3개 골라 자막으로', '3일: “회의록 0원으로 만드는 순서”로 업로드'], titles: ['회의 끝나고 3분 만에 회의록 완성 (무료)', '한국어 AI 요약, 3개 비교해봤습니다'], risk: '앱 가입 유도가 과하면 광고로 보임' },
-  { cat: '테크', kw: 'USB-C 240W 케이블', sub: '충전기 바꾸지 말고 케이블만 바꿔도 되는 이유', src: '일본 · X 테크 계정', heat: '×3.4', kr: 2, why: '노트북·폰·태블릿을 하나로 충전하려는 수요가 큰데, 240W 규격 설명이 어렵게만 쓰여 있습니다.', g: ['1일: 65W·100W·240W 케이블을 같은 노트북에 연결해 충전 시간 측정', '2일: 값싼 케이블이 100W로 제한되는 장면 촬영', '3일: “케이블만 바꿔도 되는 경우/안 되는 경우” 표로 정리'], titles: ['240W 케이블, 비싼 충전기보다 먼저 사야 합니다', '케이블 하나로 노트북까지 — 진짜 되는 조합'], risk: '기기별 규격 차이를 단정하면 댓글 반박' },
-  { cat: '테크', kw: '중고 AI 가전', sub: '중고로 사면 안 되는 AI 기능, 사도 되는 기능', src: '미국 · YouTube 테크', heat: '×2.9', kr: 0, why: 'AI 기능이 들어간 가전이 중고 시장에 풀리기 시작했지만 “계정 연동·구독 이전”을 다룬 한국 영상이 없습니다.', g: ['1일: 중고 거래 글 10개에서 “AI 기능” 언급만 수집', '2일: 계정 초기화·구독 이전 절차를 실제로 시도', '3일: “사기 전에 확인할 3가지” 체크리스트'], titles: ['중고 AI 가전, 이건 확인 안 하면 못 씁니다', 'AI 기능 있는 가전 중고로 살 때'], risk: '특정 브랜드 비방으로 보이지 않게' },
-  { cat: '테크', kw: '폴더블 필름 교체', sub: '접는 폰 필름, 직접 교체하면 생기는 일', src: '중국 · Bilibili', heat: '×3.8', kr: 1, why: '폴더블 사용자가 늘었지만 필름 교체를 직접 하는 과정 영상이 거의 없습니다. 두려움이 큰 주제입니다.', g: ['1일: 서비스센터 견적과 자가 교체 키트 가격 비교', '2일: 실제 교체 과정(실패 포함) 촬영', '3일: “직접 하지 마세요/해도 됩니다” 기준 정리'], titles: ['접는 폰 필름, 직접 갈았습니다 (결과)', '서비스센터 8만 원 vs 직접 2만 원'], risk: '기기 파손 책임을 시청자에게 전가하지 않기' },
-  { cat: '일상', kw: '1평 수납 재배치', sub: '원룸 1평을 두 배로 쓰는 가구 이동 순서', src: '일본 · Room Clip', heat: '×4.6', kr: 0, why: '원룸·반지하 거주자가 늘었는데 “가구를 사지 않고 배치만 바꾸는” 영상은 거의 없습니다.', g: ['1일: 3평 원룸을 실측해 평면도 그리기', '2일: 가구를 옮기기 전/후를 같은 앵글로 촬영', '3일: “돈 0원, 2시간” 콘셉트로 편집'], titles: ['가구 안 사고 원룸 넓어진 방법', '1평을 2평처럼 쓰는 배치 3가지'], risk: '구조 변경으로 오해되지 않게 임차인 주의' },
-  { cat: '일상', kw: '반지하 제습 루틴', sub: '장마 전에 반지하가 곰팡이를 버티는 순서', src: '한국 커뮤니티 · 해외 습도 데이터', heat: '×3.2', kr: 1, why: '반지하 거주자가 늘었지만 “제습기 없이” 버티는 방법을 데이터로 보여준 영상이 없습니다.', g: ['1일: 습도계 3개를 벽·바닥·옷장에 두고 24시간 기록', '2일: 제습기·선풍기·환기 조합별 습도 변화 촬영', '3일: “장마 2주 생존 순서”로 정리'], titles: ['제습기 없이 반지하 버티기 — 습도 실측', '곰팡이 생기기 전에 해야 하는 3가지'], risk: '건강 효과를 단정하지 말 것' },
-  { cat: '일상', kw: '무소음 새벽 청소', sub: '새벽 5시, 소리 안 나게 청소하는 순서', src: '일본 · 생활 채널', heat: '×2.7', kr: 0, why: '1인 가구·오피스텔 층간소음 민원이 늘었지만 “소리 측정”으로 보여주는 영상이 없습니다.', g: ['1일: 청소기·걸레·물소리 데시벨 측정', '2일: 이웃에게 들리는 시간대 실험', '3일: “새벽에 해도 되는 것/안 되는 것” 표'], titles: ['새벽 청소, 이건 이웃이 듣습니다', '데시벨로 확인한 새벽 청소 순서'], risk: '이웃 갈등을 자극하지 않게' },
-  { cat: '일상', kw: '냉장고 비우기 챌린지', sub: '일주일간 장 보지 않고 냉장고만 먹기', src: '미국 · TikTok #nofoodwaste', heat: '×5.2', kr: 2, why: '물가 상승과 맞물려 해외에서 급상승. 한국은 “냉장고 파먹기”가 밈이지만 일주일 실험 영상은 드뭅니다.', g: ['1일: 냉장고 전체를 한 컷에 공개하고 남은 식재료 목록', '2일: 하루차 식단과 지출 0원 인증', '3일: “일주일 뒤 남은 것”과 버린 것 공개'], titles: ['일주일 동안 장 안 보고 살아봤습니다', '냉장고 비우기 — 마지막 날이 진짜'], risk: '영양 불균형으로 보이지 않게' },
-  { cat: '먹방', kw: '냉동 김밥 비교', sub: '편의점 냉동 김밥 6종, 전자레인지 시간까지', src: '미국 · Costco 김밥 열풍', heat: '×6.1', kr: 3, why: '해외에서 김밥이 붐인데 한국은 “맛”만 비교합니다. 해동·전자레인지 시간에 따른 차이를 다룬 영상이 없습니다.', g: ['1일: 6종을 같은 조건으로 해동', '2일: 30초·60초·90초로 나눠 식감 비교', '3일: “편의점별 최적 시간” 표로 업로드'], titles: ['냉동 김밥, 30초 차이로 맛이 달라집니다', '편의점 김밥 6종 — 시간까지 맞춰봤습니다'], risk: '특정 편의점 비방으로 보이지 않게' },
-  { cat: '먹방', kw: '0.5인분 요리', sub: '1인 가구가 재료 버리지 않는 반 인분 계량', src: '일본 · 1인분 요리', heat: '×3.6', kr: 1, why: '1인 가구 증가로 “반 인분” 수요가 큰데, 계량 스푼·컵 기준으로 정리한 영상이 없습니다.', g: ['1일: 자주 쓰는 재료 10개의 0.5인분 계량표 만들기', '2일: 같은 요리를 1인분/0.5인분으로 비교', '3일: “남기지 않는 계량표” PDF 자막 공개'], titles: ['반 인분만 만들어도 맛이 같을까?', '재료 안 버리는 0.5인분 계량표'], risk: '계량 오차로 실패할 수 있음을 밝히기' },
-  { cat: '먹방', kw: '편의점 디저트 조합', sub: '편의점 재료 3개로 카페 디저트 만들기', src: '일본 · 편의점 아레ンジ', heat: '×4.4', kr: 2, why: '일본에서 “편의점 아레ンジ”가 유행 중. 한국은 재료 조합을 정리한 영상이 적습니다.', g: ['1일: 편의점 3개 조합 10가지 시도', '2일: 실패 3개를 솔직하게 남기기', '3일: “가장 싼 조합 TOP3”로 편집'], titles: ['편의점 3개로 카페 디저트 만들기', '이 조합은 사지 마세요 — 편의점 디저트 실험'], risk: '가격은 촬영일 기준임을 표시' },
-  { cat: '먹방', kw: '라면 물 계량', sub: '라면 물 550ml, 계량컵 없이 맞추는 법', src: '한국 커뮤니티 · 해외 라면 리뷰', heat: '×2.8', kr: 2, why: '라면 리뷰는 넘치는데 “물 양에 따른 맛 차이”를 수치로 보여준 영상이 없습니다.', g: ['1일: 400·500·550·600ml로 4개 끓이기', '2일: 국물 염도·면 상태 비교 촬영', '3일: “기호별 물 양” 표로 정리'], titles: ['라면 물, 50ml 차이로 이렇게 달라집니다', '계량컵 없이 550ml 맞추는 법'], risk: '제조사 권장과 다르다는 점을 설명' },
-  { cat: '게임', kw: '한 손 컨트롤러 세팅', sub: '폰 거치대 + 한 손으로 클라우드 게임하기', src: '미국 · Reddit r/cloudygamer', heat: '×3.9', kr: 1, why: '클라우드 게임 이용자가 늘었지만 “한 손 세팅”을 다룬 한국 영상이 없습니다. 이동 중 수요가 큽니다.', g: ['1일: 폰 거치대 3종에 컨트롤러 조합', '2일: 지하철·버스에서 실제 플레이', '3일: “한 손으로 되는 게임/안 되는 게임” 정리'], titles: ['한 손으로 클라우드 게임 — 세팅 공개', '이동 중 게임, 이 조합이면 됩니다'], risk: '데이터 요금 폭탄 주의 안내' },
-  { cat: '게임', kw: '클라우드 게임 지연 측정', sub: '집·카페·지하철에서 핑을 직접 재봤다', src: '미국 · YouTube 테크', heat: '×3.1', kr: 2, why: '클라우드 게임 리뷰는 “좋다/나쁘다”뿐. 장소별 지연을 수치로 비교한 영상이 없습니다.', g: ['1일: 같은 게임으로 3개 장소 핑 측정', '2일: 지연이 눈에 보이는 장면(격투·슈팅) 촬영', '3일: “이 장소에서는 하지 마세요” 결론'], titles: ['클라우드 게임, 지하철에서는 못 합니다', '핑 20ms 차이가 게임을 바꿉니다'], risk: '통신사 비방으로 보이지 않게' },
-  { cat: '게임', kw: '중고 게임패드 수리', sub: '쏠림 현상, 5천 원으로 고치는 방법', src: '미국 · iFixit', heat: '×4.7', kr: 1, why: '패드 쏠림은 흔한데 수리 영상은 영어뿐입니다. 한국어로 “부품명·구매처”까지 정리하면 검색이 잡힙니다.', g: ['1일: 쏠림 패드 분해와 원인 확인', '2일: 부품 교체 전/후 테스트', '3일: “셀프 수리 vs 새로 사기” 손익 계산'], titles: ['쏠린 게임패드, 5천 원으로 살렸습니다', '패드 수리 — 이 부품만 바꾸면 됩니다'], risk: '분해 시 보증 상실 안내' },
-  { cat: '정보', kw: '청년 지원금 총정리', sub: '2026년 하반기, 신청 안 한 돈 찾기', src: '한국 정부 · 지자체 공고', heat: '×5.8', kr: 3, why: '매년 반복되지만 “내가 받을 수 있는 것만” 정리한 영상은 드뭅니다. 검색 유입이 오래 갑니다.', g: ['1일: 공고 20개에서 신청 자격만 표로 정리', '2일: 실제 신청 화면 녹화(개인정보 가림)', '3일: “오늘 신청 가능한 것 3개”로 업로드'], titles: ['신청 안 하면 사라지는 돈 — 하반기 총정리', '청년 지원금, 이건 오늘도 신청됩니다'], risk: '공고 기준일과 변동 가능성 명시' },
-  { cat: '정보', kw: '전세 보증 확인', sub: '계약 전 5분, 보증보험 가입 가능 여부 확인', src: '한국 · 주택도시보증공사', heat: '×4.9', kr: 2, why: '전세 사기 이후 수요가 폭발했지만 “계약 전 확인 순서”를 화면으로 보여주는 영상이 부족합니다.', g: ['1일: 모의 계약서로 확인 절차 5단계', '2일: 실제 사이트 화면 녹화(주소 가림)', '3일: “이 3개만 확인하세요” 체크리스트'], titles: ['전세 계약 전 5분, 이걸 확인하세요', '보증보험 안 되는 집, 이렇게 걸러냅니다'], risk: '법률 조언으로 단정하지 않기' },
-  { cat: '정보', kw: '구독 정리 실험', sub: '한 달 구독료 0원 만들기 — 해지 순서', src: '미국 · r/personalfinance', heat: '×3.5', kr: 1, why: '구독 피로가 커졌지만 “해지 순서와 남길 것 고르는 기준”을 다룬 영상이 없습니다.', g: ['1일: 구독 10개 목록화와 월 지출 계산', '2일: 해지 화면 녹화(가격 가림)', '3일: “남긴 3개와 이유” 공개'], titles: ['구독 10개 해지하고 남은 3개', '한 달 구독료 0원 — 해지 순서 공개'], risk: '해지 방해 화면을 조롱하지 않기' },
-  { cat: '정보', kw: '중고거래 사기 예방', sub: '거래 전에 이 3가지는 꼭 확인', src: '한국 커뮤니티 · 경찰청 자료', heat: '×3.7', kr: 2, why: '사기 수법은 계속 바뀌는데 영상은 오래된 것만 있습니다. 최신 수법 3개를 실제 대화로 보여주면 강합니다.', g: ['1일: 최근 사기 사례 10개 수집', '2일: 실제 대화 흐름 재연(모자이크)', '3일: “이 말이 나오면 거래 중단” 정리'], titles: ['중고거래, 이 말이 나오면 사기입니다', '당했습니다 — 수법 3개 공개'], risk: '피해자 비난으로 보이지 않게' },
-  { cat: '테크', kw: '레트로 디지털 카메라', sub: '10년 된 디카가 다시 비싸진 이유', src: '일본 · TikTok #digicam', heat: '×4.3', kr: 2, why: '해외에서 Y2K 감성으로 디카 열풍. 한국은 “감성”만 말하고 기종별 실제 화질 비교가 없습니다.', g: ['1일: 5만 원대 디카 3종 확보', '2일: 같은 장소에서 화질·색감 비교', '3일: “지금 사도 되는 기종/안 되는 기종”'], titles: ['10년 된 디카, 지금 사도 될까?', '5만 원 디카 3종 화질 비교'], risk: '가격 급등을 부추기지 않기' },
-  { cat: '테크', kw: '스마트 안경 운전', sub: '운전 중 스마트 안경, 어디까지 허용되나', src: '미국 · 자동차 커뮤니티', heat: '×3.0', kr: 0, why: '스마트 안경 사용자가 늘었지만 운전 중 사용 기준을 정리한 영상이 없습니다. 논란 없이 팩트만 다루면 검색이 잡힙니다.', g: ['1일: 공식 매뉴얼에서 운전 관련 문구 찾기', '2일: 실제 착용하고 시야·알림 테스트(주차장)', '3일: “허용/주의/금지” 표로 정리'], titles: ['스마트 안경 쓰고 운전, 괜찮을까', '운전 중 알림, 이건 끄세요'], risk: '법규 해석을 단정하지 않기' },
-  { cat: '일상', kw: '월 5만 원 생활 실험', sub: '식비만 5만 원으로 한 달 — 영수증 공개', src: '일본 · 節約 채널', heat: '×4.0', kr: 2, why: '절약 콘텐츠는 많지만 “영수증 전부 공개” 형식은 드뭅니다. 신뢰가 곧 구독입니다.', g: ['1일: 일주일치 장보기 영수증 공개', '2일: 하루 세 끼 조리 과정', '3일: “5만 원으로 가능/불가능” 솔직한 결론'], titles: ['한 달 식비 5만 원 — 영수증 전부 공개', '5만 원으로 버티기, 마지막 주가 진짜'], risk: '건강·영양 문제로 보이지 않게' },
-  { cat: '먹방', kw: '편의점 얼음 디저트', sub: '얼음 + 우유로 만드는 3천 원 디저트', src: '대만 · 편의점 조합', heat: '×3.3', kr: 1, why: '여름마다 반복되는 수요인데 조합 영상이 오래됐습니다. 2026년 신제품으로 다시 찍으면 선점.', g: ['1일: 신제품 얼음·우유 조합 5가지', '2일: 녹는 시간까지 측정', '3일: “가장 오래 가는 조합” 공개'], titles: ['편의점 얼음으로 3천 원 디저트', '이 조합, 녹기 전에 먹어야 합니다'], risk: '위생·보관 온도 안내' },
-  { cat: '게임', kw: '게임 루틴 최적화', sub: '하루 1시간으로 랭크 올리는 순서', src: '미국 · r/gaming', heat: '×2.6', kr: 1, why: '게임 잘하는 법은 넘치지만 “짧은 시간 루틴”을 다룬 영상이 없습니다. 직장인 시청자에게 강합니다.', g: ['1일: 워밍업 10분 루틴 설계', '2일: 1시간 세션을 녹화해 판단·실수 분석', '3일: “1시간 루틴” 표로 정리'], titles: ['하루 1시간으로 랭크 올리는 루틴', '게임 시작 전 10분, 이걸 하세요'], risk: '과몰입 조장으로 보이지 않게' },
-  { cat: '정보', kw: '병원비 실비 청구', sub: '병원 다녀온 뒤 놓치는 청구 3가지', src: '한국 · 보험 소비자 자료', heat: '×4.5', kr: 3, why: '실비 청구는 매번 검색하는 주제인데 “청구 순서와 서류”를 화면으로 보여주는 영상이 부족합니다.', g: ['1일: 청구 서류 목록과 발급처 정리', '2일: 앱 청구 화면 녹화(개인정보 가림)', '3일: “놓치기 쉬운 3가지” 체크리스트'], titles: ['병원비, 이건 청구 안 하면 손해', '실비 청구 순서 — 서류부터'], risk: '보험 상품 권유로 보이지 않게' }
-];
-let oceanCat = '전체';
-let oceanSeeded = 0;
-
-function renderOcean(){
-  const grid = $('#oceanGrid');
-  if (!grid) return;
-  const rnd = rngFrom(20261127 + oceanSeeded);
-  let list = OCEAN.filter(o => oceanCat === '전체' || o.cat === oceanCat);
-  if (oceanSeeded > 0) list = shuffle(list, rnd);
-  $('#oceanCount') && ($('#oceanCount').textContent = list.length + '개 주제 · 한국 영상 0~3개');
-  const sum = $('#oceanSum');
-  if (sum){
-    const zero = OCEAN.filter(o => o.kr === 0).length;
-    const avg = OCEAN.reduce((a, o) => a + (parseFloat(o.heat.replace('×', '')) || 0), 0) / Math.max(1, OCEAN.length);
-    const cats = ['테크', '일상', '먹방', '게임', '정보'];
-    const counts = cats.map(c => OCEAN.filter(o => o.cat === c).length);
-    sum.innerHTML = '<div class="metrics" style="margin-bottom:12px">' +
-      mCard('수집 주제', 'radar', mValue(OCEAN.length, '개'), '카테고리 5종 · 데모 데이터') +
-      mCard('한국 미상륙', 'target', mValue(zero, '개'), '한국 영상 0개 주제') +
-      mCard('평균 상승세', 'trend', mValue('×' + avg.toFixed(1)), '해외 트렌드 기준') +
-      mWide('카테고리 분포', 'chart', barsSvg(counts, cats), '테크 · 일상 · 먹방 · 게임 · 정보') +
-    '</div>';
-  }
-  if (!list.length){
-    grid.innerHTML = '<div class="empty" style="min-height:240px"><div class="glyph"><svg class="ic"><use href="#i-trend"/></svg></div><b>이 카테고리는 준비 중입니다</b></div>';
-    return;
-  }
-  grid.innerHTML = list.map((o, i) => {
-    const krTxt = o.kr === 0 ? '0개 (완전 미상륙)' : o.kr + '개 이하';
-    const heatNum = parseFloat(o.heat.replace('×', '')) || 3;
-    return '<article class="ocean-card" style="animation-delay:' + Math.min(8, i) * 30 + 'ms">' +
-      '<div class="oc-top"><span>' + esc(o.cat) + '</span><span>·</span><span>' + esc(o.src) + '</span><span class="heat">' + svgIcon('flame', '', 10) + ' ' + esc(o.heat) + '</span></div>' +
-      '<h3>' + esc(o.kw) + '</h3>' +
-      '<p class="oc-sub">' + esc(o.sub) + '</p>' +
-      '<div class="ocean-stats">' +
-        '<span class="stat">한국 영상<b>' + esc(krTxt) + '</b></span>' +
-        '<span class="stat">해외 상승<b>' + esc(o.heat) + '</b></span>' +
-        '<span class="stat">선점 난이도<b>' + (heatNum > 4.5 ? '낮음' : heatNum > 3.5 ? '보통' : '높음') + '</b></span>' +
-      '</div>' +
-      '<p class="oc-sub" style="font-size:10.5px;color:var(--text-3)">' + esc(o.why) + '</p>' +
-      '<ul class="guide3">' + o.g.map((g, gi) => '<li><span class="d">D' + (gi + 1) + '</span><span>' + esc(g.replace(/^[0-9]일:\s*/, '')) + '</span></li>').join('') + '</ul>' +
-      '<div class="oc-foot"><span class="tag" title="' + esc(o.titles.join(' / ')) + '">제목 2안 포함</span>' +
-        '<span class="tag" style="border:0;background:none;padding:0">' + esc(o.risk.slice(0, 22)) + (o.risk.length > 22 ? '…' : '') + '</span>' +
-        '<button class="btn btn-sm btn-ghost" data-ocean="' + esc(o.kw) + '">기획 복사</button></div>' +
-      '</article>';
-  }).join('');
+function parseJsonObj(text){
+  let t = String(text || '').trim();
+  t = t.replace(/^```(?:json)?/i, '').replace(/```\s*$/, '').trim();
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try{ return JSON.parse(t.slice(a, b + 1)); }catch(e){ return null; }
+}
+function hasAIPath(){
+  return state.serverAI !== false || !!(state.settings.apiKey && state.settings.apiKey.trim());
+}
+function aiUnavailableMsg(what){
+  return '서버 AI에 연결하지 못했습니다. ' + what + '은(는) 서버 AI가 필요합니다. 잠시 뒤 다시 시도하거나 설정에서 Gemini 키를 연결해 주세요.';
 }
 
+/* ============================================================
+   v3.0 · 06 썸네일 — Gemini Vision 실제 이미지 분석
+   ============================================================ */
+function thumbImagePayload(){
+  if (!battle.img) return null;
+  const nw = battle.img.naturalWidth || battle.img.width || 0;
+  const nh = battle.img.naturalHeight || battle.img.height || 0;
+  if (!nw || !nh) return null;
+  const scale = Math.min(1, 1280 / nw);
+  const w = Math.max(1, Math.round(nw * scale));
+  const h = Math.max(1, Math.round(nh * scale));
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
+  x.drawImage(battle.img, 0, 0, w, h);
+  const url = cv.toDataURL('image/jpeg', 0.86);
+  const data = url.split(',')[1] || '';
+  if (!data) return null;
+  return { mimeType: 'image/jpeg', data: data, url: url, width: w, height: h };
+}
+
+function thumbVisionPrompt(v){
+  return [
+    '너는 유튜브 썸네일을 실제 모바일 화면에서 검증하는 아트디렉터다.',
+    '첨부한 썸네일 이미지를 직접 보고 진단하라. 이미지에 보이지 않는 요소를 추측해서 쓰지 말고, 보이는 색·배치·글자·피사체만 근거로 써라.',
+    '',
+    '영상 제목: ' + (v.title || '(없음)'),
+    '채널명: ' + (v.channel || '(없음)'),
+    '썸네일 문구(앱에서 얹은 것): ' + (v.overlay || '(없음)') + ' / 크기 ' + ({ s: '작게', m: '보통', l: '크게' }[v.osize] || '보통') + ' / 위치 ' + ({ lb: '왼쪽 아래', lt: '왼쪽 위', c: '가운데', rb: '오른쪽 아래' }[v.opos] || '가운데'),
+    '타깃 화면: 340px 폭 모바일 홈 피드 (썸네일이 약 190px로 줄어 보임)',
+    '',
+    '아래 형식으로만 한국어 마크다운을 써라.',
+    '## ① 모바일 가독성 점수',
+    '가독성 점수: NN/100',
+    '- (340px에서 3초 안에 읽히는 요소와, 읽히지 않는 요소를 이미지의 실제 위치로 설명)',
+    '## ② 시선이 먼저 가는 곳',
+    '- (첫 시선이 가는 지점 1~2곳. 밝기·색 대비·얼굴/눈·글자 크기 중 무엇 때문인지 근거와 함께)',
+    '## ③ 배경에 묻히는 텍스트·요소',
+    '- (묻히는 것을 실제로 짚고, 어떤 배경/색 위에 있는지)',
+    '## ④ 클릭률을 높일 수정 3가지',
+    '1. (지금 이 이미지에서 무엇을 어떻게 바꿀지 — 구체적 위치·색·문구 길이)',
+    '2. …',
+    '3. …',
+    '## ⑤ 유지할 강점',
+    '- (그대로 두면 좋은 것 1~2개)',
+    '',
+    '규칙: 점수는 근거가 없으면 보수적으로 매겨라. “적절히”·“자연스럽게” 같은 추상어 금지. 없는 인물·글자를 만들어내지 말 것.'
+  ].join('\n');
+}
+
+async function analyzeThumbAI(){
+  if (!battle.img){
+    toast('썸네일 이미지를 먼저 올려 주세요');
+    const z = $('#uploadZone'); if (z && z.scrollIntoView) z.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const v = battleState();
+  if (!v.title) { toast('영상 제목을 먼저 적어 주세요'); $('#t-title').focus(); return; }
+  if (!hasAIPath()){ toast(aiUnavailableMsg('썸네일 AI 분석')); setStatus('thumbnail', '<span class="dot warn"></span><span>서버 AI에 연결하지 못했습니다 · 설정에서 키를 확인해 주세요</span>'); return; }
+
+  const btn = $('#aiThumb'), again = $('#aiThumbAgain');
+  const status = $('#thumbAiStatus'), dot = $('#thumbAiDot');
+  const out = $('#out-thumbnail');
+  const prevLabel = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span> AI가 이미지를 보는 중…'; }
+  if (again) again.disabled = true;
+  if (status) status.textContent = 'Gemini Vision이 업로드한 이미지를 분석하고 있습니다 · 보통 5~20초';
+  if (dot) dot.className = 'dot on';
+  if (out){
+    out.innerHTML = '<div class="gen-progress"><div class="gp-head"><b>이미지 전송 → 시선·가독성 판단 → 수정안 정리</b><span>보통 5~20초</span></div>' +
+      '<div class="gp-bar"><i style="width:40%"></i></div><div class="gp-steps"><span class="on">① 이미지 전송</span><span>② AI 판단</span><span>③ 결과 정리</span></div></div>';
+  }
+  const started = Date.now();
+  try{
+    const payload = thumbImagePayload();
+    if (!payload) throw new Error('이미지를 변환하지 못했습니다');
+    const prompt = thumbVisionPrompt(v) + profilePromptBlock() + brainPromptBlock() + memoPromptBlock();
+    let text = '', used = 'server';
+    if (state.serverAI !== false){
+      const r = await serverGenerate(prompt, { images: [{ mimeType: payload.mimeType, data: payload.data }], temperature: 0.5, maxOutputTokens: 2400, timeoutMs: 90000 });
+      text = (r && r.text) || '';
+    }
+    if (!text && state.settings.apiKey && state.settings.apiKey.trim()){
+      text = await geminiCall(prompt, { images: [{ mimeType: payload.mimeType, data: payload.data }], temperature: 0.5, maxOutputTokens: 2400 });
+      used = 'gemini';
+    }
+    if (!text || text.length < 80) throw new Error('AI 응답이 비어 있습니다');
+    const scoreM = text.match(/가독성\s*점수\s*[:：]?\s*\**\s*(\d{1,3})/);
+    const score = scoreM ? Math.max(0, Math.min(100, parseInt(scoreM[1], 10))) : null;
+    const scoreCard = score != null
+      ? '<div class="metrics">' +
+          mCard('AI 가독성', 'image', mValue(score, '/100'), '340px 모바일 홈 기준') +
+          mCard('분석 방식', 'sparkles', mValue('Vision', ''), '이미지 ' + payload.width + '×' + payload.height + ' 전송') +
+          mCard('제목 길이', 'target', mValue(v.title.replace(/\s/g, '').length, '자'), '홈에서 2줄 뒤 잘림') +
+          mWide('가독성 게이지', 'gauge', barsSvg([score, 100 - score], ['읽힘', '묻힘'], score >= 70 ? 'mint' : 'amber', 100), 'AI가 이미지를 보고 매긴 점수') +
+        '</div>'
+      : '';
+    out.innerHTML = scoreCard + '<article class="md">' + mdToHtml(text) + '</article>' +
+      resultFooter(used, text.length, 'Gemini Vision · 이미지 직접 분석', (Date.now() - started) / 1000);
+    state.results.thumbnail = text;
+    state.lastVals.thumbnail = v;
+    memoLearn('thumbnail', v, text, used);
+    enableResultActions('thumbnail', true);
+    if (status) status.textContent = (used === 'server' ? '서버 AI' : 'Gemini') + '가 이미지를 분석 · ' + ((Date.now() - started) / 1000).toFixed(1) + '초 · 점수 ' + (score != null ? score + '/100' : '—');
+    if (dot) dot.className = 'dot on';
+    const entry = { id: 'h' + Date.now().toString(36), tool: 'thumbnail', title: histTitle('thumbnail', v), ts: new Date().toISOString(), engine: used, md: text };
+    state.history = [entry].concat(state.history).slice(0, 12);
+    save(); renderHome();
+    if (activeProject()) epStepDone('thumbnail', { title: v.title, thumb: v.overlay }, '썸네일 AI 진단 ' + (score != null ? score + '점' : '완료'));
+    toast('AI 시선·가독성 분석 완료' + (score != null ? ' · ' + score + '점' : ''));
+  }catch(err){
+    const msg = String((err && err.message) || err);
+    if (out){
+      out.innerHTML = '<div class="callout" style="border-color:rgba(255,110,90,.35);background:rgba(255,110,90,.07);color:var(--coral)">' +
+        '⚠️ AI 분석에 실패했습니다. ' + esc(msg.slice(0, 160)) +
+        '<br><span style="color:var(--text-3);font-size:10.5px">아래 “다시 분석”으로 재시도할 수 있고, 왼쪽 픽셀 진단은 그대로 쓸 수 있습니다.</span></div>';
+    }
+    if (status) status.textContent = 'AI 분석 실패 · ' + msg.slice(0, 80);
+    if (dot) dot.className = 'dot warn';
+    toast('AI 분석에 실패했습니다 · 다시 시도해 주세요');
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = prevLabel; }
+    if (again) again.disabled = false;
+  }
+}
+
+/* ============================================================
+   v3.0 · 07 블루오션 — YouTube 인기 급상승 실데이터 + AI 각도
+   ============================================================ */
+let oceanCat = '전체';
+const oceanState = { trends: null, cards: [], fetchedAt: '', loading: false, err: '', aiError: '', aiAt: '' };
+const OCEAN_CATS = ['전체', '테크', '일상', '먹방', '게임', '정보'];
+
+function setOceanBar(kind, text){
+  const bar = $('#oceanLiveBar'), t = $('#oceanLiveText');
+  if (bar) bar.className = 'ocean-livebar' + (kind === 'warn' ? ' warn' : kind === 'bad' ? ' bad' : '');
+  if (t) t.innerHTML = text;
+}
+function oceanItems(cat){
+  const t = oceanState.trends;
+  if (!t || !t.regions) return [];
+  const out = [];
+  Object.keys(t.regions).forEach(region => {
+    const r = t.regions[region];
+    (r.items || []).forEach(it => {
+      out.push(it);
+    });
+  });
+  return out;
+}
+function oceanDigest(cat){
+  const t = oceanState.trends;
+  if (!t || !t.regions) return '';
+  const lines = [];
+  Object.keys(t.regions).forEach(region => {
+    const r = t.regions[region];
+    if (!r || !r.items || !r.items.length) return;
+    lines.push('[' + region + ' 인기 ' + r.items.length + '개]');
+    r.items.forEach(it => {
+      lines.push('- ' + it.category + ' | ' + fmtK(it.views) + '회 | ' + it.title + ' | ' + it.channelTitle);
+    });
+  });
+  return lines.join('\n');
+}
+function oceanPrompt(cat){
+  const t = oceanState.trends;
+  const stamp = (t && t.fetchedAt) ? new Date(t.fetchedAt).toLocaleString('ko-KR') : new Date().toLocaleString('ko-KR');
+  return [
+    '너는 한국 유튜브 시장의 빈틈을 찾는 트렌드 PD다.',
+    '아래는 YouTube Data API로 방금(서울 ' + stamp + ') 불러온 미국·일본·한국 인기 급상승 영상 목록이다. 실제 제목과 조회수다.',
+    '',
+    oceanDigest(),
+    '',
+    '이 목록만 근거로, 한국 유튜브에 아직 적은 빈틈 각도 ' + (cat && cat !== '전체' ? '“' + cat + '” 카테고리에서 ' : '') + '10개를 골라라.',
+    '중요: 목록에 없는 영상 제목이나 수치를 만들어내지 마라. 근거는 반드시 위 목록의 실제 제목이어야 한다.',
+    '한국 목록에 비슷한 제목이 있으면 krGap을 "있음"으로 쓰고 그 제목을 적어라. 없으면 "없음"이라고만 써라.',
+    '',
+    '아래 JSON 하나만 출력하라(설명·인사·마크다운 금지):',
+    '{"cards":[{"cat":"테크|일상|먹방|게임|정보","kw":"빈틈 주제 한 줄","sub":"한국 시청자에게 던질 한 문장",',
+    '"why":"왜 지금 한국에서 빈틈인지 2문장","evidence":[{"region":"US","title":"위 목록의 실제 제목","views":123456}],',
+    '"krGap":"없음 또는 있음: 제목","guide":["1일: 실제 촬영·조사","2일: 비교·실험","3일: 업로드 구성"],',
+    '"titles":["제목안1","제목안2"],"risk":"주의할 점 한 줄"}]}'
+  ].join('\n');
+}
+async function oceanAi(cat){
+  if (!hasAIPath()){
+    oceanState.aiError = aiUnavailableMsg('빈틈 각도 AI 분석');
+    oceanState.cards = [];
+    oceanPaint();
+    return;
+  }
+  setOceanBar('', '실시간 인기 목록을 AI에 넘기고 한국 미상륙 각도를 뽑는 중입니다 · 보통 10~25초');
+  const grid = $('#oceanGrid');
+  if (grid) grid.innerHTML = '<div class="ocean-card" aria-busy="true"><b>AI가 실제 인기 영상 목록을 읽고 있습니다…</b><span class="oc-sub" style="display:block;margin-top:6px">기다리지 않아도 아래에 실시간 인기 영상은 그대로 남아 있습니다.</span></div>';
+  try{
+    const prompt = oceanPrompt(cat) + profilePromptBlock() + brainPromptBlock() + memoPromptBlock();
+    const r = await serverGenerate(prompt, { temperature: 0.85, maxOutputTokens: 2600, timeoutMs: 90000 });
+    const o = parseJsonObj(r && r.text);
+    const arr = o && Array.isArray(o.cards) ? o.cards : null;
+    if (!arr || !arr.length) throw new Error('AI 응답 형식을 읽지 못했습니다');
+    oceanState.cards = arr.filter(c => c && c.kw).slice(0, 12).map(c => ({
+      cat: OCEAN_CATS.indexOf(String(c.cat || '')) > 0 ? c.cat : '일상',
+      kw: String(c.kw || '').slice(0, 80),
+      sub: String(c.sub || '').slice(0, 160),
+      why: String(c.why || '').slice(0, 400),
+      evidence: Array.isArray(c.evidence) ? c.evidence.filter(e => e && e.title).slice(0, 3) : [],
+      krGap: String(c.krGap || '확인 안 됨').slice(0, 120),
+      guide: Array.isArray(c.guide) ? c.guide.slice(0, 3).map(g => String(g)) : [],
+      titles: Array.isArray(c.titles) ? c.titles.slice(0, 2).map(t => String(t)) : [],
+      risk: String(c.risk || '').slice(0, 120)
+    }));
+    oceanState.aiError = '';
+    oceanState.aiAt = new Date().toISOString();
+    memoLearn('ocean', { cat: cat }, oceanBriefText(oceanState.cards), 'server');
+    oceanPaint();
+    const n = oceanState.cards.length;
+    setOceanBar('', 'YouTube 인기 급상승 <b>' + oceanItems().length + '개</b> · AI 빈틈 각도 <b>' + n + '개</b> · ' + new Date(oceanState.fetchedAt || Date.now()).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 기준');
+    toast('실데이터로 빈틈 각도 ' + n + '개를 뽑았습니다');
+  }catch(err){
+    oceanState.aiError = String((err && err.message) || err);
+    oceanPaint();
+    setOceanBar('warn', '실시간 인기 영상은 불러왔지만 AI 각도 분석이 실패했습니다 · ' + esc(oceanState.aiError.slice(0, 90)));
+  }
+}
+async function loadOcean(force){
+  if (oceanState.loading) return;
+  oceanState.loading = true;
+  oceanState.err = ''; oceanState.aiError = '';
+  setOceanBar('', 'YouTube Data API에서 미국·일본·한국 인기 급상승을 불러오는 중입니다…');
+  const grid = $('#oceanGrid');
+  if (grid) grid.innerHTML = '<div class="ocean-card" aria-busy="true"><b>실시간 인기 영상을 불러오는 중…</b><span class="oc-sub" style="display:block;margin-top:6px">YouTube 할당량에 따라 몇 초 걸릴 수 있습니다.</span></div>';
+  try{
+    const res = await apiFetch('/api/trends?region=US,JP,KR&max=25', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+    const total = Object.keys(data.regions || {}).reduce((a, k) => a + ((data.regions[k].items || []).length), 0);
+    if (!total) throw new Error('인기 영상 목록이 비어 있습니다');
+    oceanState.trends = data;
+    oceanState.fetchedAt = data.fetchedAt || new Date().toISOString();
+    oceanState.cards = [];
+    oceanPaint();
+    const dis = (data.discontinuities || []).map(d => d.region).filter(Boolean);
+    setOceanBar(dis.length ? 'warn' : '', 'YouTube 실데이터 <b>' + total + '개</b> 불러옴 · ' + (dis.length ? '일부 국가 실패(' + dis.join(', ') + ') · ' : '') + 'AI 각도 분석 중…');
+    await oceanAi(oceanCat);
+  }catch(err){
+    oceanState.err = String((err && err.message) || err);
+    oceanState.trends = null; oceanState.cards = [];
+    oceanPaint();
+    setOceanBar('bad', 'YouTube 실데이터를 불러오지 못했습니다 · ' + esc(oceanState.err.slice(0, 110)) + ' <b>“새로고침”</b>으로 다시 시도할 수 있습니다. 예시 데이터로 대신 채우지 않습니다.');
+  }finally{
+    oceanState.loading = false;
+    paintOceanCount();
+  }
+}
+function paintOceanCount(){
+  const el = $('#oceanCount');
+  if (!el) return;
+  const total = oceanItems().length;
+  if (!total){ el.textContent = '—'; return; }
+  const shown = oceanVisible().length;
+  el.textContent = shown + '개 카드 · 실시간 인기 ' + total + '개';
+}
+function oceanVisible(){
+  if (!oceanState.cards.length) return [];
+  return oceanCat === '전체' ? oceanState.cards : oceanState.cards.filter(c => c.cat === oceanCat);
+}
+function oceanRawListHtml(){
+  const items = oceanItems().sort((a, b) => b.views - a.views).slice(0, 12);
+  if (!items.length) return '';
+  return '<div class="ocean-card" style="grid-column:1/-1"><div class="oc-top"><span>실시간 인기</span><span>·</span><span>YouTube chart=mostPopular</span></div>' +
+    '<ul class="guide3" style="margin-top:8px">' + items.map(it =>
+      '<li><span class="d">' + esc(it.region) + '</span><span><a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:var(--text)">' + esc(it.title) + '</a> <span style="color:var(--text-3)">· ' + esc(it.category) + ' · ' + fmtK(it.views) + '회</span></span></li>'
+    ).join('') + '</ul><span class="ev-src">AI 각도 분석이 실패해도 실제 인기 영상은 이렇게 그대로 보여줍니다.</span></div>';
+}
+function oceanCardHtml(c, i){
+  const ev = (c.evidence || []).map(e => {
+    const hit = oceanItems().find(it => it.title === e.title || (it.title && e.title && (it.title.indexOf(e.title.slice(0, 18)) >= 0 || e.title.indexOf(it.title.slice(0, 18)) >= 0)));
+    const url = hit ? hit.url : ('https://www.youtube.com/results?search_query=' + encodeURIComponent(e.title || ''));
+    return '<span class="ev-src">근거 · ' + esc(e.region || '') + ' “<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(String(e.title || '').slice(0, 60)) + '</a>”' +
+      (e.views ? ' · ' + fmtK(e.views) + '회' : '') + '</span>';
+  }).join('');
+  return '<article class="ocean-card" style="animation-delay:' + Math.min(8, i) * 30 + 'ms">' +
+    '<div class="oc-top"><span>' + esc(c.cat) + '</span><span>·</span><span>한국 인기 차트 비교</span><span class="heat">' +
+      (String(c.krGap).indexOf('없음') === 0 ? '미상륙' : '틈새') + '</span></div>' +
+    '<h3>' + esc(c.kw) + '</h3>' +
+    '<p class="oc-sub">' + esc(c.sub) + '</p>' +
+    '<div class="ocean-stats">' +
+      '<span class="stat">한국 인기 차트<b>' + esc(c.krGap) + '</b></span>' +
+      '<span class="stat">해외 근거<b>' + (c.evidence || []).length + '개</b></span>' +
+      '<span class="stat">선점 난이도<b>' + ((c.evidence || []).length >= 2 ? '낮음' : '보통') + '</b></span>' +
+    '</div>' +
+    '<p class="oc-sub" style="font-size:10.5px;color:var(--text-3)">' + esc(c.why) + '</p>' +
+    (ev || '') +
+    (c.guide && c.guide.length ? '<ul class="guide3">' + c.guide.map((g, gi) => '<li><span class="d">D' + (gi + 1) + '</span><span>' + esc(String(g).replace(/^[0-9]일:\s*/, '')) + '</span></li>').join('') + '</ul>' : '') +
+    '<div class="oc-foot"><span class="tag" title="' + esc((c.titles || []).join(' / ')) + '">제목 ' + (c.titles || []).length + '안</span>' +
+      '<span class="tag" style="border:0;background:none;padding:0">' + esc(c.risk || '') + '</span>' +
+      '<button class="btn btn-sm btn-ghost" data-ocean-copy="' + i + '">기획 복사</button></div>' +
+    '</article>';
+}
+function oceanPaint(){
+  const grid = $('#oceanGrid');
+  if (!grid) return;
+  const sum = $('#oceanSum');
+  const all = oceanState.cards;
+  if (sum){
+    const t = oceanState.trends;
+    const total = oceanItems().length;
+    if (!t){
+      sum.innerHTML = '';
+    } else {
+      const zero = all.filter(c => String(c.krGap).indexOf('없음') === 0).length;
+      const regions = Object.keys(t.regions || {}).map(k => k + ' ' + ((t.regions[k].items || []).length) + '개').join(' · ');
+      sum.innerHTML = '<div class="metrics" style="margin-bottom:12px">' +
+        mCard('실시간 인기', 'trend', mValue(total, '개'), regions || 'US · JP · KR') +
+        mCard('AI 빈틈 각도', 'target', mValue(all.length || '—', '개'), '실제 인기 영상 근거') +
+        mCard('한국 미상륙', 'radar', mValue(all.length ? zero : '—', '개'), '한국 인기 차트에 없음') +
+        mWide('데이터 기준', 'clock', '<div class="metric-sub" style="margin-top:8px">' + esc(new Date(oceanState.fetchedAt || Date.now()).toLocaleString('ko-KR')) + ' 불러옴 · YouTube Data API</div>', '카드는 불러온 시점의 실제 목록 기준입니다') +
+      '</div>';
+    }
+  }
+  const vis = oceanVisible();
+  if (vis.length){
+    grid.innerHTML = vis.map((c, i) => oceanCardHtml(c, all.indexOf(c))).join('');
+  } else if (oceanState.err){
+    grid.innerHTML = '<div class="empty" style="min-height:240px"><div class="glyph">' + svgIcon('trend') + '</div>' +
+      '<b>실데이터를 불러오지 못했습니다</b><p>' + esc(oceanState.err.slice(0, 160)) + '</p>' +
+      '<p style="font-size:10.5px;color:var(--text-3)">서버의 YouTube 할당량·키 상태를 확인한 뒤 “새로고침”을 눌러 주세요. 예시 카드로 대신 채우지 않습니다.</p></div>';
+  } else if (oceanState.cards.length && oceanCat !== '전체'){
+    grid.innerHTML = '<div class="empty" style="min-height:200px"><div class="glyph">' + svgIcon('trend') + '</div>' +
+      '<b>' + esc(oceanCat) + ' 카테고리 카드가 아직 없습니다</b><p>AI가 다른 카테고리 위주로 뽑았습니다. “AI로 각도 다시 뽑기”를 누르면 이 카테고리 인기 영상만으로 다시 뽑습니다.</p></div>';
+  } else if (oceanState.aiError){
+    grid.innerHTML = oceanRawListHtml() + '<div class="ocean-card" style="grid-column:1/-1;border-color:rgba(255,198,92,.35)"><b>AI 각도 분석 실패</b><span class="oc-sub" style="display:block;margin-top:6px">' + esc(oceanState.aiError.slice(0, 160)) + '</span></div>';
+  } else if (oceanState.trends){
+    grid.innerHTML = oceanRawListHtml();
+  } else {
+    grid.innerHTML = '<div class="empty" style="min-height:240px"><div class="glyph">' + svgIcon('trend') + '</div><b>실시간 트렌드를 불러오는 중입니다</b><p>미국·일본 인기 급상승과 한국 인기 목록을 비교해 빈틈 각도를 뽑습니다.</p></div>';
+  }
+  const again = $('#oceanAiAgain'); if (again) again.disabled = !oceanState.trends || oceanState.loading;
+  const copyAll = $('#oceanCopyAll'); if (copyAll) copyAll.disabled = !oceanState.cards.length;
+  paintOceanCount();
+}
+function oceanBriefText(list){
+  return list.map((c, i) => [
+    '## ' + (i + 1) + '. ' + c.kw + ' [' + c.cat + ']',
+    c.sub,
+    '왜 지금: ' + c.why,
+    '한국 인기 차트: ' + c.krGap,
+    '해외 근거: ' + (c.evidence || []).map(e => e.region + ' “' + e.title + '”' + (e.views ? ' ' + fmtK(e.views) + '회' : '')).join(' / '),
+    '3일 가이드:',
+    (c.guide || []).map(g => '- ' + g).join('\n'),
+    '제목 후보: ' + (c.titles || []).join(' / '),
+    '리스크: ' + c.risk,
+    ''
+  ].join('\n')).join('\n');
+}
+function renderOcean(){ oceanPaint(); }
+
+/* 트렌드 카테고리 칩 · 카드 복사 · AI 미션 적용 */
 document.addEventListener('click', async e => {
   const t = e.target.closest('#oceanTabs button');
   if (t){
@@ -8797,16 +9352,308 @@ document.addEventListener('click', async e => {
     renderOcean();
     return;
   }
-  const ob = e.target.closest('[data-ocean]');
-  if (ob){
-    const kw = ob.getAttribute('data-ocean');
-    const o = OCEAN.find(x => x.kw === kw);
-    if (!o) return;
-    const text = ['## ' + o.kw + ' — 48시간 선점 브리프', '', '출처: ' + o.src + ' · 상승 ' + o.heat + ' · 한국 영상 ' + (o.kr === 0 ? '0개' : o.kr + '개 이하'), '', '왜 지금: ' + o.why, '', '### 3일 촬영 가이드', ...o.g.map((g, i) => '- ' + g), '', '### 제목 후보', ...o.titles.map(t => '- ' + t), '', '### 리스크', '- ' + o.risk].join('\n');
-    const ok = await copyText(text);
+  const oc = e.target.closest('[data-ocean-copy]');
+  if (oc){
+    const i = parseInt(oc.getAttribute('data-ocean-copy'), 10);
+    const c = oceanState.cards[i];
+    if (!c) return;
+    const ok = await copyText(oceanBriefText([c]));
     toast(ok ? '선점 브리프를 복사했습니다' : '복사가 막혔습니다');
+    return;
   }
+  const um = e.target.closest('[data-use-mission]');
+  if (um){ useMission(parseInt(um.getAttribute('data-use-mission'), 10)); return; }
 });
+
+/* ============================================================
+   v3.0 · 09 예능 작가 — 서버 AI 돌발 미션 3개
+   ============================================================ */
+const AI_MISSIONS = [];
+function missionPrompt(sit){
+  return [
+    '너는 한국 유튜브 촬영장에 붙어 있는 예능 작가다. 지금 이 상황에서 바로 실행할 수 있는 돌발 미션 3개를 짠다.',
+    '촬영 상황: ' + sit,
+    '채널/인물 조건: ' + (profileAny(state.profile) || '정보 없음'),
+    '',
+    '조건:',
+    '- 3개는 서로 다른 유형이어야 한다(돌발 미션 / 시청자 투표 / 위기 탈출 중에서 고른다).',
+    '- 준비물은 지금 촬영장에서 바로 구할 수 있는 것만. 돈이 들면 3,000원 이하.',
+    '- 각 미션은 30초~10분 안에 끝나야 하고, 결과가 아니라 “반응”이 찍히게 설계한다.',
+    '- 뻔한 “웃긴 표정 지어보세요” 금지. 이 상황의 소품·장소·사람을 구체적으로 활용한다.',
+    '',
+    '아래 JSON 하나만 출력하라(설명 금지):',
+    '{"missions":[{"type":"돌발 미션","icon":"🛒","title":"한 줄 미션","desc":"실행 방법 2~3문장(첫 대사 포함)","level":"★☆☆","time":"3분","prep":"준비물","why":"왜 이 상황에서 먹히는지 한 줄"}]}'
+  ].join('\n');
+}
+function parseMissions(text){
+  const o = parseJsonObj(text);
+  const arr = o && Array.isArray(o.missions) ? o.missions : null;
+  if (!arr) return null;
+  return arr.filter(m => m && m.title).slice(0, 3).map(m => ({
+    type: ['돌발 미션', '시청자 투표', '위기 탈출'].indexOf(String(m.type)) >= 0 ? m.type : '돌발 미션',
+    icon: String(m.icon || '🎬').slice(0, 4),
+    title: String(m.title || '').slice(0, 60),
+    desc: String(m.desc || '').slice(0, 400),
+    level: String(m.level || '★★☆').slice(0, 5),
+    time: String(m.time || '3분').slice(0, 12),
+    prep: String(m.prep || '없음').slice(0, 40),
+    why: String(m.why || '').slice(0, 160)
+  }));
+}
+async function aiQuest(){
+  const sit = ($('#q-situation') && $('#q-situation').value.trim()) || '';
+  if (!sit){ toast('지금 촬영 상황을 한 줄로 적어 주세요 (예: 자취방 브이로그, 20분째 잡담)'); if ($('#q-situation')) $('#q-situation').focus(); return; }
+  if (!hasAIPath()){ toast(aiUnavailableMsg('AI 돌발 미션')); return; }
+  const box = $('#aiMissions');
+  const btn = $('#aiQuest');
+  const prev = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 작가가 미션을 짜는 중…'; }
+  if (box){
+    box.hidden = false;
+    box.innerHTML = '<div class="ai-mission"><div class="am-top"><b>AI 작가</b><span>상황 분석 중</span></div><div class="am-t">“' + esc(sit) + '”에 맞는 미션 3개를 짜고 있습니다…</div><div class="am-d">보통 5~15초 걸립니다.</div></div>';
+  }
+  try{
+    const r = await serverGenerate(missionPrompt(sit) + brainPromptBlock() + memoPromptBlock(), { temperature: 1.0, maxOutputTokens: 1600, timeoutMs: 60000 });
+    const list = parseMissions(r && r.text);
+    if (!list || !list.length) throw new Error('AI 응답에서 미션을 읽지 못했습니다');
+    AI_MISSIONS.length = 0;
+    list.forEach(m => AI_MISSIONS.push(m));
+    box.innerHTML = list.map((m, i) =>
+      '<div class="ai-mission">' +
+        '<div class="am-top"><b>' + esc(m.type) + '</b><span>' + esc(m.level) + '</span><span>' + esc(m.time) + '</span><span>준비 ' + esc(m.prep) + '</span></div>' +
+        '<div class="am-t">' + esc(m.icon) + ' ' + esc(m.title) + '</div>' +
+        '<div class="am-d">' + esc(m.desc) + '</div>' +
+        (m.why ? '<div class="am-meta">왜: ' + esc(m.why) + '</div>' : '') +
+        '<button class="btn btn-sm" data-use-mission="' + i + '">이 미션 뽑기</button>' +
+      '</div>').join('');
+    toast('지금 상황에 맞는 미션 3개를 받았습니다');
+  }catch(err){
+    const msg = String((err && err.message) || err);
+    if (box) box.innerHTML = '<div class="ai-mission"><div class="am-top"><b>AI 작가</b><span>실패</span></div><div class="am-t">미션을 받지 못했습니다</div><div class="am-d">' + esc(msg.slice(0, 160)) + ' · 아래 “내장 덱에서 뽑기”는 그대로 쓸 수 있습니다.</div></div>';
+    toast('AI 미션 생성에 실패했습니다');
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = prev; }
+  }
+}
+function useMission(i){
+  const m = AI_MISSIONS[i];
+  if (!m) return;
+  const sit = ($('#q-situation') && $('#q-situation').value.trim()) || '';
+  const card = $('#questCard');
+  if (card){ card.classList.remove('deal'); void card.offsetWidth; card.classList.add('deal'); }
+  $('#qType') && ($('#qType').textContent = m.type);
+  $('#qDiff') && ($('#qDiff').textContent = m.level);
+  $('#qIco') && ($('#qIco').textContent = m.icon);
+  $('#qTitle') && ($('#qTitle').textContent = m.title);
+  $('#qDesc') && ($('#qDesc').textContent = m.desc + (m.why ? ' — ' + m.why : ''));
+  $('#qStats') && ($('#qStats').innerHTML = '<span>난이도 <b>' + m.level + '</b></span><span>소요 <b>' + m.time + '</b></span><span>준비물 <b>' + esc(m.prep) + '</b></span><span>출처 <b>서버 AI</b></span>');
+  state.questLog.unshift({ ts: new Date().toISOString(), type: m.type, title: m.title, sit: sit });
+  state.questLog = state.questLog.slice(0, 30);
+  save(); renderQuestLog();
+  if (state.questTimer > 0) startQuestTimer(state.questTimer);
+  memoAdd('예능 미션 “' + m.title.slice(0, 30) + '”을 실제로 씀', 'format', 'auto');
+  if (activeProject()) epStepDone('quest', { title: m.title }, '예능 작가 미션: ' + m.title);
+  toast('미션을 카드에 올렸습니다 · 실행해 보세요');
+  const c = $('#questCard'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* ============================================================
+   v3.0 · 10 쇼츠 — 유튜브 URL로 원본 자동 수집
+   ============================================================ */
+let shortsMeta = null;
+async function loadShortsVideo(){
+  const input = $('#sh-url');
+  const info = $('#shLoadInfo');
+  const btn = $('#shLoad');
+  const url = input ? input.value.trim() : '';
+  if (!url){ toast('유튜브 영상 URL을 넣어 주세요'); if (input) input.focus(); return; }
+  if (!/^https?:\/\//i.test(url) && !/^[A-Za-z0-9_-]{11}$/.test(url)){ toast('https://www.youtube.com/watch?v=… 형식의 주소를 넣어 주세요'); return; }
+  if (!hasAIPath()){ if (info) info.textContent = aiUnavailableMsg('유튜브 영상 불러오기'); toast('서버 AI에 연결하지 못했습니다'); return; }
+  const prev = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 불러오는 중'; }
+  if (info) info.textContent = '영상 정보·설명·챕터·자막·댓글을 모으는 중입니다…';
+  try{
+    const res = await apiFetch('/api/video-context?url=' + encodeURIComponent(url), { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+    shortsMeta = data;
+    const ta = $('#sh-script');
+    if (ta) ta.value = data.contextText || '';
+    const v = data.video || {};
+    const tr = data.transcript;
+    const parts = [];
+    parts.push('<b>' + esc(v.title || '영상') + '</b> · ' + esc(v.channelTitle || '') + ' · ' + esc(v.durationLabel || '') + ' · 조회 ' + fmtK(v.views));
+    parts.push(tr ? ('자막: <b>' + esc(tr.source) + '</b> ' + tr.count + '줄') : ('자막 없음 — ' + esc(String(data.transcriptReason || '').slice(0, 60)) + ' → 챕터·설명·타임코드 댓글로 대체'));
+    parts.push('챕터 ' + ((data.chapters || []).length) + '개 · 댓글 ' + ((data.comments || []).length) + '개');
+    if (info) info.innerHTML = parts.join(' · ') + '<br><span style="color:var(--text-3)">대본란을 채웠습니다. 이 원본으로 바로 도파민 구간을 뽑습니다…</span>';
+    toast('원본을 불러왔습니다 · 바로 분석합니다');
+    setTimeout(() => { generate('shorts'); }, 700);
+  }catch(err){
+    const msg = String((err && err.message) || err);
+    if (info) info.innerHTML = '불러오지 못했습니다 · ' + esc(msg.slice(0, 140)) + '<br><span style="color:var(--text-3)">대본·타임라인을 직접 붙여넣어도 같은 분석을 할 수 있습니다.</span>';
+    toast('영상을 불러오지 못했습니다');
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = prev; }
+  }
+}
+
+/* ============================================================
+   v3.0 · 작업실 백업 · 공유 링크
+   ============================================================ */
+function workroomPayload(){
+  return {
+    app: 'zzirit-pd', kind: 'workroom', version: '3.0', exportedAt: new Date().toISOString(),
+    profile: state.profile || {},
+    brain: {
+      channel: brain.channel, videos: (brain.videos || []).slice(0, 50), stats: brain.stats,
+      memory: brain.memory, lessons: (brain.lessons || []).slice(0, 50),
+      rejected: (brain.rejected || []).slice(0, 40),
+      source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual
+    },
+    projects: (state.projects || []).slice(0, 8),
+    history: state.history.slice(0, 12),
+    questLog: state.questLog.slice(0, 30),
+    days: state.days.slice(-120),
+    ideas: state.ideas || null,
+    ideaCond: state.ideaCond || '',
+    ideaChips: state.ideaChips || [],
+    ideaField: state.ideaField || '',
+    settings: { model: state.settings.model }
+  };
+}
+function workroomExport(){
+  try{
+    const payload = workroomPayload();
+    const d = new Date();
+    const name = 'zzirit-pd-workroom-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
+    downloadText(name, JSON.stringify(payload, null, 2));
+    toast('작업실 전체(채널 기억·프로젝트·최근 작업·퀘스트)를 JSON 한 파일로 백업했습니다');
+  }catch(e){ toast('백업 파일을 만들지 못했습니다'); }
+}
+function workroomApply(o){
+  if (!o || typeof o !== 'object'){ toast('백업 내용이 비어 있습니다'); return; }
+  {
+    if (o.brain && o.brain.channel){
+      brain.channel = o.brain.channel;
+      brain.videos = Array.isArray(o.brain.videos) ? o.brain.videos : [];
+      brain.stats = o.brain.stats || null;
+      brain.memory = o.brain.memory || brainAnalyze(brain.channel, brain.videos);
+      brain.lessons = Array.isArray(o.brain.lessons) ? o.brain.lessons.slice(0, 20) : [];
+      brain.rejected = Array.isArray(o.brain.rejected) ? o.brain.rejected.slice(0, 40) : [];
+      brain.source = o.brain.source || 'manual';
+      brain.connectedAt = o.brain.connectedAt || Date.now();
+      brain.manual = typeof o.brain.manual === 'boolean' ? o.brain.manual : true;
+      brainSave();
+    }
+    if (Array.isArray(o.projects) && o.projects.length){
+      state.projects = o.projects.slice(0, 8);
+      state.projectId = (state.projects[0] || {}).id || '';
+    }
+    if (Array.isArray(o.history)) state.history = o.history.slice(0, 12);
+    if (Array.isArray(o.questLog)) state.questLog = o.questLog.slice(0, 30);
+    if (Array.isArray(o.days)) state.days = o.days.slice(-120);
+    if (o.profile && typeof o.profile === 'object') state.profile = Object.assign({}, state.profile, o.profile);
+    if (o.ideas) state.ideas = o.ideas;
+    if (typeof o.ideaCond === 'string') state.ideaCond = o.ideaCond;
+    if (Array.isArray(o.ideaChips)) state.ideaChips = o.ideaChips;
+    if (typeof o.ideaField === 'string') state.ideaField = o.ideaField;
+    if (o.memo && Array.isArray(o.memo.items)){
+      memo.items = o.memo.items.filter(x => x && x.text).slice(0, MEMO_MAX);
+      if (typeof o.memo.auto === 'boolean') memo.auto = o.memo.auto;
+      memoSave();
+    }
+    save(); updateRefBox(); renderBrain(); renderIdeas(true); renderEpisode(); renderProfileUI(); renderEpBar(); renderHome();
+    if (typeof memoRender === 'function') memoRender();
+    if (typeof renderWorkroom === 'function') renderWorkroom();
+    toast('백업을 복원했습니다 · 프로젝트 ' + (state.projects || []).length + '편 · 최근 작업 ' + state.history.length + '건 · PD 메모 ' + memo.items.length + '개');
+  }
+}
+function workroomImportFile(file){
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    let o;
+    const raw = String(fr.result || '');
+    try{ o = JSON.parse(raw); }catch(e){ toast('백업 파일을 읽지 못했습니다 (.json / .zzirit인지 확인)'); return; }
+    if (o && o.kind === ZZ_ENC.kind){
+      openEncModal('import', o);
+      return;
+    }
+    if (!o || (o.app !== 'zzirit-pd' && !o.brain && !o.projects)){ toast('찌릿PD 백업 파일이 아닙니다'); return; }
+    workroomApply(o);
+  };
+  fr.onerror = () => toast('파일을 읽지 못했습니다');
+  fr.readAsText(file);
+}
+function b64enc(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64dec(s){
+  let t = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (t.length % 4) t += '=';
+  const bin = atob(t);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function shareLinkFor(tool){
+  const md = state.results[tool];
+  if (!md){ toast('공유할 결과가 없습니다 · 먼저 분석을 실행해 주세요'); return ''; }
+  const payload = { k: 'plan', v: 1, tool: tool, title: histTitle(tool, state.lastVals[tool] || {}), md: md, at: new Date().toISOString() };
+  const b64 = b64enc(JSON.stringify(payload));
+  const base = location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('#')[0];
+  return base + '#plan=' + b64;
+}
+async function sharePlan(tool){
+  const url = shareLinkFor(tool);
+  if (!url) return;
+  const ok = await copyText(url);
+  openShareModal({ tool: tool, title: histTitle(tool, state.lastVals[tool] || {}), md: state.results[tool], url: url });
+  toast(ok ? '공유 링크를 복사했습니다 · 붙여넣기만 하면 됩니다' : '링크를 만들었습니다 · 아래 주소를 복사해 주세요');
+}
+let SHARE_PLAN = null;
+function openShareModal(plan){
+  SHARE_PLAN = plan || null;
+  const m = $('#shareModal');
+  if (!m) return;
+  $('#shareTitle').textContent = (plan && plan.title) ? plan.title : '공유된 기획안';
+  $('#shareMeta').textContent = plan ? ((TOOL_META[plan.tool] || {}).name || plan.tool) + ' · ' + new Date().toLocaleString('ko-KR') + ' · ' + comma(String(plan.md || '').length) + '자' : '';
+  $('#shareBody').innerHTML = '<article class="md">' + mdToHtml(String((plan && plan.md) || '')) + '</article>';
+  const ta = $('#shareLinkText');
+  if (ta) ta.value = (plan && plan.url) || '';
+  m.hidden = false;
+}
+function closeShareModal(){ const m = $('#shareModal'); if (m) m.hidden = true; }
+function saveSharedPlan(){
+  if (!SHARE_PLAN || !SHARE_PLAN.md) return;
+  const tool = SHARE_PLAN.tool && TOOL_META[SHARE_PLAN.tool] ? SHARE_PLAN.tool : 'script';
+  const entry = { id: 'h' + Date.now().toString(36), tool: tool, title: SHARE_PLAN.title || '공유받은 기획안', ts: new Date().toISOString(), engine: 'shared', md: SHARE_PLAN.md };
+  state.history = [entry].concat(state.history).slice(0, 12);
+  state.results[tool] = SHARE_PLAN.md;
+  save(); renderHome();
+  closeShareModal();
+  showView(tool, { force: true });
+  const out = $('#out-' + tool);
+  if (out){
+    out.innerHTML = '<div class="callout">공유 링크로 받은 기획안입니다 · 내 작업실 최근 작업에 저장했습니다.</div><article class="md">' + mdToHtml(SHARE_PLAN.md) + '</article>';
+    enableResultActions(tool, true);
+  }
+  toast('공유받은 기획안을 내 작업실에 저장했습니다');
+}
+function handleShareHash(){
+  const h = String(location.hash || '');
+  const m = h.match(/[#&]plan=([A-Za-z0-9\-_]+)/);
+  if (!m) return false;
+  try{
+    const o = JSON.parse(b64dec(m[1]));
+    if (!o || o.k !== 'plan' || !o.md) return false;
+    openShareModal({ tool: o.tool || 'script', title: o.title || '공유된 기획안', md: o.md, url: location.href });
+    return true;
+  }catch(e){ return false; }
+}
 
 /* ============================================================
    09 · 실시간 예능 작가 퀘스트
@@ -8959,6 +9806,389 @@ function initQuest(){
   $$('#questTimerSeg button').forEach(b => b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-timer'), 10) === state.questTimer)));
   renderQuestLog();
 }
+
+/* ============================================================
+   v3.0 · 자동 학습 장기 기억(PD 메모)
+   - 도구 실행·아이디어 선택·별로·복기에서 취향/금기/성공요인/선호 포맷을 쌓는다.
+   - 쌓인 기억은 모든 AI 프롬프트에 자동으로 들어간다.
+   - 사용자가 직접 추가·수정·삭제할 수 있고, 백업에 포함된다.
+   ============================================================ */
+const MEMO_KEY = 'zziritpd.pdmemo.v1';
+const MEMO_KIND = {
+  taste: '취향', taboo: '금기', success: '성공 요인',
+  format: '선호 포맷', audience: '시청자', note: '메모'
+};
+const MEMO_MAX = 60;
+const memo = { items: [], auto: true, updatedAt: 0, runs: 0, lastAiAt: 0 };
+
+function memoLoad(){
+  try{
+    const raw = localStorage.getItem(MEMO_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (Array.isArray(o.items)) memo.items = o.items.filter(x => x && x.text).slice(0, MEMO_MAX);
+    if (typeof o.auto === 'boolean') memo.auto = o.auto;
+    memo.updatedAt = o.updatedAt || 0;
+    memo.runs = o.runs || 0;
+    memo.lastAiAt = o.lastAiAt || 0;
+  }catch(e){ /* ignore */ }
+}
+function memoSave(){
+  memo.updatedAt = Date.now();
+  try{ localStorage.setItem(MEMO_KEY, JSON.stringify({ items: memo.items.slice(0, MEMO_MAX), auto: memo.auto, updatedAt: memo.updatedAt, runs: memo.runs, lastAiAt: memo.lastAiAt })); }catch(e){}
+}
+function memoNorm(t){
+  return String(t || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+}
+function memoSimilar(a, b){
+  const x = memoNorm(a), y = memoNorm(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  if (x.length >= 8 && y.length >= 8 && (x.indexOf(y) >= 0 || y.indexOf(x) >= 0)){
+    return Math.min(x.length, y.length) / Math.max(x.length, y.length) > 0.65;
+  }
+  return false;
+}
+function memoAdd(text, kind, src, opts){
+  const t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (!t) return null;
+  const k = MEMO_KIND[kind] ? kind : 'note';
+  if (String(src) !== 'user'){
+    const hit = memo.items.find(it => memoSimilar(it.text, t));
+    if (hit){
+      hit.weight = Math.min(9, (hit.weight || 1) + 1);
+      hit.hits = (hit.hits || 1) + 1;
+      hit.updatedAt = Date.now();
+      if (kind && MEMO_KIND[kind] && hit.kind !== kind && src === 'ai') hit.kind = kind;
+      memoSave();
+      return { added: false, item: hit };
+    }
+  }
+  const item = {
+    id: 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
+    kind: k, text: t, src: (src || 'auto'),
+    weight: (opts && opts.weight) || 2, hits: 1,
+    createdAt: Date.now(), updatedAt: Date.now()
+  };
+  memo.items.unshift(item);
+  if (memo.items.length > MEMO_MAX) memo.items = memo.items.slice(0, MEMO_MAX);
+  memoSave();
+  return { added: true, item: item };
+}
+function memoUpdate(id, text, kind){
+  const it = memo.items.find(x => x.id === id);
+  if (!it) return;
+  if (text != null) it.text = String(text).replace(/\s+/g, ' ').trim().slice(0, 120) || it.text;
+  if (kind && MEMO_KIND[kind]) it.kind = kind;
+  it.src = 'user';
+  it.updatedAt = Date.now();
+  memoSave(); memoRender(); toast('기억을 수정했습니다');
+}
+function memoRemove(id){
+  const before = memo.items.length;
+  memo.items = memo.items.filter(x => x.id !== id);
+  if (memo.items.length !== before){ memoSave(); memoRender(); toast('기억을 지웠습니다'); }
+}
+function memoSorted(){
+  return memo.items.slice().sort((a, b) => (b.weight || 1) - (a.weight || 1) || (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+function memoPromptBlock(){
+  if (!memo.items.length) return '';
+  const lines = ['', '[PD 메모 — 이 채널에서 계속 학습된 장기 기억. 아래 내용을 어기면 안 된다]'];
+  memoSorted().slice(0, 14).forEach(it => {
+    lines.push('- [' + (MEMO_KIND[it.kind] || '메모') + '] ' + it.text);
+  });
+  lines.push('- 위 기억과 충돌하는 제안은 하지 말고, 근거를 쓸 때 이 기억을 인용한다.');
+  return lines.join('\n');
+}
+function memoTime(ts){
+  const d = new Date(ts || Date.now());
+  return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+}
+function memoRender(){
+  const list = $('#memoList'), foot = $('#memoFoot'), cnt = $('#memoCount');
+  if (cnt) cnt.textContent = memo.items.length + '개';
+  if (!list) return;
+  if (!memo.items.length){
+    list.innerHTML = '';
+    if (foot) foot.innerHTML = '아직 쌓인 기억이 없습니다. 도구를 한 번 실행하면 자동으로 쌓입니다.';
+    return;
+  }
+  list.innerHTML = memoSorted().map(it =>
+    '<li class="memo-item" data-memo-id="' + it.id + '">' +
+      '<span class="mk ' + esc(it.kind) + '">' + esc(MEMO_KIND[it.kind] || '메모') + '</span>' +
+      '<span class="mt" data-memo-text="' + it.id + '">' + esc(it.text) + '</span>' +
+      '<span class="ms">' + (it.src === 'user' ? '직접' : it.src === 'ai' ? 'AI 학습' : '자동') + '<br>' + memoTime(it.updatedAt) + (it.hits > 1 ? ' · ' + it.hits + '회' : '') + '</span>' +
+      '<span class="ma"><button type="button" data-memo-edit="' + it.id + '">수정</button><button type="button" data-memo-del="' + it.id + '">삭제</button></span>' +
+    '</li>').join('');
+  if (foot) foot.innerHTML = '총 <b>' + memo.items.length + '</b>개 · 최근 업데이트 ' + new Date(memo.updatedAt || Date.now()).toLocaleString('ko-KR') + ' · 자동 학습 ' + (memo.auto ? '<b>켜짐</b>' : '꺼짐') + ' · 상위 14개가 모든 AI 프롬프트에 들어갑니다.';
+}
+function memoEditStart(id){
+  const el = document.querySelector('[data-memo-text="' + id + '"]');
+  const it = memo.items.find(x => x.id === id);
+  if (!el || !it) return;
+  el.innerHTML = '<input type="text" value="' + esc(it.text) + '" data-memo-input="' + id + '">';
+  const inp = el.querySelector('input');
+  if (inp){
+    inp.focus(); inp.select();
+    const commit = () => memoUpdate(id, inp.value, it.kind);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); commit(); } if (e.key === 'Escape'){ memoRender(); } });
+    inp.addEventListener('blur', () => { if (inp.value.trim() && inp.value.trim() !== it.text) commit(); });
+  }
+}
+/** 실행 결과에서 장기 기억 후보를 뽑는다(결정적 규칙). */
+function memoLearn(tool, v, md, used){
+  if (!memo.auto) return;
+  memo.runs = (memo.runs || 0) + 1;
+  const meta = TOOL_META[tool] || {};
+  const vals = v || {};
+  try{
+    if (vals.tone) memoAdd('선호 톤: ' + vals.tone, 'taste', 'auto');
+    if (vals.mood) memoAdd('쇼츠 톤은 “' + vals.mood + '” 쪽을 자주 씀', 'taste', 'auto');
+    if (vals.length && (tool === 'script' || tool === 'series' || tool === 'shorts')) memoAdd('콘텐츠 길이는 ' + vals.length + (tool === 'shorts' ? '초' : '분') + ' 기준으로 잡는 편', 'taste', 'auto');
+    if (tool === 'thumbnail'){
+      const os = { s: '작게', m: '보통', l: '크게' }[vals.osize] || '보통';
+      const op = { lb: '왼쪽 아래', lt: '왼쪽 위', c: '가운데', rb: '오른쪽 아래' }[vals.opos] || '가운데';
+      memoAdd('썸네일 문구는 ' + os + ' 크기·' + op + ' 배치를 씀', 'format', 'auto');
+    }
+    if (tool === 'ocean' && String(md || '').indexOf('## ' ) >= 0){
+      const first = String(md).match(/##\s*[0-9]+\.\s*(.+)/);
+      if (first) memoAdd('요즘 관심 주제: ' + first[1].replace(/\[.*?\]/g, '').trim().slice(0, 40), 'audience', 'auto');
+    }
+    const m = String(md || '').match(/(?:성공 공식|이 채널의 공식|핵심 원인|결론)[^\n]{0,4}\n+([^\n]{12,90})/);
+    if (m) memoAdd(m[1].replace(/^[-*>\s]+/, '').trim(), 'success', 'auto');
+    if (tool === 'autopsy'){
+      const sm = String(md || '').match(/(?:떡상 원인|유지할)[^\n]*\n+[-*]\s*([^\n]{10,80})/);
+      if (sm) memoAdd(sm[1].trim(), 'success', 'auto');
+    }
+    if (tool === 'shorts'){
+      const t = String(md || '').match(/제목[^\n]{0,3}[:：]\s*["“]?([^"”\n]{6,50})/);
+      if (t) memoAdd('쇼츠 제목 패턴: ' + t[1].trim(), 'format', 'auto');
+    }
+    if (tool === 'quest' && vals.title) memoAdd('예능 미션 “' + String(vals.title).slice(0, 30) + '”을 실제로 씀', 'format', 'auto');
+    memo.updatedAt = Date.now();
+    memoSave();
+    if (used === 'server' || used === 'gemini') memoLearnAI(tool, v, md);
+    memoRender();
+  }catch(e){ /* learning must never break generation */ }
+}
+function memoLearnAI(tool, v, md){
+  if (!memo.auto) return;
+  if (Date.now() - (memo.lastAiAt || 0) < 45000) return;
+  if (String(md || '').length < 140) return;
+  if (!hasAIPath()) return;
+  memo.lastAiAt = Date.now(); memoSave();
+  const meta = TOOL_META[tool] || {};
+  const prev = memoSorted().slice(0, 10).map(it => '- ' + it.text).join('\n') || '(없음)';
+  const input = Object.keys(v || {}).map(k => k + '=' + String(v[k] || '').slice(0, 120)).join(' / ');
+  const prompt = [
+    '너는 유튜버의 장기 기억을 관리하는 PD다. 아래 도구 실행 기록에서 "앞으로도 계속 쓸" 장기 기억만 최대 2개 뽑아라.',
+    '',
+    '[도구] ' + (meta.name || tool),
+    '[입력] ' + input,
+    '[결과 앞부분]',
+    String(md || '').slice(0, 2600),
+    '',
+    '[이미 저장된 기억 — 중복 금지]',
+    prev,
+    '',
+    '규칙:',
+    '- 이번 한 편에만 해당하는 수치·제목은 버린다.',
+    '- 취향(taste)·금기(taboo)·성공 요인(success)·선호 포맷(format)·시청자(audience) 중 하나로만 분류한다.',
+    '- 한 문장 45자 이내, 명령형(“~한다”)으로 쓴다. 새 정보가 없으면 {"items":[]}를 출력한다.',
+    '출력은 JSON 하나만: {"items":[{"kind":"taste","text":"..."}]}'
+  ].join('\n');
+  serverGenerate(prompt, { temperature: 0.4, maxOutputTokens: 350, timeoutMs: 30000 })
+    .then(r => {
+      const o = parseJsonObj(r && r.text);
+      const arr = o && Array.isArray(o.items) ? o.items : [];
+      let added = 0;
+      arr.slice(0, 2).forEach(x => {
+        if (!x || !x.text) return;
+        if (!MEMO_KIND[x.kind]) x.kind = 'note';
+        const res = memoAdd(String(x.text), x.kind, 'ai');
+        if (res && res.added) added++;
+      });
+      if (added){ memoRender(); renderHome(); }
+    })
+    .catch(() => { /* 조용히 넘어간다 */ });
+}
+/** 지금까지의 결과를 AI로 한 번 정리해 기억을 보강한다. */
+async function memoAiCurate(){
+  if (!hasAIPath()){ toast(aiUnavailableMsg('기억 정리')); return; }
+  const hist = (state.history || []).slice(0, 5);
+  if (!hist.length){ toast('정리할 최근 작업이 없습니다'); return; }
+  const btn = $('#memoAi');
+  const prev = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 정리 중'; }
+  try{
+    const body = hist.map((h, i) => '[' + (i + 1) + '] ' + (TOOL_META[h.tool] || {}).name + ' — ' + h.title + '\n' + String(h.md || '').slice(0, 900)).join('\n\n');
+    const prompt = [
+      '너는 유튜버의 장기 기억을 관리하는 PD다. 아래 최근 작업에서 이 채널의 취향·금기·성공 요인·선호 포맷·시청자 성향을 최대 5개 뽑아라.',
+      '',
+      body,
+      '',
+      '[이미 저장된 기억 — 중복 금지]',
+      memoSorted().slice(0, 14).map(it => '- ' + it.text).join('\n') || '(없음)',
+      '',
+      '한 문장 45자 이내, 명령형. JSON만: {"items":[{"kind":"taste|taboo|success|format|audience","text":"..."}]}'
+    ].join('\n');
+    const r = await serverGenerate(prompt, { temperature: 0.4, maxOutputTokens: 700, timeoutMs: 45000 });
+    const o = parseJsonObj(r && r.text);
+    const arr = o && Array.isArray(o.items) ? o.items : [];
+    let added = 0;
+    arr.slice(0, 5).forEach(x => {
+      if (!x || !x.text) return;
+      const res = memoAdd(String(x.text), MEMO_KIND[x.kind] ? x.kind : 'note', 'ai');
+      if (res && res.added) added++;
+    });
+    memoRender();
+    toast(added ? 'AI가 기억 ' + added + '개를 새로 정리했습니다' : '새로 남길 기억이 없습니다 (이미 알고 있는 내용)');
+  }catch(err){
+    toast('기억 정리에 실패했습니다 · ' + String((err && err.message) || err).slice(0, 60));
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = prev; }
+  }
+}
+
+/* ============================================================
+   v3.0 · 암호화 백업 (Web Crypto · AES-GCM 256 + PBKDF2)
+   ============================================================ */
+const ZZ_ENC = { iter: 150000, kind: 'zzirit-encrypted', v: 1 };
+let ENC_MODE = 'export';
+let ENC_PENDING = null;
+
+function cryptoReady(){
+  return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues && window.TextEncoder && window.TextDecoder);
+}
+function bufToB64(buf){
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+function b64ToBuf(b64){
+  const bin = atob(String(b64 || ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+async function zzDeriveKey(password, salt){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: salt, iterations: ZZ_ENC.iter, hash: 'SHA-256' },
+    base,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+async function zzEncrypt(payload, password){
+  if (!cryptoReady()) throw new Error('이 브라우저(비보안 http)에서는 암호화를 쓸 수 없습니다. https 주소에서 다시 시도해 주세요.');
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await zzDeriveKey(password, salt);
+  const data = new TextEncoder().encode(JSON.stringify(payload));
+  const enc = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, data);
+  return {
+    app: 'zzirit-pd', kind: ZZ_ENC.kind, v: ZZ_ENC.v,
+    createdAt: new Date().toISOString(),
+    kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: ZZ_ENC.iter, salt: bufToB64(salt) },
+    cipher: { name: 'AES-GCM', iv: bufToB64(iv) },
+    data: bufToB64(enc)
+  };
+}
+async function zzDecrypt(obj, password){
+  if (!obj || obj.kind !== ZZ_ENC.kind) throw new Error('찌릿PD 암호화 백업 파일이 아닙니다.');
+  if (!cryptoReady()) throw new Error('이 브라우저에서 복호화를 할 수 없습니다. https 주소에서 다시 시도해 주세요.');
+  const salt = new Uint8Array(b64ToBuf(obj.kdf && obj.kdf.salt));
+  const iv = new Uint8Array(b64ToBuf(obj.cipher && obj.cipher.iv));
+  const key = await zzDeriveKey(password, salt);
+  let plain;
+  try{
+    plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, b64ToBuf(obj.data));
+  }catch(e){
+    throw new Error('비밀번호가 맞지 않거나 파일이 손상되었습니다.');
+  }
+  const txt = new TextDecoder().decode(plain);
+  return JSON.parse(txt);
+}
+function openEncModal(mode, pending){
+  ENC_MODE = mode;
+  ENC_PENDING = pending || null;
+  const m = $('#encModal');
+  if (!m) return;
+  const isExp = mode === 'export';
+  $('#encTitle').textContent = isExp ? '암호화 백업 만들기' : '암호화 백업 복원';
+  $('#encLead').textContent = isExp ? '작업실 전체를 비밀번호로 잠급니다. 파일이 새어도 비밀번호 없이는 열리지 않습니다.' : '백업 파일의 비밀번호를 넣어 주세요. 비밀번호는 이 기기 밖으로 나가지 않습니다.';
+  $('#encPw2Field').hidden = !isExp;
+  $('#encGo').textContent = isExp ? '암호화 백업 만들기' : '복원하기';
+  $('#encPw').value = ''; if ($('#encPw2')) $('#encPw2').value = '';
+  const st = $('#encStatus'); if (st){ st.hidden = true; st.textContent = ''; }
+  m.hidden = false;
+  setTimeout(() => { const el = $('#encPw'); if (el) el.focus(); }, 80);
+}
+function closeEncModal(){ const m = $('#encModal'); if (m) m.hidden = true; $('#encPw').value = ''; if ($('#encPw2')) $('#encPw2').value = ''; ENC_PENDING = null; }
+function encStatus(kind, msg){
+  const st = $('#encStatus');
+  if (!st) return;
+  st.hidden = false;
+  st.className = 'brain-status' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
+  st.textContent = msg;
+}
+async function encGo(){
+  const pw = ($('#encPw') && $('#encPw').value) || '';
+  if (pw.length < 8){ encStatus('err', '비밀번호는 8자 이상으로 정해 주세요.'); $('#encPw').focus(); return; }
+  if (ENC_MODE === 'export'){
+    const pw2 = ($('#encPw2') && $('#encPw2').value) || '';
+    if (pw !== pw2){ encStatus('err', '비밀번호 확인이 같지 않습니다.'); $('#encPw2').focus(); return; }
+    encStatus('info', '이 기기에서 암호화하는 중… (PBKDF2 15만 회)');
+    try{
+      const payload = workroomPayload();
+      payload.memo = { items: memo.items, auto: memo.auto };
+      const obj = await zzEncrypt(payload, pw);
+      const d = new Date();
+      const name = 'zzirit-pd-workroom-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.zzirit';
+      downloadText(name, JSON.stringify(obj, null, 2));
+      localStorage.setItem('zziritpd.lastBackup.v1', new Date().toISOString());
+      encStatus('ok', '암호화 백업을 만들었습니다. 비밀번호를 잊으면 복원할 수 없으니 따로 보관해 주세요.');
+      renderWorkroom();
+      setTimeout(closeEncModal, 1400);
+      toast('암호화 백업(.zzirit)을 저장했습니다');
+    }catch(err){
+      encStatus('err', String((err && err.message) || err));
+    }
+    return;
+  }
+  // import
+  if (!ENC_PENDING) { encStatus('err', '복원할 파일이 없습니다.'); return; }
+  encStatus('info', '잠금을 풀고 있습니다…');
+  try{
+    const payload = await zzDecrypt(ENC_PENDING, pw);
+    workroomApply(payload);
+    encStatus('ok', '복원했습니다.');
+    setTimeout(closeEncModal, 900);
+  }catch(err){
+    encStatus('err', String((err && err.message) || err));
+  }
+}
+function renderWorkroom(){
+  const c = $('#wrCount'), p = $('#wrProjects'), m = $('#wrMemo');
+  if (c) c.textContent = (state.history || []).length;
+  if (p) p.textContent = (state.projects || []).length;
+  if (m) m.textContent = memo.items.length;
+  const st = $('#wrStatus');
+  if (st){
+    let last = '';
+    try{ last = localStorage.getItem('zziritpd.lastBackup.v1') || ''; }catch(e){}
+    const base = '최근 백업: ' + (last ? new Date(last).toLocaleString('ko-KR') : '아직 없음') +
+      ' · 최근 작업 <b>' + (state.history || []).length + '</b>건 · 프로젝트 <b>' + (state.projects || []).length + '</b>편 · PD 메모 <b>' + memo.items.length + '</b>개';
+    st.innerHTML = base;
+  }
+}
+
 /* ============================================================
    Samples — one click, real inputs
    ============================================================ */
@@ -9235,6 +10465,7 @@ function renderHome(){
   renderStamps();
   renderHomeBrainStrip();
   renderIdeas(false);
+  if (typeof renderWorkroom === 'function') renderWorkroom();
   const list = $('#recentList');
   if (!list) return;
   $('#homeCount') && ($('#homeCount').textContent = state.history.length + '건');
@@ -9304,7 +10535,7 @@ function closeNews(){
    Wiring
    ============================================================ */
 function decorateButtons(){
-  const actIcon = { copy: 'copy', download: 'download', regen: 'refresh' };
+  const actIcon = { copy: 'copy', download: 'download', regen: 'refresh', share: 'link' };
   $$('[data-act]').forEach(b => {
     if (b.querySelector('svg')) return;
     const ic = actIcon[b.getAttribute('data-act')];
@@ -9317,9 +10548,23 @@ function decorateButtons(){
   if (oceanRefresh && !oceanRefresh.querySelector('svg')) oceanRefresh.innerHTML = svgIcon('refresh', '', 12) + ' 새로고침';
   const copyQuests = $('#copyQuests');
   if (copyQuests && !copyQuests.querySelector('svg')) copyQuests.innerHTML = svgIcon('copy', '', 12) + ' 기록 전체 복사';
+  /* v3.0 · 모든 결과 카드에 공유 링크 버튼 (한 번만) */
+  $$('.result-bar').forEach(bar => {
+    if (bar.querySelector('[data-act="share"]')) return;
+    const cp = bar.querySelector('[data-act="copy"][data-tool]');
+    if (!cp) return;
+    const b = document.createElement('button');
+    b.className = 'btn btn-sm btn-ghost';
+    b.setAttribute('data-act', 'share');
+    b.setAttribute('data-tool', cp.getAttribute('data-tool'));
+    b.innerHTML = svgIcon('link', '', 12) + '<span>공유 링크</span>';
+    cp.parentNode.insertBefore(b, cp.nextSibling);
+  });
 }
 function init(){
   load();
+  memoLoad();
+  memoRender();
   $$('[data-form] input, [data-form] textarea, [data-form] select').forEach(el => {
     if (el.dataset.def === undefined) el.dataset.def = el.value;
   });
@@ -9669,12 +10914,98 @@ function init(){
   const hash = (location.hash || '').replace('#', '');
   if (hash && TOOL_META[hash]) showView(hash, { force: true });
 
-  // ocean refresh
+  // v3.0 · 트렌드 새로고침 = 실데이터 다시 불러오기
   $('#oceanRefresh') && $('#oceanRefresh').addEventListener('click', () => {
-    oceanSeeded++;
-    renderOcean();
-    toast('새로운 순서로 다시 뽑았습니다');
+    loadOcean(true);
   });
+  $('#oceanAiAgain') && $('#oceanAiAgain').addEventListener('click', () => {
+    if (!oceanState.trends){ toast('먼저 실시간 트렌드를 불러와 주세요'); return; }
+    oceanAi(oceanCat);
+  });
+  $('#oceanCopyAll') && $('#oceanCopyAll').addEventListener('click', async () => {
+    const list = oceanVisible();
+    if (!list.length){ toast('복사할 카드가 없습니다'); return; }
+    const ok = await copyText(oceanBriefText(list));
+    toast(ok ? '빈틈 각도 ' + list.length + '개 브리프를 복사했습니다' : '복사가 막혔습니다');
+  });
+
+  // v3.0 · 06 AI 썸네일 분석
+  $('#aiThumb') && $('#aiThumb').addEventListener('click', analyzeThumbAI);
+  $('#aiThumbAgain') && $('#aiThumbAgain').addEventListener('click', analyzeThumbAI);
+
+  // v3.0 · 09 AI 미션
+  $('#aiQuest') && $('#aiQuest').addEventListener('click', aiQuest);
+
+  // v3.0 · 10 유튜브 원본 불러오기
+  $('#shLoad') && $('#shLoad').addEventListener('click', loadShortsVideo);
+  $('#sh-url') && $('#sh-url').addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ e.preventDefault(); loadShortsVideo(); }
+  });
+
+  // v3.0 · PD 메모
+  $('#memoAddBtn') && $('#memoAddBtn').addEventListener('click', () => {
+    const txt = ($('#memoText') && $('#memoText').value) || '';
+    const kind = ($('#memoKind') && $('#memoKind').value) || 'note';
+    if (!txt.trim()){ toast('기억할 내용을 한 줄 적어 주세요'); return; }
+    memoAdd(txt, kind, 'user', { weight: 5 });
+    $('#memoText').value = '';
+    memoRender();
+    toast('기억에 추가했습니다 · 모든 AI 프롬프트에 반영됩니다');
+  });
+  $('#memoText') && $('#memoText').addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ e.preventDefault(); if ($('#memoAddBtn')) $('#memoAddBtn').click(); }
+  });
+  $('#memoAi') && $('#memoAi').addEventListener('click', memoAiCurate);
+  const memoAutoEl = $('#memoAuto');
+  if (memoAutoEl){
+    memoAutoEl.checked = memo.auto;
+    memoAutoEl.addEventListener('change', e => {
+      memo.auto = !!e.target.checked;
+      memoSave(); memoRender();
+      toast(memo.auto ? '자동 학습을 켰습니다 · 실행할 때마다 기억이 쌓입니다' : '자동 학습을 껐습니다 · 직접 추가만 반영됩니다');
+    });
+  }
+  $('#memoList') && $('#memoList').addEventListener('click', e => {
+    const ed = e.target.closest('[data-memo-edit]');
+    if (ed){ memoEditStart(ed.getAttribute('data-memo-edit')); return; }
+    const dl = e.target.closest('[data-memo-del]');
+    if (dl){ memoRemove(dl.getAttribute('data-memo-del')); return; }
+  });
+
+  // v3.0 · 작업실 백업 · 암호화
+  $('#wrExport') && $('#wrExport').addEventListener('click', workroomExport);
+  $('#wrEncrypt') && $('#wrEncrypt').addEventListener('click', () => {
+    if (!cryptoReady()){ toast('이 브라우저에서는 암호화를 쓸 수 없습니다 · https 주소에서 열어 주세요'); return; }
+    openEncModal('export');
+  });
+  $('#wrImportBtn') && $('#wrImportBtn').addEventListener('click', () => { const f = $('#wrImportFile'); if (f) f.click(); });
+  $('#wrImportFile') && $('#wrImportFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) workroomImportFile(f);
+    e.target.value = '';
+  });
+  $('#wrShareLatest') && $('#wrShareLatest').addEventListener('click', () => {
+    const last = (state.history || [])[0];
+    if (!last || !last.md){ toast('공유할 최근 기획안이 없습니다'); return; }
+    state.results[last.tool] = last.md;
+    state.lastVals[last.tool] = state.lastVals[last.tool] || {};
+    sharePlan(last.tool);
+  });
+  ['#encClose', '#encCancel'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', closeEncModal); });
+  $('#encModal') && $('#encModal').addEventListener('click', e => { if (e.target === $('#encModal')) closeEncModal(); });
+  $('#encGo') && $('#encGo').addEventListener('click', encGo);
+  $('#encPw') && $('#encPw').addEventListener('keydown', e => { if (e.key === 'Enter' && ENC_MODE !== 'export'){ e.preventDefault(); encGo(); } });
+  $('#encPw2') && $('#encPw2').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); encGo(); } });
+  const shClose = $('#shareClose'); if (shClose) shClose.addEventListener('click', closeShareModal);
+  $('#shareModal') && $('#shareModal').addEventListener('click', e => { if (e.target === $('#shareModal')) closeShareModal(); });
+  $('#shareCopy') && $('#shareCopy').addEventListener('click', async () => {
+    const url = ($('#shareLinkText') && $('#shareLinkText').value) || '';
+    if (!url){ toast('공유 링크가 없습니다'); return; }
+    const ok = await copyText(url);
+    toast(ok ? '공유 링크를 복사했습니다' : '복사가 막혔습니다 · 주소를 직접 선택해 복사해 주세요');
+  });
+  $('#shareSave') && $('#shareSave').addEventListener('click', saveSharedPlan);
+  handleShareHash();
 
   // PWA (설치 유도 · 법적 고지 모달)
   PWA.init();

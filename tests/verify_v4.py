@@ -14,7 +14,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORT = 8942
+PORT = 18942
 SHOT = os.path.join(os.path.dirname(ROOT), "..", "downloads", "youtube-pd-stage1-v4.png")
 SHOT = os.path.abspath(SHOT)
 
@@ -38,6 +38,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def start_server():
     handler = functools.partial(QuietHandler, directory=ROOT)
+    socketserver.TCPServer.allow_reuse_address = True
     httpd = socketserver.TCPServer(("127.0.0.1", PORT), handler)
     httpd.allow_reuse_address = True
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -66,13 +67,22 @@ def main():
         print("\n[1] 기본 UI · LIVE/LAB 구분")
         check("title", "찌릿PD" in page.title(), page.title())
         check("LIVE section labels", page.locator(".nav-sec.live-sec").count() == 2)
-        check("LAB section labels", page.locator(".nav-sec.lab-sec").count() == 2)
+        # v3.0: 06·07·09가 실제 AI/실데이터로 승격 → LAB 섹션 없음, 전 도구 LIVE
+        check("LIVE section covers 01–10", page.locator(".nav-sec.live-sec").count() == 2)
+        check("LAB section removed", page.locator(".nav-sec.lab-sec").count() == 0,
+              page.locator(".nav-sec.lab-sec").count())
+        live_nav = page.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
+        check("rail order 01–10", live_nav[4:] == ["comments", "format", "screening", "series", "collab",
+                                                  "thumbnail", "ocean", "autopsy", "quest", "shorts"], live_nav)
         check("stage-1 profile chips", page.locator(".badge.profile-chip[data-profile-open]").count() >= 5)
         live_badges = page.locator(".head-badges .badge.live-badge").count()
         check("LIVE badges in stage-1 panels", live_badges >= 5, live_badges)
-        # v2.3: 08·10은 LIVE로 승격 → LAB(시뮬레이터) 패널은 06·07·09 3개
-        check("LAB badges in remaining stage-2 panels", page.locator(".head-badges .badge.sim").count() == 3,
+        # v3.0: 모든 도구가 LIVE — LAB 배지는 0개
+        check("LAB badges removed", page.locator(".head-badges .badge.sim").count() == 0,
               page.locator(".head-badges .badge.sim").count())
+        # 01–05 + 방송 구성(S) + 06~10 = 11
+        check("LIVE badges 11 (01–05·S·06–10)", page.locator(".head-badges .badge.live-badge").count() == 11,
+              page.locator(".head-badges .badge.live-badge").count())
 
         print("\n[2] 채널 프로필 저장")
         page.click("#profileBtn")
@@ -167,7 +177,7 @@ def main():
         page.click("#panel-shorts [data-sample]")
         page.click("#panel-shorts [data-submit]")
         page.wait_for_selector("#out-shorts article.md", timeout=20000)
-        check("shorts (LAB) still works", len(page.inner_text("#out-shorts")) > 1000)
+        check("shorts still works", len(page.inner_text("#out-shorts")) > 1000)
 
         print("\n[6] 유튜브 자동 수집 · 로컬 폴백")
         page.click(".nav-item[data-nav='comments']")

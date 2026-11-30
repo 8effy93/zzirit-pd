@@ -346,7 +346,9 @@ def run():
         pg.fill('#panel-script [name="topic"]', "자취 조명 바꾸기")
         pg.click("#panel-script [data-submit]")
         pg.wait_for_timeout(2200)
-        gen_prompt = prompts[-1]
+        # v3.0: 생성 뒤 PD 메모 자동 학습 호출이 한 번 더 나간다 → 본 생성 프롬프트만 고른다
+        gen_only = [x for x in prompts if '장기 기억을 관리하는 PD' not in x]
+        gen_prompt = gen_only[-1] if gen_only else prompts[-1]
         check("AI 프롬프트에 말투·얼굴·예산·금기 강제", all(k in gen_prompt for k in ("[내 채널 프로필 조건", "금기", "정치", "얼굴", "예산")), gen_prompt[:400])
         check("참고 채널 헤더로 주입", "참고 채널 메모리" in gen_prompt, gen_prompt[:200])
 

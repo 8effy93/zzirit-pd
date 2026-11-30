@@ -105,7 +105,8 @@ def run():
         check("루틴·3일 순서는 접기(details)로", pg.locator("#panel-home details.home-more").count() == 1)
         check("접기는 기본 닫힘", not pg.eval_on_selector("#panel-home details.home-more", "e=>e.open"))
         kids = pg.eval_on_selector_all("#panel-home > *", "els=>els.map(e=>e.className||e.tagName)")
-        check("홈 섹션 수 10 이하", len(kids) <= 10, kids)
+        # v3.0: 작업실 보관함(백업·공유) 카드가 추가되어 11
+        check("홈 섹션 수 12 이하", len(kids) <= 12, kids)
         order = pg.evaluate("""() => {
           const ids = ['profileStrip','todayIdeas','toolGrid','recentList'];
           const ys = ids.map(id => { const el = document.getElementById(id); return el ? el.getBoundingClientRect().top + window.scrollY : -1; });
@@ -178,28 +179,30 @@ def run():
 
         print("\n[4] LIVE / LAB 구분")
         check("사이드바 LIVE 섹션 2개(데스크톱+드로어)", pg.locator(".nav-sec.live-sec").count() == 2)
-        check("사이드바 LAB 섹션 2개", pg.locator(".nav-sec.lab-sec").count() == 2)
+        check("사이드바 LAB 섹션 제거(v3.0 전 도구 LIVE)", pg.locator(".nav-sec.lab-sec").count() == 0,
+              pg.locator(".nav-sec.lab-sec").count())
         rail = pg.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
-        check("LIVE 그룹: 01–05·08·10", rail[4:11] == ["comments", "format", "screening", "series", "collab", "autopsy", "shorts"], rail)
-        check("LAB 그룹: 06·07·09", rail[11:] == ["thumbnail", "ocean", "quest"], rail)
-        check("08·10이 LAB 그룹보다 앞", rail.index("autopsy") < rail.index("thumbnail") and rail.index("shorts") < rail.index("thumbnail"))
-        check("LAB 항목 3개에 LAB 표시", pg.locator(".rail .nav-item .mtag.lab").count() == 3,
+        check("LIVE 그룹: 01–10 순서", rail[4:] == ["comments", "format", "screening", "series", "collab",
+                                                   "thumbnail", "ocean", "autopsy", "quest", "shorts"], rail)
+        check("LAB 표시 없음", pg.locator(".rail .nav-item .mtag.lab").count() == 0,
               pg.locator(".rail .nav-item .mtag.lab").count())
         check("08·10 사이드바에는 LAB 표시 없음",
               pg.locator(".rail .nav-item[data-nav='autopsy'] .mtag").count() == 0 and
               pg.locator(".rail .nav-item[data-nav='shorts'] .mtag").count() == 0)
         check("08 패널 배지 LIVE", pg.locator("#panel-autopsy .head-badges .badge.live-badge").count() == 1)
         check("10 패널 배지 LIVE", pg.locator("#panel-shorts .head-badges .badge.live-badge").count() == 1)
-        check("남은 LAB 패널 3개", pg.locator(".head-badges .badge.sim").count() == 3,
+        check("LAB 패널 배지 0개", pg.locator(".head-badges .badge.sim").count() == 0,
               pg.locator(".head-badges .badge.sim").count())
         grid_txt = pg.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.innerText)")
         check("도구 카드에 LIVE/LAB 표기", all(("LIVE" in t or "LAB" in t) for t in grid_txt), grid_txt[:2])
         live_cards = [t for t in grid_txt if "LIVE" in t]
-        check("카드 LIVE 7개(01–05·08·10)", len(live_cards) == 7, len(live_cards))
+        check("카드 LIVE 10개(01–10)", len(live_cards) == 10, len(live_cards))
         check("08 카드 LIVE", any("망한 vs 떡상" in t and "LIVE" in t for t in grid_txt))
         check("10 카드 LIVE", any("쇼츠 낚시꾼" in t and "LIVE" in t for t in grid_txt))
-        check("06 카드 LAB", any("썸네일 배틀룸" in t and "LAB" in t for t in grid_txt))
-        check("홈 안내문이 LIVE/LAB 설명", "LAB" in pg.inner_text(".at-sub") and "LIVE" in pg.inner_text(".at-sub"))
+        check("06 카드 LIVE", any("썸네일 배틀룸" in t and "LIVE" in t for t in grid_txt))
+        check("07 카드 LIVE", any("블루오션" in t and "LIVE" in t for t in grid_txt))
+        check("09 카드 LIVE", any("예능 작가" in t and "LIVE" in t for t in grid_txt))
+        check("홈 안내문이 실데이터 설명", "LIVE" in pg.inner_text(".at-sub") and "실시간" in pg.inner_text(".at-sub"))
 
         print("\n[5] 08·10 서버 AI 실제 호출")
         ctx2 = b.new_context(viewport={"width": 1440, "height": 1000}, locale="ko-KR")
@@ -253,16 +256,16 @@ def run():
         pg2.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v23-tools.png"), full_page=False)
 
         print("\n[6] 버전 · 캐시 · 대외 문구")
-        check("배너 v2.3", "v2.3" in pg.inner_text("#verStrip"), pg.inner_text("#verStrip")[:40])
-        check("푸터 버전 v2.3", "v2.3" in pg.inner_text(".foot-ver"))
+        check("배너 v3.0", "v3.0" in pg.inner_text("#verStrip"), pg.inner_text("#verStrip")[:40])
+        check("푸터 버전 v3.0", "v3.0" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-2.3.0", "zziritpd-2.3.0" in sw)
+        check("서비스워커 캐시 zziritpd-3.0.0", "zziritpd-3.0.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v2.3", "const APP_VERSION = 'v2.3'" in html)
+        check("APP_VERSION v3.0", "const APP_VERSION = 'v3.0'" in html)
         pg.click("[data-news]")
         pg.wait_for_timeout(300)
         news = pg.inner_text("#newsModal")
-        check("업데이트 소식에 v2.3 블록", "v2.3" in news and "LIVE/LAB" in news.replace(" ", ""), news[:120])
+        check("업데이트 소식에 v3.0 블록", "v3.0" in news and "암호화" in news, news[:120])
         pg.click("#newsClose")
         pg.wait_for_timeout(200)
         leak = []
