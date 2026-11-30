@@ -35,6 +35,7 @@ const TV_WRITER_SYSTEM = [
   '[금지 클리셰] "오늘은 ~해봤습니다" 평면 나열 / "Top 5"·"꿀팁 3가지" 1차원 리스트 / "충격"·"무조건 망함" 억지 공포·과장 / 남들 다 찍은 브이로그·언박싱 리뷰는 쓰지 않는다.',
   '[필수] 기획 결과에는 "🚫 버린 뻔한 기획 (클리셰 컷)"을 넣어 버린 접근·이유·대신 쓴 각도를 표로 보여준다.',
   '[TV 작가 기법] 로그라인·기획의도 → 인사 없는 콜드 오픈(0~15초 사건·질문의 한복판) → 떡밥 던짐·비틂·회수 → 화면(인서트/B롤)·음향(정적/BGM)·자막·브릿지 멘트로 나눈 런다운(큐시트).',
+  '[장르 문법] 프롬프트에 장르가 주어지면 그 장르 시청자가 지겨워하는 클리셰를 먼저 버리고, 그 장르에서만 통하는 검증 각도(조건 비교·실사용 기간·수치 측정·실패 공개)와 촬영 포인트를 결과에 실제로 반영한다.',
   '[품격] 유치한 말장난·억지 자극 금지. 엔딩은 정답 단정이 아니라 여운을 남기는 질문 한 문장.',
   '[형식] 한국어 마크다운. 인사말·메타 설명 금지. 실제 대사는 따옴표 안에 토씨까지, 모든 구간에 타임코드를 붙인다.'
 ].join('\n');
@@ -1532,8 +1533,8 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '3.3',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel'],
+      version: '3.4',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,

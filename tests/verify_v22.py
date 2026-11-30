@@ -162,7 +162,8 @@ def run():
         pg2.click(".nav-item[data-nav='comments']")
         pg2.wait_for_timeout(300)
         open_comments(pg2)
-        prompt = json.loads(prompts[0]).get("prompt", "") if prompts else ""
+        gen_prompts = [x for x in prompts if "사전 집계" in x]
+        prompt = json.loads(gen_prompts[-1] if gen_prompts else (prompts[-1] if prompts else "{}")).get("prompt", "")
         check("프롬프트에 사전 집계 블록", "## 반복 키워드 사전 집계" in prompt, prompt[:200])
         check("프롬프트에 배터리 4회", "- 배터리: 4회" in prompt, prompt[prompt.find("사전 집계"):][:260])
         check("프롬프트에 상위 5개 기준 안내", "상위 5개만 집계했다" in prompt)

@@ -1810,6 +1810,27 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .idea-field .if-lbl{font-size:10px;color:var(--text-3);white-space:nowrap;margin-right:2px}
 .idea-field .if-note{font-size:9.5px;color:var(--text-3);margin-left:auto;line-height:1.45}
 .idea-field[hidden]{display:none}
+.cb-genre{margin:2px 0 7px;font-size:9.5px;color:var(--text-3);line-height:1.5}
+.cb-genre b{color:var(--accent);font-weight:600}
+/* v3.4 · 장르 문법 표시 */
+.genre-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:2px 0 10px;padding:7px 9px;border-radius:8px;border:1px dashed rgba(161,146,255,.35);background:rgba(161,146,255,.05);font-size:10px;color:var(--text-3)}
+.genre-line .gl-lbl{font-size:9px;color:var(--accent);border:1px solid rgba(161,146,255,.35);border-radius:4px;padding:0 4px;white-space:nowrap}
+.genre-line b{font-size:10px;color:var(--text-2);font-weight:600;flex:1 1 130px;line-height:1.5}
+.genre-line .gl-note{font-size:9px;color:var(--text-3)}
+.badge.genre-badge{color:var(--accent);border-color:rgba(161,146,255,.32);background:rgba(161,146,255,.07);max-width:100%;white-space:normal}
+/* v3.4 · 장르 12종 + 직접 입력 — 데스크톱은 전부, 모바일은 5개 + 더보기 */
+.idea-field .if-more{display:none}
+.idea-field .if-custom-box{display:inline-flex;gap:4px;align-items:center;flex:1 1 230px;max-width:320px}
+.idea-field .if-custom-box[hidden]{display:none}
+.idea-field .if-custom-box input{flex:1 1 110px;min-width:96px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:10.5px;color:var(--text)}
+.idea-field .if-custom-box input:focus{outline:none;border-color:var(--accent)}
+@media (max-width:640px){
+  .idea-field .if-extra{display:none}
+  .idea-field[data-expanded="true"] .if-extra{display:inline-block}
+  .idea-field .if-more{display:inline-block}
+  .idea-field .if-note{flex-basis:100%;margin-left:0}
+  .idea-field .if-custom-box{flex-basis:100%;max-width:none}
+}
 .idea-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);font-size:10px;color:var(--text-3)}
 .idea-flow b{color:var(--text-2);font-weight:600;margin-right:2px}
 .idea-flow span{border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--text-2)}
@@ -2228,13 +2249,27 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <button class="btn btn-sm btn-ghost" type="button" id="ideasRefresh"><svg class="ic" style="width:11px;height:11px"><use href="#i-refresh"/></svg>다시 뽑기</button>
             </div>
           </div>
-          <div class="idea-chips idea-field" id="ideaFieldRow">
-            <span class="if-lbl">분야</span>
+          <div class="idea-chips idea-field" id="ideaFieldRow" data-expanded="false">
+            <span class="if-lbl">장르</span>
             <button class="chip-btn" type="button" data-idea-field="게임">게임</button>
             <button class="chip-btn" type="button" data-idea-field="일상·브이로그">일상·브이로그</button>
             <button class="chip-btn" type="button" data-idea-field="테크·리뷰">테크·리뷰</button>
             <button class="chip-btn" type="button" data-idea-field="정보·썰">정보·썰</button>
             <button class="chip-btn" type="button" data-idea-field="요리·먹방">요리·먹방</button>
+            <button class="chip-btn if-extra" type="button" data-idea-field="뷰티·패션">뷰티·패션</button>
+            <button class="chip-btn if-extra" type="button" data-idea-field="재테크·경제">재테크·경제</button>
+            <button class="chip-btn if-extra" type="button" data-idea-field="운동·건강">운동·건강</button>
+            <button class="chip-btn if-extra" type="button" data-idea-field="여행·캠핑">여행·캠핑</button>
+            <button class="chip-btn if-extra" type="button" data-idea-field="반려동물">반려동물</button>
+            <button class="chip-btn if-extra" type="button" data-idea-field="음악·창작">음악·창작</button>
+            <button class="chip-btn if-extra" type="button" data-idea-field="교육·공부">교육·공부</button>
+            <button class="chip-btn" type="button" data-idea-custom>직접 입력</button>
+            <button class="chip-btn if-more" type="button" data-idea-more aria-expanded="false" aria-controls="ideaFieldRow">더보기 7</button>
+            <span class="if-custom-box" id="ideaCustomBox" hidden>
+              <input id="ideaCustomInput" type="text" maxlength="16" placeholder="예: 자동차, 육아, 낚시" autocomplete="off" spellcheck="false" aria-label="직접 입력할 분야">
+              <button class="chip-btn on" type="button" data-idea-custom-apply>적용</button>
+              <button class="chip-btn" type="button" data-idea-custom-cancel>취소</button>
+            </span>
             <span class="if-note" id="ideaFieldNote">채널을 연결하기 전엔 분야 예시로 뽑습니다</span>
           </div>
           <div class="idea-cond">
@@ -2486,13 +2521,14 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div>
             <h1>런다운 — 방송국 구성안으로 한 편을 짠다</h1>
             <p class="lead">TV 작가가 쓰는 순서 그대로 짭니다. <b>로그라인·기획의도 → 떡밥 설계(던짐·비틂·회수) → 콜드 오픈 0~15초 → 런다운(큐시트)</b>까지, 화면(인서트·B롤)·음향(정적·BGM)·자막·브릿지 멘트를 구분해 촬영·편집에 바로 넘깁니다.</p>
-            <div class="panel-tags"><span class="badge live-badge">● 런다운·큐시트</span><span class="badge">떡밥 회수</span><span class="badge">스토리 결 4종</span><span class="badge">클리셰 컷</span></div>
+            <div class="panel-tags"><span class="badge live-badge">● 런다운·큐시트</span><span class="badge">떡밥 회수</span><span class="badge">스토리 결 4종</span><span class="badge">클리셰 컷</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
           </div>
           <div class="head-badges"><span class="badge live-badge">LIVE · 제작</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
         </div>
         <div class="workspace">
           <form class="card form-card" data-form="script" novalidate>
             <h2>이번 편 아이디어 <span class="hint">주제만 있어도 됩니다</span></h2>
+            <div class="genre-line"><span class="gl-lbl">장르 문법</span><b id="sc-genreBadge" data-genre-badge>장르 미지정</b><span class="gl-note">홈 분야 칩·내 채널 프로필에서 바꿉니다</span></div>
             <div class="story-field">
               <span class="sf-lbl">스토리 결 <span class="opt">한 번 누르면 이 결로 다시 짭니다</span></span>
               <div class="idea-chips story-row" id="scriptStoryChips">
@@ -2570,7 +2606,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div>
             <h1>댓글창 갈증 레이더</h1>
             <p class="lead">댓글 수천 개에서 “2편 언제 나와요”, “근데 왜 이건 안 다뤄요”만 골라냅니다. 시청자가 이미 말한 수요를, 아직 아무도 안 찍은 3개의 빈틈 주제로 바꿔 드립니다.</p>
-            <div class="panel-tags"><span class="badge live-badge">● 실제 입력 분석</span><span class="badge">빈틈 주제 3</span><span class="badge">추천 제목 3</span></div>
+            <div class="panel-tags"><span class="badge live-badge">● 실제 입력 분석</span><span class="badge">빈틈 주제 3</span><span class="badge">추천 제목 3</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
           </div>
           <div class="head-badges"><span class="badge live-badge">LIVE · 핵심</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
         </div>
@@ -2700,7 +2736,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div>
             <h1>가상 시청자 100명 모의 시사회</h1>
             <p class="lead">업로드 전에 제목·썸네일 문구·대본을 넣으면 10대부터 까칠한 평론가까지 7개 AI 페르소나가 먼저 봅니다. 어디서 나가고, 어디서 논란이 될지를 <b>추정</b>으로 찍어 드립니다.</p>
-            <div class="panel-tags"><span class="badge live-badge">● AI 페르소나 시뮬레이션</span><span class="badge">실제 트래픽 테스트 전 사전 점검</span><span class="badge">이탈 타임스탬프</span><span class="badge">악플 리스크</span></div>
+            <div class="panel-tags"><span class="badge live-badge">● AI 페르소나 시뮬레이션</span><span class="badge">실제 트래픽 테스트 전 사전 점검</span><span class="badge">이탈 타임스탬프</span><span class="badge">악플 리스크</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
           </div>
           <div class="head-badges"><span class="badge live-badge">LIVE · 핵심</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
         </div>
@@ -3297,7 +3333,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v3.3 · PWA</span>
+        <span class="foot-ver">v3.4 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3451,6 +3487,26 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <label for="pf-field">주요 분야</label>
           <input id="pf-field" type="text" placeholder="예: 자취 요리 / IT 리뷰 / 반려묘 브이로그" autocomplete="off">
         </div>
+        <div class="field full">
+          <label for="pf-genre">채널 기본 장르 <span class="opt">12종 중 하나 또는 직접 입력</span></label>
+          <select id="pf-genre">
+            <option value="">설정 안 함</option>
+            <option value="게임">게임</option>
+            <option value="일상·브이로그">일상·브이로그</option>
+            <option value="테크·리뷰">테크·리뷰</option>
+            <option value="정보·썰">정보·썰</option>
+            <option value="요리·먹방">요리·먹방</option>
+            <option value="뷰티·패션">뷰티·패션</option>
+            <option value="재테크·경제">재테크·경제</option>
+            <option value="운동·건강">운동·건강</option>
+            <option value="여행·캠핑">여행·캠핑</option>
+            <option value="반려동물">반려동물</option>
+            <option value="음악·창작">음악·창작</option>
+            <option value="교육·공부">교육·공부</option>
+            <option value="직접 입력">직접 입력</option>
+          </select>
+          <input id="pf-genre-custom" type="text" maxlength="16" placeholder="예: 자동차, 육아, 낚시" autocomplete="off" spellcheck="false" hidden>
+        </div>
         <div class="field">
           <label for="pf-size">구독자 규모</label>
           <select id="pf-size">
@@ -3589,7 +3645,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v3.3 — 계정 관리와 정직한 고지</b>입니다. 클라우드 작업실에 <b>비밀번호 변경 · 복구 코드 발급 · 비밀번호 재설정 · 계정 영구 삭제</b>가 붙었고, 홈의 <b>오늘의 아이디어 3선</b>은 하루 한 번만 AI로 만들고 새로고침에는 캐시로 바로 뜹니다(서버 AI 재호출 없음). 05 합방은 <b>상대 @핸들</b>을 넣으면 실제 채널의 최근 영상 15개를 읽어 비교하고, 내 채널 메모리에는 공개 API로 볼 수 없는 <b>스튜디오 지표(CTR·시청 지속·연령·유입)</b>를 직접 넣을 수 있습니다. AI가 아닌 결과에는 <b>내장 엔진 배지</b>를, 시사회에는 <b>AI 페르소나 시뮬레이션</b>임을 분명히 적습니다.</p>
+        <p><b>v3.4 — 장르 12종과 맞춤 문법</b>입니다. 홈의 장르 칩이 <b>게임 · 일상·브이로그 · 테크·리뷰 · 정보·썰 · 요리·먹방 · 뷰티·패션 · 재테크·경제 · 운동·건강 · 여행·캠핑 · 반려동물 · 음악·창작 · 교육·공부</b> 12종과 <b>직접 입력</b>(자동차·육아·낚시 등)으로 늘었습니다. 고른 장르의 <b>클리셰 · 전용 검증 각도 · 촬영 포인트</b>가 아이디어 3선·S 런다운·01 갈증 레이더·03 시사회의 AI 프롬프트와 내장 엔진 양쪽에 들어가, 장르를 바꾸면 결과 각도가 확실히 달라집니다. <b>내 채널 프로필</b>에 기본 장르를 저장하면 홈과 도구가 그 장르로 시작합니다.</p>
+        <p style="margin-top:10px"><b>v3.3 — 계정 관리와 정직한 고지</b>입니다. 클라우드 작업실에 <b>비밀번호 변경 · 복구 코드 발급 · 비밀번호 재설정 · 계정 영구 삭제</b>가 붙었고, 홈의 <b>오늘의 아이디어 3선</b>은 하루 한 번만 AI로 만들고 새로고침에는 캐시로 바로 뜹니다(서버 AI 재호출 없음). 05 합방은 <b>상대 @핸들</b>을 넣으면 실제 채널의 최근 영상 15개를 읽어 비교하고, 내 채널 메모리에는 공개 API로 볼 수 없는 <b>스튜디오 지표(CTR·시청 지속·연령·유입)</b>를 직접 넣을 수 있습니다. AI가 아닌 결과에는 <b>내장 엔진 배지</b>를, 시사회에는 <b>AI 페르소나 시뮬레이션</b>임을 분명히 적습니다.</p>
         <p style="margin-top:10px">v3.2에서는 아이디와 비밀번호만 정하면 작업실 전체가 서버(Cloudflare D1)에 자동 저장되어, 폰에서 짜던 편을 PC에서 그대로 이어가게 했습니다. 처음 로그인할 때는 이 기기의 기록을 서버 내용과 <b>합쳐</b> 하나도 지우지 않습니다. 비밀번호는 PBKDF2-SHA256 <b>랜덤</b> 솔트로 해싱해 저장합니다.</p>
         <p style="margin-top:10px">v3.1에서는 모든 결과에 <b>로그라인·기획의도</b>를 먼저 세우고, 0~15초는 인사 없는 <b>콜드 오픈</b>, 초반의 의문(떡밥)을 중반에 한 번 비틀고 결말에서 회수하는 <b>런다운(큐시트)</b>을 화면·음향·자막·브릿지 멘트로 나누어 썼습니다.</p>
         <p style="margin-top:10px">이전 버전(v3.0)에서는 06·07·09·10이 실제 AI·실데이터로 붙었습니다.</p> 썸네일은 Gemini Vision이 이미지를 직접 보고 시선·가독성을 진단하고, 블루오션은 YouTube 인기 급상승을 실시간으로 읽어 한국 미상륙 각도를 뽑고, 예능 작가는 지금 상황으로 돌발 미션 3개를 짜고, 쇼츠는 유튜브 URL만 넣으면 자막·챕터·댓글을 모아 바로 분석합니다. 여기에 <b>자동 학습 PD 메모</b>(취향·금기·성공 요인 누적)와 <b>비밀번호 암호화 백업(.zzirit)</b>을 더했습니다.</p>
@@ -3598,6 +3655,16 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v3.4</span> 장르 12종 + 직접 입력 · 장르 맞춤 문법(클리셰·전용 각도·촬영 포인트) <span class="when">2026. 12. 1</span></h3>
+        <ul>
+          <li><b>🗂️ 장르 12종 + 직접 입력</b> — 게임 · 일상·브이로그 · 테크·리뷰 · 정보·썰 · 요리·먹방에 <b>뷰티·패션 · 재테크·경제 · 운동·건강 · 여행·캠핑 · 반려동물 · 음악·창작 · 교육·공부</b>를 더했습니다. 내 분야가 없으면 <b>직접 입력</b>에 적으면 됩니다. 모바일에서는 5개만 보이고 <b>더보기</b>로 펼칩니다.</li>
+          <li><b>🚫 장르 전용 클리셰 컷</b> — 장르마다 시청자가 이미 지겨워하는 뻔한 구성 3개(예: 게임의 “신작 첫 3시간 무편집 플레이”)를 정의하고, 아이디어 카드·런다운·갈증 레이더·시사회의 클리셰 컷 표가 그 장르 기준으로 바뀜니다. AI가 빠뜨리면 앱이 자동으로 붙입니다.</li>
+          <li><b>🎯 전용 검증 각도</b> — 장르마다 실제로 터지는 각도 2개(게임 “조건 통제 비교·판단 과정 추적”, 뷰티 “반쪽 비교·지속 실측” 등)를 아이디어 포맷 후보와 런다운 섹션에 넣습니다. 같은 주제라도 장르를 바꾸면 제목과 구성이 달라집니다.</li>
+          <li><b>🎥 촬영·구성 포인트</b> — HUD 배율·측정기 프레임·줄자·계기판처럼 그 장르에서 화면으로 증명해야 하는 것을 체크리스트와 콜드 오픈에 반영합니다.</li>
+          <li><b>🗂️ 내 채널 기본 장르</b> — 프로필에서 12종 또는 직접 입력 장르를 지정하면 localStorage·백업·클라우드로 함께 저장되고, 홈 3선과 도구가 그 장르 문법으로 시작합니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v3.3</span> 계정 관리 · 실제 채널 합방 · 하루 캐시 · 정직한 고지 <span class="when">2026. 11. 30</span></h3>
         <ul>
@@ -3702,7 +3769,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실 → v2.1 조건·제외·백업 → v2.3 첫 화면 동선 → v3.0 실제 AI·실데이터(06·07·09·10) → v3.1 포화 시장 전제·클리셰 차단·TV 작가 런다운 → v3.2 클라우드 작업실(폰·PC 동기화) · 문구 정리 → <b>v3.3 계정 관리(비번 변경·복구 코드·탈퇴) · 실제 채널 합방 · 하루 캐시 · 정직한 고지</b>가 더해졌습니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실 → v2.1 조건·제외·백업 → v2.3 첫 화면 동선 → v3.0 실제 AI·실데이터(06·07·09·10) → v3.1 포화 시장 전제·클리셰 차단·TV 작가 런다운 → v3.2 클라우드 작업실(폰·PC 동기화) · 문구 정리 → <b>v3.3 계정 관리(비번 변경·복구 코드·탈퇴) · 실제 채널 합방 · 하루 캐시 · 정직한 고지</b> → <b>v3.4 장르 12종(직접 입력 포함) · 장르 맞춤 문법(클리셰·전용 각도·촬영 포인트)</b>가 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
@@ -4202,7 +4269,7 @@ function paletteCatalog(){
     { kind: 'act', key: 'settings', label: 'AI 엔진 설정', hint: 'Gemini 키 · 모델 선택', meta: 'ACTION', icon: 'settings' },
     { kind: 'act', key: 'draw', label: '현장 미션 카드 열기', hint: '촬영 중 실시간 작가로 이동', meta: 'ACTION', icon: 'sparkles' },
     { kind: 'act', key: 'regen', label: '현재 도구 다시 생성', hint: '지금 열린 도구의 결과를 새로 뽑기', meta: 'ACTION', icon: 'refresh' },
-    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v3.3 계정 관리 · 실제 채널 합방 · 하루 캐시', meta: 'v3.3', icon: 'sparkles' }
+    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v3.4 장르 12종 · 장르 맞춤 문법', meta: 'v3.4', icon: 'sparkles' }
   );
   return rows;
 }
@@ -4306,7 +4373,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v3.3';
+const APP_VERSION = 'v3.4';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -4405,6 +4472,13 @@ function openProfile(){
   const m = $('#profileModal'); if (!m) return;
   $('#pf-name').value = p.name || '';
   $('#pf-field').value = p.field || '';
+  const gSel = $('#pf-genre');
+  const gInp = $('#pf-genre-custom');
+  if (gSel){
+    const gv = String(p.genre || '').trim();
+    gSel.value = !gv ? '' : (genreOf(gv) ? gv : GENRE_CUSTOM);
+    if (gInp){ gInp.hidden = gSel.value !== GENRE_CUSTOM; gInp.value = (gv && !genreOf(gv)) ? gv : ''; }
+  }
   $('#pf-size').value = p.size || '';
   $('#pf-face').value = p.face || '';
   $('#pf-tone').value = p.tone || '';
@@ -4417,9 +4491,17 @@ function openProfile(){
 }
 function closeProfile(){ const m = $('#profileModal'); if (m) m.hidden = true; }
 function readProfileForm(){
+  const gSel = $('#pf-genre');
+  const gInp = $('#pf-genre-custom');
+  let genre = gSel ? (gSel.value || '') : '';
+  if (genre === GENRE_CUSTOM){
+    const v = String((gInp && gInp.value) || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+    genre = v;
+  }
   return {
     name: ($('#pf-name').value || '').trim(),
     field: ($('#pf-field').value || '').trim(),
+    genre: genre,
     size: $('#pf-size').value || '',
     face: $('#pf-face').value || '',
     tone: $('#pf-tone').value || '',
@@ -4437,6 +4519,8 @@ function updateProfilePreview(){
   }
   const g = gearPlan(p);
   const bits = [];
+  const gObj = p.genre ? (genreOf(p.genre) || (p.genre ? customGenre(p.genre) : null)) : null;
+  if (gObj) bits.push('<b>기본 장르 ' + esc(gObj.label) + '</b> → ' + esc(gObj.custom ? '이 분야의 뻔한 구성을 버리고 조건 비교·실패 공개로 짭니다.' : '클리셰 ' + gObj.cliches.length + '종을 버리고 전용 각도 ' + gObj.formats.map(f => f.name).join(' · ') + '로 짭니다.'));
   if (p.face === 'off') bits.push('<b>얼굴 비공개</b> → 얼굴 클로즈업·표정 연기를 빼고 손·오버헤드·화면 녹화로만.');
   if (p.face === 'part') bits.push('<b>부분 공개</b> → 입 아래·손·목소리 중심.');
   if (p.face === 'on') bits.push('<b>얼굴 공개</b> → 표정 리액션을 결과에 넣습니다.');
@@ -4454,16 +4538,31 @@ function saveProfile(){
     $('#pf-budget').focus();
     return;
   }
+  const prevGenre = String((state.profile || {}).genre || '');
+  const gSelEl = $('#pf-genre');
+  if (gSelEl && gSelEl.value === GENRE_CUSTOM && !String(p.genre || '').trim()){
+    toast('직접 입력할 장르를 적어 주세요 (예: 자동차, 육아)');
+    if ($('#pf-genre-custom')) $('#pf-genre-custom').focus();
+    return;
+  }
   state.profile = p;
   if (String(p.taboo || '').trim()) memoAdd('금기: ' + String(p.taboo).trim(), 'taboo', 'auto', { weight: 3 });
   if (String(p.limit || '').trim()) memoAdd('촬영 제약: ' + String(p.limit).trim(), 'note', 'auto', { weight: 3 });
   if (String(p.budget || '').trim()) memoAdd('1편 예산 ' + String(p.budget).trim() + '만 원 이하', 'note', 'auto', { weight: 3 });
   if (String(p.tone || '').trim() && TONE_LABEL[p.tone]) memoAdd('말투: ' + TONE_LABEL[p.tone], 'taste', 'auto', { weight: 3 });
+  if (String(p.genre || '').trim()) memoAdd('기본 장르: ' + String(p.genre).trim(), 'note', 'auto', { weight: 3 });
   save();
   renderProfileUI();
+  if (typeof renderGenreBadges === 'function') renderGenreBadges();
   applyProfileAll();
+  /* v3.4 · 기본 장르가 바뀌면 오늘 캐시를 무효화해 새 장르 문법으로 다시 뽑는다 */
+  if (String(p.genre || '') !== prevGenre){
+    state.ideaCache = null;
+    try{ save(); }catch(e){}
+    setTimeout(() => { try{ ideasBoot(); }catch(e){} }, 0);
+  }
   closeProfile();
-  toast(profileAny(p) ? '채널 프로필 저장 완료 · 01~05에 반영됩니다' : '프로필을 비웠습니다');
+  toast(profileAny(p) ? '채널 프로필 저장 완료 · 01~05와 홈 장르 문법에 반영됩니다' : '프로필을 비웠습니다');
 }
 const PROFILE_TONE_MAP = { talk: '친근', cool: '냉정', emo: '감성', fun: '친근' };
 function setAutoField(el, val){
@@ -5769,7 +5868,7 @@ const PROFILE_EMPTY = { name: '', field: '', size: '', face: '', tone: '', budge
 
 function profileAny(p){
   p = p || state.profile || {};
-  return !!(String(p.name || '').trim() || String(p.field || '').trim() || String(p.budget || '').trim() || p.size || p.face || p.tone || String(p.limit || '').trim() || String(p.taboo || '').trim());
+  return !!(String(p.name || '').trim() || String(p.field || '').trim() || String(p.genre || '').trim() || String(p.budget || '').trim() || p.size || p.face || p.tone || String(p.limit || '').trim() || String(p.taboo || '').trim());
 }
 function profileBudget(p){
   const n = parseFloat((p || state.profile || {}).budget);
@@ -5780,6 +5879,7 @@ function profileSummary(p){
   const bits = [];
   if (String(p.name || '').trim()) bits.push(String(p.name).trim());
   if (String(p.field || '').trim()) bits.push(String(p.field).trim());
+  if (String(p.genre || '').trim()) bits.push('장르 ' + String(p.genre).trim());
   if (p.size && SIZE_LABEL[p.size]) bits.push(SIZE_LABEL[p.size]);
   if (p.face && FACE_LABEL[p.face]) bits.push(FACE_LABEL[p.face]);
   if (p.tone && TONE_LABEL[p.tone]) bits.push(TONE_LABEL[p.tone]);
@@ -5940,6 +6040,7 @@ const ENGINES_COMMENTS = {
         '',
         saturationBlock(),
         storyToneBlock(),
+        genrePromptBlock(),
         '',
         '출력 구조:',
         '## 진단 요약 (댓글 수, 반복 키워드 — 위 사전 집계와 같은 숫자, 감정 온도, 한 줄 결론)',
@@ -5989,7 +6090,33 @@ const ENGINES_COMMENTS = {
         : pos.length >= lines.length * 0.4 ? '🟢 따뜻함 — 신뢰 댓글이 많음'
         : '🌤️ 잔잔함 — 요청이 섞여 있음';
 
-      const gapBlocks = chosen.map((c, idx) => {
+      /* v3.4 · 장르를 고르면 빈틈 주제 3개를 그 장르의 실제 수요로 바꾼다 */
+      const cg = activeGenre();
+      const cgaps = (cg && cg.gaps && cg.gaps.length) ? cg.gaps : null;
+      const quoteForGap = (gx) => {
+        const toks = String((gx && gx.s) || '').split(/[^가-힣A-Za-z0-9]+/).filter(w => w.length >= 2);
+        return toks.length ? lines.filter(s => toks.some(w => s.indexOf(w) >= 0)).slice(0, 2) : [];
+      };
+      const gapBlocks = cgaps ? cgaps.map((gx, idx) => {
+        const quotes = quoteForGap(gx);
+        const quoteText = quotes.length
+          ? quotes.map(x => '> "' + x.slice(0, 90) + '"').join('\n>\n')
+          : '> (직접 인용할 댓글 없음 — ' + cg.label + ' 장르 기준 추정)';
+        const evidenceLine = quotes.length
+          ? '댓글 ' + quotes.length + '건이 이 지점을 직접 언급했습니다.'
+          : (lines.length ? '직접 언급은 적지만, 댓글 ' + lines.length + '건의 질문 결이 이 방향입니다.' : '댓글이 없어 ' + cg.label + ' 장르의 반복 수요로 추정했습니다.');
+        return [
+          '### ' + (idx + 1) + '. ' + gx.s,
+          '',
+          quoteText,
+          '',
+          '- **왜 빈틈인가** — ' + gx.why,
+          '- **근거** — ' + evidenceLine,
+          '- **예상 클릭 포인트** — ' + gx.click,
+          '- **첫 15초 설계** — ' + gx.first15,
+          '- **제작 난이도** — ' + star(idx === 0 ? 3 : 2) + ' · ' + (cg.custom ? '조건만 맞추면 폰 한 대로 가능, 반나절' : cg.label + ' 기본 장비로 촬영 가능, 반나절')
+        ].join('\n');
+      }).join('\n\n') : chosen.map((c, idx) => {
         const th = c.th;
         const quotes = (c.hits.length ? c.hits : lines.filter(s => th.re.test(s))).slice(0, 2);
         const quoteText = quotes.length
@@ -6038,7 +6165,7 @@ const ENGINES_COMMENTS = {
         return arr[Math.floor(rnd() * arr.length) % arr.length];
       };
       const psych = { sequel: '후속 기대', compare: '결정 장애 해소', flaw: '손실 회피', price: '숫자 호기심', beginner: '진입 장벽 제거', alternative: '대안 탐색', longterm: '신뢰·시간', secret: '전문성' };
-      const titleRows = chosen.map((c, i) => {
+      const titleRows = cgaps ? cgaps.map((gx, i) => '| ' + (i + 1) + ' | ' + (i % 2 ? gx.t2 : gx.t1) + ' | 장르 신뢰 | ' + (i === 0 ? '상' : '중상') + ' |').join('\n') : chosen.map((c, i) => {
         const t = pickTitle(c.th.key);
         return '| ' + (i + 1) + ' | ' + t + ' | ' + (psych[c.th.key] || '호기심') + ' | ' + (i === 0 ? '상' : '중상') + ' |';
       }).join('\n');
@@ -6052,12 +6179,12 @@ const ENGINES_COMMENTS = {
 
       /* ---- v4 · 실전 큐시트 ---- */
       const g1 = chosen[0].th;
-      const g1Phrase = {
+      const g1Phrase = cgaps ? cgaps[0].s : ({
         sequel: '2편에서 못 보여준 부분', compare: '두 제품의 진짜 차이', price: '가격의 진짜 기준',
         flaw: '단점만', beginner: '처음 시작하는 사람이 가장 먼저 하는 실수',
         alternative: '대신 쓸 만한 것', longterm: '3개월 뒤 실제 상태', secret: '잘하는 사람만 보는 기준'
-      }[g1.key] || '빈틈 하나';
-      const g1Promise = {
+      }[g1.key] || '빈틈 하나');
+      const g1Promise = cgaps ? (cgaps[0].why + ' 그래서 ' + cgaps[0].first15 + '로 시작해 ' + cgaps[0].click + '까지 한 번에 확인합니다.') : ({
         sequel: '1편에서 자르고 넘어간 장면부터 결말까지 순서대로 갑니다.',
         compare: '같은 조건에서 3주씩 써보고, 남은 하나만 말씀드립니다.',
         price: '영수증에 찍힌 실제 금액만 말합니다. 추정은 안 씁니다.',
@@ -6066,7 +6193,7 @@ const ENGINES_COMMENTS = {
         alternative: '이걸 사지 않아도 되는 이유부터 말하고, 대신 쓸 것을 보여드립니다.',
         longterm: '3개월 동안 같은 조건으로 썼고, 지금 상태를 그대로 찍었습니다.',
         secret: '결론부터 말하고 이유 3개를 순서대로 풉니다. 마지막이 제일 중요합니다.'
-      }[g1.key] || '결론부터 말하고, 근거를 화면으로 보여드립니다.';
+      }[g1.key] || '결론부터 말하고, 근거를 화면으로 보여드립니다.');
       const a1 = kws[0] || topic;
       const altPool = [
         { label: '숫자형', line: a1 + ' 3개월, 이 숫자 하나로 결론 냅니다.' },
@@ -6128,7 +6255,7 @@ const ENGINES_COMMENTS = {
         '| 반복 키워드 (상위 ' + (kwStats.length || KW_TOP_N) + '개 · 전체 댓글 기준) | ' + (kwStats.length ? kwStats.map(k => '`' + k.w + '` ' + k.v + '회').join(' · ') : '— (댓글을 붙이면 집계)') + ' |',
         '| 질문·요청 댓글 | ' + comma(q.length) + '개 (' + (lines.length ? Math.round(q.length / lines.length * 100) : 0) + '%) |',
         '| 감정 온도 | ' + temp + ' |',
-        '| 톤 적합도 | ' + tone + ' 채널 기준 — ' + toneAdvice,
+        '| 톤 적합도 | ' + tone + ' 채널 기준 — ' + toneAdvice + (cg ? '\n| 장르 문법 | **' + cg.label + '** — ' + (cg.custom ? '같은 조건 비교 · 실패·비용 공개로 검증' : '클리셰 ' + cg.cliches.length + '종 차단 · 전용 각도(' + cg.formats.map(f => f.name).join(' · ') + ')') + ' |' : ''),
         '',
         '**한 줄 결론** — ' + (lines.length
           ? '시청자는 이미 다음 영상을 주문하고 있습니다. 지금 필요한 건 새 아이디어가 아니라, 댓글에 적힌 주문을 순서대로 처리하는 것입니다.'
@@ -6395,6 +6522,9 @@ const ENGINES_COMMENTS = {
         '대본 초안:',
         (v.script || '(없음)'),
         '',
+        genrePromptBlock(),
+        '위 장르 문법의 클리셰가 대본·제목에 있으면 “식상함·품격 감점” 표에 그 항목을 넣고, 이 장르 전용 각도로 바꾼 문장을 대안에 써라.',
+        '',
         '출력 구조:',
         '## 종합 점수 (100점) + 한 줄 판정',
         '## 세그먼트 반응 (10대/20대 대학생/30대 직장인/40대 가장/까칠한 평론가/기존 팬덤/해외 시청자 — 인원·점수·코멘트·이탈 시점 표)',
@@ -6460,14 +6590,23 @@ const ENGINES_COMMENTS = {
       /* v3.1 · 식상함·품격 감점 — 이미 유튜브에 넘치는 전개인지 먼저 본다 */
       const opening = script.slice(0, 160);
       const sat = [];
+      /* v3.4 · 선택 장르의 클리셰가 대본·제목에 있으면 바로 감점한다 */
+      const sgS = activeGenre();
+      if (sgS && sgS.cliches && sgS.cliches.length){
+        const hayG = title + ' ' + thumb + ' ' + script;
+        sgS.cliches.forEach(c => {
+          const toks = String(c.t).split(/[^가-힣A-Za-z0-9]+/).filter(w => w.length >= 2);
+          const hits = toks.filter(w => hayG.indexOf(w) >= 0).length;
+          if (hits >= 2) sat.push({ label: sgS.label + ' 클리셰 — ' + c.t, p: 5, why: c.why, fix: c.instead });
+        });
+      }
       if (/(안녕하세요|어서 오세요|반갑습니다|저는 .{0,8}입니다)/.test(opening)) sat.push({ label: '인사로 시작하는 오프닝', p: 6, why: '같은 인사 오프닝이 유튜브에 수만 개 있습니다. 첫 3초를 버리는 전개입니다.', fix: '인사 삭제 → 결과 컷 + “이게 왜 이렇게 됐는지부터”로 시작' });
       if (/(오늘은|이번에는|이번 영상에서는)/.test(opening) && /(해봤|해보겠|알아보겠|소개)/.test(opening)) sat.push({ label: '“오늘은 ~해봤습니다” 평면 나열', p: 7, why: '정보를 순서대로만 늘어놓으면 ChatGPT 답변과 구별되지 않습니다.', fix: '사건 한복판 콜드 오픈 + 로그라인 한 문장으로 교체' });
       if (/(꿀팁|TOP\s*\d|Top\s*\d|\d+\s*가지|베스트)/i.test(script) || /(꿀팁|\d+\s*가지|TOP)/i.test(title)) sat.push({ label: '리스트형 전개(Top N·꿀팁 N가지)', p: 5, why: '같은 리스트 영상이 이미 수백 편이라 언제든 대체됩니다.', fix: '리스트 대신 인과 추적 — 왜 이 순서인지, 틀리면 무엇이 무너지는지' });
       if (/(충격|무조건|대박|미쳤|역대급|100%|절대\s*)/.test(title + ' ' + script)) sat.push({ label: '자극·과장 표현', p: 8, why: '클릭은 잠깐 오르지만 채널 품격과 재방문을 깎고 광고 심의에도 걸립니다.', fix: '확인된 수치·조건으로 바꾸고 “제 기준에서는”으로 한정' });
       if (/(브이로그|일상|루틴|언박싱)/.test(title) && numbers < 3) sat.push({ label: '남들 다 찍은 브이로그·언박싱 구도', p: 6, why: '같은 구도·같은 순서의 영상이 이미 넘칩니다.', fix: '이질적 세계의 충돌·숨은 인과·생활 밀착 서사로 각도 전환' });
       if (script && questions === 0) sat.push({ label: '떡밥·회수 장치 없음', p: 4, why: '질문 없이 정보만 나열하면 중반에 긴장이 풀립니다.', fix: '초반에 질문 하나를 던지고 결말에서 회수' });
-      const satPenalty = Math.min(22, sat.reduce((a, x) => a + x.p, 0));
-      const base = 58;
+      const satPenalty = Math.min(22, sat.reduce((a, x) => a + x.p, 0));      const base = 58;
       let score = base;
       if (titleLen >= 12 && titleLen <= 34) score += 9; else if (titleLen > 40) score -= 8; else if (titleLen < 10) score -= 5;
       if (thumbLen === 0) score += 0; else if (thumbLen <= 9) score += 7; else if (thumbLen > 14) score -= 6;
@@ -6491,6 +6630,28 @@ const ENGINES_COMMENTS = {
         '',
         '> 품격 기준 — 유치한 말장난, 억지 자극, “충격·대박” 남발은 조회수를 잠깐 올리고 채널의 재방문을 깎습니다. 감점이 10점을 넘으면 03 시사회를 통과해도 다시 짜는 편이 낫습니다.'
       ].join('\n');
+      /* v3.4 · 장르 문법 점검 — 대본이 그 장르의 뻔한 구성을 피했는지 본다 */
+      let genreSatBlock = '';
+      if (sgS){
+        const gRows = genreClicheRows(sgS);
+        const gHay = title + ' ' + thumb + ' ' + script;
+        const gTable = gRows.map(r => {
+          const toks = String(r[0]).split(/[^가-힣A-Za-z0-9]+/).filter(w => w.length >= 2);
+          const hit = toks.filter(w => gHay.indexOf(w) >= 0).length;
+          return '| ' + r[0] + ' | ' + (hit >= 2 ? '대본에 있음 · 감점' : '피했음') + ' | ' + r[2] + ' |';
+        }).join('\n');
+        genreSatBlock = [
+          '## 🎬 ' + sgS.label + ' 장르 문법 점검',
+          '',
+          '| 이 장르의 뻔한 클리셰 | 이 대본 | 대신 쓸 전용 각도 |',
+          '|---|---|---|',
+          gTable,
+          '',
+          '- **전용 검증 각도** — ' + (sgS.custom ? '같은 조건 비교 · 실패·비용 공개' : sgS.formats.map(f => '**' + f.name + '**: ' + f.desc).join(' / ')),
+          '- **촬영·구성** — ' + (sgS.custom ? '화면으로 증명할 것(계기판·소리·실측)을 컷과 자막으로' : sgS.shoots.join(' / ')),
+          ''
+        ].join('\n');
+      }
 
       const segsBase = [
         { name: '10대', n: 18, pref: ['짧은 제목', '자막', '빠른 컷'], w: 0.14 },
@@ -6674,6 +6835,7 @@ const ENGINES_COMMENTS = {
         trollLines.map(t => '- ' + t).join('\n'),
         '',
         satBlock,
+        genreSatBlock,
         '',
         '## 🟨 수익 제한·저작권·유사 기획 점검',
         '',
@@ -8110,7 +8272,7 @@ function brainUseSample(){
 /* ---------------- v2.1 · 백업 / 복구 ---------------- */
 function brainExport(){
   const payload = {
-    app: 'zzirit-pd', version: '3.3', exportedAt: new Date().toISOString(),
+    app: 'zzirit-pd', version: '3.4', exportedAt: new Date().toISOString(),
     brain: {
       channel: brain.channel, videos: (brain.videos || []).slice(0, 50), stats: brain.stats,
       memory: brain.memory, lessons: (brain.lessons || []).slice(0, 50),
@@ -8271,7 +8433,9 @@ function renderHomeBrainStrip(){
 function ideaSig(){
   const ch = brain.channel ? String(brain.channel.id || brain.channel.handle || brain.channel.title || 'ch') : 'none';
   const rej = (brain.rejected || []).slice(0, 12).map(r => String(r && r.key || '')).join(',');
-  return [dateKey(), ch, String(state.storyTone || ''), String(state.ideaField || ''), ideaCondText() || '-', rej || '-'].join('|');
+  /* v3.4 · 선택한 장르·직접 입력 글자와 프로필 기본 장르를 모두 서명에 넣는다 */
+  const gLabel = (activeGenre() ? activeGenre().label : '');
+  return [dateKey(), ch, String(state.storyTone || ''), String(state.ideaField || ''), String((state.profile || {}).genre || ''), gLabel, ideaCondText() || '-', rej || '-'].join('|');
 }
 function ideaCacheGet(){
   const c = state.ideaCache;
@@ -8465,8 +8629,9 @@ function saturationBlock(){
   return [
     '[포화 시장 전제] ' + SATURATION_NOTE,
     '[클리셰 금지] "오늘은 ~해봤습니다" 평면 나열 / "Top 5"·"꿀팁 3가지" 1차원 리스트 / "충격"·"무조건 망함" 억지 공포·과장 / 남들 다 찍은 브이로그·언박싱 리뷰는 쓰지 않는다.',
+    genreClicheBanLine(),
     '[필수 섹션] "## 🚫 버린 뻔한 기획 (클리셰 컷)" 을 표로 쓴다 — 열: 버린 접근 | 왜 버렸나 | 대신 쓴 각도. 최소 3줄, 이번 주제에 맞게 구체적으로.'
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 function clicheRows(tool){
   const flat = ['"오늘은 ~해봤습니다" 평면 나열', '무엇을 말할지 순서만 있고 감정선이 없습니다. 30초 안에 판단되고 이탈합니다.', '사건 한복판에서 시작하는 콜드 오픈 + 로그라인 한 문장'];
@@ -8483,7 +8648,11 @@ function clicheRows(tool){
     ['벤치마크 영상의 소재를 그대로 옮기기', '표절 리스크와 “이미 봤다” 반응이 동시에 옵니다.', '소재는 내 분야 1순위로 바꾸고 구조만 이식'],
     ['초반에 인사·채널 소개', '벤치마크는 그 문장 없이 시작합니다. 첫 3초를 버리는 셈입니다.', '콜드 오픈: 결과 컷 또는 사건 한복판 한 문장']
   ];
-  return [flat, list, bait, vlog];
+  /* v3.4 · 장르를 골랐으면 그 장르의 클리셰를 먼저 버린다(최소 3줄 보장) */
+  const baseRows = [flat, list, bait, vlog];
+  const gRows = genreClicheRows();
+  if (gRows.length) return gRows.concat(baseRows.slice(0, Math.max(1, 3 - gRows.length)));
+  return baseRows;
 }
 function clicheCutMd(tool, v){
   const raw = String((v && (v.topic || v.title || v.field || v.bench)) || '').replace(/\s+/g, ' ').trim();
@@ -8496,6 +8665,8 @@ function clicheCutMd(tool, v){
   L.push('|---|---|---|');
   clicheRows(tool).forEach(r => L.push('| ' + r[0] + ' | ' + r[1] + ' | ' + r[2] + ' |'));
   if (tone){ L.push(''); L.push('> 스토리 결: **' + tone.name + '** — ' + tone.promise); }
+  const gNow = activeGenre();
+  if (gNow){ L.push(''); L.push('> 장르 문법: **' + gNow.label + '** — ' + (gNow.custom ? '이 분야의 뻔한 구성부터 버렸습니다.' : '클리셰 ' + gNow.cliches.length + '종을 버리고 전용 각도(' + gNow.formats.map(f => f.name).join(' · ') + ')로 짰습니다.')); }
   return L.join('\n');
 }
 function renderStoryChips(){
@@ -8590,8 +8761,418 @@ const IDEA_FORMATS = [
     titles: ['{kw}, 반대편에서 보면 완전히 다릅니다 ({lim})', '{kw}의 반대편 — {lim} 조건으로 재해석'],
     thumbs: ['좌우 반전 구도 + “반대편”', '뒤집힌 화면과 큰 물음표'] }
 ];
+/* ============================================================
+   v3.4 · 장르 12종 + 직접 입력 · 장르 맞춤 문법 엔진
+   장르마다 ① 시청자가 이미 지겨워하는 클리셰 ② 이 장르에서 실제로 터지는
+   전용 포맷·검증 각도 ③ 촬영·구성 핵심 포인트 ④ 01 갈증 레이더용 빈틈 씨앗
+   ⑤ 홈 3선용 주제 은행을 갖는다. 홈·S 런다운·01·03 의 프롬프트와 내장 엔진이
+   모두 이 데이터를 읽으므로, 장르를 바꾸면 결과 각도가 실제로 달라진다.
+   ============================================================ */
+const GENRE_CUSTOM = '직접 입력';
+const GENRES = [
+  {
+    key: '게임', label: '게임',
+    re: /(게임|플레이|스팀|콘솔|e스포츠|e-sports|롤|마크|FPS|배그|닌텐도|플스|PS5|엑스박스|XBOX|인디게임)/i,
+    cliches: [
+      { t: '신작 첫 3시간 무편집 플레이', why: '출시 첫날 같은 구간이 수십 채널에 동시에 올라옵니다.', instead: '같은 구간을 조건 하나(감도·키배치·프레임)만 바꿔 두 번 비교' },
+      { t: '패치노트 낭독 + 반응', why: '원문 읽어주는 영상은 공식 채널이 이미 합니다.', instead: '패치 하나로 바뀐 판단을 실제 경기 3판으로 검증' },
+      { t: '고인물의 “이것만 하면 된다” 5가지', why: '10분 리스트는 저장만 되고 다시 보지 않습니다.', instead: '하위 티어와 프로가 같은 상황에서 고른 선택을 화면으로 대조' }
+    ],
+    formats: [
+      { name: '조건 통제 비교', desc: '같은 구간·같은 보스에서 변수 하나만 바꿔 두 번', target: '장비·세팅을 바꿀지 고민하는 플레이어', note: '같은 조건이라 댓글 다툼이 줄고 신뢰가 붙습니다' },
+      { name: '판단 과정 추적', desc: '죽은 순간의 선택지를 3개로 되짚어 왜 그걸 골랐는지', target: '티어를 올리려는 사람', note: '결과가 아니라 사고 과정이 남습니다' }
+    ],
+    shoots: ['HUD·미니맵이 읽히는 배율로 녹화하고 손·패드 인서트를 1컷 넣는다', '죽은 장면은 지우지 말고 한 번 되감아 같은 지점을 다시 보여준다', '프레임·지연 수치는 말이 아니라 화면 캡처로 보여준다'],
+    gaps: [
+      { s: '같은 보스, 장비만 바꿔 3판', why: '장비 추천은 넘치는데 같은 조건 비교가 없습니다', click: '구매 전 판단', first15: '보스 앞에서 “장비를 바꾸면 진짜 달라질까요?” — 첫 컷은 실패한 판', t1: '그 장비, 3판째에 결론 났습니다', t2: '같은 보스 · 같은 실력, 장비만 바꿨습니다' },
+      { s: '하위 티어 3판의 판단 되짚기', why: '하이라이트만 있고 판단 과정을 보여주는 영상이 드뭅니다', click: '티어 상승 욕구', first15: '죽은 화면부터 띄우고 “여기서 제 선택이 틀렸습니다”', t1: '죽은 이유는 에임이 아니었습니다', t2: '3판 만에 티어가 오른 판단 3개' },
+      { s: '패치 후 3판 검증', why: '패치노트 해설은 많지만 실제 판으로 확인한 영상이 없습니다', click: '패치 직후 검색', first15: '패치 화면에서 같은 상황 3판을 나란히', t1: '이번 패치, 3판 해보니 답 나왔습니다', t2: '패치노트보다 빠른 확인법' }
+    ]
+  },
+  {
+    key: '일상·브이로그', label: '일상·브이로그',
+    re: /(일상|브이로그|vlog|루틴|자취(?!\s*밥)|생활|데일리)/i,
+    cliches: [
+      { t: '기상 → 커피 → 씻기 순서의 아침 루틴', why: '순서만 같은 영상이 매일 올라옵니다.', instead: '그날 실제로 무너진 순간 하나를 축으로 시간을 다시 세기' },
+      { t: '이사·장보기 하루를 시간순으로', why: '정보 없이 흐름만 남아 저장되지 않습니다.', instead: '하루를 돈·시간 숫자로 다시 세어 보여주기' },
+      { t: '무편집 하루 통째 공개', why: '길이만 길고 남는 장면이 없습니다.', instead: '한 장면을 24시간 뒤 같은 자리에서 재촬영' }
+    ],
+    formats: [
+      { name: '타임스탬프 재구성', desc: '같은 하루를 시계·영수증 숫자로 다시 세기', target: '루틴 영상에 지친 20~30대', note: '숫자가 붙으면 댓글로 자기 하루를 비교합니다' },
+      { name: '같은 자리 재촬영', desc: '한 장면을 3개월 뒤 같은 앵글로 다시 찍어 비교', target: '전후 변화를 보려는 구독자', note: '비교 컷 하나로 저장이 붙습니다' }
+    ],
+    shoots: ['시계·타임스탬프를 화면에 남겨 시간 감각을 준다', '설명 대신 소리(현관·보일러·설거지)로 생활을 들려준다', '얼굴을 비워도 손·동선·문턱으로 사람이 보이게 한다'],
+    gaps: [
+      { s: '아침 준비 실제 소요 시간', why: '루틴 영상은 많은데 시간을 재서 보여주지 않습니다', click: '시간 절약', first15: '현관을 나서는 컷부터 거꾸로 재생', t1: '아침 38분, 어디서 새는지 쟀습니다', t2: '아침 준비, 실제로 몇 분 걸릴까' },
+      { s: '한 달 식비 영수증 전부', why: '절약 콘텐츠는 넘치지만 영수증 전체 공개가 드뭅니다', click: '생활비 비교', first15: '영수증 더미 클로즈업 → “이번 달 전부 공개합니다”', t1: '한 달 식비, 영수증 전부 공개합니다', t2: '월 30만 원 식비의 진짜 구조' },
+      { s: '이사 첫날 밤', why: '이사 브이로그는 짐 싸기까지만 다룹니다', click: '공감·댓글 서사', first15: '새 집 문을 열고 “오늘 밤은 여기서 잡니다”', t1: '이사 첫날 밤에 남은 것', t2: '이삿날 밤, 짐 풀지 않고 잔 이유' }
+    ]
+  },
+  {
+    key: '테크·리뷰', label: '테크·리뷰',
+    re: /(테크|리뷰|IT|가전|기기|전자|폰|스마트폰|노트북|오디오|PC|태블릿|이어폰|DAC)/i,
+    cliches: [
+      { t: '언박싱 → 스펙 낭독 → 총평', why: '순서가 같은 리뷰가 이미 수백 편입니다.', instead: '측정 항목 하나(발열·소음·지속)만 조건을 고정해 파기' },
+      { t: '제조사 문구를 그대로 옮긴 장점 나열', why: '광고와 구별되지 않아 신뢰가 쌓이지 않습니다.', instead: '같은 문구를 실제 측정값과 나란히 놓고 검증' },
+      { t: '가격대별 제품 5개 나열', why: '리스트는 저장만 되고 구매 결정에 쓰이지 않습니다.', instead: '한 제품을 3개월 쓰며 바뀐 것만 남기기' }
+    ],
+    formats: [
+      { name: '조건 고정 비교', desc: '같은 곡·같은 조도·같은 거리로 조건을 맞춘 비교', target: '구매를 앞두고 비교 중인 사람', note: '조건을 밝히면 댓글의 “그건 조건이 다르잖아”가 사라집니다' },
+      { name: '3개월 재측정', desc: '개봉 때와 3개월 뒤 같은 항목을 다시 측정', target: '오래 쓸 사람', note: '장기 데이터는 대체 불가라 저장·공유가 붙습니다' }
+    ],
+    shoots: ['측정기 화면과 제품을 같은 프레임에 담는다', '조건(볼륨·거리·조도)을 자막으로 고정한다', '마감·소음은 손과 매크로 인서트로 보여준다'],
+    gaps: [
+      { s: '3개월 뒤 배터리·발열 재측정', why: '개봉 리뷰는 넘치고 장기 측정이 없습니다', click: '구매 전 신뢰', first15: '3개월 전 화면과 지금을 한 프레임에', t1: '3개월 쓴 배터리, 숫자로 남았습니다', t2: '개봉 때와 지금, 배터리가 얼마나 줄었나' },
+      { s: '같은 조건 소음·발열 비교', why: '조건을 밝힌 비교가 드뭅니다', click: '실사용 판단', first15: '소음계를 제품 옆에 두고 “같은 방, 같은 거리”', t1: '같은 방에서 쟀습니다, 소음 차이', t2: '스펙표에 없는 소음·발열' },
+      { s: '중고 구매 전 점검 순서', why: '중고 구매자는 점검법을 가장 궁금해합니다', click: '중고 구매', first15: '중고 기기 배터리 화면부터', t1: '중고 노트북, 이 순서로만 확인하세요', t2: '중고 기기 5분 점검 순서' }
+    ]
+  },
+  {
+    key: '정보·썰', label: '정보·썰',
+    re: /(정보|썰|뉴스|꿀팁|지식|시사|상식|정부|정책|제도)/i,
+    cliches: [
+      { t: '“~하는 방법 5가지” 리스트', why: '같은 목록이 매일 재생산되고 아무도 기억하지 못합니다.', instead: '원문 한 줄을 뜯어 조건이 갈리는 지점을 추적' },
+      { t: '사건 요약 + 추측', why: '확인되지 않은 해석이 사실처럼 돌아다닙니다.', instead: '공식 문서·발표문 원문만 인용하고 (추정)을 구분' },
+      { t: '뉴스 클립 붙이고 감상', why: '클립만으로는 이 채널을 볼 이유가 없습니다.', instead: '실제 신청·해지 화면을 순서대로 녹화' }
+    ],
+    formats: [
+      { name: '원문 뜯어보기', desc: '약관·공고 한 줄을 화면에 띄우고 조건을 따진다', target: '신청 전에 조건을 확인하려는 사람', note: '원문 화면이 신뢰를 만듭니다' },
+      { name: '화면 순서 녹화', desc: '실제 신청·해지 화면을 첫 단계부터 녹화', target: '절차를 대신 따라 하려는 사람', note: '따라 하기 콘텐츠는 저장률이 높습니다' }
+    ],
+    shoots: ['원문 캡처에 형광펜을 긋고 날짜·출처를 표기한다', '화면 녹화 중심이면 얼굴 없이도 완성된다', '추정은 자막에 (추정)으로 구분한다'],
+    gaps: [
+      { s: '공식 문서 조건 3개 비교', why: '요약은 많은데 원문 조건 비교가 없습니다', click: '신청 전 확인', first15: '약관 한 줄을 화면에 띄우고 “이 문장이 핵심입니다”', t1: '이 한 문장 때문에 못 받습니다', t2: '신청 전에 봐야 할 약관 3줄' },
+      { s: '실제 신청·해지 화면 순서', why: '화면 순서를 보여주는 영상이 드뭅니다', click: '절차 대행', first15: '휴대폰 화면 녹화로 첫 단계부터', t1: '해지 화면, 이 순서로만 눌렀습니다', t2: '전화 없이 끝내는 신청 순서' },
+      { s: '숫자 하나 출처 추적', why: '숫자만 인용하고 출처를 밝히지 않습니다', click: '팩트 신뢰', first15: '기사 캡처에서 숫자에 동그라미', t1: '이 숫자, 출처 따라가니 달라졌습니다', t2: '뉴스에 나온 그 숫자의 출처' }
+    ]
+  },
+  {
+    key: '요리·먹방', label: '요리·먹방',
+    re: /(요리|먹방|레시피|자취\s*밥|집밥|베이킹|음식|쿡|디저트)/i,
+    cliches: [
+      { t: '재료 나열 → 조리 → “맛있어요”', why: '결과가 뻔해서 비교할 것이 없습니다.', instead: '같은 재료를 비율만 바꿔 3번 만들고 차이를 말로 남기기' },
+      { t: '레시피 3개 몰아주기', why: '하나도 제대로 남지 않습니다.', instead: '한 접시를 단가·시간·설거지까지 계산' },
+      { t: '먹방 리액션만', why: '리액션은 대체 가능하고 재방문이 없습니다.', instead: '실패한 조합을 먼저 먹고 이유를 분석' }
+    ],
+    formats: [
+      { name: '비율 3종 비교', desc: '같은 재료를 물·소금·불만 바꿔 세 번', target: '레시피가 자꾸 실패하는 사람', note: '같은 조건 비교라 댓글로 자기 비율을 남깁니다' },
+      { name: '단가·시간 계산', desc: '한 끼를 재료비·조리시간·설거지까지 계산', target: '자취·1인 가구', note: '숫자가 붙으면 저장이 붙습니다' }
+    ],
+    shoots: ['썰기·부글 소리를 먼저 들려주고 온도·불세를 클로즈업한다', '한 젓가락을 카메라 앞에서 먼저 보여주고 설명은 그 뒤에', '계량은 저울 눈금이 화면에 보이게'],
+    gaps: [
+      { s: '같은 재료, 물 비율만 3번', why: '비율 비교는 말로만 돕니다', click: '레시피 신뢰', first15: '세 냄비를 나란히 놓고 물만 다르게', t1: '물 비율만 바꿨는데 맛이 갈렸습니다', t2: '된장찌개 물 비율 3종 비교' },
+      { s: '편의점 조합 실패 포함', why: '조합 영상은 성공만 보여줍니다', click: '실패 회피', first15: '실패한 조합을 먼저 먹고 표정 없이 말함', t1: '편의점 조합, 실패한 것부터', t2: '5천 원 조합 성공과 실패' },
+      { s: '배달 vs 직접 단가', why: '단가 비교가 이미지로만 돕니다', click: '지출 판단', first15: '영수증과 재료비를 한 화면에', t1: '배달과 직접, 단가로 계산했습니다', t2: '배달 1만 원 vs 직접 조리' }
+    ]
+  },
+  {
+    key: '뷰티·패션', label: '뷰티·패션',
+    re: /(뷰티|패션|메이크업|화장|스킨케어|코디|옷|스타일|헤어|네일|향수)/i,
+    cliches: [
+      { t: '“데일리 메이크업” 순서 나열', why: '제품만 바뀐 같은 순서가 매일 올라옵니다.', instead: '같은 얼굴·같은 조명에서 제품 하나만 바꿔 반쪽 비교' },
+      { t: '신상 언박싱 + 촉감 칭찬', why: '광고 문구와 구별되지 않습니다.', instead: '12시간 뒤 지속·묻어남을 실제로 측정' },
+      { t: '옷장 공개·하울', why: '물건 자랑은 구매 결정에 도움이 안 됩니다.', instead: '키·체형별 실측 수치로 핏을 검증' }
+    ],
+    formats: [
+      { name: '반쪽 비교', desc: '얼굴·손을 반으로 나눠 제품 하나만 다르게', target: '구매를 앞둔 사람', note: '같은 조명 비교라 신뢰가 붙습니다' },
+      { name: '지속 실측', desc: '바른 직후·6시간·12시간을 같은 각도로 기록', target: '지속력을 확인하려는 사람', note: '시간 기록은 대체가 어렵습니다' }
+    ],
+    shoots: ['정면·측면 고정 카메라, 광원(창가·링라이트)을 자막으로 밝힌다', '손등·입술 확대컷으로 질감을 보여준다', '사이즈는 줄자 실측 수치를 자막으로'],
+    gaps: [
+      { s: '같은 얼굴 반쪽 비교', why: '신상 칭찬은 넘치고 반쪽 비교가 없습니다', click: '구매 전 판단', first15: '얼굴 절반만 바르고 같은 조명에서', t1: '반쪽만 발라봤습니다, 차이가 보이나요', t2: '같은 조명, 반쪽만 발랐습니다' },
+      { s: '12시간 지속·묻어남 실측', why: '지속력은 광고 문구뿐입니다', click: '지속력 확인', first15: '마스크에 묻은 자국부터', t1: '12시간 뒤, 마스크에 묻은 것', t2: '지속력 12시간 실측' },
+      { s: '키·체형별 핏 실측', why: '핏은 모델 컷으로만 보여줍니다', click: '사이즈 선택', first15: '줄자로 실측하며 “같은 옷, 다른 핏”', t1: '같은 옷, 키에 따라 이렇게 다릅니다', t2: '온라인 옷, 실측으로 고르기' }
+    ]
+  },
+  {
+    key: '재테크·경제', label: '재테크·경제',
+    re: /(재테크|경제|주식|투자|금융|부동산|월급|가계부|절약|짠테크|연금|세금|청약)/i,
+    cliches: [
+      { t: '“월 100만 원 부수입” 로드맵', why: '재현 불가능한 사례가 반복 소비됩니다.', instead: '내 명세서·통장 실제 숫자로 한 달 추적' },
+      { t: '금리·환율 전망 단정', why: '틀린 전망은 지워지지 않고 신뢰만 깎입니다.', instead: '같은 금액을 3가지 방식으로 굴렸을 때의 12개월 결과' },
+      { t: '앱·상품 추천 리스트', why: '수수료·세금이 빠져 실제 이득이 다릅니다.', instead: '수수료·세금까지 계산한 실수령액 비교' }
+    ],
+    formats: [
+      { name: '명세서 추적', desc: '내 카드·통장 명세서를 항목별로 나눠 한 달 추적', target: '지출 구조를 모르는 사람', note: '내 숫자라 댓글로 자기 명세를 비교합니다' },
+      { name: '실수령 계산', desc: '같은 금액을 수수료·세금까지 계산해 비교', target: '상품을 고르는 사람', note: '계산 과정이 화면에 남아 신뢰가 붙습니다' }
+    ],
+    shoots: ['명세서·앱 화면은 개인정보를 가리고 날짜가 보이게', '숫자는 표·그래프로 한 번 더 보여준다', '단정 대신 “내 경우·조건에 따라”를 자막으로'],
+    gaps: [
+      { s: '카드값 항목별 분해', why: '총액만 보여주고 항목을 나누지 않습니다', click: '지출 점검', first15: '명세서에 항목별로 형광펜', t1: '카드값, 항목으로 나눠보니 달랐습니다', t2: '이번 달 카드값 분해' },
+      { s: '구독 해지 순서', why: '해지 방해 화면을 보여주는 영상이 드뭅니다', click: '고정비 절감', first15: '해지 버튼을 찾는 화면부터', t1: '구독 10개, 이 순서로 해지했습니다', t2: '안 쓰는 구독 정리 순서' },
+      { s: '수수료 뺀 실수령 비교', why: '수익률만 말하고 수수료를 빼지 않습니다', click: '실수령 확인', first15: '계산기 화면에 수수료 줄부터', t1: '수수료 빼면 얼마인가', t2: '같은 금액, 실수령으로 비교' }
+    ]
+  },
+  {
+    key: '운동·건강', label: '운동·건강',
+    re: /(운동|건강|헬스|다이어트|러닝|요가|필라테스|근력|영양|수면|체중)/i,
+    cliches: [
+      { t: '“매일 10분” 따라하기', why: '같은 동작 영상이 수만 개이고 효과는 말로만 합니다.', instead: '같은 동작을 관절 각도만 바꿔 자극 부위를 비교' },
+      { t: '전후 사진만', why: '조건·기간이 없으면 재현할 수 없습니다.', instead: '8주 기록(무게·횟수·수면)을 그래프로' },
+      { t: '운동 루틴 5종 나열', why: '초보는 무엇부터 할지 모른 채 끝납니다.', instead: '흔한 오해 하나를 자료로 검증' }
+    ],
+    formats: [
+      { name: '각도 비교', desc: '같은 동작을 각도만 바꿔 자극·통증을 비교', target: '자세가 고민인 초보', note: '측면 화면이 근거가 됩니다' },
+      { name: '기록 그래프', desc: '8주간 무게·횟수·수면을 한 장으로', target: '꾸준함이 고민인 사람', note: '숫자는 반박이 어렵습니다' }
+    ],
+    shoots: ['측면 고정 카메라로 관절 각도가 보이게', '무게·횟수·수면 수치를 자막으로 남긴다', '효능 과장 금지, 개인차 고지를 넣는다'],
+    gaps: [
+      { s: '같은 동작 각도 3종', why: '자세 비교는 말로만 설명합니다', click: '부상 예방', first15: '측면 고정 카메라로 세 각도', t1: '각도만 바꿨는데 자극이 달랐습니다', t2: '스쿼트 각도 3종, 어디에 걸리나' },
+      { s: '8주 기록 그래프', why: '전후 사진만 있고 기록이 없습니다', click: '꾸준함 확인', first15: '운동 일지 첫 장부터', t1: '8주 기록, 사진 대신 숫자로', t2: '8주 운동 기록 전부 공개' },
+      { s: '흔한 오해 검증', why: '오해가 출처 없이 반복 인용됩니다', click: '건강 정보 신뢰', first15: '“이 말, 원문에는 없습니다”로 시작', t1: '그 운동 상식, 원문에는 없습니다', t2: '운동 오해 3개, 자료로 확인' }
+    ]
+  },
+  {
+    key: '여행·캠핑', label: '여행·캠핑',
+    re: /(여행|캠핑|차박|해외|국내여행|숙소|호캉스|백패킹|등산|트레킹)/i,
+    cliches: [
+      { t: '“힐링” 몽타주 + 음악', why: '어디인지, 얼마인지 아무것도 남지 않습니다.', instead: '같은 코스를 예산 2배와 절반으로 다녀와 비교' },
+      { t: '핫플 3곳 리스트', why: '이미 모두가 간 곳이라 차별이 없습니다.', instead: '비 오는 날·평일 등 조건을 바꿔 재방문' },
+      { t: '장비 세팅 자랑', why: '장비는 흉내만 나고 정보가 없습니다.', instead: '예약·주차·화장실 같은 실제 불편만 정리' }
+    ],
+    formats: [
+      { name: '예산 2배/절반', desc: '같은 코스를 두 예산으로 다녀와 실지출 비교', target: '여행 예산을 정하는 사람', note: '숫자 비교가 댓글을 부릅니다' },
+      { name: '조건 재방문', desc: '맑은 날과 비 오는 날 같은 장소를 재방문', target: '일정을 앞둔 사람', note: '실전 정보라 저장됩니다' }
+    ],
+    shoots: ['이동 시간·요금을 화면에 남긴다', '현장음(빗소리·모닥불)을 중심으로 깐다', '드론 없이 지면 앵글로도 되게 설계한다'],
+    gaps: [
+      { s: '같은 코스 예산 2배/절반', why: '예산 비교는 감성으로만 돕니다', click: '여행 예산', first15: '영수증과 이동 시간을 한 화면에', t1: '같은 코스, 예산 절반으로 다녀왔습니다', t2: '같은 여행 두 번, 예산 비교' },
+      { s: '비 오는 날 재방문', why: '맑은 날 영상만 넘칩니다', click: '실전 대비', first15: '빗소리로 시작해 젖은 입구 컷', t1: '비 오는 날 다시 가봤습니다', t2: '비 오면 망하는 여행, 실제로 가봤습니다' },
+      { s: '예약·주차·화장실 불편만', why: '장점만 보여줍니다', click: '실사용 정보', first15: '주차장 입구부터', t1: '여기 주차, 이 말은 안 해줍니다', t2: '캠핑장 예약 전에 알아야 할 것' }
+    ]
+  },
+  {
+    key: '반려동물', label: '반려동물',
+    re: /(반려|강아지|고양이|댕댕|냥이|애견|펫|훈련|산책)/i,
+    cliches: [
+      { t: '귀여운 편집 몽타주 + BGM', why: '예쁘지만 정보가 없어 구독으로 이어지지 않습니다.', instead: '같은 행동을 조건(소리·간식·시간) 바꿔 3회 관찰' },
+      { t: '사료 언박싱·먹방', why: '먹는 장면만으로는 선택 기준이 없습니다.', instead: '8주 급여 기록과 상태 변화를 남기기' },
+      { t: '“강아지가 좋아하는 것” 추정', why: '추정이 사실처럼 퍼져 오해를 만듭니다.', instead: '훈련사·병원 기준의 오해를 검증' }
+    ],
+    formats: [
+      { name: '조건 반복 관찰', desc: '같은 행동을 조건만 바꿔 3번 반복 관찰', target: '행동을 이해하려는 보호자', note: '반복 관찰은 대체가 어렵습니다' },
+      { name: '24시간 기록', desc: '수면·체류·산책 시간을 하루 단위로', target: '루틴이 고민인 보호자', note: '기록은 댓글로 자기 집과 비교됩니다' }
+    ],
+    shoots: ['바닥 눈높이 앵글, 얼굴 클로즈업은 최소로', '반응 순간을 자르지 말고 3초는 유지한다', '불안·스트레스 신호는 자막으로 표시한다'],
+    gaps: [
+      { s: '같은 행동, 조건 3번', why: '귀여운 편집만 있고 관찰이 없습니다', click: '행동 이해', first15: '간식을 숨기고 3번 반복', t1: '같은 행동을 3번 시켜봤습니다', t2: '우리 강아지, 조건을 바꾸면' },
+      { s: '하루 수면·체류 기록', why: '하루 기록이 없습니다', click: '생활 루틴', first15: '낮잠 자는 시간부터', t1: '강아지 하루, 시간으로 기록했습니다', t2: '반려견 하루 24시간 기록' },
+      { s: '훈련사 기준 오해 검증', why: '훈련 정보가 출처 없이 돕니다', click: '훈련 신뢰', first15: '훈련사 설명 한 줄을 화면에', t1: '이 훈련법, 기준이 따로 있습니다', t2: '훈련사가 보는 흔한 오해' }
+    ]
+  },
+  {
+    key: '음악·창작', label: '음악·창작',
+    re: /(음악|작곡|미디|DAW|커버|밴드|보컬|피아노|기타|그림|드로잉|창작|웹툰|일러스트)/i,
+    cliches: [
+      { t: '원곡 그대로 커버', why: '같은 곡 커버가 이미 수천 개입니다.', instead: '같은 멜로디를 코드 3개로 바꿔 화성을 비교' },
+      { t: '작업실 브이로그', why: '과정이 보이지 않아 배울 것이 없습니다.', instead: 'DAW 화면 그대로 8마디 제작 전 과정' },
+      { t: '장비 자랑', why: '장비는 결과를 보장하지 않습니다.', instead: '장비 없이 폰만으로 만든 결과를 공개' }
+    ],
+    formats: [
+      { name: '화성 3종', desc: '같은 멜로디에 코드만 바꿔 세 번', target: '작곡을 배우는 사람', note: '같은 재료 비교라 학습 저장이 붙습니다' },
+      { name: '제작 전 과정', desc: '빈 프로젝트에서 8마디 완성까지 무편집', target: '시작을 망설이는 사람', note: '과정 자체가 콘텐츠입니다' }
+    ],
+    shoots: ['손·건반·파형을 한 화면에', '헤드폰 기준 모니터링을 확인하며 믹스한다', '커버·샘플은 출처를 표기한다(저작권)'],
+    gaps: [
+      { s: '같은 멜로디, 화성 3종', why: '코드 비교는 말로만 합니다', click: '창작 학습', first15: '같은 멜로디에 코드만 바꿔 3번', t1: '같은 멜로디, 화성만 바꿨습니다', t2: '한 멜로디를 3가지 화성으로' },
+      { s: '8마디 제작 전 과정', why: '완성곡만 보여주고 과정이 없습니다', click: '제작 학습', first15: '빈 프로젝트 화면부터', t1: '8마디, 빈 화면에서 시작합니다', t2: '8마디 만드는 전 과정' },
+      { s: '폰만으로 만든 곡', why: '장비 자랑만 넘칩니다', click: '진입 장벽', first15: '폰 화면과 스피커만 보여주고', t1: '장비 없이 폰으로 만들었습니다', t2: '폰 하나로 곡 만들기' }
+    ]
+  },
+  {
+    key: '교육·공부', label: '교육·공부',
+    re: /(교육|공부|시험|자격증|수능|영어|강의|노트|학습|과외|독학|암기)/i,
+    cliches: [
+      { t: '“이 방법이 최고” 공부법 소개', why: '근거 없이 유행만 따라갑니다.', instead: '같은 문제를 두 방법으로 풀어 시간·오답을 비교' },
+      { t: '예쁜 노트 필기', why: '필기 사진은 저장만 되고 성적과 무관합니다.', instead: '3일·7일 뒤 복습 테스트로 기억을 측정' },
+      { t: '합격 후기 감성', why: '조건이 달라 재현이 안 됩니다.', instead: '교재 하나를 끝까지, 진도율을 공개' }
+    ],
+    formats: [
+      { name: '두 방법 대조', desc: '같은 문제를 두 방법으로 풀어 시간·오답 비교', target: '공부법을 고르는 사람', note: '같은 문제라 반박이 어렵습니다' },
+      { name: '기억 테스트', desc: '3일·7일 뒤 같은 문제로 실제 기억을 확인', target: '암기가 고민인 사람', note: '측정 결과가 신뢰를 만듭니다' }
+    ],
+    shoots: ['문제·풀이를 화면에 크게, 손글씨는 오버헤드로', '타이머·오답 수를 자막으로 남긴다', '보장 표현 금지, 개인차를 밝힌다'],
+    gaps: [
+      { s: '같은 문제 두 방법', why: '공부법 영상은 성공담뿐입니다', click: '학습 효율', first15: '같은 문제를 두 방법으로 풀며 타이머', t1: '같은 문제, 두 방법으로 풀었습니다', t2: '풀이법 두 가지, 시간 비교' },
+      { s: '7일 뒤 기억 테스트', why: '복습 효과를 측정한 영상이 없습니다', click: '암기 신뢰', first15: '시험지 세 장을 늘어놓고', t1: '7일 뒤 다시 물어봤습니다', t2: '외운 것, 일주일 뒤 기억' },
+      { s: '교재 하나 끝까지', why: '진도 인증이 없습니다', click: '완주 동기', first15: '교재 첫 장과 마지막 장을 함께', t1: '교재 한 권, 끝까지 갑니다', t2: '한 권 끝내는 3주 진도' }
+    ]
+  }
+];
+const GENRE_TOPICS = {
+  '뷰티·패션': [
+    { kw: '같은 얼굴 반쪽 메이크업', note: '신상 칭찬은 넘치는데 같은 조명 반쪽 비교가 비어 있습니다' },
+    { kw: '12시간 지속 실측', note: '지속력은 광고 문구뿐이고 시간 기록이 없습니다' },
+    { kw: '키·체형별 핏 실측', note: '핏은 모델 컷으로만 보여 사이즈 선택이 어렵습니다' },
+    { kw: '옷장 10벌로 한 달', note: '최소 옷장 실험은 많은데 실제 코디 기록이 드뭅니다' },
+    { kw: '세탁 후 변형 비교', note: '세탁 후 변화는 아무도 측정하지 않습니다' }
+  ],
+  '재테크·경제': [
+    { kw: '카드값 항목별 분해', note: '총액만 보여주고 항목을 나눈 영상이 없습니다' },
+    { kw: '구독 10개 해지 순서', note: '해지 방해 화면을 순서대로 보여주는 영상이 드뭅니다' },
+    { kw: '수수료 뺀 실수령 비교', note: '수익률만 말하고 수수료를 빼지 않습니다' },
+    { kw: '퇴사 후 3개월 현금 흐름', note: '퇴사 브이로그는 감정만 있고 숫자가 없습니다' },
+    { kw: '공과금 3만 원 줄이기', note: '절감 사례는 있지만 고지서 전후 비교가 없습니다' }
+  ],
+  '운동·건강': [
+    { kw: '같은 동작 각도 3종', note: '자세 비교는 말로만 하고 측면 화면이 없습니다' },
+    { kw: '8주 기록 그래프', note: '전후 사진만 있고 기간별 기록이 없습니다' },
+    { kw: '헬스장 안 가고 8주', note: '집에서 한 기록은 있어도 조건 통제가 없습니다' },
+    { kw: '수면 시간과 운동량', note: '수면과 운동의 관계를 기록한 영상이 드뭅니다' },
+    { kw: '흔한 오해 검증', note: '운동 상식이 출처 없이 반복 인용됩니다' }
+  ],
+  '여행·캠핑': [
+    { kw: '같은 코스 예산 2배/절반', note: '예산 비교가 감성 몽타주로만 돕니다' },
+    { kw: '비 오는 날 재방문', note: '맑은 날 영상만 넘치고 우천 후기가 없습니다' },
+    { kw: '예약·주차 실제 불편', note: '장점만 보여주고 불편은 말하지 않습니다' },
+    { kw: '캠핑 장비 3년 후', note: '장비 리뷰는 개봉까지만 다룹니다' },
+    { kw: '평일 vs 주말 실제', note: '요일별 차이를 비교한 영상이 드뭅니다' }
+  ],
+  '반려동물': [
+    { kw: '같은 행동 조건 3번', note: '귀여운 편집만 있고 반복 관찰이 없습니다' },
+    { kw: '하루 수면·체류 기록', note: '반려견의 하루를 시간으로 남긴 영상이 없습니다' },
+    { kw: '사료 3종 8주', note: '사료 비교는 먹는 장면뿐이고 장기 기록이 없습니다' },
+    { kw: '산책 시간과 행동 변화', note: '산책량과 행동의 관계를 기록한 영상이 드뭅니다' },
+    { kw: '훈련사 기준 오해 검증', note: '훈련 정보가 출처 없이 돕니다' }
+  ],
+  '음악·창작': [
+    { kw: '같은 멜로디 화성 3종', note: '코드 비교는 말로만 하고 들려주지 않습니다' },
+    { kw: '8마디 제작 전 과정', note: '완성곡만 보여주고 과정이 비어 있습니다' },
+    { kw: '폰만으로 만든 곡', note: '장비 자랑은 넘치고 최소 장비 결과가 없습니다' },
+    { kw: '커버 vs 원곡 스템 비교', note: '커버는 많지만 원곡과 대조한 영상이 드뭅니다' },
+    { kw: '장비 없이 시작한 6개월', note: '입문 기록이 광고로만 돕니다' }
+  ],
+  '교육·공부': [
+    { kw: '같은 문제 두 방법', note: '공부법 영상은 성공담뿐이고 비교가 없습니다' },
+    { kw: '7일 뒤 기억 테스트', note: '복습 효과를 측정한 영상이 없습니다' },
+    { kw: '교재 하나 끝까지', note: '진도 인증 콘텐츠가 비어 있습니다' },
+    { kw: '노트 필기 vs 무필기', note: '필기법 비교는 감성으로만 돕니다' },
+    { kw: '자격증 3주 실제 진도', note: '합격 후기는 많지만 주차별 진도가 없습니다' }
+  ]
+};
+const GENRE_MATCH_ORDER = ['재테크·경제', '뷰티·패션', '운동·건강', '여행·캠핑', '반려동물', '음악·창작', '교육·공부', '요리·먹방', '테크·리뷰', '게임', '일상·브이로그', '정보·썰'];
+function genreOf(text){
+  const t = String(text || '').trim();
+  if (!t) return null;
+  for (let i = 0; i < GENRES.length; i++){ if (GENRES[i].label === t || GENRES[i].key === t) return GENRES[i]; }
+  return null;
+}
+function genreMatchText(text){
+  const t = String(text || '').trim();
+  if (!t) return null;
+  for (let i = 0; i < GENRE_MATCH_ORDER.length; i++){
+    const g = genreOf(GENRE_MATCH_ORDER[i]);
+    if (g && g.re && g.re.test(t)) return g;
+  }
+  return null;
+}
+function customGenre(text){
+  const t = String(text || '').trim().slice(0, 16);
+  if (!t || t === GENRE_CUSTOM) return null;
+  return { key: 'custom', label: t, custom: true, cliches: [], formats: [], shoots: [], gaps: [] };
+}
+/** 지금 적용되는 장르 — 홈 분야 칩(직접 입력 포함) → 프로필 기본 장르 → 프로필 분야 문자열 순 */
+function activeGenre(){
+  const idea = String(state.ideaField || '').trim();
+  if (idea) return genreOf(idea) || customGenre(idea);
+  const pg = String(((state.profile || {}).genre) || '').trim();
+  if (pg) return genreOf(pg) || customGenre(pg);
+  const pf = String(((state.profile || {}).field) || '').trim();
+  if (pf) return genreMatchText(pf);
+  return null;
+}
+function genreLabelNow(){
+  const g = activeGenre();
+  return g ? g.label : '';
+}
+function genreBadgeText(){
+  const g = activeGenre();
+  if (!g) return '장르 미지정';
+  if (g.custom) return '직접 입력 · ' + g.label;
+  return g.label + ' 장르 문법';
+}
+function genreBadgeTitle(){
+  const g = activeGenre();
+  if (!g) return '홈 분야 칩이나 내 채널 프로필에서 장르를 고르면 클리셰·전용 각도가 바뀝니다';
+  if (g.custom) return '직접 입력 장르 — 이 분야 뻔한 구성을 버리고 같은 조건 비교·실패 공개로 짭니다';
+  return g.label + ' — 클리셰 ' + g.cliches.length + '종 차단 · 전용 각도 ' + g.formats.map(f => f.name).join(' · ');
+}
+function genreTopicBank(g){
+  if (!g) return [];
+  if (g.custom) return customTopicBank(g.label);
+  if (GENRE_TOPICS[g.label]) return GENRE_TOPICS[g.label];
+  return IDEA_TOPIC_BANK.filter(t => t.tag === g.label);
+}
+function customTopicBank(label){
+  const L = String(label || '').trim() || '이 분야';
+  return [
+    { kw: L + ' 입문 3개월', note: L + '를 시작한 사람이 실제로 겪는 변화를 기간으로 보여주는 영상이 드뭅니다' },
+    { kw: L + ' 초보가 먼저 사는 실수', note: '실패 사례는 많은데 지출·시점이 정리된 영상이 없습니다' },
+    { kw: L + ' 1년 유지비', note: L + ' 유지비를 항목별로 공개한 영상이 비어 있습니다' },
+    { kw: L + ' 3개 비교', note: '같은 조건 비교가 이미지로만 돌고 실측이 없습니다' },
+    { kw: L + ' 하루 기록', note: '하루를 시간·비용으로 남긴 기록이 드뭅니다' }
+  ];
+}
+function customClicheRows(label){
+  const L = String(label || '').trim() || '이 분야';
+  return [
+    [L + ' 입문 가이드 5가지', '리스트형은 이미 넘치고 저장만 됩니다.', '같은 조건에서 실패한 사례와 비용을 숫자로'],
+    [L + ' 장비·제품 자랑', '정보 없이 물건만 보여주면 대체 가능합니다.', '사용 기간·조건을 통제한 실측 비교'],
+    [L + ' 하루 브이로그', '흐름만 있고 판단 기준이 없습니다.', L + '에서 갈리는 선택 하나를 추적']
+  ];
+}
+function genreClicheRows(g){
+  const gg = g || activeGenre();
+  if (!gg) return [];
+  if (gg.custom) return customClicheRows(gg.label);
+  return (gg.cliches || []).map(c => [c.t, c.why, c.instead]);
+}
+function genreFormatObjs(g){
+  if (!g) return [];
+  const base = (g.custom ? [
+    { name: L2(g.label) + ' 조건 비교', desc: '같은 조건에서 변수 하나만 바꿔 실측', target: g.label + '를 시작하려는 사람', note: '같은 조건 비교가 신뢰를 만듭니다' },
+    { name: L2(g.label) + ' 실패 공개', desc: '실패한 사례와 비용을 먼저 보여주고 이유를 추적', target: g.label + '에서 시행착오를 줄이려는 사람', note: '실패 공개는 댓글을 부릅니다' }
+  ] : (g.formats || []));
+  return base.map(f => ({
+    name: f.name, desc: f.desc, target: f.target || (g.label + ' 시청자'), note: f.note || '',
+    titles: ['{kw} — ' + f.name + '로 확인 ({lim})', '{kw}, ' + f.name + ' ({lim} 조건)'],
+    thumbs: [f.name + ' 표지 + 결과 클로즈업', '큰 글씨 “{lim}” + 실측 화면']
+  }));
+  function L2(x){ return String(x || '').trim() || '분야'; }
+}
+/** AI 프롬프트용 장르 맞춤 문법 블록 */
+function genrePromptBlock(){
+  const g = activeGenre();
+  if (!g) return '';
+  if (g.custom){
+    return [
+      '[장르 맞춤 문법 — 사용자가 직접 입력한 분야: ' + g.label + ']',
+      '① 이 분야 시청자가 이미 지겨워하는 뻔한 구성 3개를 네가 먼저 상정해 “버린 뻔한 기획” 표에 적고 전부 버려라.',
+      '② 이 분야에서만 통하는 검증 각도(같은 조건 비교 · 실사용 기간 · 수치 측정 · 실패 공개) 중 2개를 골라 아이디어·런다운에 실제로 넣어라.',
+      '③ 촬영·구성 포인트: 이 분야에서 화면으로 증명해야 하는 것(계기판·소리·실측·영수증)을 컷과 자막으로 지정하라.',
+      '일반론(포맷 결합·관점 역전만)으로 끝내지 말고, ' + g.label + ' 시청자만 알아듣는 용어와 상황을 최소 3개 넣어라.'
+    ].join('\n');
+  }
+  return [
+    '[장르 맞춤 문법 — 반드시 지킬 것 · 장르: ' + g.label + ']',
+    '① 이 장르 시청자가 이미 지겨워하는 클리셰(쓰지 말 것): ' + g.cliches.map(c => '“' + c.t + '”').join(' / '),
+    '   → 아이디어마다 이 중 최소 1개를 명시적으로 버리고, 왜 버렸는지 “버린 뻔한 기획” 표에 적어라.',
+    '② 이 장르에서 실제로 터지는 전용 포맷·검증 각도: ' + g.formats.map(f => f.name + ' — ' + f.desc).join(' / '),
+    '   → 3개 중 최소 2개에 이 장르 전용 각도를 써라. 다른 장르에 그대로 옮길 수 있는 일반론으로 끝내지 마라.',
+    '③ 촬영·구성 핵심 포인트: ' + g.shoots.join(' / '),
+    '   → 콜드 오픈·런다운·체크리스트에 이 포인트를 실제 컷·소품·자막으로 반영하라.',
+    '④ 이 장르 시청자가 쓰는 용어와 상황(예: ' + g.gaps.slice(0, 2).map(x => '“' + x.s + '”').join(', ') + ')을 최소 2개 넣어, 다른 장르 영상과 문장이 겹치지 않게 하라.'
+  ].join('\n');
+}
+function genreClicheBanLine(){
+  const g = activeGenre();
+  if (!g) return '';
+  if (g.custom) return '[장르 클리셰 금지] ' + g.label + ' 분야의 뻔한 구성(입문 가이드 리스트 · 장비 자랑 · 하루 브이로그)을 쓰지 않는다.';
+  return '[장르 클리셰 금지] ' + g.label + '에서 이미 반복된 구성 — ' + g.cliches.map(c => '“' + c.t + '”').join(' / ') + ' — 은 쓰지 않는다.';
+}
+
 /* 분야 빠른 선택 — 채널 메모리가 없을 때 실제로 찍을 수 있는 주제를 꺼내는 은행 */
-const IDEA_FIELD_CHOICES = ['게임', '일상·브이로그', '테크·리뷰', '정보·썰', '요리·먹방'];
+const IDEA_FIELD_CHOICES = GENRES.map(g => g.label); /* v3.4 — 장르 12종 */
 const IDEA_TOPIC_BANK = [
   { tag: '게임', kw: '신작 오픈월드 첫 3시간', note: '출시 직후 검색이 몰리는데 첫 3시간을 끊지 않고 보여주는 영상이 드뭅니다' },
   { tag: '게임', kw: '패드 vs 키보드 같은 구간', note: '장비 논쟁은 댓글이 잘 붙지만 같은 구간을 나란히 비교한 영상이 없습니다' },
@@ -8624,15 +9205,12 @@ const IDEA_TOPIC_BANK = [
   { tag: '요리·먹방', kw: '된장찌개 물 비율', note: '비율별 맛 차이를 같은 조건으로 비교한 영상이 없습니다' },
   { tag: '요리·먹방', kw: '배달 vs 직접 조리 단가', note: '단가 비교가 이미지로만 돌고 실제 계산이 없습니다' }
 ];
+/* v3.4 — 분야 문자열을 12개 장르 중 하나로 맞춘다(맞는 장르가 없으면 직접 입력 장르로 남긴다) */
 function ideaFieldKey(text){
-  const t = String(text || '');
+  const t = String(text || '').trim();
   if (!t) return '';
-  if (/(게임|플레이|스팀|콘솔|e스포츠|롤|마크|FPS|배그)/i.test(t)) return '게임';
-  if (/(요리|먹방|레시피|자취\s*밥|베이킹|음식|쿡)/.test(t)) return '요리·먹방';
-  if (/(테크|리뷰|IT|가전|기기|전자|폰|노트북|오디오|PC)/i.test(t)) return '테크·리뷰';
-  if (/(정보|썰|뉴스|경제|재테크|꿀팁|지식|시사)/.test(t)) return '정보·썰';
-  if (/(일상|브이로그|vlog|루틴|자취|생활|집)/i.test(t)) return '일상·브이로그';
-  return '';
+  const g = genreMatchText(t);
+  return g ? g.label : '';
 }
 function ideaTopicsOf(key){ return IDEA_TOPIC_BANK.filter(t => t.tag === key); }
 const IDEA_LIMITS = [
@@ -8666,13 +9244,16 @@ function brainIdeas(force){
   const pool = (brain.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
   const top = pool[0];
   const profileField = String(prof.field || '').trim();
-  const fieldKey = String(state.ideaField || '').trim() || ideaFieldKey(profileField) || '일상·브이로그';
+  const ag = activeGenre(); /* v3.4 — 홈 장르 칩 · 직접 입력 · 프로필 기본 장르 */
+  const fieldKey = String(state.ideaField || '').trim() || (ag ? ag.label : '') || ideaFieldKey(profileField) || '일상·브이로그';
   const blocked = c.words.concat(c.taboo);
   const usable = w => w && String(w).length >= 2 && String(w).length <= 18;
   const clean = w => usable(w) && !blocked.some(b => String(w).indexOf(b) >= 0);
 
-  /* 핵심어: 채널 메모리가 있으면 이 채널의 반복 키워드, 없으면 분야별 실제 주제 은행 */
-  const topicBank = ideaTopicsOf(fieldKey).filter(t => clean(t.kw));
+  /* 핵심어: 채널 메모리가 있으면 이 채널의 반복 키워드, 없으면 그 장르의 실제 주제 은행 */
+  const topicBank = [];
+  (ag ? genreTopicBank(ag) : []).forEach(t => { if (clean(t.kw)) topicBank.push({ tag: ag ? ag.label : fieldKey, kw: t.kw, note: t.note }); });
+  if (!topicBank.length) ideaTopicsOf(fieldKey).filter(t => clean(t.kw)).forEach(t => topicBank.push(t));
   const bankPool = topicBank.slice();
   for (let i = bankPool.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const t = bankPool[i]; bankPool[i] = bankPool[j]; bankPool[j] = t; }
   const memKw = (mem && mem.keywords && mem.keywords.length) ? mem.keywords.slice() : brainKeywords((brain.videos || []).map(v => v.title), 8);
@@ -8688,6 +9269,14 @@ function brainIdeas(force){
   /* 조건에 맞춰 포맷 후보를 거른다 */
   const fmtPool = IDEA_FORMATS.filter(f => !blocked.some(b => (f.name + ' ' + f.desc).indexOf(b) >= 0));
   const safeFmt = fmtPool.length >= 3 ? fmtPool.slice() : IDEA_FORMATS.slice();
+  /* v3.4 · 고른 장르의 전용 포맷을 후보 맨 앞으로 — 같은 주제라도 장르가 바꾸면 각도가 달라진다 */
+  if (ag){
+    const gfp = genreFormatObjs(ag).filter(f => !blocked.some(b => (f.name + ' ' + f.desc).indexOf(b) >= 0));
+    gfp.reverse().forEach(f => {
+      for (let gi = 0; gi < safeFmt.length; gi++){ if (safeFmt[gi].name === f.name){ safeFmt.splice(gi, 1); break; } }
+      safeFmt.unshift(f);
+    });
+  }
   if (c.discuss){
     const pref = safeFmt.filter(f => f.name === '시청자 조건')[0];
     if (pref){ safeFmt.splice(safeFmt.indexOf(pref), 1); safeFmt.unshift(pref); }
@@ -8724,6 +9313,16 @@ function brainIdeas(force){
   const combos = [];
   kws.forEach(kw => safeFmt.forEach(f => combos.push({ kw: kw, f: f })));
   for (let i = combos.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const t = combos[i]; combos[i] = combos[j]; combos[j] = t; }
+  /* v3.4 · 장르 전용 각도가 최소 2개는 실제 결과에 드러나게 앞으로 모은다 */
+  if (ag){
+    const gfNames = genreFormatObjs(ag).map(f => f.name);
+    if (gfNames.length){
+      const gFirst = combos.filter(c => gfNames.indexOf(c.f.name) >= 0);
+      const gRest = combos.filter(c => gfNames.indexOf(c.f.name) < 0);
+      combos.length = 0;
+      gFirst.concat(gRest).forEach(c => combos.push(c));
+    }
+  }
   const picked = [], seenKw = {}, seenFmt = {};
   combos.forEach(cb => {
     if (picked.length >= 3) return;
@@ -8770,13 +9369,20 @@ function brainIdeas(force){
   };
   const tone = storyTone();
   const loglineOf = (kw, f, i) => {
+    if (!tone && ag) return '“' + kw + '”를 ' + ag.label + '에서 통하는 ' + f.name + ' 구조로 밀어붙여, 시청자가 판단 기준 하나를 얻고 나가게 한다.';
     if (tone && tone.key === '품격') return '평범한 ' + kw + ' 하나가 “' + tone.question + '”라는 질문을 드러낸다.';
     if (tone && tone.key === '역전') return '모두가 ' + kw + '를 당연하게 볼 때, 이 편은 반대편에서 출발해 통념을 뒤집는다.';
     if (tone && tone.key === '몰입') return kw + '에서 조건 하나만 바꾼 사람이 끝까지 가면 무엇이 남는가.';
     if (tone && tone.key === '해부') return kw + '에 붙은 숫자 하나가 감춘 구조를, 출처로 확인한다.';
     return '“' + kw + '”를 ' + f.name + ' 구조로 밀어붙여, 시청자가 판단 기준 하나를 얻고 나가게 한다.';
   };
-  const clicheOf = (kw, i) => CLICHE_BANS[(i + 1) % CLICHE_BANS.length];
+  const clicheOf = (kw, i) => {
+    let pool = CLICHE_BANS;
+    if (ag && ag.cliches && ag.cliches.length) pool = ag.cliches;
+    else if (ag && ag.custom) pool = customClicheRows(ag.label).map(r => ({ t: r[0], why: r[1], instead: r[2] }));
+    const pick = pool[(i + 1) % pool.length] || CLICHE_BANS[0];
+    return { label: pick.t || pick.label, why: pick.why, instead: pick.instead };
+  };
   const mk = (kw, f, lim, tw, i) => ({
     kind: 'brain',
     kw: kw,
@@ -8805,17 +9411,53 @@ function currentIdeas(){
 function renderIdeaFieldChips(){
   const row = $('#ideaFieldRow');
   if (!row) return;
-  row.hidden = brainHas();
+  row.hidden = false; /* v3.4 — 채널을 연결해도 장르 문법을 바꿀 수 있어야 하므로 항상 보인다 */
+  const cur = String(state.ideaField || '').trim();
+  const isCustom = !!cur && !genreOf(cur);
   $$('#ideaFieldRow [data-idea-field]').forEach(b => {
-    b.classList.toggle('on', b.getAttribute('data-idea-field') === String(state.ideaField || ''));
+    b.classList.toggle('on', b.getAttribute('data-idea-field') === cur);
   });
+  const cBtn = $('#ideaFieldRow [data-idea-custom]');
+  if (cBtn){
+    cBtn.classList.toggle('on', isCustom);
+    cBtn.textContent = isCustom ? '직접 입력: ' + cur : '직접 입력';
+  }
+  const box = $('#ideaCustomBox');
+  const inp = $('#ideaCustomInput');
+  if (isCustom){
+    if (box) box.hidden = false;
+    if (inp && document.activeElement !== inp) inp.value = cur;
+  } else if (box){ box.hidden = true; }
   const note = $('#ideaFieldNote');
   if (note){
-    const fk = String(state.ideaField || '').trim() || ideaFieldKey((state.profile || {}).field) || '일상·브이로그';
-    note.textContent = String(state.ideaField || '').trim()
-      ? state.ideaField + ' 예시로 뽑았습니다 · 채널을 연결하면 이 채널 영상에서 뽑습니다'
-      : '채널을 연결하기 전엔 ' + fk + ' 예시로 뽑습니다 · 채널을 연결하면 최근 영상에서 뽑습니다';
+    const pg = String(((state.profile || {}).genre) || '').trim();
+    if (cur) note.textContent = cur + ' 장르 문법으로 뽑았습니다 · 01·S·03에도 같은 장르가 적용됩니다';
+    else if (pg) note.textContent = '내 채널 기본 장르 ' + pg + ' 적용 중 · 다른 장르를 누르면 그 문법으로 다시 뽑습니다';
+    else if (brainHas()) note.textContent = '장르를 고르면 그 장르의 클리셰·전용 각도로 다시 뽑습니다';
+    else note.textContent = '장르를 고르면 그 장르 문법으로 뽑습니다 · 채널을 연결하면 최근 영상에서도 뽑습니다';
   }
+  renderGenreBadges();
+}
+/** v3.4 · S·01·03 패널에 지금 적용되는 장르 문법을 표시한다 */
+function renderGenreBadges(){
+  const txt = genreBadgeText();
+  const title = genreBadgeTitle();
+  $$('[data-genre-badge]').forEach(el => { el.textContent = txt; el.title = title; });
+}
+/** v3.4 · 직접 입력 장르 적용 */
+function applyCustomGenre(){
+  const inp = $('#ideaCustomInput');
+  const v = String((inp && inp.value) || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+  if (!v){ toast('직접 입력할 분야를 적어 주세요 (예: 자동차, 육아, 낚시)'); if (inp) inp.focus(); return; }
+  const hit = genreOf(v);
+  state.ideaField = hit ? hit.label : v;
+  save();
+  state.ideas = brainIdeas(true);
+  ideaCacheSet(state.ideas, 'local');
+  const box = $('#ideaCustomBox'); if (box) box.hidden = true;
+  renderIdeasGrid();
+  ideaTag('cache');
+  toast((hit ? hit.label : v) + ' 장르 문법으로 다시 뽑았습니다');
 }
 function renderIdeasGrid(){
   const grid = $('#ideaGrid');
@@ -8848,6 +9490,7 @@ function renderIdeaCliche(){
   box.hidden = false;
   const rows = ideas.map(it => '<tr><td>' + esc(it.cliche || '—') + '</td><td>' + esc(it.clicheWhy || '—') + '</td><td>' + esc((String(it.format || '—').split(' — ')[0]) + (tone ? ' · ' + tone.short : '')) + '</td></tr>').join('');
   box.innerHTML = '<div class="cb-head"><b>🚫 버린 뻔한 기획 (클리셰 컷)</b><span>남들 다 찍는 1차원 접근은 버렸습니다 · 그 각도를 피한 3선만 위에 올렸습니다</span></div>' +
+    ((function(){ const g = activeGenre(); if (!g) return ''; return '<div class="cb-genre">장르 문법: <b>' + esc(g.label) + '</b> — ' + esc(g.custom ? '이 분야 뻔한 구성부터 버렸습니다' : '클리셰 ' + g.cliches.length + '종 차단 · 전용 각도 ' + g.formats.map(f => f.name).join(' · ')) + '</div>'; })()) +
     '<table><thead><tr><th>버린 접근</th><th>왜 버렸나</th><th>대신 쓴 각도</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 function renderIdeas(force){
@@ -8871,8 +9514,9 @@ function ideaAiPrompt(prevTitles){
     '너는 한국 방송사에서 10년 넘게 예능·교양을 기획한 작가 출신 PD다. 지금 바로 찍을 수 있는 아이디어 3개를 새로 낸다.',
     saturationBlock(),
     storyToneBlock(),
+    genrePromptBlock(),
     '내 채널: ' + (m ? (m.name + ' / 최근 ' + m.n + '편 평균 ' + comma(m.avg)) : (String((state.profile || {}).name || '').trim() || '(아직 없음)')),
-    '분야: ' + (String((state.profile || {}).field || '').trim() || String(state.ideaField || '').trim() || '일상·브이로그'),
+    '분야/장르: ' + ((activeGenre() ? activeGenre().label : '') || String((state.profile || {}).field || '').trim() || String(state.ideaField || '').trim() || '일상·브이로그'),
     m && m.best.length ? '고성과 포맷: ' + m.best.map(b => b.label + ' ' + ratioStr(b.ratio)).join(', ') : '',
     m && m.avoid.length ? '피해야 할 패턴: ' + m.avoid.map(a => a.label).join(', ') : '',
     (m && m.forms) ? '쇼츠 ' + m.forms.shorts.n + '편 / 롱폼 ' + m.forms.long.n + '편 — 롱폼 기획이면 롱폼 중간값 ' + comma(m.forms.long.median) + '회를 기준으로 삼아라.' : '',
@@ -9327,6 +9971,7 @@ const ENGINES_SCRIPT = {
         '',
         saturationBlock(),
         storyToneBlock(),
+        genrePromptBlock(),
         '',
         '아이디어/주제: ' + v.topic,
         '제목: ' + (v.title || '(직접 지어라)'),
@@ -9349,6 +9994,7 @@ const ENGINES_SCRIPT = {
         '## 🧨 예상 변수 5 + 대비 (첫 두 줄은 반드시 (1) 촬영 분량 부족 (2) 현장 돌발일 때 “즉시 꺾는 플랜 B”로. 그 자리에서 실행 가능한 대체 컷으로)',
         '## 🔗 10개 도구로 넘기기 (01 갈증 레이더·03 시사회·06 썸네일·08 해부에 각각 무엇을 넘기는지)',
         '## 📋 촬영·편집 체크리스트 (A롤 / B롤·인서트 / 자막 / 음향 / 소품)',
+        '   - 장르 맞춤 문법의 촬영·구성 포인트를 실제 컷·소품·자막으로 넣어라.',
         '',
         '분량 규칙: 표의 각 칸은 1~2줄·30자 이내. 콜드 오픈은 4행, 런다운(큐시트)은 5행(셋업·전개·비틀기·회수·코다)으로 짧게. 표가 중간에 잘리지 않게 전체를 끝까지 쓴다.',
         '품격 기준: 유치한 말장난, 억지 자극, “충격·대박” 남발 금지. 결말은 정답 단정 대신 여운을 남기는 질문 한 문장으로 닫는다.',
@@ -9395,6 +10041,21 @@ const ENGINES_SCRIPT = {
       L.push('');
       L.push(clicheCutMd('script', v));
       L.push('');
+      /* v3.4 · 장르 맞춤 문법 — 같은 주제라도 장르가 바뀌면 이 표와 각도가 바뀐다 */
+      const sg = activeGenre();
+      if (sg){
+        const sRows = genreClicheRows(sg);
+        L.push('## 🎬 ' + sg.label + ' 장르 맞춤 문법 — 이 장르에서만 통하는 각도');
+        L.push('');
+        L.push('| 이 장르의 뻔한 클리셰 | 왜 버렸나 | 이 편이 쓴 각도 |');
+        L.push('|---|---|---|');
+        sRows.forEach(r => L.push('| ' + r[0] + ' | ' + r[1] + ' | ' + r[2] + ' |'));
+        L.push('');
+        L.push('- **전용 검증 각도** — ' + (sg.custom ? '같은 조건 비교 · 실패와 비용 공개' : sg.formats.map(f => '**' + f.name + '**: ' + f.desc).join(' / ')));
+        L.push('- **촬영·구성** — ' + (sg.custom ? '이 분야에서 화면으로 증명할 것(계기판·소리·실측·영수증)을 컷과 자막으로' : sg.shoots.join(' / ')));
+        L.push('- **이 편에 넣는 장르 상황** — ' + (sg.custom ? sg.label + ' 시청자가 쓰는 상황 2개를 자막으로' : sg.gaps.slice(0, 2).map(x => '“' + x.s + '”').join(', ')));
+        L.push('');
+      }
       L.push('## 🧭 떡밥 설계 — 던짐 → 비틂 → 회수');
       L.push('');
       L.push('| 떡밥 | 던지는 곳 | 비트는 곳 | 회수하는 곳 | 회수 문장 |');
@@ -9481,9 +10142,10 @@ const ENGINES_SCRIPT = {
       L.push('- **자막**: 제목 1장, 숫자 3장, 구간 제목 6장, 회수 문장 3장, 엔딩 질문 1장');
       L.push('- **음향**: 첫 3초 무음 · 비틀기 직전 1초 정적 · 코다 마지막 0.5초 무음 · BGM은 -12dB 이하');
       L.push('- **소품**: 결과물, 대조군, 영수증, 체크리스트 종이, 마이크·조명');
+      if (sg) L.push('- **장르(' + sg.label + ')**: ' + (sg.custom ? '이 분야에서 화면으로 증명할 컷 2개를 먼저 정한다' : sg.shoots[0] + ' · ' + sg.shoots[2]));
       L.push('- **마지막 확인**: 첫 15초에 인사가 없는가 · 모든 떡밥이 회수됐는가 · 엔딩이 질문으로 닫히는가');
       L.push('');
-      L.push('> ' + topic + ' · 톤 **' + tone + '** · 스토리 결 **' + toneName + '**' + (mem ? ' · 채널 고성과 포맷(' + mem.best.map(b => b.label).join(', ') + ') 기준' : ''));
+      L.push('> ' + topic + ' · 톤 **' + tone + '** · 스토리 결 **' + toneName + '**' + (sg ? ' · 장르 **' + sg.label + '**' : '') + (mem ? ' · 채널 고성과 포맷(' + mem.best.map(b => b.label).join(', ') + ') 기준' : ''));
       return L.join('\n');
     }
   }
@@ -10430,7 +11092,7 @@ async function loadShortsVideo(){
    ============================================================ */
 function workroomPayload(){
   return {
-    app: 'zzirit-pd', kind: 'workroom', version: '3.3', exportedAt: new Date().toISOString(),
+    app: 'zzirit-pd', kind: 'workroom', version: '3.4', exportedAt: new Date().toISOString(),
     profile: state.profile || {},
     brain: {
       channel: brain.channel, videos: (brain.videos || []).slice(0, 50), stats: brain.stats,
@@ -11249,7 +11911,7 @@ function cloudClose(){
 /* 이 기기의 작업실 전체를 서버에 올릴 형태로 만든다 */
 function cloudPayload(){
   const p = workroomPayload();
-  p.version = '3.3';
+  p.version = '3.4';
   p.clientAt = new Date().toISOString();
   p.memo = { items: (memo.items || []).slice(0, MEMO_MAX), auto: !!memo.auto };
   p.storyTone = state.storyTone || '';
@@ -11293,7 +11955,7 @@ function cloudMerge(local, remote){
     return fallback;
   };
   const out = {
-    app: 'zzirit-pd', kind: 'workroom', version: '3.3', exportedAt: new Date().toISOString(), clientAt: first.clientAt || second.clientAt || '',
+    app: 'zzirit-pd', kind: 'workroom', version: '3.4', exportedAt: new Date().toISOString(), clientAt: first.clientAt || second.clientAt || '',
     history: union(L.history, R.history, ['id', 'ts'], it => Number(it.ts) || 0, 12),
     projects: union(L.projects, R.projects, ['id', 'createdAt'], it => cloudTime(it.updatedAt || it.createdAt), 8),
     questLog: union(L.questLog, R.questLog, ['id', 'ts'], it => Number(it.ts) || 0, 30),    days: Array.from(new Set([].concat(Array.isArray(L.days) ? L.days : [], Array.isArray(R.days) ? R.days : []))).sort(),
@@ -12035,6 +12697,11 @@ function init(){
   $('#ideaCondInput') && $('#ideaCondInput').addEventListener('keydown', e => {
     if (e.key === 'Enter'){ e.preventDefault(); condApply(); }
   });
+  /* v3.4 · 직접 입력 장르 — Enter로 바로 적용 */
+  $('#ideaCustomInput') && $('#ideaCustomInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ e.preventDefault(); applyCustomGenre(); }
+    if (e.key === 'Escape'){ const box = $('#ideaCustomBox'); if (box) box.hidden = true; }
+  });
   $('#brainImportFile') && $('#brainImportFile').addEventListener('change', e => {
     const f = e.target && e.target.files && e.target.files[0];
     brainImportFile(f);
@@ -12088,6 +12755,30 @@ function init(){
       toast('제외 목록을 비웠습니다');
       return;
     }
+    const moreBtn = t.closest('[data-idea-more]');
+    if (moreBtn){
+      const row = $('#ideaFieldRow');
+      if (!row) return;
+      const open = row.getAttribute('data-expanded') !== 'true';
+      row.setAttribute('data-expanded', open ? 'true' : 'false');
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      moreBtn.textContent = open ? '접기' : '더보기 7';
+      return;
+    }
+    const customBtn = t.closest('[data-idea-custom]');
+    if (customBtn){
+      const box = $('#ideaCustomBox');
+      if (!box) return;
+      const open = box.hidden;
+      box.hidden = !open;
+      if (open){
+        const inp = $('#ideaCustomInput');
+        if (inp){ inp.value = (String(state.ideaField || '').trim() && !genreOf(String(state.ideaField || '').trim())) ? String(state.ideaField).trim() : ''; inp.focus(); }
+      }
+      return;
+    }
+    if (t.closest('[data-idea-custom-apply]')){ applyCustomGenre(); return; }
+    if (t.closest('[data-idea-custom-cancel]')){ const box = $('#ideaCustomBox'); if (box) box.hidden = true; return; }
     const fieldChip = t.closest('[data-idea-field]');
     if (fieldChip){
       const v = fieldChip.getAttribute('data-idea-field');
@@ -12270,6 +12961,16 @@ function init(){
     updateProfilePreview();
   });
   ['#pf-name', '#pf-field', '#pf-budget', '#pf-limit', '#pf-taboo'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('input', updateProfilePreview); });
+  /* v3.4 · 기본 장르 — '직접 입력'을 고르면 입력칸을 연다 */
+  $('#pf-genre') && $('#pf-genre').addEventListener('change', () => {
+    const sel = $('#pf-genre');
+    const inp = $('#pf-genre-custom');
+    if (!sel || !inp) return;
+    inp.hidden = sel.value !== GENRE_CUSTOM;
+    if (!inp.hidden) inp.focus(); else inp.value = '';
+    updateProfilePreview();
+  });
+  $('#pf-genre-custom') && $('#pf-genre-custom').addEventListener('input', updateProfilePreview);
   ['#pf-size', '#pf-face', '#pf-tone'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('change', updateProfilePreview); });
   $('#ytFetchBtn') && $('#ytFetchBtn').addEventListener('click', fetchYouTubeComments);
   document.addEventListener('input', e => {
