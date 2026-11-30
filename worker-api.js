@@ -1151,12 +1151,11 @@ const INNERTUBE_CLIENTS = [
   { name: 'WEB', version: '2.20240304.00.00', extra: {}, ua: UA },
 ];
 
-let INNERTUBE_DEBUG = [];
-async function innertubePlayer(videoId, env) {
-  INNERTUBE_DEBUG = [];
+async function innertubePlayer(videoId, env, dbg) {
+  const log = Array.isArray(dbg) ? dbg : [];
   const envKey = String((env && env.INNERTUBE_KEY) || '').trim();
   const key = envKey || await innertubePublicKey();
-  INNERTUBE_DEBUG.push({ key: envKey ? 'env' : (key ? 'watch' : 'none'), keyLen: key.length });
+  log.push({ key: envKey ? 'env' : (key ? 'watch' : 'none'), keyLen: key.length });
   const base = 'https://www.youtube.com/youtubei/v1/player?prettyPrint=false';
   const url = key ? (base + '&key=' + encodeURIComponent(key)) : base;
   for (const c of INNERTUBE_CLIENTS) {
@@ -1177,14 +1176,14 @@ async function innertubePlayer(videoId, env) {
           racyCheckOk: true,
         }),
       });
-      if (!res.ok) { INNERTUBE_DEBUG.push({ client: c.name, status: res.status }); continue; }
+      if (!res.ok) { log.push({ client: c.name, status: res.status }); continue; }
       const data = await res.json().catch(() => null);
       const status = (data && data.playabilityStatus && data.playabilityStatus.status) || '';
       const tracks = data && data.captions && data.captions.playerCaptionsTracklistRenderer
         && data.captions.playerCaptionsTracklistRenderer.captionTracks;
-      INNERTUBE_DEBUG.push({ client: c.name, status: 200, play: status, tracks: Array.isArray(tracks) ? tracks.length : 0 });
+      log.push({ client: c.name, status: 200, play: status, tracks: Array.isArray(tracks) ? tracks.length : 0 });
       if (Array.isArray(tracks) && tracks.length) return { tracks, client: c.name };
-    } catch (e) { INNERTUBE_DEBUG.push({ client: c.name, err: String((e && e.message) || e).slice(0, 60) }); }
+      } catch (e) { log.push({ client: c.name, err: String((e && e.message) || e).slice(0, 60) }); }
   }
   return null;
 }
@@ -1273,12 +1272,12 @@ async function transcriptLinesFromTracks(tracks) {
   };
 }
 
-async function fetchTranscript(videoId, env) {
+async function fetchTranscript(videoId, env, dbg) {
   try {
     /* ① Innertube player(Android/iOS/WEB) → ② watch HTML 3경로 */
     let innertubeReason = '';
     try {
-      const it = await innertubePlayer(videoId, env);
+      const it = await innertubePlayer(videoId, env, dbg);
       if (it) {
         const r = await transcriptLinesFromTracks(it.tracks);
         if (r.ok) return Object.assign({}, r, { via: 'innertube-' + String(it.client).toLowerCase() });
@@ -1447,7 +1446,8 @@ async function handleVideoContext(request, env) {
   });
   chapters.sort((a, b) => a.t - b.t);
 
-  const transcript = await fetchTranscript(videoId, env);
+  const transcriptDbg = [];
+  const transcript = await fetchTranscript(videoId, env, transcriptDbg);
 
   const mmss = (sec) => {
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -1500,7 +1500,7 @@ async function handleVideoContext(request, env) {
     chapters,
     transcript: transcript.ok ? { lines: transcript.lines, source: transcript.source, language: transcript.language, auto: transcript.auto, via: transcript.via || '', count: transcript.lines.length } : null,
     transcriptReason: transcript.ok ? '' : transcript.reason,
-    transcriptDebug: INNERTUBE_DEBUG.slice(0, 8),
+    transcriptDebug: transcriptDbg.slice(0, 8),
     comments,
     commentsDisabled,
     commentHighlights: comments.filter((t) => /\d{1,2}:\d{2}/.test(t)).slice(0, 10),
