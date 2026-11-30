@@ -471,7 +471,7 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '2.1',
+      version: '2.3',
       hasKey: Boolean(env && env.GEMINI_API_KEY),
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,

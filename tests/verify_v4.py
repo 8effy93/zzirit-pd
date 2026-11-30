@@ -70,7 +70,9 @@ def main():
         check("stage-1 profile chips", page.locator(".badge.profile-chip[data-profile-open]").count() >= 5)
         live_badges = page.locator(".head-badges .badge.live-badge").count()
         check("LIVE badges in stage-1 panels", live_badges >= 5, live_badges)
-        check("LAB badges in stage-2 panels", page.locator(".head-badges .badge.sim").count() == 5)
+        # v2.3: 08·10은 LIVE로 승격 → LAB(시뮬레이터) 패널은 06·07·09 3개
+        check("LAB badges in remaining stage-2 panels", page.locator(".head-badges .badge.sim").count() == 3,
+              page.locator(".head-badges .badge.sim").count())
 
         print("\n[2] 채널 프로필 저장")
         page.click("#profileBtn")

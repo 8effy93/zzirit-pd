@@ -1695,6 +1695,39 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .idea-empty{padding:14px;border-radius:10px;border:1px dashed var(--line);font-size:11px;color:var(--text-3);line-height:1.6}
 .idea-empty b{color:var(--text-2)}
 
+
+/* ============================================================
+   v2.3 · 홈 3단 동선 · 분야 칩 · LIVE/LAB 배지
+   ============================================================ */
+.home-step-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.home-step-head:first-of-type{margin-top:14px}
+.home-step-head .hs-n{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--accent);border:1px solid rgba(161,146,255,.32);background:var(--accent-soft);border-radius:5px;padding:1px 5px;line-height:1.5}
+.home-step-head b{font-size:12px;font-weight:700;letter-spacing:-.01em}
+.home-step-head .hs-hint{font-size:10px;color:var(--text-3);line-height:1.45}
+.home-step{display:flex;flex-direction:column;gap:9px}
+.home-step .profile-strip,.home-step .brain-strip{margin-top:0}
+.idea-field{margin-bottom:8px;align-items:center}
+.idea-field .if-lbl{font-size:10px;color:var(--text-3);white-space:nowrap;margin-right:2px}
+.idea-field .if-note{font-size:9.5px;color:var(--text-3);margin-left:auto;line-height:1.45}
+.idea-field[hidden]{display:none}
+.idea-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);font-size:10px;color:var(--text-3)}
+.idea-flow b{color:var(--text-2);font-weight:600;margin-right:2px}
+.idea-flow span{border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--text-2)}
+.idea-flow i{color:var(--line);font-style:normal}
+.recent-panel{margin-top:12px}
+.home-more{margin-top:12px;border:1px solid var(--line-soft);border-radius:11px;background:var(--surface);padding:0 15px}
+.home-more summary{cursor:pointer;padding:12px 0;font-size:11px;color:var(--text-2);list-style:none;display:flex;align-items:center;gap:7px}
+.home-more summary::-webkit-details-marker{display:none}
+.home-more summary::before{content:"+";font-family:var(--mono);color:var(--accent);font-size:11px}
+.home-more[open] summary::before{content:"–"}
+.home-more .more-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;padding-bottom:14px}
+.nav-item .mtag{font-family:var(--mono);font-size:7px;letter-spacing:.08em;font-style:normal;border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:1px;border:1px solid var(--line);color:var(--text-3)}
+.nav-item .mtag.lab{color:var(--amber);border-color:rgba(255,198,92,.3);background:rgba(255,198,92,.07)}
+.tool-card .tc-mode{font-family:var(--mono);font-size:6.8px;letter-spacing:.08em;font-style:normal;border-radius:3px;padding:0 3px;margin-left:5px;vertical-align:1.5px;border:1px solid var(--line);color:var(--text-3);font-weight:600}
+.tool-card .tc-mode.live{color:var(--mint);border-color:rgba(65,211,164,.3)}
+.tool-card .tc-mode.lab{color:var(--amber);border-color:rgba(255,198,92,.3)}
+@media (max-width:760px){ .home-more .more-body{grid-template-columns:1fr} .idea-field .if-note{margin-left:0} }
+
 /* ---- 에피소드 진행 바 ---- */
 .ep-bar{
   display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;
@@ -1864,7 +1897,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </svg>
       </span>
       <span class="brand-txt"><b>찌릿PD</b><i>유튜버 AI 기획실</i></span>
-      <span class="pro-pill">PRO</span>
+      <span class="pro-pill" title="지금은 무료 공개 베타입니다">BETA</span>
     </a>
 
     <button class="rail-search" id="railSearch" type="button">
@@ -1873,54 +1906,23 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 
     <nav class="nav" aria-label="PD 도구">
       <div class="nav-sec"><span>Desk</span></div>
-      <button class="nav-item" data-nav="home" aria-current="true">
-        <span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>출근 도장 · 오늘의 작업</i></span><span class="idx">00</span>
-      </button>
-
+      <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>출근 도장 · 오늘의 작업</i></span><span class="idx">00</span></button>
       <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
-      <button class="nav-item" data-nav="channel">
-        <span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span>
-      </button>
-      <button class="nav-item" data-nav="episode">
-        <span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span>
-      </button>
-      <button class="nav-item" data-nav="script">
-        <span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span>
-      </button>
-
-      <div class="nav-sec live-sec"><span>LIVE · 핵심</span><em class="sec-tag">01–05</em></div>
-      <button class="nav-item" data-nav="comments">
-        <span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span>
-      </button>
-      <button class="nav-item" data-nav="format">
-        <span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span>
-      </button>
-      <button class="nav-item" data-nav="screening">
-        <span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span>
-      </button>
-      <button class="nav-item" data-nav="series">
-        <span class="ico"><svg class="ic"><use href="#i-map"/></svg></span><span class="lbl"><b>3개월 세계관 설계자</b><i>6부작 시리즈 기획</i></span><span class="idx">04</span>
-      </button>
-      <button class="nav-item" data-nav="collab">
-        <span class="ico"><svg class="ic"><use href="#i-link"/></svg></span><span class="lbl"><b>합방 매칭 & 섭외 DM</b><i>시너지 조합 · 문자 초안</i></span><span class="idx">05</span>
-      </button>
-
-      <div class="nav-sec lab-sec"><span>LAB · 시뮬레이터</span><em class="sec-tag">06–10</em></div>
-      <button class="nav-item" data-nav="thumbnail">
-        <span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸</b><i>모바일 홈 실전 배치</i></span><span class="idx">06</span>
-      </button>
-      <button class="nav-item" data-nav="ocean">
-        <span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션</b><i>미상륙 트렌드 선점</i></span><span class="idx">07</span>
-      </button>
-      <button class="nav-item" data-nav="autopsy">
-        <span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span>
-      </button>
-      <button class="nav-item" data-nav="quest">
-        <span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>촬영 중 돌발 퀘스트</i></span><span class="idx">09</span>
-      </button>
-      <button class="nav-item" data-nav="shorts">
-        <span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span>
-      </button>
+      <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
+      <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
+      <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span></button>
+      <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–05 · 08 · 10</em></div>
+      <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
+      <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
+      <button class="nav-item" data-nav="screening" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span></button>
+      <button class="nav-item" data-nav="series" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-map"/></svg></span><span class="lbl"><b>3개월 세계관 설계자</b><i>6부작 시리즈 기획</i></span><span class="idx">04</span></button>
+      <button class="nav-item" data-nav="collab" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-link"/></svg></span><span class="lbl"><b>합방 매칭 & 섭외 DM</b><i>시너지 조합 · 문자 초안</i></span><span class="idx">05</span></button>
+      <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
+      <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
+      <div class="nav-sec lab-sec"><span>LAB · 시뮬레이터</span><em class="sec-tag">06 · 07 · 09</em></div>
+      <button class="nav-item" data-nav="thumbnail" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸 <em class="mtag lab">LAB</em></b><i>모바일 홈 실전 배치</i></span><span class="idx">06</span></button>
+      <button class="nav-item" data-nav="ocean" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션 <em class="mtag lab">LAB</em></b><i>미상륙 트렌드 선점</i></span><span class="idx">07</span></button>
+      <button class="nav-item" data-nav="quest" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가 <em class="mtag lab">LAB</em></b><i>촬영 중 돌발 퀘스트</i></span><span class="idx">09</span></button>
     </nav>
 
     <div class="rail-foot">
@@ -2003,11 +2005,16 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
 
         <div class="ver-strip" id="verStrip">
-          <span class="tag">v2.2</span>
-          <p><b>반복 키워드 상위 5개</b> 카드·진단 요약 숫자 통일 · <b>아이디어 조건·제외</b> 반영 다시 뽑기 · <b>쇼츠/롱폼 분리 통계</b> · 새 채널은 <b>롤모델 채널</b>로 · <b>기억 백업(.json)</b> · 시사회에 <b>수익 제한·저작권 점검</b></p>
+          <span class="tag">v2.3</span>
+          <p>첫 화면을 <b>채널 → 아이디어 3선 → 도구</b> 순서로 정리 · 채널이 없어도 <b>분야 빠른 선택</b>으로 바로 쓸 수 있는 아이디어 · 카드마다 <b>다른 타겟·근거</b> · <b>08·10 LIVE 승격</b> · 푸터 데이터 처리 문구 <b>실제 구조로 정정</b></p>
           <button class="btn btn-sm" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg> 무엇이 바뀌었나</button>
         </div>
 
+        <div class="home-step-head">
+          <span class="hs-n">01</span><b>채널 기억시키기</b>
+          <span class="hs-hint">한 번 하면 아이디어·대본·시사회가 내 채널 기준으로 바뀝니다</span>
+        </div>
+        <div class="home-step">
         <div class="profile-strip" id="profileStrip">
           <span class="pf-av" id="profileAv">전</span>
           <span class="pf-main">
@@ -2026,13 +2033,27 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           </span>
           <span class="bs-tag off" id="homeBrainTag">연결 안 됨</span>
         </button>
+        </div>
 
+        <div class="home-step-head">
+          <span class="hs-n">02</span><b>오늘의 아이디어 3선</b>
+          <span class="hs-hint">마음에 드는 하나를 누르면 방송 구성까지 바로 이어집니다</span>
+        </div>
         <section class="today-ideas" id="todayIdeas" aria-labelledby="todayIdeasTitle">
           <div class="ti-head">
             <h2 id="todayIdeasTitle"><svg class="ic" style="width:14px;height:14px;color:var(--mint)"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선 <span class="hint">채널 메모리 기반 · 바로 찍을 수 있게</span></h2>
             <div class="ti-acts">
               <button class="btn btn-sm btn-ghost" type="button" id="ideasRefresh"><svg class="ic" style="width:11px;height:11px"><use href="#i-refresh"/></svg>다시 뽑기</button>
             </div>
+          </div>
+          <div class="idea-chips idea-field" id="ideaFieldRow">
+            <span class="if-lbl">분야</span>
+            <button class="chip-btn" type="button" data-idea-field="게임">게임</button>
+            <button class="chip-btn" type="button" data-idea-field="일상·브이로그">일상·브이로그</button>
+            <button class="chip-btn" type="button" data-idea-field="테크·리뷰">테크·리뷰</button>
+            <button class="chip-btn" type="button" data-idea-field="정보·썰">정보·썰</button>
+            <button class="chip-btn" type="button" data-idea-field="요리·먹방">요리·먹방</button>
+            <span class="if-note" id="ideaFieldNote">채널을 연결하기 전엔 분야 예시로 뽑습니다</span>
           </div>
           <div class="idea-cond">
             <span class="cond-lbl">조건</span>
@@ -2051,90 +2072,67 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <div class="idea-rejected" id="ideaRejected"></div>
             <button class="btn btn-sm btn-primary" type="button" id="ideaMine" data-ep-new><svg class="ic" style="width:11px;height:11px"><use href="#i-film"/></svg>내 아이디어로 바로 시작</button>
           </div>
-          <div class="pipe-row">
-            <div class="pipe-item"><span class="pn">01</span><b>갈증 레이더</b><span>시청자 요청에서 빈틈 주제</span></div>
-            <div class="pipe-item"><span class="pn">S</span><b>방송 구성</b><span>훅·위기·반전·결말</span></div>
-            <div class="pipe-item"><span class="pn">03</span><b>가상 시사회</b><span>이탈·악플 먼저 제거</span></div>
-            <div class="pipe-item"><span class="pn">06</span><b>썸네일 배틀룸</b><span>모바일 홈에서 검증</span></div>
-            <div class="pipe-item"><span class="pn">EP</span><b>업로드 후 복기</b><span>실제 조회수로 교훈 축적</span></div>
+          <div class="idea-flow">
+            <b>고른 뒤 흐름</b><span>방송 구성(S)</span><i>→</i><span>03 시사회</span><i>→</i><span>06 썸네일</span><i>→</i><span>업로드 후 복기(EP)</span>
           </div>
         </section>
 
-        <div class="home-grid" id="quickGrid">
-          <button class="quick" data-nav="comments">
-            <div class="q-top"><span class="q-ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="q-num">01</span></div>
-            <b>댓글창 갈증 레이더</b>
-            <span>시청자는 원하는데 아무도 안 찍은 빈틈 주제 3개</span>
-          </button>
-          <button class="quick" data-nav="screening">
-            <div class="q-top"><span class="q-ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="q-num">03</span></div>
-            <b>가상 시청자 시사회</b>
-            <span>업로드 전에 이탈 지점과 악플 리스크부터</span>
-          </button>
-          <button class="quick" data-nav="thumbnail">
-            <div class="q-top"><span class="q-ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="q-num">06</span></div>
-            <b>썸네일 배틀룸</b>
-            <span>내 썸네일을 진짜 유튜브 홈에 세워 비교</span>
-          </button>
-          <button class="quick" data-nav="ocean">
-            <div class="q-top"><span class="q-ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="q-num">07</span></div>
-            <b>48시간 블루오션</b>
-            <span>해외에서 막 붙은, 한국엔 아직 없는 주제</span>
-          </button>
+        <div class="home-step-head">
+          <span class="hs-n">03</span><b>도구 실행 · 최근 작업</b>
+          <span class="hs-hint">번호 옆 LIVE는 서버 AI가 실제 분석, LAB은 화면 시뮬레이터입니다</span>
         </div>
 
         <section class="all-tools" aria-labelledby="allToolsTitle">
           <div class="at-head">
             <h2 id="allToolsTitle">전체 10개 도구 <span class="hint">한눈에 보기</span></h2>
-            <span class="at-sub">01–05 실제 입력 분석(LIVE) · 06–10 시뮬레이터(LAB)</span>
+            <span class="at-sub">01–05·08·10 서버 AI 실제 분석(LIVE) · 06·07·09 시뮬레이터(LAB)</span>
           </div>
           <div class="tool-grid" id="toolGrid"></div>
         </section>
 
-        <div class="home-low">
-          <div class="home-panel">
-            <h2>최근 작업 <span class="hint" id="homeCount">0건</span></h2>
-            <ul class="hist" id="recentList"></ul>
-            <div class="hist-empty" id="recentEmpty">아직 생성한 기획안이 없습니다. 메뉴에서 도구를 고르고 <b>샘플 채우기 → 생성</b>을 눌러 보세요. 결과는 이 브라우저에만 저장됩니다.</div>
-          </div>
-          <div class="home-panel">
-            <h2>PD의 하루 <span class="hint">출근 루틴</span></h2>
-            <ul class="manifest">
-              <li><i>AM</i><span>댓글 레이더로 오늘 찍을 빈틈 주제 1개 확정</span></li>
-              <li><i>PM</i><span>대본 초안 → 시사회로 이탈 지점 제거</span></li>
-              <li><i>PM</i><span>썸네일 배틀룸에서 모바일 가독성 통과</span></li>
-              <li><i>밤</i><span>블루오션 카드 3장 중 하나를 내일 촬영으로</span></li>
-            </ul>
-            <div class="split-note"><svg class="ic" style="width:12px;height:12px;color:var(--text-3)"><use href="#i-bulb"/></svg> 하루 1개 도구만 써도 채널의 다음 수가 달라집니다.</div>
-          </div>
+        <div class="home-panel recent-panel">
+          <h2>최근 작업 <span class="hint" id="homeCount">0건</span></h2>
+          <ul class="hist" id="recentList"></ul>
+          <div class="hist-empty" id="recentEmpty">아직 생성한 기획안이 없습니다. 위 도구에서 <b>샘플 채우기 → 생성</b>을 눌러 보세요. 결과는 이 브라우저에만 저장됩니다.</div>
         </div>
 
-        <div class="starter">
-          <div class="starter-head">
-            <h2>처음이라면, 이 순서로</h2>
-            <span>3일이면 채널 기획 한 바퀴</span>
+        <details class="home-more">
+          <summary>처음이라면 · 3일 순서와 PD 하루 루틴 보기</summary>
+          <div class="more-body">
+            <div>
+              <h2 style="font-size:11px;font-weight:700;margin-bottom:9px">3일이면 채널 기획 한 바퀴</h2>
+              <div class="starter-grid">
+                <button class="step" data-nav="comments">
+                  <span class="n">DAY 1</span>
+                  <b>빈틈 주제 뽑기</b>
+                  <p>지난 영상 댓글을 붙여넣고, 아무도 안 찍은 주제 3개 중 하나를 고릅니다.</p>
+                  <span class="go">댓글창 갈증 레이더 →</span>
+                </button>
+                <button class="step" data-nav="screening">
+                  <span class="n">DAY 2</span>
+                  <b>올리기 전에 혼내기</b>
+                  <p>대본을 시사회에 넣어 이탈 지점과 악플 리스크를 먼저 지웁니다.</p>
+                  <span class="go">가상 시청자 시사회 →</span>
+                </button>
+                <button class="step" data-nav="thumbnail">
+                  <span class="n">DAY 3</span>
+                  <b>모바일 홈에서 검증</b>
+                  <p>썸네일을 실제 유튜브 홈에 세워, 작은 화면에서 읽히는지 확인합니다.</p>
+                  <span class="go">썸네일 배틀룸 →</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <h2 style="font-size:11px;font-weight:700;margin-bottom:9px">PD의 하루</h2>
+              <ul class="manifest">
+                <li><i>AM</i><span>댓글 레이더로 오늘 찍을 빈틈 주제 1개 확정</span></li>
+                <li><i>PM</i><span>대본 초안 → 시사회로 이탈 지점 제거</span></li>
+                <li><i>PM</i><span>썸네일 배틀룸에서 모바일 가독성 통과</span></li>
+                <li><i>밤</i><span>업로드 후 복기로 다음 편 교훈 쌓기</span></li>
+              </ul>
+            </div>
           </div>
-          <div class="starter-grid">
-            <button class="step" data-nav="comments">
-              <span class="n">DAY 1</span>
-              <b>빈틈 주제 뽑기</b>
-              <p>지난 영상 댓글을 붙여넣고, 아무도 안 찍은 주제 3개 중 하나를 고릅니다.</p>
-              <span class="go">댓글창 갈증 레이더 →</span>
-            </button>
-            <button class="step" data-nav="screening">
-              <span class="n">DAY 2</span>
-              <b>올리기 전에 혼내기</b>
-              <p>대본을 시사회에 넣어 이탈 지점과 악플 리스크를 먼저 지웁니다.</p>
-              <span class="go">가상 시청자 시사회 →</span>
-            </button>
-            <button class="step" data-nav="thumbnail">
-              <span class="n">DAY 3</span>
-              <b>모바일 홈에서 검증</b>
-              <p>썸네일을 실제 유튜브 홈에 세워, 작은 화면에서 읽히는지 확인합니다.</p>
-              <span class="go">썸네일 배틀룸 →</span>
-            </button>
-          </div>
-        </div>
+        </details>
       </section>
 
       <!-- ================= CH · 내 채널 메모리 ================= -->
@@ -2649,7 +2647,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <p class="lead">내 썸네일을 실제 유튜브 모바일 홈처럼 경쟁 영상 4개 사이에 세웁니다. 작은 화면에서 글자가 뭉개지는지, 시선이 어디로 가는지를 즉시 비교하세요.</p>
             <div class="panel-tags"><span class="badge sim">시뮬레이터</span><span class="badge">이미지 픽셀 분석</span><span class="badge">0.3초 스캔 테스트</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터</span></div>
+          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터(예시)</span></div>
         </div>
 
         <div class="battle-grid">
@@ -2760,7 +2758,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <p class="lead">해외에서 막 불붙었는데 한국 유튜브에는 아직 영상이 거의 없는 주제만 모았습니다. 카테고리를 고르면 3일 안에 선점 촬영할 가이드까지 나옵니다.</p>
             <div class="panel-tags"><span class="badge sim">시뮬레이터 · 데모 데이터</span><span class="badge">카테고리 5종</span><span class="badge">3일 선점 가이드</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터</span></div>
+          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터(예시)</span></div>
         </div>
 
         <div class="ocean-top">
@@ -2790,7 +2788,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <p class="lead">남들 공식이 아니라 내 채널의 잘된 영상과 안 된 영상을 나란히 놓고 비교합니다. 인트로 길이·제목·구성의 차이에서 내 채널만의 성공 공식을 뽑아냅니다.</p>
             <div class="panel-tags"><span class="badge live-badge">● 수치 비교</span><span class="badge">성공 공식 3</span><span class="badge">다음 영상 체크리스트</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터</span></div>
+          <div class="head-badges"><span class="badge live-badge">● LIVE · 서버 AI 분석</span></div>
         </div>
 
         <div class="workspace">
@@ -2866,7 +2864,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <p class="lead">브이로그가 늘어지고, 라이브에 댓글이 끊기기 직전. 버튼 한 번이면 옆에서 작가가 “지금 편의점 가서 제일 이상한 거 사 오세요”를 던집니다.</p>
             <div class="panel-tags"><span class="badge sim">실전 도구</span><span class="badge">퀘스트 40+</span><span class="badge">기록 · 타이머</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터</span></div>
+          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터(예시)</span></div>
         </div>
 
         <div class="quest-stage">
@@ -2933,7 +2931,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <p class="lead">2시간 원본에서 사람들이 웃거나 놀란 15~45초를 콕 집어냅니다. 초반 2초 어그로 자막 3안과 컷 포인트까지, 그대로 편집대에 옮기면 됩니다.</p>
             <div class="panel-tags"><span class="badge live-badge">● 구간 스코어링</span><span class="badge">도파민 3구간</span><span class="badge">2초 자막 3안</span></div>
           </div>
-          <div class="head-badges"><span class="badge sim">LAB · 시뮬레이터</span></div>
+          <div class="head-badges"><span class="badge live-badge">● LIVE · 서버 AI 분석</span></div>
         </div>
 
         <div class="workspace">
@@ -2995,7 +2993,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v2.2 · PWA</span>
+        <span class="foot-ver">v2.3 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3010,7 +3008,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
-          <p><b>데이터 처리</b> — 입력하신 대본·데이터는 브라우저에만 저장되며 외부 학습에 사용되지 않습니다(내장 엔진 기준). Gemini 키를 직접 연결한 경우에만 해당 입력이 Google API로 전송됩니다.</p>
+          <p><b>데이터 처리</b> — 기본 상태에서는 입력한 대본·데이터가 찌릿PD 서버를 거쳐 Google Gemini API로 전송되어 분석됩니다(별도 DB에 저장하지 않습니다). 작업 기록과 채널 메모리는 브라우저에만 저장됩니다. Gemini 키를 직접 연결하면 그 키로 Google API에 바로 전송됩니다.</p>
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-bulb"/></svg></span>
@@ -3019,7 +3017,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       </div>
       <div class="foot-copy">
         <span>© 2026 찌릿PD · 유튜버 AI 기획실</span>
-        <span>개인정보를 서버로 보내지 않습니다 · 오프라인 실행 지원</span>
+        <span>입력은 분석 요청에만 쓰고 서버에 저장하지 않습니다 · 오프라인 실행 지원</span>
       </div>
       </footer>
     </main>
@@ -3038,22 +3036,23 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="nav-sec"><span>Desk</span></div>
     <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>출근 도장 · 오늘의 작업</i></span><span class="idx">00</span></button>
     <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
-    <button class="nav-item" data-nav="channel"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
-    <button class="nav-item" data-nav="episode"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
-    <button class="nav-item" data-nav="script"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span></button>
-    <div class="nav-sec live-sec"><span>LIVE · 핵심</span><em class="sec-tag">01–05</em></div>
-    <button class="nav-item" data-nav="comments"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
-    <button class="nav-item" data-nav="format"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
-    <button class="nav-item" data-nav="screening"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span></button>
-    <button class="nav-item" data-nav="series"><span class="ico"><svg class="ic"><use href="#i-map"/></svg></span><span class="lbl"><b>3개월 세계관 설계자</b><i>6부작 시리즈 기획</i></span><span class="idx">04</span></button>
-    <button class="nav-item" data-nav="collab"><span class="ico"><svg class="ic"><use href="#i-link"/></svg></span><span class="lbl"><b>합방 매칭 & 섭외 DM</b><i>시너지 조합 · 문자 초안</i></span><span class="idx">05</span></button>
-    <div class="nav-sec lab-sec"><span>LAB · 시뮬레이터</span><em class="sec-tag">06–10</em></div>
-    <button class="nav-item" data-nav="thumbnail"><span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸</b><i>모바일 홈 실전 배치</i></span><span class="idx">06</span></button>
-    <button class="nav-item" data-nav="ocean"><span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션</b><i>미상륙 트렌드 선점</i></span><span class="idx">07</span></button>
-    <button class="nav-item" data-nav="autopsy"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
-    <button class="nav-item" data-nav="quest"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>촬영 중 돌발 퀘스트</i></span><span class="idx">09</span></button>
-    <button class="nav-item" data-nav="shorts"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
+    <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
+    <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
+    <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>방송 구성</b><i>훅·위기·반전·결말</i></span><span class="idx tag">S</span></button>
+    <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–05 · 08 · 10</em></div>
+    <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
+    <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
+    <button class="nav-item" data-nav="screening" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span></button>
+    <button class="nav-item" data-nav="series" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-map"/></svg></span><span class="lbl"><b>3개월 세계관 설계자</b><i>6부작 시리즈 기획</i></span><span class="idx">04</span></button>
+    <button class="nav-item" data-nav="collab" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-link"/></svg></span><span class="lbl"><b>합방 매칭 & 섭외 DM</b><i>시너지 조합 · 문자 초안</i></span><span class="idx">05</span></button>
+    <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
+    <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
+    <div class="nav-sec lab-sec"><span>LAB · 시뮬레이터</span><em class="sec-tag">06 · 07 · 09</em></div>
+    <button class="nav-item" data-nav="thumbnail" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-image"/></svg></span><span class="lbl"><b>썸네일 배틀룸 <em class="mtag lab">LAB</em></b><i>모바일 홈 실전 배치</i></span><span class="idx">06</span></button>
+    <button class="nav-item" data-nav="ocean" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-trend"/></svg></span><span class="lbl"><b>48시간 블루오션 <em class="mtag lab">LAB</em></b><i>미상륙 트렌드 선점</i></span><span class="idx">07</span></button>
+    <button class="nav-item" data-nav="quest" title="예시 데이터로 화면을 돌려 보는 시뮬레이터"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가 <em class="mtag lab">LAB</em></b><i>촬영 중 돌발 퀘스트</i></span><span class="idx">09</span></button>
   </nav>
+
   <div class="drawer-foot">
     <div class="keyline"><span class="dot" id="drawerKeyDot"></span><span id="drawerKeyLabel">내장 엔진 사용 중</span></div>
     <button class="streak-mini install-line" id="drawerInstall" type="button"><span class="fire"><svg class="ic" style="width:11px;height:11px"><use href="#i-download"/></svg></span><span>앱 설치 · 홈 화면에 추가</span></button>
@@ -3250,7 +3249,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
-          <p><b>데이터 처리</b> — 입력한 대본·댓글·썸네일 등은 브라우저(localStorage·메모리)에만 저장되며 서버로 전송·수집되지 않고 외부 학습에 사용되지 않습니다(내장 엔진 기준). Gemini 키를 직접 연결한 경우에만 해당 입력이 Google Gemini API로 전송되고, 그 처리는 Google 정책을 따릅니다.</p>
+          <p><b>데이터 처리</b> — 서버 AI를 쓰는 경우 입력한 대본·댓글·제목 등이 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 별도 DB에 저장하지 않으며, 외부 학습에 사용하지 않습니다. 내장 엔진으로 도는 도구의 입력은 브라우저 안에서만 계산됩니다. 작업 기록·채널 메모리·프로필은 브라우저(localStorage)에만 저장되고, Gemini 키를 직접 연결하면 입력이 그 키로 Google API에 전송되며 처리는 Google 정책을 따릅니다.</p>
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-bulb"/></svg></span>
@@ -3283,13 +3282,25 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
+        <p><b>v2.3 — 첫 화면 3단 동선과 정직한 배지</b>입니다. 채널 → 오늘의 아이디어 3선 → 도구 순서로 첫 화면을 정리했고, 채널이 없어도 분야를 고르면 실제로 찍을 수 있는 아이디어 3개가 나옵니다. 08 해부·10 쇼츠는 서버 AI로 실제 분석하는 LIVE로 승격했고, 아직 예시 데이터인 06·07·09는 LAB으로 표시합니다. 푸터의 데이터 처리 문구도 실제 구조에 맞게 고쳤습니다.</p>
         <p><b>v2.2 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 01 갈증 레이더는 반복 키워드를 <b>전체 댓글 원문 한 가지 기준</b>으로 세어 카드와 진단 요약에 같은 횟수를 보여줍니다. 조건을 주면 그 조건으로 다시 뽑고, 별로인 아이디어는 제외하고, 쇼츠와 롱폼을 나눠 읽고, 새 채널은 롤모델로 기억시킵니다. 03 시사회는 수익 제한(노란 딱지)·저작권까지 봅니다.</p> 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
       </div>
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
       <div class="news-block">
-        <h3><span class="tagv">v2.2</span> 이번 업데이트 — 댓글 키워드 집계를 한 기준으로 <span class="when">2026. 11. 30</span></h3>
+        <h3><span class="tagv">v2.3</span> 이번 업데이트 — 첫 화면 3단 동선 · LIVE/LAB 구분 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>🧭 첫 화면 정리</b> — 히어로 아래를 <b>① 채널 기억시키기 → ② 오늘의 아이디어 3선 → ③ 도구 실행·최근 작업</b> 세 단으로 묶었습니다. 같은 도구를 네 번 알려 주던 큰 카드 묶음과 긴 루틴 블록은 접거나 없애 스크롤이 짧아졌습니다.</li>
+          <li><b>🎲 분야 빠른 선택</b> — 채널을 아직 연결하지 않았어도 <b>게임 / 일상·브이로그 / 테크·리뷰 / 정보·썰 / 요리·먹방</b> 중 하나를 고르면, “첫 영상” 같은 어색한 문구 대신 실제로 찍을 수 있는 구체적 주제 3개가 나옵니다.</li>
+          <li><b>🃏 카드마다 다른 타겟·근거</b> — 세 카드의 타겟과 근거가 같은 문장으로 복사되던 문제를 고쳤습니다. 포맷마다 다른 시청자와 이유를 쓰고, 제목도 “3번 실험” 같은 기계적 문구 대신 상황에 맞는 문장으로 씁니다.</li>
+          <li><b>🟢 08·10 LIVE 승격</b> — <b>08 망한 vs 떡상 해부</b>와 <b>10 쇼츠 낚시꾼</b>은 입력한 제목·구성·대본을 서버 AI가 실제로 분석합니다. 사이드바·도구 카드·화면 배지에서 LIVE로 표시합니다.</li>
+          <li><b>🟡 LAB은 정직하게</b> — 06 썸네일 배틀룸·07 블루오션·09 예능 작가는 예시 데이터로 화면을 돌려 보는 시뮬레이터입니다. 사이드바와 카드에 <b>LAB</b>으로 표시해 기대와 실제를 맞췄습니다.</li>
+          <li><b>📄 푸터 정정</b> — 기본 서버 AI가 실제로는 입력을 Gemini로 보내는데 “키를 직접 연결한 경우에만 전송”이라고 적혀 있던 문구를 실제 구조에 맞게 고쳤습니다. 무료 도구인데 유료처럼 보이던 <b>PRO</b> 배지는 <b>BETA</b>로 바꿨습니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">v2.2</span> 이전 업데이트 — 댓글 키워드 집계를 한 기준으로 <span class="when">2026. 11. 30</span></h3>
         <ul>
           <li><b>📊 반복 키워드 숫자 통일</b> — 상단 카드와 진단 요약이 서로 다른 숫자를 보여주던 문제를 고쳤습니다. 이제 <b>전체 댓글 원문</b>에서 그 단어가 나온 횟수를 한 가지 방식으로 세어, 카드와 진단 요약에 <b>같은 횟수</b>가 나옵니다(예: `배터리` 4회).</li>
           <li><b>🔢 기준을 화면에 표시</b> — 카드 이름을 <b>반복 키워드 상위 5개</b>로 바꾸고, 단어마다 횟수 칩과 “전체 댓글 20개 원문 기준 · 단어가 나온 횟수(조사 제외)” 설명을 붙였습니다.</li>
@@ -3339,7 +3350,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)에 v2.1의 조건·제외·백업·정책 점검에 v2.2의 댓글 키워드 집계 통일이 더해졌습니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실(내 채널 메모리 · 오늘의 아이디어 · 에피소드 프로젝트 · 방송 구성)에 v2.1의 조건·제외·백업·정책 점검에 v2.2의 댓글 키워드 집계 통일, v2.3의 첫 화면 동선 정리와 LIVE/LAB 구분이 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
@@ -3586,7 +3597,8 @@ const state = {
   ideas: null,
   ideaSeed: 0,
   ideaCond: '',
-  ideaChips: []
+  ideaChips: [],
+  ideaField: ''
 };
 
 function save(){
@@ -3603,7 +3615,8 @@ function save(){
       projectId: state.projectId || '',
       ideaSeed: state.ideaSeed || 0,
       ideaCond: state.ideaCond || '',
-      ideaChips: state.ideaChips || []
+      ideaChips: state.ideaChips || [],
+      ideaField: state.ideaField || ''
     }));
   }catch(e){ /* quota or private mode: prototype keeps working in memory */ }
 }
@@ -3624,6 +3637,7 @@ function load(){
     if (typeof o.ideaSeed === 'number') state.ideaSeed = o.ideaSeed;
     if (typeof o.ideaCond === 'string') state.ideaCond = o.ideaCond;
     if (Array.isArray(o.ideaChips)) state.ideaChips = o.ideaChips.slice(0, 8);
+    if (typeof o.ideaField === 'string') state.ideaField = o.ideaField.slice(0, 20);
   }catch(e){ /* ignore corrupted storage */ }
 }
 
@@ -3766,15 +3780,15 @@ const TOOL_META = {
   screening: { num: '03', name: '가상 시청자 시사회', title: '가상 시청자 100명 모의 시사회', icon: 'users', hint: '업로드 전 100명 검증', stage: 'Stage 1 · 기획 엔진' },
   series:    { num: '04', name: '세계관 설계자', title: '3개월 연속 세계관 설계자', icon: 'map', hint: '6부작 시리즈 기획', stage: 'Stage 1 · 기획 엔진' },
   collab:    { num: '05', name: '합방 매칭', title: '이색 합방 매칭 & 섭외 DM', icon: 'link', hint: '시너지 조합 · 문자 초안', stage: 'Stage 1 · 기획 엔진' },
-  thumbnail: { num: '06', name: '썸네일 배틀룸', title: '모바일 홈 화면 썸네일 배틀룸', icon: 'image', hint: '모바일 홈 실전 배치', stage: 'Stage 2 · 시뮬레이터' },
-  ocean:     { num: '07', name: '블루오션 경보기', title: '한국 미상륙 48시간 블루오션', icon: 'trend', hint: '미상륙 트렌드 선점', stage: 'Stage 2 · 시뮬레이터' },
-  autopsy:   { num: '08', name: '망한 vs 떡상 해부', title: '망한 vs 떡상 해부 PD', icon: 'chart', hint: '내 채널 성공 공식', stage: 'Stage 2 · 시뮬레이터' },
-  quest:     { num: '09', name: '실시간 예능 작가', title: '촬영 중 실시간 예능 작가', icon: 'sparkles', hint: '촬영 중 돌발 퀘스트', stage: 'Stage 2 · 시뮬레이터' },
-  shorts:    { num: '10', name: '쇼츠 낚시꾼', title: '긴 원본 → 쇼츠 떡상 구간', icon: 'scissors', hint: '도파민 3구간 추출', stage: 'Stage 2 · 시뮬레이터' }
+  thumbnail: { num: '06', name: '썸네일 배틀룸', title: '모바일 홈 화면 썸네일 배틀룸', icon: 'image', hint: '모바일 홈 실전 배치', stage: 'Stage 2 · 시뮬레이터', mode: 'lab' },
+  ocean:     { num: '07', name: '블루오션 경보기', title: '한국 미상륙 48시간 블루오션', icon: 'trend', hint: '미상륙 트렌드 선점', stage: 'Stage 2 · 시뮬레이터', mode: 'lab' },
+  autopsy:   { num: '08', name: '망한 vs 떡상 해부', title: '망한 vs 떡상 해부 PD', icon: 'chart', hint: '내 채널 성공 공식', stage: 'Stage 2 · 실제 분석' },
+  quest:     { num: '09', name: '실시간 예능 작가', title: '촬영 중 실시간 예능 작가', icon: 'sparkles', hint: '촬영 중 돌발 퀘스트', stage: 'Stage 2 · 시뮬레이터', mode: 'lab' },
+  shorts:    { num: '10', name: '쇼츠 낚시꾼', title: '긴 원본 → 쇼츠 떡상 구간', icon: 'scissors', hint: '도파민 3구간 추출', stage: 'Stage 2 · 실제 분석' }
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v2.0';
+const APP_VERSION = 'v2.3';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -7520,15 +7534,92 @@ function renderRejected(){
     '<button class="rjc" type="button" data-idea-unreject>모두 해제</button>';
 }
 const IDEA_FORMATS = [
-  { name: '타임캡슐', desc: '지금 결정하고 3개월 뒤 같은 자리에서 재검증' },
-  { name: '경매·입찰', desc: '같은 목표를 예산만 다르게 세 팀이 도전' },
-  { name: '룰 바꾸기', desc: '익숙한 방식을 하나만 금지하고 같은 과제를 수행' },
-  { name: '1:1 토너먼트', desc: '싼 것 vs 비싼 것, 초보 vs 3년차를 같은 조건에서 비교' },
-  { name: '현장 추적', desc: '결과가 나오는 순간까지 끊지 않고 따라가는 다큐 구조' },
-  { name: '역순 재구성', desc: '결과를 먼저 공개하고, 거꾸로 과정을 되짚는 편집' },
-  { name: '전문가 1명 vs 나', desc: '같은 과제를 전문가와 나란히 수행하고 차이만 남기기' },
-  { name: '시청자 조건', desc: '댓글로 받은 조건 3개로만 다음 편을 만드는 연쇄 구조' }
+  { name: '타임캡슐', desc: '지금 결정하고 3개월 뒤 같은 자리에서 재검증',
+    target: '결정을 미루는 20~30대 · 3개월 전 영상을 기억하는 구독자',
+    note: '전후 비교가 분명해 저장과 재시청이 붙습니다',
+    titles: ['{kw} — {lim} 조건으로, 3개월 뒤 다시 확인', '{kw}, {lim} 조건으로 3개월 뒤 재검증'],
+    thumbs: ['3개월 전·후 두 장 나란히', '달력 위에 결과물 클로즈업'] },
+  { name: '경매·입찰', desc: '같은 목표를 예산만 다르게 세 팀이 도전',
+    target: '예산이 정해진 자취·1인 가구 · 가성비를 따지는 시청자',
+    note: '예산 차이를 눈으로 보여줘 댓글 비교가 붙습니다',
+    titles: ['{kw} — {lim} 조건, 세 팀이 도전', '{kw}: {lim} 팀 vs 넉넉한 팀'],
+    thumbs: ['가격표 세 장 나란히', '큰 글씨 “{lim}” + 결과물 비교 컷'] },
+  { name: '룰 바꾸기', desc: '익숙한 방식을 하나만 금지하고 같은 과제를 수행',
+    target: '이미 한 번 시도했다 접은 사람 · 같은 주제에 식상한 기존 시청자',
+    note: '금지 규칙 하나가 예능 장치가 됩니다',
+    titles: ['{kw} — {lim}, 규칙 하나만 남겼습니다', '{kw}에서 규칙 하나만 바꿨습니다({lim})'],
+    thumbs: ['금지 표시 한 줄 크게', '규칙 카드 + 실패 컷'] },
+  { name: '1:1 토너먼트', desc: '싼 것 vs 비싼 것, 초보 vs 3년차를 같은 조건에서 비교',
+    target: '구매를 앞두고 비교 중인 사람 · 리뷰를 세 개씩 모아 보는 시청자',
+    note: '같은 조건 비교라 신뢰가 붙습니다',
+    titles: ['{kw} — {lim} 기준, 싼 것 vs 비싼 것', '{kw}, 같은 조건 1:1 비교({lim})'],
+    thumbs: ['좌우 분할 두 제품', '승패 표시와 가격표'] },
+  { name: '현장 추적', desc: '결과가 나오는 순간까지 끊지 않고 따라가는 다큐 구조',
+    target: '결과가 궁금한 중간 이탈자 · 다큐 형식을 견디는 30~40대',
+    note: '기다림 자체가 긴장이 됩니다',
+    titles: ['{kw} — {lim}, 결과 나올 때까지 안 끊었습니다', '{kw} 현장 추적 ({lim})'],
+    thumbs: ['타임코드 스탬프', '결과 순간의 표정·화면 클로즈업'] },
+  { name: '역순 재구성', desc: '결과를 먼저 공개하고, 거꾸로 과정을 되짚는 편집',
+    target: '썸네일만 보고 나가는 시청자 · 결론부터 확인하려는 사람',
+    note: '첫 3초 이탈을 막습니다',
+    titles: ['{kw}, 결과부터 보여드립니다 ({lim})', '{kw} — {lim}, 결말부터 거꾸로'],
+    thumbs: ['결과 화면을 첫 컷에', '되감기 아이콘 + 결과 숫자'] },
+  { name: '전문가 1명 vs 나', desc: '같은 과제를 전문가와 나란히 수행하고 차이만 남기기',
+    target: '이제 배우려는 초보 · 전문가 기준을 궁금해하는 사람',
+    note: '차이만 남겨 편집이 짧아집니다',
+    titles: ['{kw} — 전문가와 나, 같은 과제 ({lim})', '{kw}: {lim}, 전문가 vs 나'],
+    thumbs: ['두 사람 결과물 나란히', '전문가 컷과 내 컷 대비'] },
+  { name: '시청자 조건', desc: '댓글로 받은 조건 3개로만 다음 편을 만드는 연쇄 구조',
+    target: '댓글로 참여한 기존 구독자 · 다음 편을 기다리는 사람',
+    note: '댓글 참여가 다음 편 시청으로 이어집니다',
+    titles: ['{kw} — 댓글 조건과 {lim}만', '{kw}, {lim}·댓글 조건으로만 다시'],
+    thumbs: ['댓글 캡처를 배경에', '조건 3개를 체크리스트로'] }
 ];
+/* 분야 빠른 선택 — 채널 메모리가 없을 때 실제로 찍을 수 있는 주제를 꺼내는 은행 */
+const IDEA_FIELD_CHOICES = ['게임', '일상·브이로그', '테크·리뷰', '정보·썰', '요리·먹방'];
+const IDEA_TOPIC_BANK = [
+  { tag: '게임', kw: '신작 오픈월드 첫 3시간', note: '출시 직후 검색이 몰리는데 첫 3시간을 끊지 않고 보여주는 영상이 드뭅니다' },
+  { tag: '게임', kw: '패드 vs 키보드 같은 구간', note: '장비 논쟁은 댓글이 잘 붙지만 같은 구간을 나란히 비교한 영상이 없습니다' },
+  { tag: '게임', kw: '1인 개발 게임 3개', note: '인디 신작 리뷰가 영어권에만 있어 한국어 비교가 비어 있습니다' },
+  { tag: '게임', kw: '고전 리마스터 원본 대조', note: '향수 시청자는 많은데 원본과 리마스터를 같이 놓고 보여주지 않습니다' },
+  { tag: '게임', kw: '하위 티어 랭크 하루', note: '티어 콘텐츠는 하이라이트만 있고 판단 과정을 보여주는 영상이 드뭅니다' },
+  { tag: '게임', kw: '게임 OST 작업실', note: '음악으로 유입되는 시청자가 있는데 제작 과정 영상이 없습니다' },
+  { tag: '일상·브이로그', kw: '새벽 5시 출근 준비', note: '새벽 루틴은 많은데 몇 분에 무엇을 하는지 시간을 재서 보여주는 영상이 적습니다' },
+  { tag: '일상·브이로그', kw: '월 5만 원 장보기', note: '절약 콘텐츠는 넘치지만 영수증 전체를 공개하는 영상이 드뭅니다' },
+  { tag: '일상·브이로그', kw: '이사 첫날 짐 풀기', note: '이사 브이로그는 짐 싸기까지만 다루고 첫날 밤을 담지 않습니다' },
+  { tag: '일상·브이로그', kw: '냉장고 파먹기 3일', note: '재료 소진은 밈인데 3일 연속으로 기록한 영상이 드뭅니다' },
+  { tag: '일상·브이로그', kw: '막차 귀가 동선', note: '야근·막차 콘텐츠는 공감 댓글이 많지만 실제 동선을 보여주지 않습니다' },
+  { tag: '일상·브이로그', kw: '원룸 수납 3평', note: '수납 영상은 넓은 집 기준이 많아 3평·반지하 사례가 비어 있습니다' },
+  { tag: '테크·리뷰', kw: '10만 원 이어폰 3종', note: '가격대 비교는 많은데 같은 곡·같은 볼륨 조건을 밝힌 영상이 없습니다' },
+  { tag: '테크·리뷰', kw: '중고 노트북 배터리 점검', note: '중고 구매자는 배터리 수명을 가장 궁금해하지만 점검 순서 영상이 없습니다' },
+  { tag: '테크·리뷰', kw: '충전기 발열 측정', note: '발열은 위험 요소인데 온도계로 보여주는 리뷰가 드뭅니다' },
+  { tag: '테크·리뷰', kw: '스마트워치 수면 정확도', note: '수면 측정은 광고 문구뿐이고 같은 날 두 기기를 비교한 영상이 없습니다' },
+  { tag: '테크·리뷰', kw: '5년 된 노트북 살리기', note: '신제품 리뷰는 넘치지만 장수 유지보수 영상이 비어 있습니다' },
+  { tag: '테크·리뷰', kw: '공유기 위치 바꾸기', note: '속도 문제를 위치로 해결하는 실험 영상이 드뭅니다' },
+  { tag: '정보·썰', kw: '월급 실수령액 계산', note: '계산기는 있어도 항목별로 까서 보여주는 영상이 없습니다' },
+  { tag: '정보·썰', kw: '구독 10개 해지 순서', note: '해지 방해 화면을 순서대로 보여주는 영상이 드뭅니다' },
+  { tag: '정보·썰', kw: '공과금 3만 원 줄이기', note: '절감 사례는 있지만 고지서 전후 비교가 없습니다' },
+  { tag: '정보·썰', kw: '전세사기 예방 체크 7', note: '사고 사례는 많은데 계약서 어디를 보는지가 비어 있습니다' },
+  { tag: '정보·썰', kw: '퇴사 후 3개월 현금 흐름', note: '퇴사 브이로그는 감정만 있고 숫자가 없습니다' },
+  { tag: '정보·썰', kw: '중고 거래 사기 문자 판독', note: '실제 문자를 하나씩 읽어 주는 콘텐츠가 없습니다' },
+  { tag: '요리·먹방', kw: '편의점 3개 조합', note: '조합 영상은 많지만 실패한 조합을 같이 보여주지 않습니다' },
+  { tag: '요리·먹방', kw: '냉동 만두 6종 비교', note: '가격 대비 속재료를 비교한 영상이 없습니다' },
+  { tag: '요리·먹방', kw: '자취 5분 요리 3개', note: '레시피는 넘치는데 설거지까지 5분 기준으로 자른 영상이 없습니다' },
+  { tag: '요리·먹방', kw: '마트 반값 시간 공략', note: '시간대별 가격 변화를 기록한 영상이 드뭅니다' },
+  { tag: '요리·먹방', kw: '된장찌개 물 비율', note: '비율별 맛 차이를 같은 조건으로 비교한 영상이 없습니다' },
+  { tag: '요리·먹방', kw: '배달 vs 직접 조리 단가', note: '단가 비교가 이미지로만 돌고 실제 계산이 없습니다' }
+];
+function ideaFieldKey(text){
+  const t = String(text || '');
+  if (!t) return '';
+  if (/(게임|플레이|스팀|콘솔|e스포츠|롤|마크|FPS|배그)/i.test(t)) return '게임';
+  if (/(요리|먹방|레시피|자취\s*밥|베이킹|음식|쿡)/.test(t)) return '요리·먹방';
+  if (/(테크|리뷰|IT|가전|기기|전자|폰|노트북|오디오|PC)/i.test(t)) return '테크·리뷰';
+  if (/(정보|썰|뉴스|경제|재테크|꿀팁|지식|시사)/.test(t)) return '정보·썰';
+  if (/(일상|브이로그|vlog|루틴|자취|생활|집)/i.test(t)) return '일상·브이로그';
+  return '';
+}
+function ideaTopicsOf(key){ return IDEA_TOPIC_BANK.filter(t => t.tag === key); }
 const IDEA_LIMITS = [
   { label: '예산 0원 — 집에 있는 것만', short: '0원' },
   { label: '준비 시간 30분만', short: '30분' },
@@ -7553,22 +7644,31 @@ function brainIdeas(force){
   const today = dateKey();
   const c = ideaConstraints();
   const condTxt = ideaCondText();
-  const baseSeed = today + '|' + (brain.channel ? (brain.channel.id || brain.channel.title) : 'none') + '|' + (state.ideaSeed || 0) + '|' + (condTxt || '-');
+  const prof = state.profile || {};
+  const baseSeed = today + '|' + (brain.channel ? (brain.channel.id || brain.channel.title) : 'none') + '|' + (state.ideaSeed || 0) + '|' + (condTxt || '-') + '|' + (state.ideaField || '');
   const rnd = rngFrom(hashStr(baseSeed));
   const mem = brain.memory;
   const pool = (brain.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
   const top = pool[0];
-  const field = String((state.profile || {}).field || '').trim() || '첫 영상';
+  const profileField = String(prof.field || '').trim();
+  const fieldKey = String(state.ideaField || '').trim() || ideaFieldKey(profileField) || '일상·브이로그';
   const blocked = c.words.concat(c.taboo);
-  const usable = w => w && String(w).length >= 2 && String(w).length <= 15;
+  const usable = w => w && String(w).length >= 2 && String(w).length <= 18;
   const clean = w => usable(w) && !blocked.some(b => String(w).indexOf(b) >= 0);
-  const kwBase = (mem && mem.keywords && mem.keywords.length) ? mem.keywords.slice() : brainKeywords((brain.videos || []).map(v => v.title), 8);
-  const cands = kwBase.filter(clean).concat(pool.slice(0, 6).map(v => titleKwOf(v.title)).filter(clean));
+
+  /* 핵심어: 채널 메모리가 있으면 이 채널의 반복 키워드, 없으면 분야별 실제 주제 은행 */
+  const topicBank = ideaTopicsOf(fieldKey).filter(t => clean(t.kw));
+  const bankPool = topicBank.slice();
+  for (let i = bankPool.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const t = bankPool[i]; bankPool[i] = bankPool[j]; bankPool[j] = t; }
+  const memKw = (mem && mem.keywords && mem.keywords.length) ? mem.keywords.slice() : brainKeywords((brain.videos || []).map(v => v.title), 8);
+  const cands = memKw.filter(clean).concat(pool.slice(0, 6).map(v => titleKwOf(v.title)).filter(clean));
   const uniq = [];
   cands.forEach(w => { if (uniq.indexOf(w) < 0) uniq.push(w); });
-  if (clean(field) && uniq.indexOf(field) < 0) uniq.unshift(field);
-  const kws = uniq.slice(0, 5);
-  if (!kws.length) kws.push(clean(field) ? field : '첫 영상');
+  bankPool.forEach(t => { if (uniq.length < 5 && uniq.indexOf(t.kw) < 0) uniq.push(t.kw); });
+  const kws = uniq.slice(0, 6);
+  if (!kws.length) kws.push(clean(profileField) ? profileField : '첫 영상');
+  const topicNote = kw => ((topicBank.filter(t => t.kw === kw)[0] || {}).note) || '';
+  const objJosa = w => { const ch = String(w).slice(-1); const k = ch.charCodeAt(0) - 0xAC00; return (k >= 0 && k < 11172 && (k % 28) !== 0) ? '을' : '를'; };
 
   /* 조건에 맞춰 포맷 후보를 거른다 */
   const fmtPool = IDEA_FORMATS.filter(f => !blocked.some(b => (f.name + ' ' + f.desc).indexOf(b) >= 0));
@@ -7615,40 +7715,72 @@ function brainIdeas(force){
   });
   while (picked.length < 3) picked.push({ kw: kws[picked.length % kws.length], f: safeFmt[picked.length % safeFmt.length] });
 
-  const whyFor = (kw, f) => {
+  const titleOf = (kw, f, lim, i) => {
+    const pats = (f.titles && f.titles.length) ? f.titles : ['{kw} — {lim}'];
+    return String(pats[i % pats.length]).replace('{kw}', kw).replace('{lim}', lim.short);
+  };
+  const thumbOf = (kw, f, lim, i) => {
+    const pats = (f.thumbs && f.thumbs.length) ? f.thumbs : ['큰 글씨 “{lim}” + 결과물 클로즈업'];
+    return String(pats[i % pats.length]).replace('{lim}', lim.short).replace('{kw}', String(kw).slice(0, 6));
+  };
+  const hookOf = (kw, lim, tw, i) => {
+    const firstTw = String(tw).split(',')[0];
+    const base = [
+      '“' + kw + ', ' + lim.short + ' 조건으로 해봤습니다. ' + firstTw + '.”',
+      '“이번엔 ' + kw + '입니다. ' + lim.short + ' 조건. ' + firstTw + '.”',
+      '“' + firstTw + ' — ' + kw + objJosa(kw) + ' ' + lim.short + ' 조건으로 다시 해봤습니다.”'
+    ][i % 3];
+    return base + (c.noFace ? ' 얼굴 없이 손과 결과물만 보여드립니다.' : '');
+  };
+  const whyFor = (kw, f, i) => {
     const bits = [];
     if (top && mem && (mem.baseAvg || mem.avg)){
       bits.push('이 채널 최고 성과 “' + String(top.title).slice(0, 22) + '…”(' + ratioStr(top.views / (mem.baseAvg || mem.avg)) + ')에 ' + f.name + ' 규칙을 얹었습니다.');
-    } else if (mem && mem.avoid && mem.avoid[0]){
-      bits.push('저성과 패턴 “' + mem.avoid[0].label + '”(평균 ' + ratioStr(mem.avoid[0].ratio) + ')을 반대로 뒤집은 조합입니다.');
-    } else {
-      bits.push('채널 프로필 주 분야 “' + field + '”에서 바로 찍을 수 있는 조합입니다.');
     }
-    if (mem && mem.forms && mem.forms.long.n >= 3) bits.push('롱폼 중간값 ' + fmtK(mem.forms.long.median) + '회 기준으로 봤습니다.');
+    const note = topicNote(kw);
+    if (note) bits.push('‘' + String(kw).slice(0, 16) + '’ — ' + note + '.');
+    if (!note && !bits.length) bits.push('“' + String(kw).slice(0, 16) + '”는 ' + fieldKey + '에서 지금 바로 찍을 수 있는 주제입니다.');
+    if (i === 0 && mem && mem.forms && mem.forms.long.n >= 3) bits.push('롱폼 중간값 ' + fmtK(mem.forms.long.median) + '회 기준으로 봤습니다.');
+    if (f.note) bits.push(f.note);
     if (condTxt) bits.push('조건 반영: ' + condTxt.slice(0, 40));
     return bits.join(' ');
   };
-  const mk = (kw, f, lim, tw, num) => ({
+  const mk = (kw, f, lim, tw, i) => ({
     kind: 'brain',
     kw: kw,
-    title: kw + ' ' + num + '번 실험 — ' + lim.short,
-    thumb: '큰 글씨 “' + lim.short + '” + 결과물 클로즈업 · 우상단에 “' + String(kw).slice(0, 5) + '”',
+    title: titleOf(kw, f, lim, i),
+    thumb: thumbOf(kw, f, lim, i),
     thumbShort: lim.short,
-    hook: '“' + kw + ' — ' + lim.short + ' 조건으로 해봤습니다. ' + String(tw).split(',')[0] + '.”' + (c.noFace ? ' 얼굴 없이 손과 결과물만 보여드립니다.' : ''),
-    target: '이미 한 번 시도했다 접은 사람 · 같은 주제에 식상한 기존 시청자',
+    hook: hookOf(kw, lim, tw, i),
+    target: f.target || '이 채널 기존 시청자',
     format: f.name + ' — ' + f.desc,
     device: lim.label + ' / 반전: ' + tw + (c.indoor ? ' · 실내 촬영' : ''),
-    why: whyFor(kw, f)
+    why: whyFor(kw, f, i)
   });
-  const ideas = picked.map((p, i) => mk(p.kw, p.f, lims[i], tws[i], 2 + Math.floor(rnd() * 4)));
+  const ideas = picked.map((p, i) => mk(p.kw, p.f, lims[i], tws[i], i));
   const src = brainHas()
     ? (brain.source === 'reference' ? '롤모델 채널 벤치마크' : brain.source === 'sample' ? '샘플 채널 메모리' : '채널 메모리')
-    : '채널 프로필';
+    : (profileField ? profileField + ' 기준 예시' : fieldKey + ' 분야 예시');
   return ideas.slice(0, 3).map((x, i) => Object.assign({ idx: i + 1, src: src }, x));
 }
 function currentIdeas(){
   if (!state.ideas || !state.ideas.length) state.ideas = brainIdeas(false);
   return state.ideas;
+}
+function renderIdeaFieldChips(){
+  const row = $('#ideaFieldRow');
+  if (!row) return;
+  row.hidden = brainHas();
+  $$('#ideaFieldRow [data-idea-field]').forEach(b => {
+    b.classList.toggle('on', b.getAttribute('data-idea-field') === String(state.ideaField || ''));
+  });
+  const note = $('#ideaFieldNote');
+  if (note){
+    const fk = String(state.ideaField || '').trim() || ideaFieldKey((state.profile || {}).field) || '일상·브이로그';
+    note.textContent = String(state.ideaField || '').trim()
+      ? state.ideaField + ' 예시로 뽑았습니다 · 채널을 연결하면 이 채널 영상에서 뽑습니다'
+      : '채널을 연결하기 전엔 ' + fk + ' 예시로 뽑습니다 · 채널을 연결하면 최근 영상에서 뽑습니다';
+  }
 }
 function renderIdeasGrid(){
   const grid = $('#ideaGrid');
@@ -7665,6 +7797,7 @@ function renderIdeasGrid(){
       '<span class="ic-acts"><span class="ic-go">이 아이디어로 방송 구성 시작 <svg class="ic" style="width:11px;height:11px"><use href="#i-arrow"/></svg></span>' +
       '<button class="ic-reject" type="button" data-idea-reject="' + i + '" title="이 방향은 다시 제안하지 않습니다">별로</button></span>' +
     '</div>').join('');
+  renderIdeaFieldChips();
   renderRejected();
 }
 function renderIdeas(force){
@@ -7677,6 +7810,7 @@ function ideaAiPrompt(prevTitles){
   const lines = [
     '너는 한국 유튜브 채널의 기획 PD다. 지금 바로 찍을 수 있는 아이디어 3개를 새로 낸다.',
     '내 채널: ' + (m ? (m.name + ' / 최근 ' + m.n + '편 평균 ' + comma(m.avg)) : (String((state.profile || {}).name || '').trim() || '(아직 없음)')),
+    '분야: ' + (String((state.profile || {}).field || '').trim() || String(state.ideaField || '').trim() || '일상·브이로그'),
     m && m.best.length ? '고성과 포맷: ' + m.best.map(b => b.label + ' ' + ratioStr(b.ratio)).join(', ') : '',
     m && m.avoid.length ? '피해야 할 패턴: ' + m.avoid.map(a => a.label).join(', ') : '',
     (m && m.forms) ? '쇼츠 ' + m.forms.shorts.n + '편 / 롱폼 ' + m.forms.long.n + '편 — 롱폼 기획이면 롱폼 중간값 ' + comma(m.forms.long.median) + '회를 기준으로 삼아라.' : '',
@@ -7688,7 +7822,9 @@ function ideaAiPrompt(prevTitles){
     (brain.rejected || []).length ? '사용자가 별로라고 한 방향(절대 반복 금지): ' + brain.rejected.slice(0, 10).map(r => (r.kw || '') + '·' + (r.format || '')).join(' / ') : '',
     '',
     '출력은 설명 없이 JSON 배열만. 각 항목 키: kw(2~12자 핵심어), title(제목), format(이종 포맷 결합 — 예: 타임캡슐 — 3개월 뒤 재검증), device(제약·반전), thumb(썸네일 문구 5~9자), hook(첫 3초 대사, 따옴표 없이), target(주 시청자), why(위 메모리 중 무엇을 근거로 했는지 한 줄).',
-    '3개는 서로 다른 포맷·다른 핵심어여야 하고, 조건과 금기를 어기면 안 된다.'
+    '3개는 서로 다른 포맷·다른 핵심어여야 하고, 조건과 금기를 어기면 안 된다.',
+    '제목은 “OO N번 실험” 같은 기계적 문구를 쓰지 말고, 실제로 말할 법한 자연스러운 문장으로 써라.',
+    'target(주 시청자)과 why(근거)는 3개가 서로 다른 사람·다른 이유여야 한다. 같은 문장을 복사하지 마라.'
   ];
   return brainPromptBlock() + '\n' + lines.filter(Boolean).join('\n');
 }
@@ -9119,11 +9255,11 @@ function renderToolGrid(){
   const keys = TOOL_KEYS10;
   grid.innerHTML = keys.map(k => {
     const m = TOOL_META[k];
-    const lab = m.stage.indexOf('시뮬레이터') >= 0;
+    const lab = m.mode === 'lab';
     return '<button type="button" class="tool-card' + (lab ? ' lab' : '') + '" data-nav="' + k + '" title="' + esc(m.title) + '">' +
       '<span class="tc-num">' + m.num + '</span>' +
       '<span class="tc-ico">' + svgIcon(m.icon) + '</span>' +
-      '<span class="tc-main"><b>' + esc(m.name) + '</b><span>' + esc(TOOL_ONE[k] || m.hint) + '</span></span></button>';
+      '<span class="tc-main"><b>' + esc(m.name) + '<em class="tc-mode ' + (lab ? 'lab' : 'live') + '">' + (lab ? 'LAB' : 'LIVE') + '</em></b><span>' + esc(TOOL_ONE[k] || m.hint) + '</span></span></button>';
   }).join('');
 }
 function renderNewsTools(){
@@ -9249,6 +9385,16 @@ function init(){
       state.ideas = brainIdeas(true);
       renderIdeasGrid();
       toast('제외 목록을 비웠습니다');
+      return;
+    }
+    const fieldChip = t.closest('[data-idea-field]');
+    if (fieldChip){
+      const v = fieldChip.getAttribute('data-idea-field');
+      state.ideaField = (String(state.ideaField || '') === v) ? '' : v;
+      save();
+      state.ideas = brainIdeas(true);
+      renderIdeasGrid();
+      toast(state.ideaField ? state.ideaField + ' 분야 예시로 다시 뽑았습니다' : '분야 선택을 해제했습니다');
       return;
     }
     const chip = t.closest('[data-idea-chip]');
