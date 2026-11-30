@@ -1144,6 +1144,8 @@ async function innertubePublicKey() {
 }
 
 const INNERTUBE_CLIENTS = [
+  /* ANDROID_VR: 2026년 기준 데이터센터 IP에서도 player 응답과 자막 본문이 살아 있는 경우가 많다 */
+  { name: 'ANDROID_VR', version: '1.60.19', extra: { androidSdkVersion: 32, deviceMake: 'Oculus', deviceModel: 'Quest 3' }, ua: 'com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12; en_US; Quest 3) gzip' },
   { name: 'ANDROID', version: '19.09.37', extra: { androidSdkVersion: 30 }, ua: 'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip' },
   { name: 'IOS', version: '19.09.3', extra: { deviceModel: 'iPhone16,2' }, ua: 'com.google.ios.youtube/19.09.3 (iPhone16,2; U; CPU iOS 17_4 like Mac OS X)' },
   { name: 'WEB', version: '2.20240304.00.00', extra: {}, ua: UA },
@@ -1181,7 +1183,37 @@ async function innertubePlayer(videoId, env) {
   return null;
 }
 
-/* captionTracks(baseUrl 포함) → 줄 단위 자막. JSON3 우선, 실패하면 XML. */
+function decodeEntities(str) {
+  return String(str || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&apos;/g, "'")
+    .replace(/&#(\d+);/g, (m, d) => String.fromCharCode(parseInt(d, 10)));
+}
+
+/* timedtext XML 두 형식: <p t="18640" d="3240">…</p> (format 3) · <text start="18.6">…</text> */
+function parseTimedtextXml(xml) {
+  const lines = [];
+  const push = (t, raw) => {
+    const text = cleanText(decodeEntities(raw), 300);
+    if (!text) return;
+    if (lines.length && lines[lines.length - 1].t === t) {
+      lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
+      return;
+    }
+    lines.push({ t, text });
+  };
+  const reP = /<p[^>]*\bt="(\d+)"[^>]*>([\s\S]*?)<\/p>/g;
+  let mm;
+  while ((mm = reP.exec(xml))) push(Math.round(parseInt(mm[1], 10) / 1000), mm[2]);
+  if (!lines.length) {
+    const reT = /<text[^>]*start="([0-9.]+)"[^>]*>([\s\S]*?)<\/text>/g;
+    while ((mm = reT.exec(xml))) push(Math.round(parseFloat(mm[1]) || 0), mm[2]);
+  }
+  return lines;
+}
+
+/* captionTracks(baseUrl 포함) → 줄 단위 자막. JSON3·timedtext XML 둘 다 읽는다. */
 async function transcriptLinesFromTracks(tracks) {
   const pick = tracks.find((t) => /^ko/i.test(t.languageCode || '')) ||
     tracks.find((t) => /^en/i.test(t.languageCode || '')) ||
@@ -1196,7 +1228,10 @@ async function transcriptLinesFromTracks(tracks) {
     else {
       const txt = await tr.text();
       if (!txt.trim()) fmtReason = '자막 본문이 비어 있습니다.';
-      else {
+      else if (/<p[^>]*\bt="|<text[^>]*start=/.test(txt)) {
+        /* fmt=json3를 요청해도 XML로 오는 경우가 있다 */
+        parseTimedtextXml(txt).forEach((l) => lines.push(l));
+      } else {
         let data = null;
         try { data = JSON.parse(txt); } catch (_) { fmtReason = 'JSON3 아님'; }
         (data && data.events || []).forEach((ev) => {
@@ -1218,18 +1253,7 @@ async function transcriptLinesFromTracks(tracks) {
       const tr2 = await fetch(pick.baseUrl, { headers: hdr, cf: { cacheTtl: 600 } });
       if (tr2.ok) {
         const xml = await tr2.text();
-        const re = /<text[^>]*start="([0-9.]+)"[^>]*>([\s\S]*?)<\/text>/g;
-        let mm;
-        while ((mm = re.exec(xml))) {
-          const t = Math.round(parseFloat(mm[1]) || 0);
-          const text = cleanText(mm[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'), 300);
-          if (!text) continue;
-          if (lines.length && lines[lines.length - 1].t === t) {
-            lines[lines.length - 1].text = cleanText(lines[lines.length - 1].text + ' ' + text, 400);
-            continue;
-          }
-          lines.push({ t, text });
-        }
+        parseTimedtextXml(xml).forEach((l) => lines.push(l));
       } else fmtReason += ' / XML ' + tr2.status;
     } catch (e) { fmtReason += ' / ' + (e.message || 'XML 실패'); }
   }

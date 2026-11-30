@@ -82,6 +82,8 @@ def static_checks():
     check("공개 API 키 리터럴 없음", not re.search(r"AIza[0-9A-Za-z_-]{20,}", idx + wrk + api + sw))
     check("Innertube 키는 런타임 추출/env", "innertubePublicKey" in wrk and "env.INNERTUBE_KEY" in wrk)
     check("Innertube가 watch보다 먼저", wrk.index("await innertubePlayer(videoId, env)") < wrk.index("const targets = ["))
+    check("ANDROID_VR 클라이언트 우선", wrk.index("ANDROID_VR") < wrk.index("name: 'ANDROID'"))
+    check("timedtext XML(format 3) 파서", "parseTimedtextXml" in wrk and "reP" in wrk)
     check("자막 via 표기", "via: transcript.via || ''" in wrk)
     check("자막 실패 고지 문구", "공개 자막을 가져오지 못해 [영상 설명·챕터·타임코드 댓글] 기준으로 분석했습니다" in idx)
     check("스크립트 3초 복붙 가이드", "SHORTS_GUIDE" in idx and "스크립트 표시" in idx)
@@ -239,12 +241,13 @@ async () => {
       ] } } }), { status: 200, headers: { 'content-type': 'application/json' } });
     }
     if (u.indexOf('tt.test/cap') >= 0) {
-      const body = JSON.stringify({ events: [
-        { tStartMs: 0, segs: [{ utf8: '안녕하세요' }] },
-        { tStartMs: 2400, segs: [{ utf8: '오늘은 세 가지를 봅니다' }] },
-        { tStartMs: 6200, segs: [{ utf8: '첫 번째는 가격입니다' }] }
-      ] });
-      return new Response(body, { status: 200, headers: { 'content-type': 'application/json' } });
+      /* 실제 timedtext(FORMAT 3)처럼 XML로 돌려준다 — 파서가 <p t=..> 형식을 읽는지 확인 */
+      const body = '<?xml version="1.0" encoding="utf-8" ?><timedtext format="3"><body>'
+        + '<p t="0" d="2000">안녕하세요</p>'
+        + '<p t="2400" d="2000">오늘은 세 가지를 봅니다</p>'
+        + '<p t="6200" d="2000">첫 번째는 가격입니다</p>'
+        + '</body></timedtext>';
+      return new Response(body, { status: 200, headers: { 'content-type': 'text/xml' } });
     }
     if (u.indexOf('youtube/v3/videos') >= 0) {
       return new Response(JSON.stringify({ items: [{ snippet: { title: '테스트 영상', channelTitle: '테스트 채널', publishedAt: '2026-11-20T10:00:00Z', description: '0:00 인트로\n1:00 본론' }, contentDetails: { duration: 'PT8M20S' }, statistics: { viewCount: '12345', likeCount: '500', commentCount: '40' } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
@@ -313,6 +316,7 @@ def worker_checks(base):
     vc = res.get("videoContext") or {}
     tr = vc.get("transcript") or {}
     check("Innertube 로 자막 수집", bool(tr.get("lines")) and tr.get("via", "").startswith("innertube"), tr.get("via"))
+
     check("자막 줄 3개 · 첫 줄 인용", len(tr.get("lines") or []) >= 3 and "안녕하세요" in (tr.get("lines") or [{}])[0].get("text", ""), tr.get("lines"))
     check("Innertube 먼저 시도(watch HTML보다 앞)", res.get("innertubeFirst") is True)
     check("챕터·댓글 타임코드도 수집", len(vc.get("chapters") or []) >= 2 and len(vc.get("comments") or []) >= 1, [vc.get("chapters"), vc.get("comments")])
