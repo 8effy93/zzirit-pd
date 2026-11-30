@@ -66,12 +66,12 @@ def main():
         check("tool card numbering 01..10",
               [page.locator("#toolGrid .tc-num").nth(i).inner_text() for i in range(10)] ==
               ["%02d" % n for n in range(1, 11)])
-        strip = page.locator("#verStrip").inner_text()
         import re as _re
-        check("version strip v3.x", bool(_re.search(r"v3\.\d", strip)), strip[:80])
+        # v3.2: 첫 화면을 차지하던 버전 배너는 없애고, 버전은 푸터·업데이트 소식 모달에서 확인한다
+        check("first screen has no version banner", page.locator("#verStrip").count() == 0)
         check("footer version v3.x", bool(_re.search(r"v3\.\d", page.locator(".foot-ver").inner_text())))
 
-        page.click("#verStrip [data-news]")
+        page.click(".foot-links [data-news]")
         page.wait_for_timeout(300)
         check("news modal opens", page.locator("#newsModal").is_visible())
         news = page.locator("#newsModal").inner_text()

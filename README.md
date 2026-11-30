@@ -8,6 +8,13 @@
 > 🔗 **지금 바로 써보기 (무료 웹/앱 설치 지원)**: https://zzirit-pd.pages.dev
 > 💬 **사용해 보시고 아쉬운 점이나 "이런 기능도 있으면 좋겠다!" 싶은 아이디어가 있다면 GitHub Issues나 댓글로 편하게 남겨주세요. 하나씩 빠르게 반영하겠습니다!**
 
+> **v3.2 (2026-11-30) — 클라우드 작업실: 아이디 하나로 폰·PC 자동 동기화 + 문구 정리**
+> ① **☁️ 클라우드 작업실 (Cloudflare D1)** — 상단 **클라우드** 버튼이나 **작업실 보관함**에서 아이디·비밀번호만 정하면, 채널 메모리·PD 메모·에피소드 프로젝트·최근 작업·오늘의 아이디어·프로필이 서버에 자동 저장됩니다(변경 후 1.2초 디바운스). 다른 기기에서 같은 아이디로 로그인하면 최신 작업실이 그대로 복원됩니다.
+> ② **🛡️ 기존 기록부터 지키는 병합** — 이 기기에 이미 쌓인 작업실이 있으면 처음 로그인할 때 서버 내용과 **항목 단위로 합칩니다**(최근 작업·프로젝트·PD 메모·출근일은 합집합, 프로필·설정은 나중 저장 우선 + 빈칸 채움). 어느 쪽도 지우지 않고, 두 기기가 동시에 저장하면 `409 conflict`를 받아 합친 뒤 다시 올립니다.
+> ③ **🔒 계정 보안** — 비밀번호는 **PBKDF2-SHA256(10만 회) + 사용자별 랜덤 솔트**로 해싱해 원문을 저장하지 않습니다. 로그인 세션은 **DB 토큰(해시로만 저장)** 이고 로그아웃하면 즉시 폐기되며 30일 뒤 자동 만료됩니다. API는 토큰 없이는 401, 다른 사용자의 작업실은 보이지 않습니다.
+> ④ **🧹 문구 정리** — S 도구 버튼을 **런다운 짜기**로 통일하고, 첫 화면을 매번 차지하던 버전 공지 배너를 없애 업데이트 소식은 푸터·도구 검색의 **업데이트 소식**에서만 봅니다. 남아 있던 '방송 구성' 표기를 런다운(큐시트)·편성 데스크 톤으로 정리했습니다.
+> ⑤ **비로그인은 그대로** — 로그인하지 않아도 지금처럼 브라우저(localStorage)에 100% 즉시 저장되고, 기존 `.zzirit` 암호화 백업·JSON 백업·공유 링크도 그대로입니다.
+
 > **v3.1 (2026-11-30) — 포화 시장 전제 · 클리셰 차단 · TV 작가 스토리 엔진**
 > 한국 유튜브가 이미 포화 상태라는 것을 전제로 깔고, **뻔한 GPT식 기획을 먼저 버리는** 단계를 엔진에 넣었습니다.
 > ① **🚫 클리셰 차단기** — 모든 AI 프롬프트(클라이언트 + 서버 `systemInstruction`)에 ⑴ 포화 시장 전제 ⑵ 금지 클리셰(평면 나열·Top5 리스트·억지 공포·흔한 브이로그/언박싱) ⑶ 필수 섹션 **`🚫 버린 뻔한 기획 (클리셰 컷)`**(버린 접근 | 왜 버렸나 | 대신 쓴 각도)을 박았습니다. 아이디어 3선·01 갈증 레이더·02 포맷 이식·S 런다운 결과에 클리셰 컷 표가 함께 나오고, AI가 빠뜨리면 앱이 자동으로 덧붙입니다.
@@ -144,6 +151,30 @@
 
 모든 입력에는 **샘플 채우기** 버튼이 있어, 아무것도 타이핑하지 않고 바로 결과를 볼 수 있습니다.
 결과는 **복사**(복사되면 버튼이 ‘복사됨’으로 바뀝니다)와 **MD 저장**을 지원합니다.
+
+## 업데이트 노트 (v3.2, 2026-11-30)
+
+**1. ☁️ Cloudflare D1 클라우드 작업실**
+- Cloudflare 계정에 무료 D1 데이터베이스 `zzirit-pd-db`를 만들고 Pages 프로젝트 `zzirit-pd`에 `DB` 바인딩을 연결했습니다. 스키마는 `users`(id·username·password_hash·salt·iterations·created_at·updated_at) · `workrooms`(user_id·payload·updated_at·size) · `sessions`(token_hash·user_id·created_at·expires_at·last_seen)입니다.
+- API: `POST /api/auth/register` · `POST /api/auth/login` · `POST /api/auth/logout` · `GET /api/auth/me` · `GET /api/sync/pull` · `POST /api/sync/push`. 모두 `Authorization: Bearer <token>`로 본인 데이터만 다룹니다.
+- 비밀번호는 `crypto.subtle.deriveBits`의 **PBKDF2-SHA256 10만 회 + 16바이트 랜덤 솔트**로 해싱하고(base64url), 로그인 검증은 길이까지 같은 상수 시간 비교를 씁니다. 없는 아이디로 로그인해도 같은 연산을 수행해 아이디 존재 여부를 흘리지 않습니다.
+- 세션은 32바이트 난수 토큰이고 DB에는 **SHA-256 해시만** 저장합니다. 로그아웃은 그 행을 지워 토큰을 즉시 무효화합니다.
+- `push`는 `baseUpdatedAt`을 함께 보내, 서버가 그 사이 바뀌었으면 **409 conflict + 서버 최신 payload**를 돌려줍니다. 앱은 이를 받아 병합 후 다시 올립니다(최대 700KB, 초과 시 413).
+
+**2. 🧩 클라이언트 동기화**
+- `cloudPayload()`가 작업실 전체(프로필·채널 메모리·프로젝트·최근 작업·현장 미션 로그·출근일·아이디어·PD 메모·스토리 결·모델 설정)를 JSON으로 만듭니다.
+- `cloudMerge(local, remote)` — 배열은 항목 단위 합집합(최근 작업 12·프로젝트 8·PD 메모 60·교훈 50·제외 40), `days`는 날짜 합집합, 프로필·설정·아이디어 조건은 `clientAt`이 더 최신인 쪽을 쓰고 빈칸은 반대쪽으로 채웁니다.
+- `save()`·`memoSave()`가 `cloudTouch()`를 호출해 1.2초 디바운스로 자동 저장하고, 25초마다(탭이 보일 때) 다른 기기의 새 저장이 있는지 확인합니다.
+- 상태 표기: `클라우드 동기화됨 · 방금 저장` / `저장 중…` / `저장 실패 · 재시도`. 상단 칩, 작업실 보관함, 모달 세 곳이 같은 상태를 보여줍니다.
+- 동기화·복원으로 들어온 날짜나 기억 카드가 일부만 있어도 화면이 멈추지 않도록 `safeIso()`·메모리 카드 가드를 넣었습니다.
+
+**3. 🧹 문구 정리**
+- S 도구 제출 버튼 **런다운 짜기**, 홈 첫 화면의 버전 공지 배너(`verStrip`) 제거(업데이트 소식은 푸터·⌘K에서), '방송 구성'으로 남아 있던 안내·토스트·카드 문구를 런다운(큐시트) 톤으로 통일.
+
+**4. 버전·테스트**
+- 푸터 `v3.2`, `sw.js` `zziritpd-3.2.0`, `/api/health` `"version":"3.2"` + `db: true/false` + capability `cloud-sync`.
+- `tests/verify_v32.py` 신규 **106/106**(정적·워커 실행·병합·폰↔PC E2E·모바일), 기존 회귀 전부 통과(v4 89 · v11 53 · v20 44 · v21 61 · v22 29 · v23 66 · v30 80 · v31 87 = 615항목).
+- 첫 화면 배너 제거에 맞춰 v11·v20·v23·v30의 배너 셀렉터를 푸터·첫 화면 기준으로 갱신했습니다(UI 변경에 따른 정당한 갱신).
 
 ## 업데이트 노트 (v3.1, 2026-11-30)
 
@@ -297,6 +328,17 @@
 **API 배포 (지금 운영 방식)** — zzirit-pd는 **Pages `_worker.js`(Advanced mode)** 로 API를 함께 배포합니다. Pages 프로젝트의 환경 변수(`GEMINI_API_KEY`·`YOUTUBE_API_KEY`)가 그대로 `env`로 들어오고, `/api/*`는 `_worker.js`가, 나머지는 `env.ASSETS`가 처리합니다. `tools/build_pages_worker.py`로 만든 `_worker.js`를 자산과 함께 업로드하면 끝입니다.
 - 앱은 **같은 사이트의 `/api/*`를 먼저** 호출하고, 없으면 아래 Worker 주소로 넘어갑니다.
 
+**D1 바인딩 (클라우드 작업실)** — Workers & Pages → `zzirit-pd` → **설정 → Functions → 바인딩**에서 `DB` → D1 데이터베이스 `zzirit-pd-db`를 추가합니다(프로덕션·프리뷰). 스키마는 D1 콘솔에서 한 번 실행합니다.
+
+```sql
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, salt TEXT NOT NULL, iterations INTEGER NOT NULL DEFAULT 100000, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS workrooms (user_id INTEGER PRIMARY KEY, payload TEXT NOT NULL, updated_at TEXT NOT NULL, size INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, last_seen TEXT);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+```
+
+배포 후 `GET /api/health`에 `"version":"3.2"`와 `"db":true`가 보이면 연결된 것입니다. `db:false`면 바인딩이 빠졌거나 테이블이 없습니다.
+
 **Cloudflare Worker (선택 · 별도 호스트)** — `worker-api.js`를 Worker에 붙이고 `GEMINI_API_KEY`·`YOUTUBE_API_KEY`를 비밀 변수로 넣습니다.
 - dashboard → Workers & Pages → `zzirit-pd-api` → **코드 편집** → `worker.js` 내용을 `worker-api.js`로 교체 → **배포**.
 - 또는 `wrangler deploy` (Node 필요 · `npx wrangler login`).
@@ -312,17 +354,17 @@
 앱 하단 푸터와 `개인정보 · 약관` 모달에 다음을 명시했습니다.
 
 - **AI 생성물 고지** — 분석·기획안은 생성형 AI 또는 내장 알고리즘으로 만든 참고 자료이며, 실제 조회수·수익을 보장하지 않습니다.
-- **데이터 처리** — 서버 AI를 쓰는 경우 입력한 대본·댓글·제목 등이 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 별도 DB에 저장하지 않으며 외부 학습에 사용하지 않습니다. 내장 엔진으로 도는 도구는 브라우저 안에서만 계산됩니다. 작업 기록·채널 메모리·프로필은 브라우저(localStorage)에만 저장되고, Gemini 키를 직접 연결하면 그 키로 Google API에 전송됩니다.
+- **데이터 처리** — 서버 AI를 쓰는 경우 입력한 대본·댓글·제목 등이 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 별도 DB에 저장하지 않으며 외부 학습에 사용하지 않습니다. **클라우드 작업실을 직접 켠 경우에만** 채널 메모리·PD 메모·에피소드·최근 작업이 Cloudflare D1에 저장되며(비밀번호는 PBKDF2 해시만 저장), 로그아웃이나 계정 삭제로 지울 수 있습니다. 내장 엔진으로 도는 도구는 브라우저 안에서만 계산됩니다. 작업 기록·채널 메모리·프로필은 브라우저(localStorage)에만 저장되고, Gemini 키를 직접 연결하면 그 키로 Google API에 전송됩니다.
 - **전자상거래·환불** — 무료 도구로 유료 결제·환불 거래를 제공하지 않습니다.
 
 ## 지금은 시제품이라서
 
-- 작업 기록·출근 도장은 **그 브라우저에만** 저장됩니다.
+- 작업 기록은 기본으로 **그 브라우저에만** 저장되고, 클라우드 작업실을 켜면 같은 계정의 다른 기기와 맞춰집니다.
 - 06·07·09는 **LAB(시뮬레이터)** 입니다. 07 블루오션 카드는 **데모 데이터**입니다. 실제 서비스에서는 해외 트렌드 API와 유튜브 검색 API로 채워질 자리입니다.
 - 채널 메모리는 **공개 채널의 공개 통계**만 읽습니다(조회·좋아요·댓글 수). 댓글 내용·시청자 개인정보는 가져오지 않습니다.
 - 아이디어·구성은 채널 메모리와 규칙으로 만들며, 실제 조회수를 보장하지 않습니다.
 - 06 썸네일 진단은 업로드한 이미지의 밝기·대비·복잡도를 실제 픽셀로 계산하지만, 시선 예측은 근사치입니다.
-- 계정·동기화·결제는 없습니다(다음 단계).
+- 계정·동기화는 **클라우드 작업실(무료)** 로 들어왔습니다. 결제는 없습니다.
 
 ## 검증한 것
 

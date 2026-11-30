@@ -12,7 +12,7 @@
 const CORS_HEADERS = {
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET, POST, OPTIONS',
-  'access-control-allow-headers': 'content-type',
+  'access-control-allow-headers': 'content-type, authorization, x-zzirit-token',
 };
 
 const MODEL_CHAIN = [
@@ -45,7 +45,13 @@ const TV_WRITER_SYSTEM = [
    - caches.default가 없는 환경(로컬 테스트)에서는 통과시킨다.
    ------------------------------------------------------------------ */
 const RL_WINDOW = 60; // 초
-const RL_CAP = { '/api/generate': 20, default: 60 };
+const RL_CAP = {
+  '/api/generate': 20,
+  '/api/auth/login': 12,
+  '/api/auth/register': 6,
+  '/api/sync/push': 40,
+  default: 60,
+};
 
 async function rateLimit(request) {
   try {
@@ -252,6 +258,285 @@ async function handleYoutube(request, env) {
     });
   } catch (e) {
     return jsonResponse({ ok: false, error: e.message || 'YouTube 수집 실패' }, 502);
+  }
+}
+
+/* ==================================================================
+   v3.2 · 클라우드 작업실 — D1 계정 · 세션 · 동기화
+   - 비밀번호: PBKDF2-SHA256 + 사용자별 랜덤 솔트 (평문·복호화 가능 저장 없음)
+   - 세션: 32바이트 랜덤 토큰, DB에는 SHA-256 해시만 저장 → 로그아웃으로 즉시 폐기
+   - 작업실: 사용자별 1행(JSON). baseUpdatedAt로 다른 기기 덮어쓰기 충돌을 감지
+   ================================================================== */
+const PBKDF2_ITERATIONS = 100000;
+const SESSION_TTL_MS = 30 * 24 * 3600 * 1000;
+const SYNC_MAX_CHARS = 700 * 1024;
+const USERNAME_RE = /^[\p{L}\p{N}._@-]{3,48}$/u;
+const PASSWORD_MIN = 8;
+
+function nowIso() { return new Date().toISOString(); }
+
+function b64u(bytes) {
+  const arr = new Uint8Array(bytes);
+  let bin = '';
+  for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function unb64u(str) {
+  let t = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (t.length % 4) t += '=';
+  const bin = atob(t);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text)));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function pbkdf2Hash(password, saltBytes, iterations) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(password)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations: iterations || PBKDF2_ITERATIONS, hash: 'SHA-256' },
+    base,
+    256
+  );
+  return b64u(new Uint8Array(bits));
+}
+
+function safeEqual(a, b) {
+  const x = String(a || '');
+  const y = String(b || '');
+  if (x.length !== y.length) return false;
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return diff === 0;
+}
+
+function randomToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return b64u(bytes);
+}
+
+function dbReady(env) { return !!(env && env.DB && typeof env.DB.prepare === 'function'); }
+
+function clientIp(request) {
+  return String(request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'anon').split(',')[0].trim();
+}
+
+async function readJsonBody(request) {
+  try {
+    const body = await request.json();
+    return body && typeof body === 'object' ? body : {};
+  } catch (_) {
+    return null;
+  }
+}
+
+function authTokenOf(request) {
+  const h = request.headers.get('authorization') || '';
+  const m = h.match(/^Bearer\s+(.+)$/i);
+  if (m && m[1].trim()) return m[1].trim();
+  return String(request.headers.get('x-zzirit-token') || '').trim();
+}
+
+async function sessionOf(request, env) {
+  const token = authTokenOf(request);
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await env.DB
+    .prepare('SELECT s.token_hash, s.expires_at, u.id AS user_id, u.username, u.created_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?')
+    .bind(tokenHash)
+    .first();
+  if (!row) return null;
+  if (Date.parse(row.expires_at || 0) < Date.now()) {
+    try { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run(); } catch (_) {}
+    return null;
+  }
+  return { tokenHash, userId: Number(row.user_id), username: row.username };
+}
+
+async function issueSession(env, userId) {
+  const token = randomToken();
+  const tokenHash = await sha256Hex(token);
+  const created = nowIso();
+  const expires = new Date(Date.now() + SESSION_TTL_MS).toISOString();
+  await env.DB
+    .prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at, last_seen) VALUES (?, ?, ?, ?, ?)')
+    .bind(tokenHash, userId, created, expires, created)
+    .run();
+  return { token, expiresAt: expires };
+}
+
+function noDb() {
+  return jsonResponse({ ok: false, code: 'db_unavailable', error: '클라우드 저장소가 아직 연결되지 않았습니다. 잠시 뒤 다시 시도해 주세요.' }, 503);
+}
+
+function bodyError() {
+  return jsonResponse({ ok: false, code: 'bad_json', error: '잘못된 JSON 요청입니다.' }, 400);
+}
+
+async function handleRegister(request, env) {
+  if (!dbReady(env)) return noDb();
+  const body = await readJsonBody(request);
+  if (!body) return bodyError();
+  const username = String(body.username || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  if (!USERNAME_RE.test(username)) {
+    return jsonResponse({ ok: false, code: 'bad_username', error: '아이디는 3~48자, 한글·영문·숫자와 . _ - @ 만 쓸 수 있습니다.' }, 400);
+  }
+  if (password.length < PASSWORD_MIN) {
+    return jsonResponse({ ok: false, code: 'weak_password', error: '비밀번호는 8자 이상으로 정해 주세요.' }, 400);
+  }
+  if (password.length > 128) {
+    return jsonResponse({ ok: false, code: 'long_password', error: '비밀번호는 128자 이하로 정해 주세요.' }, 400);
+  }
+  const taken = await env.DB.prepare('SELECT id FROM users WHERE username = ?').bind(username).first();
+  if (taken) {
+    return jsonResponse({ ok: false, code: 'username_taken', error: '이미 쓰고 있는 아이디입니다. 로그인해 주세요.' }, 409);
+  }
+  const saltBytes = new Uint8Array(16);
+  crypto.getRandomValues(saltBytes);
+  const salt = b64u(saltBytes);
+  const hash = await pbkdf2Hash(password, saltBytes, PBKDF2_ITERATIONS);
+  const ts = nowIso();
+  const ins = await env.DB
+    .prepare('INSERT INTO users (username, password_hash, salt, iterations, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(username, hash, salt, PBKDF2_ITERATIONS, ts, ts)
+    .run();
+  let userId = Number((ins && ins.meta && ins.meta.last_row_id) || 0);
+  if (!userId) {
+    const row = await env.DB.prepare('SELECT id FROM users WHERE username = ?').bind(username).first();
+    userId = Number((row && row.id) || 0);
+  }
+  if (!userId) return jsonResponse({ ok: false, error: '계정을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.' }, 500);
+  const session = await issueSession(env, userId);
+  return jsonResponse({ ok: true, token: session.token, expiresAt: session.expiresAt, username, userId, created: true });
+}
+
+async function handleLogin(request, env) {
+  if (!dbReady(env)) return noDb();
+  const body = await readJsonBody(request);
+  if (!body) return bodyError();
+  const username = String(body.username || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  if (!username || !password) {
+    return jsonResponse({ ok: false, code: 'missing', error: '아이디와 비밀번호를 모두 넣어 주세요.' }, 400);
+  }
+  const row = await env.DB
+    .prepare('SELECT id, username, password_hash, salt, iterations, created_at FROM users WHERE username = ?')
+    .bind(username)
+    .first();
+  const failMsg = '아이디 또는 비밀번호가 맞지 않습니다.';
+  if (!row) {
+    /* 계정이 없어도 같은 시간을 들여 응답해 아이디 존재 여부를 흘리지 않는다 */
+    await pbkdf2Hash(password, new Uint8Array(16), PBKDF2_ITERATIONS);
+    return jsonResponse({ ok: false, code: 'bad_credentials', error: failMsg }, 401);
+  }
+  const iterations = Number(row.iterations) || PBKDF2_ITERATIONS;
+  const hash = await pbkdf2Hash(password, unb64u(row.salt), iterations);
+  if (!safeEqual(hash, row.password_hash)) {
+    return jsonResponse({ ok: false, code: 'bad_credentials', error: failMsg }, 401);
+  }
+  const session = await issueSession(env, Number(row.id));
+  return jsonResponse({ ok: true, token: session.token, expiresAt: session.expiresAt, username: row.username, userId: Number(row.id) });
+}
+
+async function handleLogout(request, env) {
+  if (!dbReady(env)) return noDb();
+  const token = authTokenOf(request);
+  if (!token) return jsonResponse({ ok: true, loggedOut: false });
+  const tokenHash = await sha256Hex(token);
+  try { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run(); } catch (_) {}
+  return jsonResponse({ ok: true, loggedOut: true });
+}
+
+async function handleMe(request, env) {
+  if (!dbReady(env)) return noDb();
+  const s = await sessionOf(request, env);
+  if (!s) return jsonResponse({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' }, 401);
+  const row = await env.DB.prepare('SELECT updated_at, size FROM workrooms WHERE user_id = ?').bind(s.userId).first();
+  return jsonResponse({
+    ok: true,
+    username: s.username,
+    userId: s.userId,
+    updatedAt: row ? row.updated_at : '',
+    size: row ? Number(row.size || 0) : 0,
+  });
+}
+
+function parseStored(raw) {
+  try { return JSON.parse(raw); } catch (_) { return null; }
+}
+
+async function handlePull(request, env) {
+  if (!dbReady(env)) return noDb();
+  const s = await sessionOf(request, env);
+  if (!s) return jsonResponse({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' }, 401);
+  const row = await env.DB.prepare('SELECT payload, updated_at, size FROM workrooms WHERE user_id = ?').bind(s.userId).first();
+  if (!row) return jsonResponse({ ok: true, username: s.username, updatedAt: '', payload: null });
+  return jsonResponse({
+    ok: true,
+    username: s.username,
+    updatedAt: row.updated_at,
+    size: Number(row.size || 0),
+    payload: parseStored(row.payload),
+  });
+}
+
+async function handlePush(request, env) {
+  if (!dbReady(env)) return noDb();
+  const s = await sessionOf(request, env);
+  if (!s) return jsonResponse({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' }, 401);
+  const body = await readJsonBody(request);
+  if (!body) return bodyError();
+  const payload = body.payload;
+  if (!payload || typeof payload !== 'object') {
+    return jsonResponse({ ok: false, code: 'empty_payload', error: '저장할 작업실 내용이 비어 있습니다.' }, 400);
+  }
+  let raw;
+  try { raw = JSON.stringify(payload); } catch (_) { return bodyError(); }
+  if (raw.length > SYNC_MAX_CHARS) {
+    return jsonResponse({ ok: false, code: 'too_large', error: '작업실 내용이 너무 큽니다(700KB). 최근 작업·프로젝트 수를 줄여 주세요.' }, 413);
+  }
+  const base = String(body.baseUpdatedAt || '');
+  const row = await env.DB.prepare('SELECT updated_at, payload FROM workrooms WHERE user_id = ?').bind(s.userId).first();
+  if (row && base && row.updated_at !== base) {
+    return jsonResponse({
+      ok: false,
+      code: 'conflict',
+      error: '다른 기기에서 먼저 저장했습니다. 최신 내용과 합친 뒤 다시 저장합니다.',
+      updatedAt: row.updated_at,
+      payload: parseStored(row.payload),
+    }, 409);
+  }
+  const now = nowIso();
+  await env.DB
+    .prepare('INSERT INTO workrooms (user_id, payload, updated_at, size) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at, size = excluded.size')
+    .bind(s.userId, raw, now, raw.length)
+    .run();
+  await env.DB.prepare('UPDATE users SET updated_at = ? WHERE id = ?').bind(now, s.userId).run();
+  return jsonResponse({ ok: true, username: s.username, updatedAt: now, size: raw.length });
+}
+
+async function handleAuth(request, env, path) {
+  if (path === '/api/auth/register') return handleRegister(request, env);
+  if (path === '/api/auth/login') return handleLogin(request, env);
+  if (path === '/api/auth/logout') return handleLogout(request, env);
+  if (path === '/api/auth/me') return handleMe(request, env);
+  return jsonResponse({ ok: false, error: 'Not Found' }, 404);
+}
+
+async function dbStatus(env) {
+  if (!dbReady(env)) return false;
+  try {
+    const row = await env.DB.prepare('SELECT 1 AS ok').first();
+    return !!(row && Number(row.ok) === 1);
+  } catch (_) {
+    return false;
   }
 }
 
@@ -871,14 +1156,31 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '3.1',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'tv-writer'],
+      version: '3.2',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'tv-writer', 'cloud-sync'],
+      db: await dbStatus(env),
       hasKey: Boolean(env && env.GEMINI_API_KEY),
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,
-      endpoints: ['/api/health', '/api/generate', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context'],
+      endpoints: [
+        '/api/health', '/api/generate', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context',
+        '/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me', '/api/sync/pull', '/api/sync/push'
+      ],
+      auth: { hash: 'PBKDF2-SHA256', iterations: PBKDF2_ITERATIONS, session: 'db-token', sessionDays: Math.round(SESSION_TTL_MS / 86400000) },
       rateLimit: { windowSec: RL_WINDOW, generatePerMinute: RL_CAP['/api/generate'], otherPerMinute: RL_CAP.default },
     });
+  }
+  if (request.method === 'POST' && (path === '/api/auth/register' || path === '/api/auth/login' || path === '/api/auth/logout')) {
+    return handleAuth(request, env, path);
+  }
+  if (request.method === 'GET' && path === '/api/auth/me') {
+    return handleMe(request, env);
+  }
+  if (request.method === 'GET' && path === '/api/sync/pull') {
+    return handlePull(request, env);
+  }
+  if (request.method === 'POST' && path === '/api/sync/push') {
+    return handlePush(request, env);
   }
   if (request.method === 'POST' && path === '/api/generate') {
     return handleGenerate(request, env);
@@ -897,7 +1199,6 @@ async function handleApi(request, env) {
   }
   return jsonResponse({ ok: false, error: 'Not Found' }, 404);
 }
-
 export default {
   async fetch(request, env) {
     return handleApi(request, env);

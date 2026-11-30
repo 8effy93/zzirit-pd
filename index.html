@@ -721,6 +721,27 @@ details.why-card .why-inner{padding:0 14px 14px}
 .workroom p{font-size:10.5px;color:var(--text-2);line-height:1.6;margin:7px 0 11px}
 .workroom .wr-acts{display:flex;gap:7px;flex-wrap:wrap}
 .workroom .wr-note{font-size:9.5px;color:var(--text-3);margin-top:9px;line-height:1.55}
+/* v3.2 · 클라우드 작업실 */
+.cloud-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.cloud-row .cloud-state{font-size:10.5px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.cloud-row .cloud-state::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--text-3);flex:0 0 5px}
+.cloud-row.on .cloud-state{color:var(--mint)}
+.cloud-row.on .cloud-state::before{background:var(--mint);box-shadow:0 0 0 3px rgba(69,227,174,.14)}
+.cloud-row .btn{margin-left:auto}
+.cloud-chip .dot{background:var(--text-3)}
+.cloud-chip.on{border-color:rgba(69,227,174,.45);color:var(--mint)}
+.cloud-chip.on .dot{background:var(--mint);box-shadow:0 0 0 3px rgba(69,227,174,.14)}
+.cloud-chip.busy .dot{background:var(--amber);animation:pulse 1.1s infinite}
+.cloud-chip.err .dot{background:var(--coral)}
+.cloud-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.cloud-who{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.cloud-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#3B3358,#211E30);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mint);flex:0 0 30px}
+.cloud-who b{display:block;font-size:12.5px;color:var(--text)}
+.cloud-who i{display:block;font-style:normal;font-size:10px;color:var(--text-3);margin-top:2px}
+.cloud-meter{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}
+.cloud-meter div{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 9px}
+.cloud-meter span{display:block;font-size:9.5px;color:var(--text-3)}
+.cloud-meter b{display:block;font-size:11px;color:var(--text);margin-top:3px;font-weight:600}
 .share-plan{max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-2);margin-top:10px}
 .share-plan .md{font-size:12px}
 .ai-score{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-weight:800;font-size:20px;color:var(--accent)}
@@ -2065,6 +2086,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <span class="m-brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
       <span class="m-titles"><span class="m-eyebrow">ZZIRIT PD</span><span id="mTitle">스튜디오</span></span>
       <button class="m-btn" id="mSearchBtn" type="button" aria-label="도구 검색"><svg class="ic"><use href="#i-search"/></svg></button>
+      <button class="m-btn" id="mCloudBtn" type="button" aria-label="클라우드 작업실"><svg class="ic"><use href="#i-upload-cloud"/></svg></button>
       <button class="m-btn" id="mThemeBtn" type="button" aria-label="테마 전환"><svg class="ic"><use href="#i-moon"/></svg></button>
       <button class="m-btn m-install" id="mInstallBtn" type="button" aria-label="앱 설치"><svg class="ic"><use href="#i-download"/></svg></button>
     </div>
@@ -2083,6 +2105,10 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <kbd>⌘K</kbd>
         </button>
         <span class="top-divider"></span>
+        <button class="chip cloud-chip" id="cloudChip" type="button" title="클라우드 작업실 — 아이디로 로그인하면 다른 기기와 자동으로 맞춰집니다">
+          <span class="dot" id="cloudDot"></span>
+          <span class="chip-txt" id="cloudChipTxt">클라우드</span>
+        </button>
         <button class="chip install-chip" id="installBtn" type="button" title="찌릿PD를 앱으로 설치 (홈 화면에 추가)">
           <svg class="ic"><use href="#i-download"/></svg><span class="chip-txt">앱 설치</span>
         </button>
@@ -2128,15 +2154,9 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <div><span>편성된 기획</span><b id="deskProj">0</b></div>
                 <div><span>시사회 통과</span><b id="deskPass">0</b></div>
               </div>
-              <div class="dk-foot"><svg class="ic" style="width:10px;height:10px;vertical-align:-1px"><use href="#i-lock"/></svg> 작업 기록은 이 브라우저에만 저장됩니다</div>
+              <div class="dk-foot"><svg class="ic" style="width:10px;height:10px;vertical-align:-1px"><use href="#i-lock"/></svg> 작업 기록은 이 브라우저에 저장됩니다 · 클라우드 작업실을 켜면 기기 간 동기화</div>
             </div>
           </div>
-        </div>
-
-        <div class="ver-strip" id="verStrip">
-          <span class="tag">v3.1</span>
-          <p><b>포화 시장 전제 · 클리셰 컷</b> · <b>스토리 결 4종</b> · <b>TV 작가 런다운(로그라인·콜드 오픈·떡밥 회수)</b> · <b>시사회 식상함·품격 감점</b></p>
-          <button class="btn btn-sm" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg> 무엇이 바뀌었나</button>
         </div>
 
         <div class="home-step-head">
@@ -2240,7 +2260,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <div class="why-item"><b>② 쓸수록 쌓이는 PD 메모</b><span>도구 실행·아이디어 선택·별로·성과 복기에서 취향·금기·성공 요인을 자동으로 남기고, 다음 모든 프롬프트에 넣습니다. 같은 설명을 반복하지 않아도 됩니다.</span></div>
             <div class="why-item"><b>③ 실시간 실데이터</b><span>국가별 인기 급상승, 영상 자막·챕터·타임코드 댓글, 썸네일 이미지 자체를 가져와 분석합니다. “최신 트렌드 알려줘” 대신 실제 목록이 근거로 붙습니다.</span></div>
             <div class="why-item"><b>④ 결과가 방송국 구성안</b><span>로그라인 → 떡밥 설계 → 콜드 오픈 → 런다운(큐시트). 화면(인서트·B롤)·음향(정적·BGM)·자막·브릿지 멘트를 나눠 촬영·편집에 바로 넘깁니다.</span></div>
-            <div class="why-item"><b>⑤ 한 흐름으로 끝</b><span>아이디어 → 방송 구성 → 시사회 → 썸네일 → 업로드 후 복기가 한 화면에 이어집니다. 단계마다 입력이 자동으로 넘어갑니다.</span></div>
+            <div class="why-item"><b>⑤ 한 흐름으로 끝</b><span>아이디어 → 런다운 → 시사회 → 썸네일 → 업로드 후 복기가 한 화면에 이어집니다. 단계마다 입력이 자동으로 넘어갑니다.</span></div>
             <div class="why-item"><b>⑥ 기록은 내 브라우저에</b><span>작업 기록·채널 기억·PD 메모는 서버 DB에 저장하지 않고 브라우저에만 둡니다. 비밀번호 암호화 백업(.zzirit)으로 직접 보관할 수 있습니다.</span></div>
           </div>
           <div class="why-foot">분석·기획은 AI 참고 자료입니다. 조회수·수익을 보장하지 않으며, 최종 판단은 채널 주인인 당신의 몫입니다.</div>
@@ -2254,8 +2274,12 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
 
         <div class="workroom" id="workroom">
-          <h2><svg class="ic" style="width:13px;height:13px;color:var(--mint)"><use href="#i-lock"/></svg>작업실 보관함 · 공유 · 암호화 백업</h2>
-          <p>기록은 이 브라우저(localStorage)에만 남습니다. 브라우저를 지우거나 기기를 바꾸면 사라지므로, <b>JSON 백업</b>이나 <b>비밀번호 암호화 백업(.zzirit)</b>으로 직접 보관하세요. 암호화 백업은 AES-GCM 256 + PBKDF2로 잠가, 파일이 새어도 비밀번호 없이는 열리지 않습니다.</p>
+          <h2><svg class="ic" style="width:13px;height:13px;color:var(--mint)"><use href="#i-lock"/></svg>작업실 보관함 · 클라우드 · 백업</h2>
+          <p>기록은 기본으로 이 브라우저(localStorage)에 바로 저장됩니다. <b>클라우드 작업실</b>을 켜면 폰과 PC가 같은 아이디로 이어져, 어느 쪽에서 작업해도 최신 상태로 맞춰집니다. 서버에는 비밀번호를 그대로 두지 않고 <b>PBKDF2-SHA256</b>으로 해싱만 하며, 파일로 직접 보관하려면 <b>JSON 백업</b>이나 <b>비밀번호 암호화 백업(.zzirit, AES-GCM 256)</b>을 쓰면 됩니다.</p>
+          <div class="cloud-row" id="wrCloud">
+            <span class="cloud-state" id="wrCloudState">이 브라우저에만 저장 중</span>
+            <button class="btn btn-sm btn-primary" type="button" id="wrCloudBtn"><svg class="ic" style="width:11px;height:11px"><use href="#i-upload-cloud"/></svg>클라우드 작업실 켜기</button>
+          </div>
           <div class="wr-acts">
             <button class="btn btn-sm" type="button" id="wrExport"><svg class="ic" style="width:11px;height:11px"><use href="#i-download"/></svg>전체 백업 (JSON)</button>
             <button class="btn btn-sm btn-primary" type="button" id="wrEncrypt"><svg class="ic" style="width:11px;height:11px"><use href="#i-lock"/></svg>암호화 백업 (.zzirit)</button>
@@ -2341,7 +2365,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <input type="checkbox" id="memoAuto" checked> 자동 학습
             </label>
           </h3>
-          <p class="memo-lead">도구를 실행하고, 아이디어를 고르고, <b>별로</b>를 누르고, 성과를 복기할 때마다 이 채널의 <b>취향 · 금기 · 성공 요인 · 선호 포맷</b>을 자동으로 뽑아 쌓습니다. 쌓인 기억은 <b>모든 AI 프롬프트에 자동으로 들어가고</b>, 아래에서 직접 추가·수정·삭제할 수 있습니다. 이 브라우저에만 저장되며 서버로 보내지 않습니다.</p>
+          <p class="memo-lead">도구를 실행하고, 아이디어를 고르고, <b>별로</b>를 누르고, 성과를 복기할 때마다 이 채널의 <b>취향 · 금기 · 성공 요인 · 선호 포맷</b>을 자동으로 뽑아 쌓습니다. 쌓인 기억은 <b>모든 AI 프롬프트에 자동으로 들어가고</b>, 아래에서 직접 추가·수정·삭제할 수 있습니다. 기본은 이 브라우저에만 저장되며, <b>클라우드 작업실</b>을 켜면 그 계정으로 함께 동기화됩니다.</p>
           <div class="memo-add">
             <select id="memoKind" aria-label="기억 종류">
               <option value="taste">취향</option>
@@ -2366,7 +2390,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="panel-num">EP</span>
           <div>
             <h1>에피소드 프로젝트</h1>
-            <p class="lead">한 편을 끝까지 짜는 작업대입니다. 아이디어를 고르면 <b>방송 구성(훅·위기·반전·결말)</b> → 03 시사회 → 06 썸네일로 입력이 자동으로 넘어가고, 업로드 뒤에는 실제 조회수로 성패 원인을 복기해 채널 메모리에 쌓습니다.</p>
+            <p class="lead">한 편을 끝까지 짜는 작업대입니다. 아이디어를 고르면 <b>런다운(큐시트)</b> → 03 시사회 → 06 썸네일로 입력이 자동으로 넘어가고, 업로드 뒤에는 실제 조회수로 성패 원인을 복기해 채널 메모리에 쌓습니다.</p>
             <div class="panel-tags"><span class="badge mint">● 한 편 완성</span><span class="badge">자동 인계</span><span class="badge">업로드 후 복기</span></div>
           </div>
           <div class="head-badges"><span class="badge" id="epCountBadge">0편</span></div>
@@ -2389,7 +2413,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
       </section>
 
-      <!-- ================= S · 방송 구성 ================= -->
+      <!-- ================= S · 런다운 ================= -->
       <section class="panel" id="panel-script" data-panel="script" hidden>
         <div class="panel-head">
           <span class="panel-num">S</span>
@@ -2450,7 +2474,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             </div>
             <div class="form-actions">
               <button type="button" class="btn btn-ghost" data-sample>샘플 채우기</button>
-              <button type="submit" class="btn btn-primary" data-submit>방송 구성 짜기</button>
+              <button type="submit" class="btn btn-primary" data-submit>런다운 짜기</button>
             </div>
           </form>
 
@@ -3201,7 +3225,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v3.1 · PWA</span>
+        <span class="foot-ver">v3.2 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3216,7 +3240,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
-          <p><b>데이터 처리</b> — 서버 AI를 쓰면 입력한 대본·이미지·영상 정보가 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 <b>별도 DB에 저장하지 않습니다</b>. 작업 기록·PD 메모·채널 메모리는 <b>이 브라우저(localStorage)에만</b> 남고, 백업 파일은 사용자가 직접 내려받아 보관합니다. <b>암호화 백업(.zzirit)</b>은 브라우저에서 AES-GCM 256 + PBKDF2로 잠그며 비밀번호는 저장·전송하지 않습니다.</p>
+          <p><b>데이터 처리</b> — 서버 AI를 쓰면 입력한 대본·이미지·영상 정보가 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 <b>별도 DB에 저장하지 않습니다</b>. 작업 기록·PD 메모·채널 메모리는 기본적으로 <b>이 브라우저(localStorage)</b> 에 남고, 백업 파일은 사용자가 직접 내려받아 보관합니다. <b>클라우드 작업실을 직접 켠 경우에만</b> 그 내용이 Cloudflare D1에 저장되며(비밀번호는 PBKDF2 해시만 저장), 로그아웃하면 이 기기에서 연결이 해제됩니다. <b>암호화 백업(.zzirit)</b>은 브라우저에서 AES-GCM 256 + PBKDF2로 잠그며 비밀번호는 저장·전송하지 않습니다.</p>
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-bulb"/></svg></span>
@@ -3225,7 +3249,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       </div>
       <div class="foot-copy">
         <span>© 2026 찌릿PD · 유튜버 AI 기획실</span>
-        <span>입력은 분석 요청에만 쓰고 서버에 저장하지 않습니다 · 오프라인 실행 지원</span>
+        <span>입력은 분석 요청에만 쓰고 서버에 저장하지 않습니다 · 작업실은 클라우드를 켠 경우에만 동기화 · 오프라인 실행 지원</span>
       </div>
       </footer>
     </main>
@@ -3402,7 +3426,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <button class="btn btn-sm btn-ghost" id="pfSample" type="button">예시 채널 넣기 (얼굴 비공개 · 3만 원)</button>
         <button class="btn btn-sm btn-ghost" id="pfClear" type="button">입력 비우기</button>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>이 프로필은 이 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다. Gemini를 켜면 생성 요청에 조건 설명으로 함께 들어갑니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>이 프로필은 기본적으로 이 브라우저의 localStorage에만 저장되고, 클라우드 작업실을 켜면 그 계정으로 함께 동기화됩니다. Gemini를 켜면 생성 요청에 조건 설명으로 함께 들어갑니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">언제든 바꿀 수 있습니다. 이미 만든 결과는 그대로 남습니다.</span>
@@ -3428,7 +3452,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <div class="ih-txt"><b>찌릿PD</b><span>10개 도구 · 오프라인 지원 · 무료</span></div>
       </div>
       <div class="install-steps" id="installSteps"></div>
-      <div class="notice install-note"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>설치해도 입력한 내용은 계속 이 브라우저에만 남습니다. 서버로 보내지 않습니다.</span></div>
+      <div class="notice install-note"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>설치해도 입력한 내용은 이 브라우저에 남습니다. 클라우드 작업실을 켠 경우에만 그 계정으로 동기화됩니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">설치 후에는 홈 화면 아이콘으로 바로 실행됩니다.</span>
@@ -3456,7 +3480,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
-          <p><b>데이터 처리</b> — 서버 AI를 쓰는 경우 입력한 대본·댓글·제목·<b>썸네일 이미지</b>·영상 정보가 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 별도 DB에 저장하지 않으며, 외부 학습에 사용하지 않습니다. 내장 엔진으로 도는 도구의 입력은 브라우저 안에서만 계산됩니다. 작업 기록·채널 메모리·<b>PD 메모(자동 학습된 장기 기억)</b>·프로필은 브라우저(localStorage)에만 저장되고, Gemini 키를 직접 연결하면 입력이 그 키로 Google API에 전송되며 처리는 Google 정책을 따릅니다.</p>
+          <p><b>데이터 처리</b> — 서버 AI를 쓰는 경우 입력한 대본·댓글·제목·<b>썸네일 이미지</b>·영상 정보가 찌릿PD 서버(Cloudflare)를 거쳐 Google Gemini API로 전송되어 분석됩니다. 서버는 그 내용을 별도 DB에 저장하지 않으며, 외부 학습에 사용하지 않습니다. 내장 엔진으로 도는 도구의 입력은 브라우저 안에서만 계산됩니다. 작업 기록·채널 메모리·<b>PD 메모(자동 학습된 장기 기억)</b>·프로필은 기본적으로 브라우저(localStorage)에 저장되며(클라우드 작업실을 켜면 Cloudflare D1에도 저장), Gemini 키를 직접 연결하면 입력이 그 키로 Google API에 전송되며 처리는 Google 정책을 따릅니다.</p>
         </div>
         <div class="legal-item">
           <span class="li"><svg class="ic"><use href="#i-lock"/></svg></span>
@@ -3493,7 +3517,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v3.1 — 포화 시장 전제 · 클리셰 차단 · TV 작가 스토리 엔진</b>입니다. 모든 결과에 <b>로그라인·기획의도</b>를 먼저 세우고, 0~15초는 인사 없는 <b>콜드 오픈</b>, 초반의 의문(떡밥)을 중반에 한 번 비틀고 결말에서 회수하는 <b>런다운(큐시트)</b>을 화면·음향·자막·브릿지 멘트로 나눠 씁니다. 홈의 <b>스토리 결</b> 칩(품격·인문 다큐 / 관점 역전·이면 탐구 / 몰입형 실험 서사 / 날카로운 팩트 해부)을 한 번 누르면 그 결로 다시 짭니다. 결과물에는 <b>🚫 버린 뻔한 기획(클리셰 컷)</b>이 함께 붙어, 남들 다 찍는 1차원 접근은 왜 버렸는지 보여줍니다. 03 시사회에는 <b>식상함·품격 감점</b>이 추가됐습니다.</p>
+        <p><b>v3.2 — 클라우드 작업실(D1 동기화)</b>입니다. 아이디와 비밀번호만 정하면 작업실 전체가 서버에 자동 저장되어, 폰에서 짜던 편을 PC에서 그대로 이어갑니다. 로그인하지 않아도 지금처럼 이 브라우저에 바로 저장되고, 처음 로그인할 때는 이 기기의 기록을 서버 내용과 합처 하나도 지우지 않습니다. 비밀번호는 PBKDF2-SHA256 램덤 솔트로 해싱해 저장합니다. 화면 문구도 <b>런다운</b>·<b>편성 데스크</b> 톤으로 정리했습니다.</p>
+        <p style="margin-top:10px">v3.1에서는 모든 결과에 <b>로그라인·기획의도</b>를 먼저 세우고, 0~15초는 인사 없는 <b>콜드 오픈</b>, 초반의 의문(떡밥)을 중반에 한 번 비틀고 결말에서 회수하는 <b>런다운(큐시트)</b>을 화면·음향·자막·브릿지 멘트로 나누어 썼습니다.</p>
         <p style="margin-top:10px">이전 버전(v3.0)에서는 06·07·09·10이 실제 AI·실데이터로 붙었습니다.</p> 썸네일은 Gemini Vision이 이미지를 직접 보고 시선·가독성을 진단하고, 블루오션은 YouTube 인기 급상승을 실시간으로 읽어 한국 미상륙 각도를 뽑고, 예능 작가는 지금 상황으로 돌발 미션 3개를 짜고, 쇼츠는 유튜브 URL만 넣으면 자막·챕터·댓글을 모아 바로 분석합니다. 여기에 <b>자동 학습 PD 메모</b>(취향·금기·성공 요인 누적)와 <b>비밀번호 암호화 백업(.zzirit)</b>을 더했습니다.</p>
         <p><b>v2.2 — 전담 PD형 유튜브 디렉터 작업실</b>입니다. 01 갈증 레이더는 반복 키워드를 <b>전체 댓글 원문 한 가지 기준</b>으로 세어 카드와 진단 요약에 같은 횟수를 보여줍니다. 조건을 주면 그 조건으로 다시 뽑고, 별로인 아이디어는 제외하고, 쇼츠와 롱폼을 나눠 읽고, 새 채널은 롤모델로 기억시킵니다. 03 시사회는 수익 제한(노란 딱지)·저작권까지 봅니다.</p> 내 채널을 기억하고, 오늘 찍을 기발한 아이디어를 먼저 제안하고, 한 편을 시간대별 구성으로 끝까지 짜서 시사회·썸네일로 넘기고, 업로드 뒤 성과로 다시 배웁니다. 도구 10개는 그대로 있습니다.</p>
       </div>
@@ -3501,7 +3526,24 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     </div>
     <div class="modal-body">
       <div class="news-block">
-        <h3><span class="tagv">v3.1</span> 이번 업데이트 — 클리셰 차단 · TV 작가 스토리 엔진(로그라인·콜드 오픈·떡밥 회수·런다운) · 스토리 결 4종 · 시사회 식상함 감점 <span class="when">2026. 11. 30</span></h3>
+        <h3><span class="tagv">v3.2</span> 클라우드 작업실 — 아이디 하나로 폰·PC 자동 동기화 · 문구 정리 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>☁️ 클라우드 작업실 (신간)</b> — 상단 <b>클라우드</b> 버튼이나 <b>작업실 보관함</b>에서 아이디·비밀번호만 넣으면 시작됩니다. 채널 메모리·PD 메모·에피소드 프로젝트·최근 작업·오늘의 아이디어가 서버(Cloudflare D1)에 자동으로 저장되고, 다른 기기에서 같은 아이디로 로그인하면 그대로 복원됩니다.</li>
+          <li><b>🛡️ 기존 기록부터 지킴</b> — 이 기기에 작업실이 있는 상태에서 처음 로그인하면 서버 내용과 <b>병합</b>합니다(최근 작업·프로젝트·PD 메모는 합치고, 최신 것을 남감). 어느 쪽도 지우지 않으며, 두 기기에서 동시에 저장하면 충돌을 감지해 다시 합진 뒤 저장합니다.</li>
+          <li><b>🔒 계정 보안</b> — 비밀번호는 <b>PBKDF2-SHA256(램덤 솔트)</b>로 해싱해 원문을 저장하지 않고, 로그인 세션은 폐기(로그아웃)할 수 있는 DB 토큰입니다. 30일 뒤 자동 만료됩니다.</li>
+          <li><b>🧹 문구 정리</b> — S 도구 버튼을 <b>런다운 짜기</b>로 통일하고, 첫 화면을 차지하던 버전 공지 배너는 없애 업데이트 소식은 이 창에서만 보입니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">v3.1</span> 클리셰 차단 · TV 작가 스토리 엔진(로그라인·콜드 오픈·떡밥 회수·런다운) · 스토리 결 4종 · 시사회 식상함 감점 <span class="when">2026. 11. 30</span></h3>
+        <ul>
+          <li><b>🚫 클리셰 컷</b> — 모든 결과에 '버린 뻔한 기획' 표를 붙여, 남들 다 찍는 1차원 접근을 왜 버렸는지 보여줍니다.</li>
+          <li><b>🎬 런다운(큐시트)</b> — 로그라인·기획의도 → 인사 없는 콜드 오픈 → 떡밥·비틂·회수 → 화면·음향·자막·브릿지 멘트 8열 런다운.</li>
+          <li><b>🎭 스토리 결 4종</b> — 홈과 S의 칩으로 결을 바꾸면 3선과 런다운이 그 결로 다시 짜입니다.</li>
+          <li><b>⚖️ 시사회 품격 감점</b> — 인사 오프닝·평면 나열·리스트형·자극 과장·떡밥 없음에 최대 -22점.</li>
+        </ul>
+      </div>
+      <div class="news-block">
         <h3><span class="tagv">v3.0</span> 실제 AI·실데이터로 06·07·09·10 승격 + 자동 기억 + 암호화 백업 <span class="when">2026. 11. 30</span></h3>
         <ul>
           <li><b>🖼️ 06 썸네일 AI 시선 진단 (LIVE)</b> — 업로드한 썸네일을 Gemini Vision에 그대로 보내 ① 340px 모바일 가독성 점수 ② 시선이 먼저 가는 곳 ③ 배경에 묻히는 텍스트 ④ 클릭률을 높일 수정 3가지를 실제 이미지에서 짚습니다. 기존 픽셀 계산은 보조 진단으로 남겼습니다.</li>
@@ -3542,7 +3584,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <li><b>💾 기억 백업·복구</b> — 채널 메모리·에피소드 프로젝트·프로필을 JSON 한 파일로 내려받고 그대로 되살립니다.</li>
           <li><b>🛡️ 연타·할당량 보호</b> — 서버는 IP 기준 분당 요청 제한(초과 시 429와 안내), 앱은 버튼 연속 클릭에 쿨다운을 둡니다.</li>
           <li><b>🟨 03 시사회 정책 점검</b> — 수익 제한(노란 딱지) 위험, 음원·인용 저작권 주의점, 유사 기획과의 차별화 포인트를 점검 항목으로 넣었습니다.</li>
-          <li><b>🧨 방송 구성 플랜 B</b> — 촬영 분량이 부족하거나 현장 돌발 상황이 생겼을 때 즉시 꺾는 플랜 B를 예상 변수에 포함합니다.</li>
+          <li><b>🧨 런다운 플랜 B</b> — 촬영 분량이 부족하거나 현장 돌발 상황이 생겼을 때 즉시 꺾는 플랜 B를 예상 변수에 포함합니다.</li>
         </ul>
       </div>
       <div class="news-block">
@@ -3550,8 +3592,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <ul>
           <li><b>🧠 내 채널 메모리</b> — 채널 핸들(@이름)이나 주소를 넣으면 최근 영상 15개의 제목·조회수·좋아요·댓글·길이를 실제로 읽어 <b>우리 채널의 떡상 공식 · 이탈 원인 · 시청자 성향</b>을 기억합니다. 이 기억은 10개 도구의 AI 프롬프트와 결과 카드에 자동으로 들어갑니다. 서버 키가 없어도 직접 입력·샘플로 쓸 수 있습니다.</li>
           <li><b>⚡ 오늘의 기발한 아이디어 3선</b> — 홈에 들어오면 채널 메모리를 바탕으로 <b>이종 포맷 결합 · 의외의 제약 · 반전 장치</b>가 들어간 신선한 아이디어 3개를 먼저 제안합니다(제목·썸네일 컨셉·3초 훅·타겟·근거).</li>
-          <li><b>🎢 시간대별 방송 구성</b> — 아이디어를 고르면 <b>0~15초 훅 → 전개·위기 → 중반 반전 → 결말 카타르시스</b>까지, 구간별 연출·실제 멘트·예상 변수·대비를 표로 짭니다. 01 갈증 레이더·03 시사회·06 썸네일·08 해부로 무엇을 넘기는지도 함께 정리합니다.</li>
-          <li><b>🎬 한 편 완성 파이프라인</b> — 아이디어 → 방송 구성 → 03 시사회 → 06 썸네일로 제목·대본·문구가 자동 인계됩니다. 화면 위 진행 바에서 다음 단계를 바로 열 수 있습니다.</li>
+          <li><b>🎢 시간대별 런다운</b> — 아이디어를 고르면 <b>0~15초 훅 → 전개·위기 → 중반 반전 → 결말 카타르시스</b>까지, 구간별 연출·실제 멘트·예상 변수·대비를 표로 짭니다. 01 갈증 레이더·03 시사회·06 썸네일·08 해부로 무엇을 넘기는지도 함께 정리합니다.</li>
+          <li><b>🎬 한 편 완성 파이프라인</b> — 아이디어 → 런다운 → 03 시사회 → 06 썸네일로 제목·대본·문구가 자동 인계됩니다. 화면 위 진행 바에서 다음 단계를 바로 열 수 있습니다.</li>
           <li><b>📈 업로드 후 성과 복기</b> — 올린 영상 URL을 넣으면 조회·좋아요·댓글을 채널 평균과 비교해 성패 원인을 분석하고, 그 교훈을 채널 메모리에 누적합니다. 다음 기획부터 자동 반영됩니다.</li>
           <li><b>03 시사회 요약 카드 수정</b> — AI가 표를 조금 다르게 써도 <b>점수·이탈 지점·악플 리스크·세그먼트</b>를 읽어내도록 파서를 고쳤습니다(§이탈 지점 —, 악플 0건으로 비던 문제).</li>
           <li><b>서버 API 확장</b> — 새 <b>/api/channel</b> 엔드포인트가 채널 정보와 최근 업로드 15개를 돌려줍니다. 기존 /api/health·/api/generate·/api/youtube는 그대로입니다.</li>
@@ -3575,7 +3617,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <h3><span class="tagv">10</span> 지금 쓸 수 있는 도구 전체</h3>
         <div class="news-tools" id="newsTools"></div>
       </div>
-      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실 → v2.1 조건·제외·백업 → v2.3 첫 화면 동선 → v3.0 실제 AI·실데이터(06·07·09·10) → <b>v3.1 포화 시장 전제 · 클리셰 차단 · TV 작가 런다운 · 스토리 결 · 시사회 품격 감점</b>이 더해졌습니다.</span></div>
+      <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>00 스튜디오(홈)를 포함하면 화면은 11개, 콘텐츠 도구는 10개입니다. v2.0 작업실 → v2.1 조건·제외·백업 → v2.3 첫 화면 동선 → v3.0 실제 AI·실데이터(06·07·09·10) → v3.1 포화 시장 전제·클리셰 차단·TV 작가 런다운 → <b>v3.2 클라우드 작업실(폰·PC 동기화) · 문구 정리</b>가 더해졌습니다.</span></div>
     </div>
     <div class="modal-foot">
       <span class="note">의견은 GitHub 이슈로 남겨 주시면 다음 버전에 반영합니다.</span>
@@ -3606,6 +3648,53 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <span class="note">받은 링크는 서버를 거치지 않고 주소에 담겨 열립니다.</span>
       <button class="btn btn-sm" id="shareCopy" type="button">링크 복사</button>
       <button class="btn btn-primary" id="shareSave" type="button">내 작업실에 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CLOUD WORKROOM (v3.2) ============ -->
+<div class="modal-back" id="cloudModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cloudTitle" style="max-width:480px">
+    <div class="modal-head">
+      <div>
+        <h2 id="cloudTitle">클라우드 작업실</h2>
+        <p id="cloudLead">아이디와 비밀번호만 정하면 폰과 PC의 작업실이 자동으로 맞춰집니다. 로그인하지 않아도 지금처럼 이 브라우저에 바로 저장됩니다.</p>
+      </div>
+      <button class="icon-btn" id="cloudClose" type="button" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div id="cloudOff">
+        <div class="field">
+          <label for="cloudUser">아이디 <span class="opt">한글·영문·숫자 3자 이상</span></label>
+          <input type="text" id="cloudUser" autocomplete="username" spellcheck="false" placeholder="예: areum-pd">
+        </div>
+        <div class="field">
+          <label for="cloudPass">비밀번호 <span class="opt">8자 이상</span></label>
+          <input type="password" id="cloudPass" autocomplete="current-password" placeholder="이 작업실에만 쓰는 비밀번호">
+        </div>
+        <div class="cloud-acts">
+          <button class="btn btn-primary" type="button" id="cloudLogin">로그인</button>
+          <button class="btn" type="button" id="cloudRegister">새 계정 만들기</button>
+        </div>
+        <div class="notice" style="margin-top:12px"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>비밀번호는 <b>PBKDF2-SHA256 + 랜덤 솔트</b>로 해싱해 저장하며 원문은 서버에 남지 않습니다. 이 기기에 있던 작업실(채널 메모리·PD 메모·에피소드·최근 작업)은 처음 로그인할 때 서버 내용과 <b>합쳐서</b> 어느 쪽도 지우지 않습니다.</span></div>
+      </div>
+      <div id="cloudOn" hidden>
+        <div class="cloud-who">
+          <span class="cloud-av" id="cloudAvatar">C</span>
+          <span><b id="cloudWho">@—</b><i id="cloudWhoSub">클라우드에 연결됨</i></span>
+        </div>
+        <div class="cloud-meter">
+          <div><span>최근 저장</span><b id="cloudStatSaved">—</b></div>
+          <div><span>최근 복원</span><b id="cloudStatPulled">—</b></div>
+          <div><span>보관 크기</span><b id="cloudStatSize">—</b></div>
+        </div>
+        <div class="cloud-acts">
+          <button class="btn btn-primary" type="button" id="cloudSyncNow"><svg class="ic" style="width:11px;height:11px"><use href="#i-refresh"/></svg>지금 동기화</button>
+          <button class="btn btn-ghost" type="button" id="cloudLogout">로그아웃</button>
+        </div>
+        <div class="notice" style="margin-top:12px"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-upload-cloud"/></svg></span><span>작업할 때마다 <b>자동 저장</b>됩니다. 다른 기기에서 같은 아이디로 로그인하면 서버의 최신 작업실이 그대로 복원됩니다.</span></div>
+      </div>
+      <div class="brain-status" id="cloudMsg" hidden></div>
     </div>
   </div>
 </div>
@@ -3693,6 +3782,11 @@ function mmss(sec){
 function dateKey(d){
   const x = d || new Date();
   return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+}
+/* 동기화·복원으로 들어온 날짜가 비어 있거나 깨져도 화면이 멈추지 않게 한다 */
+function safeIso(v){
+  const t = Date.parse(v || '');
+  return isFinite(t) ? new Date(t).toISOString() : new Date().toISOString();
 }
 function timeLabel(iso){
   const d = new Date(iso), now = new Date();
@@ -3902,6 +3996,7 @@ function save(){
       storyTone: state.storyTone || ''
     }));
   }catch(e){ /* quota or private mode: prototype keeps working in memory */ }
+  cloudTouch();
 }
 function load(){
   try{
@@ -3968,7 +4063,7 @@ function paletteCatalog(){
     { kind: 'act', key: 'settings', label: 'AI 엔진 설정', hint: 'Gemini 키 · 모델 선택', meta: 'ACTION', icon: 'settings' },
     { kind: 'act', key: 'draw', label: '현장 미션 카드 열기', hint: '촬영 중 실시간 작가로 이동', meta: 'ACTION', icon: 'sparkles' },
     { kind: 'act', key: 'regen', label: '현재 도구 다시 생성', hint: '지금 열린 도구의 결과를 새로 뽑기', meta: 'ACTION', icon: 'refresh' },
-    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v2.0 채널 메모리 · 기발한 아이디어 · 방송 구성', meta: 'v2.0', icon: 'sparkles' }
+    { kind: 'act', key: 'news', label: '업데이트 소식', hint: 'v3.2 클라우드 작업실 · 런다운 · 스토리 결', meta: 'v3.2', icon: 'sparkles' }
   );
   return rows;
 }
@@ -4072,7 +4167,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v3.1';
+const APP_VERSION = 'v3.2';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -7764,7 +7859,10 @@ function renderBrain(){
   const card = $('#brainCard');
   const vids = $('#brainVideos');
   const les = $('#brainLessons');
-  if (!brainHas() || !brain.memory){
+  /* v3.2 · 동기화·복원으로 들어온 기억이 일부만 있어도 화면이 멈추지 않게 한다 */
+  const memOk = !!(brain.memory && brain.memory.reaction && brain.memory.cadence && brain.memory.titles
+    && Array.isArray(brain.memory.best) && Array.isArray(brain.memory.avoid) && Array.isArray(brain.memory.bottom));
+  if (!brainHas() || !memOk){
     if (card) card.innerHTML = '<div class="mem-card"><h3><svg class="ic"><use href="#i-brain"/></svg>아직 기억이 없습니다</h3>' +
       '<p style="font-size:11px;color:var(--text-2);line-height:1.65;margin:0">채널을 연결하면 최근 영상의 조회·좋아요·댓글을 실제로 계산해 <b>잘 터지는 포맷</b>, <b>고성과 패턴</b>, <b>구독자 반응</b>, <b>피해야 할 패턴</b>을 카드로 만듭니다. 이 카드는 기획·대본·시사회·썸네일 프롬프트에 자동으로 들어갑니다.</p></div>';
     if (vids) vids.innerHTML = '';
@@ -7777,7 +7875,7 @@ function renderBrain(){
   if (card){
     card.innerHTML =
       '<div class="mem-card">' +
-        '<h3><svg class="ic"><use href="#i-brain"/></svg>채널 메모리 카드 <span style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-weight:400">' + (brain.source === 'youtube' ? '실데이터' : brain.source === 'reference' ? '롤모델' : brain.source === 'sample' ? '샘플' : '직접 입력') + ' · ' + timeLabel(new Date(m.updatedAt).toISOString()) + '</span></h3>' +
+        '<h3><svg class="ic"><use href="#i-brain"/></svg>채널 메모리 카드 <span style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--text-3);font-weight:400">' + (brain.source === 'youtube' ? '실데이터' : brain.source === 'reference' ? '롤모델' : brain.source === 'sample' ? '샘플' : '직접 입력') + ' · ' + timeLabel(safeIso(m.updatedAt)) + '</span></h3>' +
         '<div class="mem-snap">' +
           '<div><span>채널</span><b style="font-size:12px">' + esc(m.name) + '</b></div>' +
           '<div><span>구독자</span><b>' + (m.subs != null ? fmtK(m.subs) : '—') + '</b></div>' +
@@ -8344,7 +8442,7 @@ function renderIdeasGrid(){
       '<dt>썸네일</dt><dd>' + esc(it.thumb) + '</dd><dt>3초 훅</dt><dd>' + esc(it.hook) + '</dd><dt>타겟</dt><dd>' + esc(it.target) + '</dd></dl>' +
       (it.cliche ? '<span class="ic-cliche">🚫 버린 각도 — ' + esc(String(it.cliche).slice(0, 40)) + '</span>' : '') +
       (it.why ? '<span style="font-size:9.8px;color:var(--text-3);line-height:1.5">근거: ' + esc(it.why) + '</span>' : '') +
-      '<span class="ic-acts"><span class="ic-go">이 아이디어로 방송 구성 시작 <svg class="ic" style="width:11px;height:11px"><use href="#i-arrow"/></svg></span>' +
+      '<span class="ic-acts"><span class="ic-go">이 아이디어로 런다운 시작 <svg class="ic" style="width:11px;height:11px"><use href="#i-arrow"/></svg></span>' +
       '<button class="ic-reject" type="button" data-idea-reject="' + i + '" title="이 방향은 다시 제안하지 않습니다">별로</button></span>' +
     '</div>').join('');
   renderIdeaFieldChips();
@@ -8516,7 +8614,7 @@ function startEpisode(idea){
   state.projectId = p.id;
   memoAdd('“' + String(p.title || p.topic || '아이디어').slice(0, 40) + '”를 실제 제작으로 고름', 'format', 'auto', { weight: 3 });
   save();
-  toast('에피소드 프로젝트를 열었습니다 · 방송 구성부터 시작합니다');
+  toast('에피소드 프로젝트를 열었습니다 · 런다운부터 시작합니다');
   showView('script', { force: true });
   applyProjectPrefill('script');
   renderEpBar();
@@ -8792,7 +8890,7 @@ function retroManualSave(){
 }
 
 /* ============================================================
-   S · 방송 구성 (시간대별 4단)
+   S · 런다운 (큐시트)
    ============================================================ */
 const ENGINES_SCRIPT = {
   script: {
@@ -9866,7 +9964,7 @@ async function loadShortsVideo(){
    ============================================================ */
 function workroomPayload(){
   return {
-    app: 'zzirit-pd', kind: 'workroom', version: '3.0', exportedAt: new Date().toISOString(),
+    app: 'zzirit-pd', kind: 'workroom', version: '3.2', exportedAt: new Date().toISOString(),
     profile: state.profile || {},
     brain: {
       channel: brain.channel, videos: (brain.videos || []).slice(0, 50), stats: brain.stats,
@@ -9882,6 +9980,8 @@ function workroomPayload(){
     ideaCond: state.ideaCond || '',
     ideaChips: state.ideaChips || [],
     ideaField: state.ideaField || '',
+    ideaSeed: state.ideaSeed || 0,
+    storyTone: state.storyTone || '',
     settings: { model: state.settings.model }
   };
 }
@@ -9894,7 +9994,8 @@ function workroomExport(){
     toast('작업실 전체(채널 기억·프로젝트·최근 작업·현장 미션)를 JSON 한 파일로 백업했습니다');
   }catch(e){ toast('백업 파일을 만들지 못했습니다'); }
 }
-function workroomApply(o){
+function workroomApply(o, opts){
+  const quiet = !!(opts && opts.quiet);
   if (!o || typeof o !== 'object'){ toast('백업 내용이 비어 있습니다'); return; }
   {
     if (o.brain && o.brain.channel){
@@ -9921,6 +10022,8 @@ function workroomApply(o){
     if (typeof o.ideaCond === 'string') state.ideaCond = o.ideaCond;
     if (Array.isArray(o.ideaChips)) state.ideaChips = o.ideaChips;
     if (typeof o.ideaField === 'string') state.ideaField = o.ideaField;
+    if (typeof o.ideaSeed === 'number') state.ideaSeed = o.ideaSeed;
+    if (typeof o.storyTone === 'string') state.storyTone = o.storyTone.slice(0, 12);
     if (o.memo && Array.isArray(o.memo.items)){
       memo.items = o.memo.items.filter(x => x && x.text).slice(0, MEMO_MAX);
       if (typeof o.memo.auto === 'boolean') memo.auto = o.memo.auto;
@@ -9929,6 +10032,7 @@ function workroomApply(o){
     save(); updateRefBox(); renderBrain(); renderIdeas(true); renderEpisode(); renderProfileUI(); renderEpBar(); renderHome();
     if (typeof memoRender === 'function') memoRender();
     if (typeof renderWorkroom === 'function') renderWorkroom();
+    if (quiet) return;
     toast('백업을 복원했습니다 · 프로젝트 ' + (state.projects || []).length + '편 · 최근 작업 ' + state.history.length + '건 · PD 메모 ' + memo.items.length + '개');
   }
 }
@@ -10200,6 +10304,7 @@ function memoLoad(){
 function memoSave(){
   memo.updatedAt = Date.now();
   try{ localStorage.setItem(MEMO_KEY, JSON.stringify({ items: memo.items.slice(0, MEMO_MAX), auto: memo.auto, updatedAt: memo.updatedAt, runs: memo.runs, lastAiAt: memo.lastAiAt })); }catch(e){}
+  cloudTouch();
 }
 function memoNorm(t){
   return String(t || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
@@ -10556,6 +10661,377 @@ function renderWorkroom(){
       ' · 최근 작업 <b>' + (state.history || []).length + '</b>건 · 프로젝트 <b>' + (state.projects || []).length + '</b>편 · PD 메모 <b>' + memo.items.length + '</b>개';
     st.innerHTML = base;
   }
+}
+
+/* ============================================================
+   v3.2 · 클라우드 작업실 (Cloudflare D1 동기화)
+   - 로그인하지 않아도 지금처럼 localStorage로 100% 즉시 동작
+   - 로그인하면 바뀔 때마다 1.2초 디바운스로 서버에 저장
+   - 처음 로그인/가입: 이 기기의 작업실과 서버 작업실을 병합(어느 쪽도 지우지 않음)
+   - 다른 기기에서 저장한 내용은 주기적 복원 + 충돌 감지로 합진다
+   ============================================================ */
+const CLOUD_KEY = 'zziritpd.cloud.v1';
+const CLOUD_PUSH_DELAY = 1200;
+const CLOUD_PULL_EVERY = 25000;
+const cloud = {
+  username: '', token: '', updatedAt: '',
+  status: 'off',            /* off | on | saving | saved | error */
+  savedAt: 0, pulledAt: 0, size: 0, error: '',
+  timer: null, busy: false, lastAutoPull: 0
+};
+let cloudApplying = false;
+let cloudPullTimer = null;
+
+function cloudStore(){
+  try{
+    localStorage.setItem(CLOUD_KEY, JSON.stringify({ username: cloud.username, token: cloud.token, updatedAt: cloud.updatedAt }));
+  }catch(e){}
+}
+function cloudRestore(){
+  try{
+    const raw = localStorage.getItem(CLOUD_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    cloud.username = String(o.username || '');
+    cloud.token = String(o.token || '');
+    cloud.updatedAt = String(o.updatedAt || '');
+    cloud.status = cloudIsOn() ? 'on' : 'off';
+  }catch(e){ /* ignore */ }
+}
+function cloudIsOn(){ return !!(cloud.token && cloud.username); }
+function cloudHeaders(){ return cloud.token ? { 'authorization': 'Bearer ' + cloud.token } : {}; }
+function cloudAgo(ts){
+  if (!ts) return '—';
+  const d = Math.max(0, Date.now() - Number(ts));
+  if (d < 60000) return '방금';
+  if (d < 3600000) return Math.floor(d / 60000) + '분 전';
+  if (d < 86400000) return Math.floor(d / 3600000) + '시간 전';
+  return Math.floor(d / 86400000) + '일 전';
+}
+function cloudStatusText(){
+  if (!cloudIsOn()) return '이 브라우저에만 저장 중';
+  if (cloud.status === 'saving') return '클라우드 저장 중…';
+  if (cloud.status === 'error') return '클라우드 저장 실패 · ' + (cloud.error || '다시 시도') ;
+  if (!cloud.savedAt) return '클라우드 연결됨 · 첫 저장 준비';
+  return '클라우드 동기화됨 · ' + cloudAgo(cloud.savedAt) + ' 저장';
+}
+function cloudFmtSize(n){
+  const b = Number(n) || 0;
+  if (b < 1024) return b + 'B';
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + 'KB';
+  return (b / 1024 / 1024).toFixed(2) + 'MB';
+}
+function cloudRender(){
+  const on = cloudIsOn();
+  const chip = $('#cloudChip'), txt = $('#cloudChipTxt');
+  if (chip){ chip.classList.toggle('on', on); chip.classList.toggle('busy', cloud.status === 'saving'); chip.classList.toggle('err', cloud.status === 'error'); }
+  if (txt) txt.textContent = !on ? '클라우드' : (cloud.status === 'saving' ? '저장 중' : cloud.status === 'error' ? '저장 재시도' : '동기화됨');
+  if (chip) chip.title = on ? ('클라우드 작업실 · @' + cloud.username + ' · ' + cloudStatusText()) : '클라우드 작업실 — 아이디로 로그인하면 다른 기기와 자동으로 맞춰집니다';
+  const row = $('#wrCloud'), state = $('#wrCloudState'), btn = $('#wrCloudBtn');
+  if (row) row.classList.toggle('on', on);
+  if (state) state.textContent = cloudStatusText();
+  if (btn) btn.textContent = on ? '클라우드 설정' : '클라우드 작업실 켜기';
+  const off = $('#cloudOff'), onBox = $('#cloudOn');
+  if (off) off.hidden = on;
+  if (onBox) onBox.hidden = !on;
+  if (on){
+    const who = $('#cloudWho'), av = $('#cloudAvatar');
+    if (who) who.textContent = '@' + cloud.username;
+    if (av) av.textContent = String(cloud.username || 'C').slice(0, 1).toUpperCase();
+    if ($('#cloudStatSaved')) $('#cloudStatSaved').textContent = cloud.savedAt ? cloudAgo(cloud.savedAt) : '준비';
+    if ($('#cloudStatPulled')) $('#cloudStatPulled').textContent = cloud.pulledAt ? cloudAgo(cloud.pulledAt) : '—';
+    if ($('#cloudStatSize')) $('#cloudStatSize').textContent = cloudFmtSize(cloud.size);
+  }
+  const lead = $('#cloudLead');
+  if (lead){
+    lead.textContent = on
+      ? ('@' + cloud.username + ' 계정으로 이 기기와 서버가 맞춰져 있습니다. 작업하면 자동으로 저장됩니다.')
+      : '아이디와 비밀번호만 정하면 폰과 PC의 작업실이 자동으로 맞춰집니다. 로그인하지 않아도 지금처럼 이 브라우저에 바로 저장됩니다.';
+  }
+}
+function cloudMsg(kind, text){
+  const el = $('#cloudMsg');
+  if (!el) return;
+  if (!text){ el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.className = 'brain-status' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
+  el.textContent = text;
+}
+function cloudOpen(){
+  cloudMsg('', '');
+  cloudRender();
+  const m = $('#cloudModal');
+  if (!m) return;
+  m.hidden = false;
+  setTimeout(() => { const f = cloudIsOn() ? $('#cloudSyncNow') : $('#cloudUser'); if (f) { try{ f.focus(); }catch(e){} } }, 60);
+}
+function cloudClose(){ const m = $('#cloudModal'); if (m) m.hidden = true; const p = $('#cloudPass'); if (p) p.value = ''; }
+
+/* 이 기기의 작업실 전체를 서버에 올릴 형태로 만든다 */
+function cloudPayload(){
+  const p = workroomPayload();
+  p.version = '3.2';
+  p.clientAt = new Date().toISOString();
+  p.memo = { items: (memo.items || []).slice(0, MEMO_MAX), auto: !!memo.auto };
+  p.storyTone = state.storyTone || '';
+  p.theme = state.theme;
+  return JSON.parse(JSON.stringify(p));
+}
+
+function cloudTime(v){ const n = Date.parse(v || '') || 0; return n || Number(v) || 0; }
+
+/** 두 작업실을 합친다 — 배열은 항목 단위로 합집합, 스칼라는 나중에 저장된 쪽을 먼저 쓰고 빈칸만 채운다. */
+function cloudMerge(local, remote){
+  const L = local || {};
+  const R = remote || {};
+  const list = (v) => (Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []);
+  const keyOf = (it, fields, depth) => {
+    for (let i = 0; i < fields.length; i++){ const v = it[fields[i]]; if (v !== undefined && v !== null && String(v) !== '') return fields[i] + ':' + String(v); }
+    try{ return 'j:' + JSON.stringify(it).slice(0, 140); }catch(e){ return 'r:' + Math.random(); }
+  };
+  const union = (a, b, fields, stampOf, cap) => {
+    const map = new Map();
+    const put = (it, prio) => {
+      const k = keyOf(it, fields);
+      const cur = map.get(k);
+      if (!cur){ map.set(k, { it, prio }); return; }
+      if (prio > cur.prio) map.set(k, { it, prio });
+    };
+    list(a).forEach(it => put(it, stampOf(it)));
+    list(b).forEach(it => put(it, stampOf(it)));
+    let out = Array.from(map.values()).map(x => x.it);
+    out.sort((x, y) => (stampOf(y) || 0) - (stampOf(x) || 0));
+    if (cap) out = out.slice(0, cap);
+    return out;
+  };
+  const newer = cloudTime(L.clientAt || L.exportedAt) >= cloudTime(R.clientAt || R.exportedAt);
+  const first = newer ? L : R;
+  const second = newer ? R : L;
+  const scalar = (key, fallback) => {
+    const a = first[key], b = second[key];
+    if (a !== undefined && a !== null && String(a) !== '') return a;
+    if (b !== undefined && b !== null && String(b) !== '') return b;
+    return fallback;
+  };
+  const out = {
+    app: 'zzirit-pd', kind: 'workroom', version: '3.2', exportedAt: new Date().toISOString(), clientAt: first.clientAt || second.clientAt || '',
+    history: union(L.history, R.history, ['id', 'ts'], it => Number(it.ts) || 0, 12),
+    projects: union(L.projects, R.projects, ['id', 'createdAt'], it => cloudTime(it.updatedAt || it.createdAt), 8),
+    questLog: union(L.questLog, R.questLog, ['id', 'ts'], it => Number(it.ts) || 0, 30),    days: Array.from(new Set([].concat(Array.isArray(L.days) ? L.days : [], Array.isArray(R.days) ? R.days : []))).sort(),
+    memo: {
+      items: union((L.memo || {}).items, (R.memo || {}).items, ['id', 'text'], it => Number(it.updatedAt || it.ts || it.at) || 0, MEMO_MAX),
+      auto: (typeof (L.memo || {}).auto === 'boolean') ? L.memo.auto : !!(R.memo || {}).auto
+    },
+    ideas: scalar('ideas', null),
+    ideaCond: scalar('ideaCond', ''),
+    ideaChips: scalar('ideaChips', []),
+    ideaField: scalar('ideaField', ''),
+    storyTone: scalar('storyTone', ''),
+    settings: { model: (first.settings && first.settings.model) || (second.settings && second.settings.model) || state.settings.model }
+  };
+  const pb = first.profile || {};
+  const pb2 = second.profile || {};
+  out.profile = {};
+  Object.keys(pb).forEach(k => { if (String(pb[k] == null ? '' : pb[k]).trim()) out.profile[k] = pb[k]; });
+  Object.keys(pb2).forEach(k => { if (!String(out.profile[k] == null ? '' : out.profile[k]).trim() && String(pb2[k] == null ? '' : pb2[k]).trim()) out.profile[k] = pb2[k]; });
+
+  const lb = L.brain || {}, rb = R.brain || {};
+  const pick = (lb.channel && !rb.channel) ? lb
+    : (!lb.channel && rb.channel) ? rb
+    : (cloudTime(lb.connectedAt) >= cloudTime(rb.connectedAt) ? lb : rb);
+  out.brain = {
+    channel: pick.channel || null,
+    videos: (Array.isArray(lb.videos) && lb.videos.length >= (Array.isArray(rb.videos) ? rb.videos.length : 0) ? lb.videos : rb.videos) || [],
+    stats: pick.stats || null,
+    memory: pick.memory || null,
+    lessons: union(lb.lessons, rb.lessons, ['title', 'date'], it => cloudTime(it.date), 50),
+    rejected: union(lb.rejected, rb.rejected, ['key', 'title'], it => cloudTime(it.at), 40),
+    source: pick.source || '',
+    connectedAt: pick.connectedAt || 0,
+    manual: !!(lb.manual || rb.manual)
+  };
+  if (!out.brain.channel && !out.brain.videos.length && !out.brain.memory){ out.brain = {}; }
+  return out;
+}
+
+async function cloudPullRaw(){
+  const res = await apiFetch('/api/sync/pull', { method: 'GET', headers: cloudHeaders(), cache: 'no-store' });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401){ cloudSessionLost(); return { lost: true }; }
+  if (!res.ok || !data.ok) throw new Error(data.error || ('서버 응답 ' + res.status));
+  return data;
+}
+function cloudSessionLost(){
+  cloud.token = ''; cloud.status = 'off'; cloud.savedAt = 0; cloud.pulledAt = 0;
+  cloudStore(); cloudRender();
+  toast('클라우드 로그인이 끝났습니다 · 다시 로그인해 주세요');
+}
+
+/** 서버 최신 상태를 가져와 이 기기와 합친 뒤 다시 올린다 (복원 + 병합) */
+async function cloudSyncNow(opts){
+  const o = opts || {};
+  if (!cloudIsOn()) { if (!o.silent) cloudOpen(); return false; }
+  try{
+    const data = await cloudPullRaw();
+    if (!data || data.lost) return false;
+    if (!data.payload || !data.payload.app){
+      /* 서버가 비어 있음 → 이 기기 작업실을 그대로 올린다 */
+      const ok = await cloudPush({ force: true });
+      if (ok && !o.silent){ toast('이 기기의 작업실을 클라우드에 올렸습니다'); cloudMsg('ok', '이 기기의 작업실을 클라우드에 올렸습니다'); }
+      return ok;
+    }
+    cloud.pulledAt = Date.now();
+    cloud.size = Number(data.size || 0);
+    cloud.updatedAt = data.updatedAt || '';
+    const merged = cloudMerge(cloudPayload(), data.payload);
+    cloudApplying = true;
+    try{ workroomApply(merged, { quiet: true }); } finally { cloudApplying = false; }
+    cloudRender();
+    const ok = await cloudPush({ force: true });
+    if (!o.silent){
+      if (ok){ toast('클라우드 작업실을 복원했습니다 · 최근 작업 ' + (state.history || []).length + '건 · 프로젝트 ' + (state.projects || []).length + '편'); cloudMsg('ok', '복원·저장 완료 (' + cloudAgo(cloud.pulledAt) + ')'); }
+      else cloudMsg('err', '복원은 했지만 서버 저장에 실패했습니다 · ' + (cloud.error || ''));
+    }
+    return ok;
+  }catch(e){
+    cloud.status = 'error';
+    cloud.error = String((e && e.message) || e);
+    cloudRender();
+    if (!o.silent){ cloudMsg('err', '클라우드에 연결하지 못했습니다 · ' + cloud.error); toast('클라우드 연결 실패 · ' + cloud.error); }
+    return false;
+  }
+}
+
+/** 이 기기 상태를 서버에 저장한다. 다른 기기가 먼저 저장했으면 합쳐서 다시 올린다. */
+async function cloudPush(opts){
+  const o = opts || {};
+  if (!cloudIsOn()) return false;
+  if (cloud.busy && !o.force) return false;
+  cloud.busy = true;
+  cloud.status = 'saving';
+  cloudRender();
+  try{
+    const payload = cloudPayload();
+    const res = await apiFetch('/api/sync/push', {
+      method: 'POST',
+      headers: Object.assign({ 'content-type': 'application/json' }, cloudHeaders()),
+      body: JSON.stringify({ payload, baseUpdatedAt: cloud.updatedAt, clientAt: payload.clientAt })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401){ cloud.busy = false; cloudSessionLost(); return false; }
+    if (res.status === 409 && data && data.payload){
+      const merged = cloudMerge(payload, data.payload);
+      cloudApplying = true;
+      try{ workroomApply(merged, { quiet: true }); } finally { cloudApplying = false; }
+      cloud.updatedAt = data.updatedAt || cloud.updatedAt;
+      cloud.busy = false;
+      return cloudPush({ force: true });
+    }
+    if (!res.ok || !data.ok) throw new Error(data.error || ('서버 응답 ' + res.status));
+    cloud.updatedAt = data.updatedAt || cloud.updatedAt;
+    cloud.savedAt = Date.now();
+    cloud.size = Number(data.size || cloud.size || 0);
+    cloud.status = 'saved';
+    cloud.error = '';
+    cloudStore();
+    cloudRender();
+    return true;
+  }catch(e){
+    cloud.status = 'error';
+    cloud.error = String((e && e.message) || e);
+    cloudRender();
+    return false;
+  }finally{
+    cloud.busy = false;
+  }
+}
+
+/** 저장할 때마다 부르는 자동 저장 예약 (1.2초 디바운스) */
+function cloudTouch(){
+  if (!cloudIsOn() || cloudApplying) return;
+  if (cloud.timer) clearTimeout(cloud.timer);
+  cloud.timer = setTimeout(() => { cloud.timer = null; cloudPush(); }, CLOUD_PUSH_DELAY);
+}
+
+async function cloudAuth(mode){
+  const u = (($('#cloudUser') || {}).value || '').trim();
+  const p = (($('#cloudPass') || {}).value || '');
+  if (!u || !p){ cloudMsg('err', '아이디와 비밀번호를 모두 넣어 주세요.'); return; }
+  const isReg = mode === 'register';
+  const btn = isReg ? $('#cloudRegister') : $('#cloudLogin');
+  const old = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.textContent = isReg ? '만드는 중…' : '로그인 중…'; }
+  cloudMsg('info', isReg ? '계정을 만드는 중…' : '로그인하는 중…');
+  try{
+    const res = await apiFetch('/api/auth/' + (isReg ? 'register' : 'login'), {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok){
+      cloudMsg('err', data.error || ('서버 응답 ' + res.status));
+      return;
+    }
+    cloud.username = data.username || u;
+    cloud.token = data.token || '';
+    cloud.updatedAt = '';
+    cloud.savedAt = 0; cloud.pulledAt = 0; cloud.status = 'on'; cloud.error = '';
+    cloudStore();
+    const pw = $('#cloudPass'); if (pw) pw.value = '';
+    cloudRender();
+    await cloudSyncNow({ silent: true });
+    cloudMsg('ok', (isReg ? '계정을 만들었습니다' : '로그인했습니다') + ' · @' + cloud.username + ' 작업실을 이 기기와 맞췄습니다');
+    toast((isReg ? '클라우드 계정을 만들었습니다' : '클라우드에 로그인했습니다') + ' · 이제 폰과 PC가 함께 맞춰집니다');
+  }catch(e){
+    cloudMsg('err', '연결 실패 · ' + String((e && e.message) || e));
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = old; }
+    cloudRender();
+  }
+}
+
+async function cloudLogout(){
+  const was = cloud.token;
+  cloud.token = ''; cloud.username = ''; cloud.updatedAt = '';
+  cloud.status = 'off'; cloud.savedAt = 0; cloud.pulledAt = 0; cloud.size = 0; cloud.error = '';
+  cloudStore(); cloudRender(); cloudMsg('ok', '로그아웃했습니다 · 작업실은 이 브라우저에 그대로 남아 있습니다');
+  try{
+    if (was) await apiFetch('/api/auth/logout', { method: 'POST', headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + was } });
+  }catch(e){ /* 서버에 못 닿아도 기기 로그아웃은 유지 */ }
+  toast('클라우드에서 로그아웃했습니다 · 이 기기 기록은 그대로입니다');
+}
+
+function cloudBoot(){
+  cloudRestore();
+  cloudRender();
+  if (!cloudIsOn()) return;
+  cloudSyncNow({ silent: true });
+  if (cloudPullTimer) clearInterval(cloudPullTimer);
+  cloudPullTimer = setInterval(() => {
+    if (!cloudIsOn()) return;
+    if (document.hidden) return;
+    if (cloud.timer || cloud.busy || cloudApplying) return;
+    cloudSyncTick();
+  }, CLOUD_PULL_EVERY);
+}
+
+/** 다른 기기의 새 저장이 있는지만 확인하고, 있으면 합쳐서 복원한다 */
+async function cloudSyncTick(){
+  if (!cloudIsOn() || cloud.busy || cloudApplying) return;
+  try{
+    const data = await cloudPullRaw();
+    if (!data || data.lost || !data.payload) return;
+    if (data.updatedAt && data.updatedAt === cloud.updatedAt) return;
+    cloud.pulledAt = Date.now();
+    cloud.updatedAt = data.updatedAt || '';
+    cloud.size = Number(data.size || 0);
+    const merged = cloudMerge(cloudPayload(), data.payload);
+    cloudApplying = true;
+    try{ workroomApply(merged, { quiet: true }); } finally { cloudApplying = false; }
+    cloudRender();
+    toast('다른 기기에서 저장한 작업실을 불러왔습니다');
+    await cloudPush({ force: true });
+  }catch(e){ /* 조용히 넘어간다: 다음 주기에 다시 시도 */ }
 }
 
 /* ============================================================
@@ -11350,8 +11826,38 @@ function init(){
   $('#shareSave') && $('#shareSave').addEventListener('click', saveSharedPlan);
   handleShareHash();
 
+  // v3.2 · 클라우드 작업실
+  ['#cloudChip', '#mCloudBtn', '#wrCloudBtn'].forEach(sel => {
+    const b = $(sel); if (b) b.addEventListener('click', e => { e.preventDefault(); cloudOpen(); });
+  });
+  $('#cloudClose') && $('#cloudClose').addEventListener('click', cloudClose);
+  $('#cloudModal') && $('#cloudModal').addEventListener('click', e => { if (e.target === $('#cloudModal')) cloudClose(); });
+  $('#cloudLogin') && $('#cloudLogin').addEventListener('click', () => cloudAuth('login'));
+  $('#cloudRegister') && $('#cloudRegister').addEventListener('click', () => cloudAuth('register'));
+  $('#cloudSyncNow') && $('#cloudSyncNow').addEventListener('click', () => cloudSyncNow());
+  $('#cloudLogout') && $('#cloudLogout').addEventListener('click', cloudLogout);
+  ['#cloudUser', '#cloudPass'].forEach(sel => {
+    const f = $(sel);
+    if (f) f.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); cloudAuth('login'); } });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && cloudIsOn() && (Date.now() - cloud.lastAutoPull > CLOUD_PULL_EVERY)){
+      cloud.lastAutoPull = Date.now();
+      cloudSyncTick();
+    }
+  });
+  cloudBoot();
+
   // PWA (설치 유도 · 법적 고지 모달)
   PWA.init();
+  if (window.ZZIRIT){
+    window.ZZIRIT.cloud = {
+      open: cloudOpen, close: cloudClose, push: cloudPush, sync: cloudSyncNow, tick: cloudSyncTick,
+      payload: cloudPayload, merge: cloudMerge, isOn: cloudIsOn, login: cloudAuth, logout: cloudLogout,
+      state: () => ({ username: cloud.username, hasToken: !!cloud.token, updatedAt: cloud.updatedAt, status: cloud.status, savedAt: cloud.savedAt, pulledAt: cloud.pulledAt, size: cloud.size, error: cloud.error }),
+      statusText: cloudStatusText
+    };
+  }
 }
 document.addEventListener('DOMContentLoaded', init);
 
@@ -11495,6 +12001,8 @@ const PWA = (function(){
 
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
+      const cloudBack = el('cloudModal');
+      if (cloudBack && !cloudBack.hidden){ cloudClose(); return; }
       if (installBack && !installBack.hidden){ closeInstall(); return; }
       if (legalBack && !legalBack.hidden){ closeLegal(); return; }
     });
