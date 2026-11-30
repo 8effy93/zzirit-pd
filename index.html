@@ -4173,10 +4173,10 @@ function saveProfile(){
     return;
   }
   state.profile = p;
-  if (String(p.taboo || '').trim()) memoAdd('금기: ' + String(p.taboo).trim(), 'taboo', 'auto');
-  if (String(p.limit || '').trim()) memoAdd('촬영 제약: ' + String(p.limit).trim(), 'note', 'auto');
-  if (String(p.budget || '').trim()) memoAdd('1편 예산 ' + String(p.budget).trim() + '만 원 이하', 'note', 'auto');
-  if (String(p.tone || '').trim() && TONE_LABEL[p.tone]) memoAdd('말투: ' + TONE_LABEL[p.tone], 'taste', 'auto');
+  if (String(p.taboo || '').trim()) memoAdd('금기: ' + String(p.taboo).trim(), 'taboo', 'auto', { weight: 3 });
+  if (String(p.limit || '').trim()) memoAdd('촬영 제약: ' + String(p.limit).trim(), 'note', 'auto', { weight: 3 });
+  if (String(p.budget || '').trim()) memoAdd('1편 예산 ' + String(p.budget).trim() + '만 원 이하', 'note', 'auto', { weight: 3 });
+  if (String(p.tone || '').trim() && TONE_LABEL[p.tone]) memoAdd('말투: ' + TONE_LABEL[p.tone], 'taste', 'auto', { weight: 3 });
   save();
   renderProfileUI();
   applyProfileAll();
@@ -7789,7 +7789,7 @@ function rejectIdea(idx){
   brain.rejected.unshift({ key: key, title: it.title, kw: it.kw, format: fmtName, at: new Date().toISOString() });
   brain.rejected = brain.rejected.slice(0, 40);
   brainSave();
-  memoAdd('“' + String(it.kw || it.title || '').slice(0, 30) + '” 방향은 별로 — 다시 제안하지 않는다', 'taboo', 'auto');
+  memoAdd('“' + String(it.kw || it.title || '').slice(0, 30) + '” 방향은 별로 — 다시 제안하지 않는다', 'taboo', 'auto', { weight: 3 });
   state.ideas = brainIdeas(true);
   renderIdeasGrid();
   toast('이 방향은 다시 나오지 않습니다 · 제외 ' + brain.rejected.length + '건');
@@ -8188,7 +8188,7 @@ function startEpisode(idea){
   };
   state.projects = [p].concat((state.projects || []).filter(x => x.id !== p.id)).slice(0, 8);
   state.projectId = p.id;
-  memoAdd('“' + String(p.title || p.topic || '아이디어').slice(0, 40) + '”를 실제 제작으로 고름', 'format', 'auto');
+  memoAdd('“' + String(p.title || p.topic || '아이디어').slice(0, 40) + '”를 실제 제작으로 고름', 'format', 'auto', { weight: 3 });
   save();
   toast('에피소드 프로젝트를 열었습니다 · 방송 구성부터 시작합니다');
   showView('script', { force: true });
@@ -8444,7 +8444,7 @@ function applyRetro(p, stats){
   p.retro = { views: stats.views || 0, likes: stats.likes || 0, comments: stats.comments || 0, url: stats.url || '', title: stats.title || p.title, ratio: ratio, verdict: verdict, causes: causes, lesson: lesson, at: new Date().toISOString() };
   brain.lessons = [{ date: dateKey(), title: String(stats.title || p.title || '').slice(0, 60), ratio: ratio, verdict: verdict, lesson: lesson, causes: causes.slice(0, 3) }].concat(brain.lessons || []).slice(0, 20);
   brainSave();
-  memoAdd('복기 교훈: ' + String(lesson).slice(0, 80), ratio != null && ratio < 0.8 ? 'taboo' : 'success', 'auto');
+  memoAdd('복기 교훈: ' + String(lesson).slice(0, 80), ratio != null && ratio < 0.8 ? 'taboo' : 'success', 'auto', { weight: 3 });
   save();
   renderEpisode();
   renderBrain();
@@ -9871,7 +9871,7 @@ function memoAdd(text, kind, src, opts){
   const item = {
     id: 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
     kind: k, text: t, src: (src || 'auto'),
-    weight: (opts && opts.weight) || 2, hits: 1,
+    weight: (opts && opts.weight) || 1, hits: 1,
     createdAt: Date.now(), updatedAt: Date.now()
   };
   memo.items.unshift(item);
@@ -9969,10 +9969,6 @@ function memoLearn(tool, v, md, used){
       const sm = String(md || '').match(/(?:떡상 원인|유지할)[^\n]*\n+[-*]\s*([^\n]{10,80})/);
       if (sm) memoAdd(sm[1].trim(), 'success', 'auto');
     }
-    if (tool === 'shorts'){
-      const t = String(md || '').match(/제목[^\n]{0,3}[:：]\s*["“]?([^"”\n]{6,50})/);
-      if (t) memoAdd('쇼츠 제목 패턴: ' + t[1].trim(), 'format', 'auto');
-    }
     if (tool === 'quest' && vals.title) memoAdd('예능 미션 “' + String(vals.title).slice(0, 30) + '”을 실제로 씀', 'format', 'auto');
     memo.updatedAt = Date.now();
     memoSave();
@@ -10018,7 +10014,7 @@ function memoLearnAI(tool, v, md){
       arr.slice(0, 2).forEach(x => {
         if (!x || !x.text) return;
         if (!MEMO_KIND[x.kind]) x.kind = 'note';
-        const res = memoAdd(String(x.text), x.kind, 'ai');
+        const res = memoAdd(String(x.text), x.kind, 'ai', { weight: 2 });
         if (res && res.added) added++;
       });
       if (added){ memoRender(); renderHome(); }
@@ -10052,7 +10048,7 @@ async function memoAiCurate(){
     let added = 0;
     arr.slice(0, 5).forEach(x => {
       if (!x || !x.text) return;
-      const res = memoAdd(String(x.text), MEMO_KIND[x.kind] ? x.kind : 'note', 'ai');
+      const res = memoAdd(String(x.text), MEMO_KIND[x.kind] ? x.kind : 'note', 'ai', { weight: 2 });
       if (res && res.added) added++;
     });
     memoRender();
