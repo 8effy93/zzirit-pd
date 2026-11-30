@@ -41,6 +41,20 @@ def start_server():
     return httpd, httpd.server_address[1]
 
 
+SHORTS_TEXT = """## 구간 1~3 (타임코드·원문 인용·왜 도파민인지·컷 포인트·자막·효과음)
+
+구간 1: [01:18~01:41] - "예측 불가한 위기 뒤의 반전"
+- 원문: "근데 여기서 갑자기 불이 붙었습니다. 3분 뒤 결과가 이렇게 나왔습니다."
+- 왜 도파민인가: 위험한 상황에서 성공으로 바로 이어지는 초압축 구성.
+구간 2: [00:21~00:49] - "실패의 절망에서 재도전까지"
+- 원문: "아니 이게 왜 이러지? 결국 다 엎었습니다."
+구간 3: [01:55~02:18] - "비밀 발견의 희열"
+- 원문: "3년 동안 이걸 몰랐던 게 억울할 정도예요."
+
+## 초반 2초 자막 3안
+- "제발 이건 따라 하지 마세요."
+"""
+
 AI_TEXT = """## 지표 비교표
 
 | 항목 | 떡상 | 망함 |
@@ -199,9 +213,11 @@ def run():
                 route.fulfill(status=200, content_type="application/json",
                               body=json.dumps({"ok": True, "hasKey": True, "models": ["gemini-3.1-flash-lite"]}))
             else:
-                prompts.append(route.request.post_data or "")
+                body = route.request.post_data or ""
+                prompts.append(body)
+                text = SHORTS_TEXT if "도파민 구간" in body else AI_TEXT
                 route.fulfill(status=200, content_type="application/json",
-                              body=json.dumps({"ok": True, "text": AI_TEXT, "model": "gemini-3.1-flash-lite"}, ensure_ascii=False))
+                              body=json.dumps({"ok": True, "text": text, "model": "gemini-3.1-flash-lite"}, ensure_ascii=False))
 
         pg2.route("**/api/generate*", api)
         pg2.goto(base + "?server=1", wait_until="load")
@@ -225,6 +241,10 @@ def run():
         p10 = json.loads(prompts[-1]).get("prompt", "") if prompts else ""
         check("10 프롬프트에 원본 대본", "00:12" in p10 or "시간" in p10 or "원본" in p10, p10[:160])
         check("10 상태줄 서버 AI", "서버 AI" in pg2.inner_text("#panel-shorts .result-bar"))
+        sm = pg2.inner_text("#panel-shorts .metrics")
+        check("10 AI 타임코드 파싱 (후보 구간 3개)", "3" in sm and "찾지 못했습니다" not in sm, sm[:200])
+        check("10 도파민 타임라인 막대 렌더", pg2.locator("#panel-shorts .metrics svg rect").count() >= 4,
+              pg2.locator("#panel-shorts .metrics svg rect").count())
         check("08·10 콘솔 오류 0", not err2, err2[:2])
         pg2.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v23-tools.png"), full_page=False)
 

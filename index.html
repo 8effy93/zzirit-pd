@@ -3294,7 +3294,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <li><b>🧭 첫 화면 정리</b> — 히어로 아래를 <b>① 채널 기억시키기 → ② 오늘의 아이디어 3선 → ③ 도구 실행·최근 작업</b> 세 단으로 묶었습니다. 같은 도구를 네 번 알려 주던 큰 카드 묶음과 긴 루틴 블록은 접거나 없애 스크롤이 짧아졌습니다.</li>
           <li><b>🎲 분야 빠른 선택</b> — 채널을 아직 연결하지 않았어도 <b>게임 / 일상·브이로그 / 테크·리뷰 / 정보·썰 / 요리·먹방</b> 중 하나를 고르면, “첫 영상” 같은 어색한 문구 대신 실제로 찍을 수 있는 구체적 주제 3개가 나옵니다.</li>
           <li><b>🃏 카드마다 다른 타겟·근거</b> — 세 카드의 타겟과 근거가 같은 문장으로 복사되던 문제를 고쳤습니다. 포맷마다 다른 시청자와 이유를 쓰고, 제목도 “3번 실험” 같은 기계적 문구 대신 상황에 맞는 문장으로 씁니다.</li>
-          <li><b>🟢 08·10 LIVE 승격</b> — <b>08 망한 vs 떡상 해부</b>와 <b>10 쇼츠 낚시꾼</b>은 입력한 제목·구성·대본을 서버 AI가 실제로 분석합니다. 사이드바·도구 카드·화면 배지에서 LIVE로 표시합니다.</li>
+          <li><b>🟢 08·10 LIVE 승격</b> — <b>08 망한 vs 떡상 해부</b>와 <b>10 쇼츠 낚시꾼</b>은 입력한 제목·구성·대본을 서버 AI가 실제로 분석합니다. 사이드바·도구 카드·화면 배지에서 LIVE로 표시합니다. 10은 AI가 쓴 <b>구간 1: [01:18~01:41]</b> 형식의 타임코드도 읽어 도파민 타임라인을 그립니다.</li>
           <li><b>🟡 LAB은 정직하게</b> — 06 썸네일 배틀룸·07 블루오션·09 예능 작가는 예시 데이터로 화면을 돌려 보는 시뮬레이터입니다. 사이드바와 카드에 <b>LAB</b>으로 표시해 기대와 실제를 맞췄습니다.</li>
           <li><b>📄 푸터 정정</b> — 기본 서버 AI가 실제로는 입력을 Gemini로 보내는데 “키를 직접 연결한 경우에만 전송”이라고 적혀 있던 문구를 실제 구조에 맞게 고쳤습니다. 무료 도구인데 유료처럼 보이던 <b>PRO</b> 배지는 <b>BETA</b>로 바꿨습니다.</li>
         </ul>
@@ -4573,10 +4573,28 @@ function metricsAutopsy(v, md){
 }
 function metricsShorts(v, md){
   const segs = [];
-  const re = /###\s*구간\s*(\d+)\s*·\s*(\d+):(\d+)–(\d+):(\d+)\s*\((\d+)초\)/g;
+  const pushSeg = (i, start, end) => {
+    if (!(end > start)) return;
+    if (segs.some(s => s.i === i)) return;
+    segs.push({ i: i, start: start, end: end, dur: end - start });
+  };
   let m;
-  while ((m = re.exec(md))){
-    segs.push({ i: parseInt(m[1], 10), start: parseInt(m[2], 10) * 60 + parseInt(m[3], 10), end: parseInt(m[4], 10) * 60 + parseInt(m[5], 10), dur: parseInt(m[6], 10) });
+  /* 내장 엔진 형식: ### 구간 1 · 01:18–01:41 (23초) */
+  const re = /###\s*구간\s*(\d+)\s*·\s*(\d+):(\d+)–(\d+):(\d+)\s*\((\d+)초\)/g;
+  while ((m = re.exec(md))) pushSeg(parseInt(m[1], 10), parseInt(m[2], 10) * 60 + parseInt(m[3], 10), parseInt(m[4], 10) * 60 + parseInt(m[5], 10));
+  /* AI 형식: 구간 1: [01:18~01:41] / **구간 2** 00:21-00:49 / ### 구간 3 (01:55~02:18) */
+  const re2 = /구간\s*\**\s*(\d+)\s*\**\s*(?:\()?\s*[:：]?\s*[\[(]?\s*(\d{1,2}):(\d{2})\s*[~–\-→]\s*(\d{1,2}):(\d{2})/g;
+  while ((m = re2.exec(md))) pushSeg(parseInt(m[1], 10), parseInt(m[2], 10) * 60 + parseInt(m[3], 10), parseInt(m[4], 10) * 60 + parseInt(m[5], 10));
+  /* 번호 없이 타임코드만 있는 표: 01:18~01:41 */
+  if (!segs.length){
+    const re3 = /[\[(]?\s*(\d{1,2}):(\d{2})\s*[~–\-→]\s*(\d{1,2}):(\d{2})/g;
+    let k = 0;
+    while ((m = re3.exec(md)) && k < 6){
+      const a = parseInt(m[1], 10) * 60 + parseInt(m[2], 10), b = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+      const before = segs.length;
+      pushSeg(k + 1, a, b);
+      if (segs.length > before) k++;
+    }
   }
   const tm = md.match(/추정 길이\s*\*\*(\d+):(\d+)\*\*/);
   const total = tm ? (parseInt(tm[1], 10) * 60 + parseInt(tm[2], 10)) : (segs.length ? Math.max.apply(null, segs.map(s => s.end)) : 150);
@@ -4596,7 +4614,7 @@ function metricsShorts(v, md){
     mCard('목표 길이', 'target', mValue(target, '초'), '2초 자막 3안 포함') +
     (segs.length
       ? mWide('도파민 타임라인', 'trend', track, '원본 0:00 → ' + mmss(span) + ' · 밝은 구간이 잘라 쓸 곳')
-      : mWide('도파민 타임라인', 'trend', '<div class="metric-sub" style="margin-top:8px">구간 타임코드를 찾지 못했습니다.</div>', '내장 엔진으로 다시 생성하면 타임라인이 표시됩니다')) +
+      : mWide('도파민 타임라인', 'trend', '<div class="metric-sub" style="margin-top:8px">타임코드 형식이 달라 막대 대신 아래 표의 구간을 그대로 쓰세요.</div>', '구간 표에 00:00~00:30 형태로 적어 두면 막대로 그려 드립니다')) +
   '</div>';
 }
 
