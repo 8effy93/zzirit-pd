@@ -178,7 +178,7 @@
 - AI가 아닌 결과에는 **`⚡ 오프라인/할당량 보호 모드(내장 엔진)`** 배지 + **내 무료 Gemini 키 연결**(설정 모달) 버튼이 붙습니다. 오류 사유도 함께 표시합니다.
 
 **4. 📼 자막 · 🧪 라벨 · 📊 스튜디오 지표**
-- `/api/video-context`: Innertube(`youtubei/v1/player`, ANDROID → IOS → WEB) → watch HTML 3경로 순으로 시도하고 `transcript.via`에 출처를 남깁니다.
+- `/api/video-context`: Innertube(`youtubei/v1/player`, ANDROID → IOS → WEB) → watch HTML 3경로 순으로 시도하고 `transcript.via`에 출처를 남깁니다. player에 쓰는 공개 클라이언트 키는 **소스에 두지 않고** `env.INNERTUBE_KEY` → watch 페이지의 `INNERTUBE_API_KEY` 런타임 추출 → 키 없이 호출 순으로 씁니다(공개 저장소 비밀값 오탐 방지).
 - 10 쇼츠: 자막이 없으면 설명·챕터·타임코드 댓글 기준임을 결과 상단에 경고하고 `더보기 → 스크립트 표시 → 복사` 가이드를 제공합니다.
 - 03 시사회: “AI 페르소나 시뮬레이션” 라벨을 화면·프롬프트·결과에 넣고, 점수는 추정치임을 명시합니다.
 - 05 합방: `상대 유튜버 @핸들`(선택) 입력 → `/api/channel?handle=…&max=15` 실제 데이터를 프롬프트에 넣고 결과에 실데이터 라벨을 붙입니다.

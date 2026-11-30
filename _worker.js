@@ -1122,18 +1122,40 @@ function chaptersFromText(text, from) {
   return out;
 }
 
-/* v3.3 · Innertube player API — watch HTML보다 Cloudflare IP 차단(429)이 덜하다 */
-const INNERTUBE_KEY = 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8';
+/* v3.3 · Innertube player API — watch HTML보다 Cloudflare IP 차단(429)이 덜하다.
+   player 호출에 쓰는 공개 클라이언트 키는 소스에 두지 않는다(공개 저장소 비밀값 오탐 방지).
+   우선순위: env.INNERTUBE_KEY → watch 페이지 HTML의 "INNERTUBE_API_KEY" 값 → 키 없이 호출.
+   Android/iOS 클라이언트는 키 없이도 응답하는 경우가 많고, 실패하면 watch HTML 경로로 내려간다. */
+let INNERTUBE_KEY_CACHE = '';
+async function innertubePublicKey() {
+  if (INNERTUBE_KEY_CACHE) return INNERTUBE_KEY_CACHE;
+  try {
+    const res = await fetch('https://www.youtube.com/watch?v=dQw4w9WgXcQ&hl=ko', {
+      headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9', 'cookie': 'SOCS=CAI' },
+      cf: { cacheTtl: 3600 },
+    });
+    if (res.ok) {
+      const html = await res.text();
+      const m = html.match(/"INNERTUBE_API_KEY"\s*:\s*"([^"]+)"/);
+      if (m && m[1]) INNERTUBE_KEY_CACHE = m[1];
+    }
+  } catch (_) { /* 키 없이 시도 */ }
+  return INNERTUBE_KEY_CACHE;
+}
+
 const INNERTUBE_CLIENTS = [
   { name: 'ANDROID', version: '19.09.37', extra: { androidSdkVersion: 30 }, ua: 'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip' },
   { name: 'IOS', version: '19.09.3', extra: { deviceModel: 'iPhone16,2' }, ua: 'com.google.ios.youtube/19.09.3 (iPhone16,2; U; CPU iOS 17_4 like Mac OS X)' },
   { name: 'WEB', version: '2.20240304.00.00', extra: {}, ua: UA },
 ];
 
-async function innertubePlayer(videoId) {
+async function innertubePlayer(videoId, env) {
+  const key = String((env && env.INNERTUBE_KEY) || '').trim() || await innertubePublicKey();
+  const base = 'https://www.youtube.com/youtubei/v1/player?prettyPrint=false';
+  const url = key ? (base + '&key=' + encodeURIComponent(key)) : base;
   for (const c of INNERTUBE_CLIENTS) {
     try {
-      const res = await fetch(`https://www.youtube.com/youtubei/v1/player?key=${INNERTUBE_KEY}&prettyPrint=false`, {
+      const res = await fetch(url, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
@@ -1221,12 +1243,12 @@ async function transcriptLinesFromTracks(tracks) {
   };
 }
 
-async function fetchTranscript(videoId) {
+async function fetchTranscript(videoId, env) {
   try {
     /* ① Innertube player(Android/iOS/WEB) → ② watch HTML 3경로 */
     let innertubeReason = '';
     try {
-      const it = await innertubePlayer(videoId);
+      const it = await innertubePlayer(videoId, env);
       if (it) {
         const r = await transcriptLinesFromTracks(it.tracks);
         if (r.ok) return Object.assign({}, r, { via: 'innertube-' + String(it.client).toLowerCase() });
@@ -1395,7 +1417,7 @@ async function handleVideoContext(request, env) {
   });
   chapters.sort((a, b) => a.t - b.t);
 
-  const transcript = await fetchTranscript(videoId);
+  const transcript = await fetchTranscript(videoId, env);
 
   const mmss = (sec) => {
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;

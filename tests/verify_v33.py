@@ -79,7 +79,9 @@ def static_checks():
 
     # ③ 자막
     check("Innertube player 경로", "youtubei/v1/player" in wrk and "innertubePlayer" in wrk)
-    check("Innertube가 watch보다 먼저", wrk.index("const it = await innertubePlayer(videoId)") < wrk.index("const targets = ["))
+    check("공개 API 키 리터럴 없음", not re.search(r"AIza[0-9A-Za-z_-]{20,}", idx + wrk + api + sw))
+    check("Innertube 키는 런타임 추출/env", "innertubePublicKey" in wrk and "env.INNERTUBE_KEY" in wrk)
+    check("Innertube가 watch보다 먼저", wrk.index("await innertubePlayer(videoId, env)") < wrk.index("const targets = ["))
     check("자막 via 표기", "via: transcript.via || ''" in wrk)
     check("자막 실패 고지 문구", "공개 자막을 가져오지 못해 [영상 설명·챕터·타임코드 댓글] 기준으로 분석했습니다" in idx)
     check("스크립트 3초 복붙 가이드", "SHORTS_GUIDE" in idx and "스크립트 표시" in idx)
@@ -193,7 +195,7 @@ async () => {
   }
 
   const db = fakeDB();
-  const env = { GEMINI_API_KEY: 'k1', GEMINI_API_KEY_2: 'k2', GEMINI_API_KEY_3: 'k3', YOUTUBE_API_KEY: 'yt-key', DB: db };
+  const env = { GEMINI_API_KEY: 'k1', GEMINI_API_KEY_2: 'k2', GEMINI_API_KEY_3: 'k3', YOUTUBE_API_KEY: 'yt-key', INNERTUBE_KEY: 'test-client-key', DB: db };
   const out = {};
   const call = async (path, body, token, method) => {
     const headers = { 'content-type': 'application/json' };

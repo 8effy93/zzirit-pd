@@ -8161,7 +8161,7 @@ function brainImportText(txt){
   if (o.profile && typeof o.profile === 'object') state.profile = Object.assign({}, state.profile, o.profile);
   save();
   updateRefBox();
-  renderBrain(); renderIdeas(true); renderEpisode(); renderProfileUI(); renderEpBar();
+  renderBrain(); renderIdeas(false); renderEpisode(); renderProfileUI(); renderEpBar();
   toast('백업을 불러왔습니다 · 프로젝트 ' + (state.projects || []).length + '편' + (brainHas() ? ' · 채널 기억 복구' : ''));
 }
 function brainImportFile(file){
@@ -8850,7 +8850,17 @@ function renderIdeaCliche(){
     '<table><thead><tr><th>버린 접근</th><th>왜 버렸나</th><th>대신 쓴 각도</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 function renderIdeas(force){
-  if (force || !state.ideas) state.ideas = brainIdeas(!!force);
+  /* v3.3 · 캐시가 오늘 조건과 맞으면 어떤 복원(클라우드·백업) 뒤에도 캐시 3선을 그대로 쓴다 */
+  const c = force ? null : ideaCacheGet();
+  if (c){
+    state.ideas = c.ideas;
+    ideaTag('cache');
+  } else {
+    state.ideas = brainIdeas(!!force);
+    /* 강제 재생성(채널 변경·별로 등)일 때만 캐시를 갱신한다.
+       캐시가 비었을 때의 하루 1회 AI 생성은 ideasBoot가 맡는다. */
+    if (force) ideaCacheSet(state.ideas, 'local');
+  }
   renderIdeasGrid();
 }
 function ideaAiPrompt(prevTitles){
@@ -10488,7 +10498,7 @@ function workroomApply(o, opts){
       if (typeof o.memo.auto === 'boolean') memo.auto = o.memo.auto;
       memoSave();
     }
-    save(); updateRefBox(); renderBrain(); renderIdeas(true); renderEpisode(); renderProfileUI(); renderEpBar(); renderHome();
+    save(); updateRefBox(); renderBrain(); renderIdeas(false); renderEpisode(); renderProfileUI(); renderEpBar(); renderHome();
     if (typeof memoRender === 'function') memoRender();
     if (typeof renderWorkroom === 'function') renderWorkroom();
     if (quiet) return;
