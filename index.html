@@ -5145,7 +5145,7 @@ async function generate(tool, opts){
       const prompt = engine.prompt(v, rnd) + profilePromptBlock() + brainPromptBlock() + memoPromptBlock();
       if (useServer){
         try{
-          const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: tool === 'script' ? 3400 : 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null, timeoutMs: tool === 'script' ? 60000 : undefined });
+          const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: tool === 'script' ? 4096 : 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null, timeoutMs: tool === 'script' ? 60000 : undefined });
           if (r && r.text && r.text.length > 60){ md = r.text; used = 'server'; }
           else throw new Error('응답이 너무 짧습니다');
         }catch(err){
@@ -8831,6 +8831,7 @@ const ENGINES_SCRIPT = {
         '## 🔗 10개 도구로 넘기기 (01 갈증 레이더·03 시사회·06 썸네일·08 해부에 각각 무엇을 넘기는지)',
         '## 📋 촬영·편집 체크리스트 (A롤 / B롤·인서트 / 자막 / 음향 / 소품)',
         '',
+        '분량 규칙: 표의 각 칸은 1~2줄·30자 이내. 콜드 오픈은 4행, 런다운(큐시트)은 5행(셋업·전개·비틀기·회수·코다)으로 짧게. 표가 중간에 잘리지 않게 전체를 끝까지 쓴다.',
         '품격 기준: 유치한 말장난, 억지 자극, “충격·대박” 남발 금지. 결말은 정답 단정 대신 여운을 남기는 질문 한 문장으로 닫는다.',
         '모든 멘트는 따옴표 안에 토씨 그대로. 모든 구간에 타임코드를 붙여라. “적절히”·“자연스럽게” 금지.',
         (st ? '스토리 결: ' + st.name + ' — ' + st.prompt : '스토리 결은 지정되지 않았으니 품격 있는 서사형으로 짜라.')
