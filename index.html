@@ -9247,7 +9247,7 @@ function renderHome(){
   const icons = { comments: 'radar', format: 'layers', screening: 'users', series: 'map', collab: 'link', autopsy: 'chart', shorts: 'scissors' };
   list.innerHTML = state.history.slice(0, 6).map(h => {
     return '<li data-hist="' + h.id + '"><span class="h-ico">' + svgIcon(icons[h.tool] || 'layers') + '</span>' +
-      '<span class="h-main"><b>' + esc(h.title) + '</b><span>' + esc(TOOL_META[h.tool] ? TOOL_META[h.tool].name : h.tool) + ' · ' + timeLabel(h.ts) + ' · ' + (h.engine === 'gemini' ? 'Gemini' : '내장 엔진') + '</span></span>' +
+      '<span class="h-main"><b>' + esc(h.title) + '</b><span>' + esc(TOOL_META[h.tool] ? TOOL_META[h.tool].name : h.tool) + ' · ' + timeLabel(h.ts) + ' · ' + (h.engine === 'server' ? '서버 AI' : h.engine === 'gemini' ? 'Gemini' : '내장 엔진') + '</span></span>' +
       '<span class="h-go">열기 →</span></li>';
   }).join('');
 }

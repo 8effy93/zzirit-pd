@@ -245,6 +245,10 @@ def run():
         check("10 AI 타임코드 파싱 (후보 구간 3개)", "3" in sm and "찾지 못했습니다" not in sm, sm[:200])
         check("10 도파민 타임라인 막대 렌더", pg2.locator("#panel-shorts .metrics svg rect").count() >= 4,
               pg2.locator("#panel-shorts .metrics svg rect").count())
+        pg2.click(".rail [data-nav='home']")
+        pg2.wait_for_timeout(400)
+        recent = pg2.inner_text("#recentList")
+        check("최근 작업에 '서버 AI'로 표기", "서버 AI" in recent and "쇼츠" in recent, recent[:160])
         check("08·10 콘솔 오류 0", not err2, err2[:2])
         pg2.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v23-tools.png"), full_page=False)
 
