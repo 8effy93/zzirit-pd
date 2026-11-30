@@ -9905,7 +9905,8 @@ function memoPromptBlock(){
   strong.forEach(it => {
     lines.push('- [' + (MEMO_KIND[it.kind] || '메모') + '] ' + it.text);
   });
-  lines.push('- 위 기억과 충돌하는 제안은 하지 말고, 근거를 쓸 때 이 기억을 인용한다.');
+  lines.push('- 위 기억과 충돌하는 제안은 하지 않는다.');
+  lines.push('- 이번 요청과 무관한 기억은 억지로 끌어오지 말고 조용히 무시한다. 관련 있을 때만 근거로 인용한다.');
   return lines.join('\n');
 }
 function memoTime(ts){
