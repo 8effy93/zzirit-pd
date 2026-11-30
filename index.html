@@ -2032,7 +2032,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 
     <nav class="nav" aria-label="PD 도구">
       <div class="nav-sec"><span>Desk</span></div>
-      <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>출근 도장 · 오늘의 작업</i></span><span class="idx">00</span></button>
+      <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
       <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
       <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
       <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
@@ -3092,7 +3092,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <div class="field">
                 <label for="q-situation">촬영 상황 한 줄</label>
                 <input id="q-situation" name="situation" type="text" placeholder="예: 자취방 브이로그, 20분째 잡담" autocomplete="off">
-                <span class="sub">상황을 적으면 퀘스트 문장에 반영됩니다.</span>
+                <span class="sub">상황을 적으면 미션 문장에 반영됩니다.</span>
               </div>
               <div class="field">
                 <label for="q-timer">타이머</label>
@@ -3114,7 +3114,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <h3>작가의 사용법</h3>
               <ul class="manifest" style="gap:7px">
                 <li><i>01</i><span>편집으로 살릴 수 있는 순간에만 씁니다. 억지로 다 쓰면 오히려 가짜가 됩니다.</span></li>
-                <li><i>02</i><span>퀘스트는 “결과”가 아니라 “반응”을 찍는 장치입니다. 실패해도 웃기면 성공.</span></li>
+                <li><i>02</i><span>미션은 “결과”가 아니라 “반응”을 찍는 장치입니다. 실패해도 웃기면 성공.</span></li>
                 <li><i>03</i><span>라이브라면 시청자 투표로 넘겨 판단을 채팅에 맡기세요.</span></li>
               </ul>
             </div>
@@ -3242,7 +3242,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
   </div>
   <nav class="nav" aria-label="전체 PD 도구">
     <div class="nav-sec"><span>Desk</span></div>
-    <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>출근 도장 · 오늘의 작업</i></span><span class="idx">00</span></button>
+    <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
     <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
     <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
     <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
@@ -3274,7 +3274,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
   <button type="button" data-drawer><svg class="ic"><use href="#i-grid"/></svg><span>기획</span></button>
   <button data-nav="screening"><svg class="ic"><use href="#i-users"/></svg><span>시사회</span></button>
   <button data-nav="thumbnail"><svg class="ic"><use href="#i-image"/></svg><span>썸네일</span></button>
-  <button data-nav="quest"><svg class="ic"><use href="#i-sparkles"/></svg><span>퀘스트</span></button>
+  <button data-nav="quest"><svg class="ic"><use href="#i-sparkles"/></svg><span>미션</span></button>
 </nav>
 
 <!-- ============ COMMAND PALETTE ============ -->
@@ -4055,7 +4055,7 @@ function closeDrawer(){
    Navigation
    ============================================================ */
 const TOOL_META = {
-  home:      { num: '00', name: '스튜디오', title: '찌릿PD', icon: 'home',   hint: '출근 도장 · 오늘의 작업', stage: 'Desk' },
+  home:      { num: '00', name: '스튜디오', title: '찌릿PD', icon: 'home',   hint: '편성 데스크 · 오늘의 기획', stage: 'Desk' },
   channel:   { num: 'CH', name: '내 채널 메모리', title: '내 채널 메모리 — 채널을 기억시키기', icon: 'brain', hint: '채널 연결 · 메모리 카드', stage: 'Brain' },
   episode:   { num: 'EP', name: '에피소드 프로젝트', title: '한 편 완성 · 에피소드 프로젝트', icon: 'film', hint: '한 편 끝까지 · 성과 복기', stage: 'Brain' },
   script:    { num: 'S', name: '런다운', title: '아이디어 → 방송국 런다운(큐시트)', icon: 'film', hint: '로그라인·콜드 오픈·떡밥 회수', stage: 'Brain' },
@@ -9869,7 +9869,7 @@ function workroomExport(){
     const d = new Date();
     const name = 'zzirit-pd-workroom-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
     downloadText(name, JSON.stringify(payload, null, 2));
-    toast('작업실 전체(채널 기억·프로젝트·최근 작업·퀘스트)를 JSON 한 파일로 백업했습니다');
+    toast('작업실 전체(채널 기억·프로젝트·최근 작업·현장 미션)를 JSON 한 파일로 백업했습니다');
   }catch(e){ toast('백업 파일을 만들지 못했습니다'); }
 }
 function workroomApply(o){
@@ -9998,7 +9998,7 @@ function handleShareHash(){
 }
 
 /* ============================================================
-   09 · 실시간 예능 작가 퀘스트
+   09 · 실시간 예능 작가 현장 미션
    ============================================================ */
 const QUESTS = {
   '돌발 미션': [
@@ -10116,7 +10116,7 @@ function renderQuestLog(){
   if (!log) return;
   $('#qCount') && ($('#qCount').textContent = state.questLog.length + '개');
   if (!state.questLog.length){
-    log.innerHTML = '<li style="color:var(--text-3);border:0">아직 뽑은 퀘스트가 없습니다.</li>';
+    log.innerHTML = '<li style="color:var(--text-3);border:0">아직 쓴 미션이 없습니다.</li>';
     return;
   }
   log.innerHTML = state.questLog.slice(0, 12).map(q => {
@@ -10141,7 +10141,7 @@ function initQuest(){
     if (!state.questLog.length){ toast('아직 기록이 없습니다'); return; }
     const text = state.questLog.map((q, i) => (i + 1) + '. [' + q.type + '] ' + q.title + (q.sit ? ' — ' + q.sit : '')).join('\n');
     const ok = await copyText(text);
-    toast(ok ? '퀘스트 기록을 복사했습니다' : '복사가 막혔습니다');
+    toast(ok ? '미션 기록을 복사했습니다' : '복사가 막혔습니다');
   });
   // restore ARIA states
   $$('#questModes button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-qtype') === state.questType)));

@@ -162,7 +162,7 @@ def static_checks():
     check("클리셰 금지 데이터", "CLICHE_BANS" in html and "평면 나열" in html and "1차원 리스트" in html and "억지 공포" in html)
     check("클리셰 컷 생성기", "function clicheCutMd" in html and "🚫 버린 뻔한 기획 (클리셰 컷)" in html)
     check("이질적 세계·숨은 인과·생활 서사·관점 역전 포맷", all(k in html for k in ("이질적 세계 충돌", "숨은 인과 추적", "생활 밀착 서사", "관점 역전")))
-    check("가벼운 게임형 장식 제거(출근 도장)", "stampGrid" not in html and "오늘 미출근" not in html)
+    check("가벼운 게임형 장식 제거(출근 도장·퀘스트)", "stampGrid" not in html and "오늘 미출근" not in html and "출근 도장" not in html and "퀘스트" not in html)
     check("퀘스트 뽑기 버튼 제거", "퀘스트 한 장 뽑기" not in html and "PD의 하루" not in html)
     leak = []
     for f in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest"):
