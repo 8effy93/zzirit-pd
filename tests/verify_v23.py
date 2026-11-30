@@ -17,6 +17,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
 os.makedirs(SHOT_DIR, exist_ok=True)
 
+# 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
+BAN_KO = "\uD53C\uD074"
+BAN_EN = "pic" + "kle"
+
 passed, failed = [], []
 
 
@@ -102,8 +106,7 @@ def run():
         heads = pg.eval_on_selector_all("#panel-home .home-step-head b", "els=>els.map(e=>e.textContent)")
         check("3단 제목(채널·아이디어·도구)", heads == ["채널 기억시키기", "오늘의 아이디어 3선", "도구 실행 · 최근 작업"], heads)
         check("중복 큰 카드 묶음(quickGrid) 제거", pg.locator("#quickGrid").count() == 0)
-        check("루틴·3일 순서는 접기(details)로", pg.locator("#panel-home details.home-more").count() == 1)
-        check("접기는 기본 닫힘", not pg.eval_on_selector("#panel-home details.home-more", "e=>e.open"))
+        check("v3.1: 가벼운 루틴 접기·출근 도장 제거", pg.locator("#panel-home details.home-more").count() == 0 and pg.locator("#stampGrid").count() == 0)
         kids = pg.eval_on_selector_all("#panel-home > *", "els=>els.map(e=>e.className||e.tagName)")
         # v3.0: 작업실 보관함(백업·공유) 카드가 추가되어 11
         check("홈 섹션 수 12 이하", len(kids) <= 12, kids)
@@ -256,24 +259,24 @@ def run():
         pg2.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v23-tools.png"), full_page=False)
 
         print("\n[6] 버전 · 캐시 · 대외 문구")
-        check("배너 v3.0", "v3.0" in pg.inner_text("#verStrip"), pg.inner_text("#verStrip")[:40])
-        check("푸터 버전 v3.0", "v3.0" in pg.inner_text(".foot-ver"))
+        check("배너 v3.1", "v3.1" in pg.inner_text("#verStrip"), pg.inner_text("#verStrip")[:40])
+        check("푸터 버전 v3.1", "v3.1" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-3.0.0", "zziritpd-3.0.0" in sw)
+        check("서비스워커 캐시 zziritpd-3.1.0", "zziritpd-3.1.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v3.0", "const APP_VERSION = 'v3.0'" in html)
+        check("APP_VERSION v3.1", "const APP_VERSION = 'v3.1'" in html)
         pg.click("[data-news]")
         pg.wait_for_timeout(300)
         news = pg.inner_text("#newsModal")
-        check("업데이트 소식에 v3.0 블록", "v3.0" in news and "암호화" in news, news[:120])
+        check("업데이트 소식에 v3.1 블록", "v3.1" in news and "클리셰" in news, news[:120])
         pg.click("#newsClose")
         pg.wait_for_timeout(200)
         leak = []
         for fn in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest"):
             txt = open(os.path.join(ROOT, fn), encoding="utf-8").read().lower()
-            if "피클" in txt or "pickle" in txt:
+            if BAN_KO in txt or BAN_EN in txt:
                 leak.append(fn)
-        check("대외 파일에 '피클'/'pickle' 0건", not leak, leak)
+        check("대외 파일에 금칙어 0건", not leak, leak)
 
         print("\n[7] 모바일 레이아웃")
         for w in (390, 360):

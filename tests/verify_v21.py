@@ -18,6 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
 os.makedirs(SHOT_DIR, exist_ok=True)
 
+# 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
+BAN_KO = "\uD53C\uD074"
+BAN_EN = "pic" + "kle"
+
 passed, failed = [], []
 
 
@@ -270,7 +274,7 @@ def run():
         pg.fill("#ideaCondInput", "돈 드는 건 빼고, 실내 촬영")
         pg.click("#ideaCondApply")
         pg.wait_for_timeout(1800)
-        ai_titles = pg.eval_on_selector_all("#ideaGrid .idea-card b", "els=>els.map(e=>e.textContent)")
+        ai_titles = pg.eval_on_selector_all("#ideaGrid .idea-card > b", "els=>els.map(e=>e.textContent)")
         check("AI가 준 새 3선 표시", ai_titles[:3] == ["자취 조명 3번 실험 — 0원", "장보기 영수증 5번 실험 — 3개만", "냉장고 정리 2번 실험 — 30분"], ai_titles)
         idea_prompt = [x for x in prompts if "JSON 배열만" in x]
         check("AI 프롬프트에 사용자 조건", bool(idea_prompt) and "돈 드는 건 빼고" in idea_prompt[-1], (idea_prompt[-1][:300] if idea_prompt else ""))
@@ -437,9 +441,9 @@ def run():
         leak = []
         for fn in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest"):
             txt = open(os.path.join(ROOT, fn), encoding="utf-8").read().lower()
-            if "피클" in txt or "pickle" in txt:
+            if BAN_KO in txt or BAN_EN in txt:
                 leak.append(fn)
-        check("대외 파일에 '피클'/'pickle' 0건", not leak, leak)
+        check("대외 파일에 금칙어 0건", not leak, leak)
 
         pg.set_viewport_size({"width": 390, "height": 844})
         pg.click('.m-tabbar [data-nav="home"]')

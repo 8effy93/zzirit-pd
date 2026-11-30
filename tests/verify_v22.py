@@ -18,6 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
 os.makedirs(SHOT_DIR, exist_ok=True)
 
+# 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
+BAN_KO = "\uD53C\uD074"
+BAN_EN = "pic" + "kle"
+
 passed, failed = [], []
 
 
@@ -214,9 +218,9 @@ def run():
         leak = []
         for fn in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest"):
             txt = open(os.path.join(ROOT, fn), encoding="utf-8").read().lower()
-            if "피클" in txt or "pickle" in txt:
+            if BAN_KO in txt or BAN_EN in txt:
                 leak.append(fn)
-        check("대외 파일에 '피클'/'pickle' 0건", not leak, leak)
+        check("대외 파일에 금칙어 0건", not leak, leak)
         check("메인 콘솔 오류 0건", not errors, errors[:3])
 
         ctx.close()

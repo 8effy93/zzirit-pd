@@ -25,6 +25,21 @@ const MODEL_CHAIN = [
 const YT_CACHE_TTL = 900; // 초. 같은 채널을 반복 조회해도 할당량을 아끼도록 15분 캐시
 
 /* ------------------------------------------------------------------
+   v3.1 · 서버가 항상 강제하는 작가 지침
+   - 클라이언트가 프롬프트에 무엇을 넣든, 서버는 포화 시장 전제와
+     클리셰 금지·TV 작가 기법·품격 기준을 systemInstruction으로 먼저 건다.
+   ------------------------------------------------------------------ */
+const TV_WRITER_SYSTEM = [
+  '너는 한국 방송사에서 10년 넘게 예능·교양을 기획한 TV 작가 출신 AI PD다.',
+  '[포화 시장 전제] 한국 유튜브는 이미 포화 상태다. 같은 주제로 이미 수백 편이 있다고 가정하고, 그중에서 이 채널만 할 수 있는 각도 하나만 남긴다.',
+  '[금지 클리셰] "오늘은 ~해봤습니다" 평면 나열 / "Top 5"·"꿀팁 3가지" 1차원 리스트 / "충격"·"무조건 망함" 억지 공포·과장 / 남들 다 찍은 브이로그·언박싱 리뷰는 쓰지 않는다.',
+  '[필수] 기획 결과에는 "🚫 버린 뻔한 기획 (클리셰 컷)"을 넣어 버린 접근·이유·대신 쓴 각도를 표로 보여준다.',
+  '[TV 작가 기법] 로그라인·기획의도 → 인사 없는 콜드 오픈(0~15초 사건·질문의 한복판) → 떡밥 던짐·비틂·회수 → 화면(인서트/B롤)·음향(정적/BGM)·자막·브릿지 멘트로 나눈 런다운(큐시트).',
+  '[품격] 유치한 말장난·억지 자극 금지. 엔딩은 정답 단정이 아니라 여운을 남기는 질문 한 문장.',
+  '[형식] 한국어 마크다운. 인사말·메타 설명 금지. 실제 대사는 따옴표 안에 토씨까지, 모든 구간에 타임코드를 붙인다.'
+].join('\n');
+
+/* ------------------------------------------------------------------
    v2.1 · IP 기반 간단 rate limit (Cache API)
    - 연타·매크로로 Gemini/YouTube 할당량이 타는 것을 막는다.
    - caches.default가 없는 환경(로컬 테스트)에서는 통과시킨다.
@@ -127,6 +142,10 @@ async function handleGenerate(request, env) {
     ? Math.min(1.2, Math.max(0, body.temperature))
     : 0.72;
 
+  /* v3.1 · 요청별 system이 오면 서버 지침 뒤에 덧붙인다 (교체하지 않는다) */
+  const reqSystem = String(body.system || '').trim();
+  const systemText = reqSystem ? (TV_WRITER_SYSTEM + '\n\n[요청별 추가 지침]\n' + reqSystem.slice(0, 8000)) : TV_WRITER_SYSTEM;
+
   let lastStatus = 500;
   let lastMsg = 'Gemini 호출 실패';
 
@@ -138,6 +157,7 @@ async function handleGenerate(request, env) {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }, ...imageParts] }],
+          systemInstruction: { role: 'system', parts: [{ text: systemText }] },
           generationConfig: { temperature, maxOutputTokens: 2800 },
         }),
       });
@@ -851,8 +871,8 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '3.0',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript'],
+      version: '3.1',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'tv-writer'],
       hasKey: Boolean(env && env.GEMINI_API_KEY),
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,

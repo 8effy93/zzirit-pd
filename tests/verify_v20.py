@@ -260,7 +260,7 @@ def run():
         pg2.click("#panel-script [data-submit]")
         pg2.wait_for_timeout(2200)
         local_txt = pg2.inner_text("#out-script")
-        check("내장 엔진도 4단 구성", all(k in local_txt for k in ("훅", "전개", "반전", "결말 카타르시스")), local_txt[:200])
+        check("내장 엔진도 TV 작가 런다운(로그라인·콜드 오픈·떡밥·런다운)", all(k in local_txt for k in ("로그라인", "콜드 오픈", "떡밥", "런다운", "화면 — 인서트")), local_txt[:200])
         check("내장 엔진 예상 변수 표", "예상 변수" in local_txt)
         check("내장 엔진 10개 도구 연결", "10개 도구로 넘기기" in local_txt)
         check("내장 엔진 콘솔 오류 0", not err2, err2[:2])

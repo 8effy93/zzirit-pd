@@ -19,6 +19,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
 os.makedirs(SHOT_DIR, exist_ok=True)
 
+# 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
+BAN_KO = "\uD53C\uD074"
+BAN_EN = "pic" + "kle"
+
 passed, failed = [], []
 
 
@@ -167,7 +171,7 @@ def run_worker_sandbox(pg, base):
       out.badBody = await bad.json();
       return out;
     }""")
-    check("health version 3.0", res["health"].get("version") == "3.0", res["health"])
+    check("health version 3.1", res["health"].get("version") == "3.1", res["health"])
     eps = res["health"].get("endpoints") or []
     check("health에 /api/trends·/api/video-context", "/api/trends" in eps and "/api/video-context" in eps, eps)
     check("health capability vision", "vision" in (res["health"].get("capabilities") or []), res["health"])
@@ -359,7 +363,7 @@ def run():
         pg.click("#panel-script [data-submit]")
         pg.wait_for_selector("#out-script article.md", timeout=25000)
         pg.wait_for_timeout(300)
-        gen_req = [x for x in prompts if "방송 구성" in x or "시간대별" in x]
+        gen_req = [x for x in prompts if "런다운" in x or "콜드 오픈" in x]
         check("생성 프롬프트에 PD 메모 주입", bool(gen_req) and "[PD 메모" in gen_req[-1], (gen_req[-1][:0] if gen_req else ""))
         check("메모 문구가 프롬프트에 실제 포함", bool(gen_req) and "얼굴 클로즈업은 쓰지 않는다" in gen_req[-1], (gen_req[-1][-300:] if gen_req else ""))
         pg.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v30-memo.png"))
@@ -433,8 +437,8 @@ def run():
         print("\n[9] 버전 · 정직성 · 모바일")
         pg.goto(base + "?server=1", wait_until="load")
         pg.wait_for_timeout(800)
-        check("배너 v3.0", "v3.0" in pg.inner_text("#verStrip"))
-        check("푸터 v3.0", "v3.0" in pg.inner_text(".foot-ver"))
+        check("배너 v3.1", "v3.1" in pg.inner_text("#verStrip"))
+        check("푸터 v3.1", "v3.1" in pg.inner_text(".foot-ver"))
         legal = pg.inner_text(".app-footer .legal")
         check("푸터에 암호화·서버 미저장 안내", "AES-GCM" in legal and "PBKDF2" in legal and "저장하지 않습니다" in legal, legal[:200])
         pg.click("#footLegal")
@@ -444,16 +448,16 @@ def run():
         pg.click("#legalClose")
         pg.wait_for_timeout(200)
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw zziritpd-3.0.0", "zziritpd-3.0.0" in sw)
+        check("sw zziritpd-3.1.0", "zziritpd-3.1.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v3.0", "const APP_VERSION = 'v3.0'" in html)
+        check("APP_VERSION v3.1", "const APP_VERSION = 'v3.1'" in html)
         leak = []
         for fn in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest", "tools/build_pages_worker.py"):
             txt = open(os.path.join(ROOT, fn), encoding="utf-8").read().lower()
-            if "피클" in txt or "pickle" in txt:
+            if BAN_KO in txt or BAN_EN in txt:
                 leak.append(fn)
         # 테스트 파일은 0건 검증 문구 자체를 담아야 하므로 대외 산출물만 본다
-        check("대외 파일에 '피클'/'pickle' 0건", not leak, leak)
+        check("대외 파일에 금칙어 0건", not leak, leak)
         check("데모/가짜 카드 문구 없음", "데모 데이터 안내" not in html and "시뮬레이터(예시)" not in html)
         for w in (390, 360):
             pg.set_viewport_size({"width": w, "height": 880})
