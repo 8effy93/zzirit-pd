@@ -101,7 +101,7 @@ def static_checks():
     # ③ 프로필 연동
     check("프로필 기본 장르 select", 'id="pf-genre"' in idx and 'id="pf-genre-custom"' in idx)
     check("프로필 장르 저장", "genre: genre," in idx and "String(p.genre || '').trim()" in idx)
-    check("프로필 장르가 요약·판정에 포함", "if (String(p.genre || '').trim()) bits.push('장르 '" in idx and "String(p.genre || '').trim() || String(p.budget" in idx)
+    check("프로필 장르가 요약·판정에 포함", "if (String(p.genre || '').trim()) bits.push('장르 '" in idx and "String(p.genre || '').trim() || String(p.voice" in idx)
     check("백업 페이로드에 profile 포함", "profile: state.profile || {}" in idx)
     check("클라우드 병합이 profile 키 전체 복사", "Object.keys(pb).forEach" in idx and "Object.keys(pb2).forEach" in idx)
 
@@ -116,6 +116,36 @@ def static_checks():
     check("S 런다운 장르 섹션", "장르 맞춤 문법 — 이 장르에서만 통하는 각도" in idx)
     check("03 시사회 장르 점검", "장르 문법 점검" in idx and "sgS.cliches.forEach" in idx)
     check("01 갈증 레이더 장르 빈틈", "const cgaps = (cg && cg.gaps && cg.gaps.length) ? cg.gaps : null;" in idx)
+
+    # ⑥ 유저 간 중복 방지 — 창작 지문 · 최근 출고 각도 · 서버 유사도 게이트
+    check("recent_angles 테이블", "CREATE TABLE IF NOT EXISTS recent_angles" in wrk)
+    check("14일 보관", "const ANGLES_DAYS = 14" in wrk)
+    check("유사도 임계값", "const SIM_JACCARD = 0.35" in wrk)
+    check("한국어 토큰 유사도", "function koTokens(" in wrk and "function simScore(" in wrk and "function titleSimilar(" in wrk)
+    check("회피 프롬프트 블록", "function angleAvoidBlock(" in wrk and "[다른 창작자에게 이미 나간 각도" in wrk)
+    check("자동 재생성 게이트", "[자동 중복 차단 — 재생성 1회]" in wrk and "dedupe.retried" in wrk)
+    check("미사용 발상 축 교체", "const AXES = [" in wrk and "function axisRewrite(" in wrk and "axisShifted: true" in wrk)
+    check("서버가 최종 각도 기록", "async function recordAnglesServer(" in wrk and "recordAnglesServer(env, genre, items)" in wrk)
+    check("각도 API", "path === '/api/angles'" in wrk and "async function handleAngles(" in wrk)
+    check("health capability angle-dedupe", "angle-dedupe" in wrk and "angle-dedupe" in api)
+    check("생성 요청에 kind·budgetMs", "kind: o.kind || ''" in idx and "budgetMs: o.budgetMs || 0" in idx)
+    check("아이디어 요청 kind=ideas", "kind: 'ideas', budgetMs: 32000" in idx)
+    check("창작 지문 시드", "function ensureCreatorSeed(" in idx and "creatorSeed:" in idx)
+    check("화법 4종 DNA", "const SPEECH_STYLES = [" in idx and all(x in idx for x in ["담백한 관찰자", "친근한 1인칭 수다", "차분한 다큐 내레이션", "직설 팩트형"]))
+    check("화법 변주 지수", "function bumpVariation(" in idx and "varIdx" in idx)
+    check("말투 샘플 프로필", 'id="pf-voice"' in idx and "말투 샘플·어미" in idx)
+    check("지문 프롬프트 블록", "function fingerprintBlock(" in idx and "[창작 지문" in idx)
+    check("지문 화면 표시", 'id="ideaFingerprint"' in idx and "자동 축 전환" in idx)
+    check("지문 표시 함수", "function fingerprintText(" in idx and "다른 창작자 각도 " in idx)
+    check("내장 엔진도 지문 시드 사용", "ensureCreatorSeed() + '|' + (Number(state.varIdx) || 0)" in idx)
+    check("서버 응답 avoidedAngles 반영", "avoidedAngles: Number(data.avoidedAngles) || 0" in idx)
+    check("S·세계관도 서버 게이트", "kind: tool === 'script' ? 'script' : tool === 'series' ? 'series' : ''" in idx)
+    check("마크다운 각도 표면 추출", "function proseSurface(" in wrk and "function axisShiftBlock(" in wrk)
+    check("런다운·세계관 축 전환 블록", "axisShiftBlock(topic || '이 주제', ax)" in wrk)
+    check("편집 리듬 4종", "const EDIT_STYLES = [" in idx and all(x in idx for x in ["빠른 도파민 교차컷", "호흡 긴 다큐 롱테이크", "리액션·B롤 대비형", "1인칭 밀착 관찰형"]))
+    check("S 프롬프트에 편집 리듬 주입", "[편집 리듬 — 이 채널 고정]" in idx and "function editStyle(" in idx)
+    check("S 내장 엔진에 편집 리듬 섹션", "## ✂️ 편집 리듬 — " in idx)
+    check("04 세계관 프롬프트에 장르·지문", "genrePromptBlock(),\n        fingerprintBlock(),\n        '채널 주제: '" in idx)
 
     for f in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest"):
         p = os.path.join(ROOT, f)
@@ -158,6 +188,163 @@ def worker_checks(base):
     check("health version 3.4", h.get("version") == "3.4", h.get("version"))
     check("health capability genre-grammar", "genre-grammar" in (h.get("capabilities") or []), h.get("capabilities"))
     check("기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]))
+
+
+WORKER_DEDUPE_JS = r"""
+async () => {
+  const src = await (await fetch('../_worker.js')).text();
+  const cut = src.indexOf('export default {');
+  const W = new Function(src.slice(0, cut) + '; return { handleApi };')();
+
+  const rows = []; let seq = 0;
+  function stmt(sql){
+    const q = String(sql).replace(/\s+/g, ' ').trim();
+    let args = [];
+    const api = {
+      bind(){ args = Array.prototype.slice.call(arguments); return api; },
+      async first(){ if (q.startsWith('SELECT 1 AS ok')) return { ok: 1 }; return null; },
+      async all(){
+        if (q.startsWith('SELECT title, keywords, angle_summary FROM recent_angles')){
+          const g = args[0], since = args[1];
+          const out = rows.filter(r => r.genre === g && String(r.created_at) > String(since))
+            .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 18);
+          return { results: out.map(r => ({ title: r.title, keywords: r.keywords, angle_summary: r.angle_summary })) };
+        }
+        return { results: [] };
+      },
+      async run(){
+        if (q.startsWith('CREATE TABLE IF NOT EXISTS recent_angles')) return { success: true };
+        if (q.startsWith('ALTER TABLE recent_angles')) return { success: true };
+        if (q.startsWith('INSERT INTO recent_angles')){ seq++; rows.push({ id: seq, genre: args[0], title: args[1], keywords: args[2], angle_summary: args[3], created_at: args[4] }); return { success: true }; }
+        if (q.startsWith('DELETE FROM recent_angles WHERE created_at <')){
+          for (let i = rows.length - 1; i >= 0; i--) if (String(rows[i].created_at) < String(args[0])) rows.splice(i, 1);
+          return { success: true };
+        }
+        return { success: true };
+      }
+    };
+    return api;
+  }
+  const DB = { prepare: (s) => stmt(s), batch: async (list) => { const out = []; for (const st of list) out.push(await st.run()); return out; }, dump: () => rows };
+  const env = { GEMINI_API_KEY: 'k1', DB };
+
+  const fresh = new Date(Date.now() - 2 * 86400000).toISOString();
+  const old = new Date(Date.now() - 30 * 86400000).toISOString();
+  rows.push({ id: 1, genre: '테스트장르', title: '새벽 러닝 3일 만에 그만둔 이유', keywords: '새벽 러닝', angle_summary: '새벽 러닝 · 실패 복기 · 새벽 러닝 3일', created_at: fresh });
+  rows.push({ id: 2, genre: '테스트장르', title: '30일 아침 루틴', keywords: '아침 루틴', angle_summary: '아침 루틴 · 타임캡슐 · 30일 루틴', created_at: fresh });
+  rows.push({ id: 3, genre: '테스트장르', title: '옛날 각도', keywords: '옛날', angle_summary: '옛날 · 옛 각도', created_at: old });
+
+  const systems = []; let calls = 0;
+  const CONFLICT = [
+    { kw: '새벽 러닝', title: '새벽 러닝 3일 만에 그만둔 이유', logline: 'x', format: '실패 복기 — y', device: 'z', thumb: 't', hook: 'h', target: '20대', why: 'w', cliche: 'c', clicheWhy: 'cw' },
+    { kw: '물 마시기', title: '물 한 잔의 습관', logline: 'y', format: '생활 밀착 서사 — z', device: 'q', thumb: 't', hook: 'h', target: '20대', why: 'w', cliche: 'c', clicheWhy: 'cw' },
+    { kw: '수면 기록', title: '7일 수면 기록', logline: 'z', format: '타임캡슐 — w', device: 'q', thumb: 't', hook: 'h', target: '20대', why: 'w', cliche: 'c', clicheWhy: 'cw' }
+  ];
+  const PROSE = [
+    '## 🎬 로그라인 & 기획의도 — 새벽 러닝 3일 만에 그만둔 이유',
+    '',
+    '| 항목 | 내용 |',
+    '|---|---|',
+    '| 로그라인 | 새벽 러닝 3일 만에 그만둔 이유, 원인은 의지가 아니었다 |',
+    '',
+    '## 🗒️ 런다운 (큐시트)',
+    '| 01 | 0:00–0:15 | 콜드 오픈 | "3일 만에 그만뒀습니다" |'
+  ].join('\n');
+  const realFetch = window.fetch;
+  window.fetch = async (url, opts) => {
+    const u = String(url && url.url || url);
+    if (u.indexOf('generativelanguage') >= 0) {
+      calls++;
+      const body = JSON.parse(opts.body);
+      systems.push(body.systemInstruction.parts[0].text);
+      const userText = String(body.contents[0].parts[0].text || '');
+      const payloadText = (userText.indexOf('SCRIPT:') === 0 || userText.indexOf('SERIES:') === 0) ? PROSE : JSON.stringify(CONFLICT);
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: payloadText }] } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return realFetch(url, opts);
+  };
+
+  const call = async (path, body) => {
+    const res = await W.handleApi(new Request('https://x.test' + path, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }), env);
+    let j = null; try { j = await res.json(); } catch (e) {}
+    return { status: res.status, body: j };
+  };
+
+  const out = {};
+  out.gen = await call('/api/generate', { prompt: '아이디어 3개 만들어라', system: 's', genre: '테스트장르', kind: 'ideas', budgetMs: 45000 });
+  out.calls = calls;
+  out.systems = systems;
+  out.rowsAfter = DB.dump().map(r => ({ genre: r.genre, title: r.title, keywords: r.keywords, created_at: r.created_at }));
+  out.list = await call('/api/angles?genre=' + encodeURIComponent('테스트장르'));
+  out.cross = await call('/api/generate', { prompt: 'p', system: 's', genre: '다른장르', kind: 'ideas', budgetMs: 45000 });
+  out.crossCalls = calls;
+  out.script = await call('/api/generate', { prompt: 'SCRIPT: 대본 써라', system: 's', genre: '테스트장르', kind: 'script', topic: '새벽 러닝', budgetMs: 45000 });
+  out.series = await call('/api/generate', { prompt: 'SERIES: 6부작 써라', system: 's', genre: '테스트장르', kind: 'series', topic: '새벽 러닝', budgetMs: 45000 });
+  out.rowsFinal = DB.dump().map(r => ({ genre: r.genre, title: r.title, keywords: r.keywords }));
+  out.auth = await call('/api/generate', { prompt: 'p', system: 's' }).catch(() => null);
+  window.fetch = realFetch;
+  return out;
+}
+"""
+
+
+def dedupe_worker_checks(base):
+    print("\n[1-2] 서버 유사도 게이트 — recent_angles 회피·재생성·축 전환")
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--no-sandbox"])
+        pg = b.new_page()
+        pg.goto("%s/tests/sandbox.html" % base)
+        res = pg.evaluate(WORKER_DEDUPE_JS)
+        b.close()
+
+    gen = res.get("gen") or {}
+    gb = gen.get("body") or {}
+    dd = gb.get("dedupe") or {}
+    sys0 = (res.get("systems") or [""])[0]
+    sys1 = (res.get("systems") or ["", ""])[1] if len(res.get("systems") or []) > 1 else ""
+    check("생성 성공", gen.get("status") == 200 and gb.get("ok") is True, gb.get("error"))
+    check("1차 system 에 최근 각도 회피 지시", "[다른 창작자에게 이미 나간 각도" in sys0 and "새벽 러닝" in sys0, sys0[-300:])
+    check("겹치면 1회 자동 재호출", res.get("calls") == 2, res.get("calls"))
+    check("재호출 system 에 차단 목록", "[자동 중복 차단" in sys1 and "새벽 러닝" in sys1, sys1[-300:])
+    check("응답에 dedupe 보고", dd.get("retried") is True and dd.get("checked") == 3, dd)
+    check("재호출 뒤에도 겹치면 축 전환", dd.get("replaced", 0) >= 1, dd)
+    try:
+        items = json.loads(gb.get("text") or "[]")
+    except Exception:
+        items = []
+    check("축 전환된 항목이 JSON 으로 반환", any(x.get("axisShifted") for x in items), [x.get("title") for x in items])
+    check("축 전환 항목은 미사용 발상 축", any(("시점 역전" in str(x.get("format")) or "제약 실험" in str(x.get("format")) or "아카이브 해부" in str(x.get("format")) or "현장 대조" in str(x.get("format")) or "실패 복기" in str(x.get("format"))) for x in items if x.get("axisShifted")), items)
+    check("응답에 avoidedAngles", gb.get("avoidedAngles") == 2, gb.get("avoidedAngles"))
+
+    rows_after = res.get("rowsAfter") or []
+    check("최종 각도를 recent_angles 에 기록", len(rows_after) == 5, len(rows_after))
+    check("기록에 title·keywords 포함", any(r.get("title") and r.get("keywords") for r in rows_after), rows_after[:2])
+    check("14일 지난 각도는 자동 정리", not any(r.get("title") == "옛날 각도" for r in rows_after), [r.get("title") for r in rows_after])
+
+    lst = (res.get("list") or {}).get("body") or {}
+    check("GET /api/angles 목록", lst.get("ok") is True and lst.get("count") == 5, lst.get("count"))
+    check("목록은 익명(작성자 없음)", "user" not in json.dumps(lst).lower() and "author" not in json.dumps(lst).lower())
+
+    scr = (res.get("script") or {}).get("body") or {}
+    sdd = scr.get("dedupe") or {}
+    check("S 런다운도 같은 유사도 게이트", scr.get("ok") is True and sdd.get("kind") == "script", sdd)
+    check("S 런다운 재생성 1회", sdd.get("retried") is True, sdd)
+    check("S 런다운도 축 전환 블록 반환", sdd.get("replaced") == 1 and "🔁 **자동 축 전환**" in (scr.get("text") or "") and "교체 로그라인" in (scr.get("text") or ""), (scr.get("text") or "")[:160])
+    ser = (res.get("series") or {}).get("body") or {}
+    serdd = ser.get("dedupe") or {}
+    check("04 세계관도 같은 게이트", ser.get("ok") is True and serdd.get("kind") == "series", serdd)
+    check("04 세계관도 재생성·축 전환", serdd.get("retried") is True and serdd.get("replaced") == 1, serdd)
+    rows_final = res.get("rowsFinal") or []
+    check("런다운·세계관 각도도 기록", any(r.get("keywords") == "새벽 러닝" for r in rows_final), [r.get("keywords") for r in rows_final][:6])
+    check("기록이 아이디어·런다운·세계관을 함께 담음", len(rows_final) >= 7, len(rows_final))
+
+    cross = (res.get("cross") or {}).get("body") or {}
+    cdd = cross.get("dedupe") or {}
+    check("장르가 다르면 겹치지 않아 재생성 없음", cdd.get("retried") is False and cdd.get("conflicts") == 0, cdd)
 
 
 # ---------------------------------------------------------------- 브라우저
@@ -500,6 +687,13 @@ def profile_checks(base):
         page.wait_for_timeout(1800)
         prof2 = page.evaluate("JSON.parse(localStorage.getItem('pdstudio.v1')||'{}').profile || {}")
         check("프로필 직접 입력 장르 저장", prof2.get("genre") == "낚시", prof2)
+        page.click("#profileBtn")
+        page.wait_for_timeout(250)
+        page.fill("#pf-voice", "~더라고요로 끝냄 · 진짜 안 씀")
+        page.click("#pfSave")
+        page.wait_for_timeout(700)
+        prof3 = page.evaluate("JSON.parse(localStorage.getItem('pdstudio.v1')||'{}').profile || {}")
+        check("말투 샘플 저장", prof3.get("voice") == "~더라고요로 끝냄 · 진짜 안 씀", prof3.get("voice"))
         check("홈이 직접 입력 장르 안내", "낚시" in page.inner_text("#ideaFieldNote"), page.inner_text("#ideaFieldNote"))
         badges2 = page.eval_on_selector_all("[data-genre-badge]", "els => els.map(e => e.textContent.trim())")
         check("도구 배지에 직접 입력 장르", any("직접 입력 · 낚시" in b for b in badges2), badges2[:6])
@@ -537,6 +731,56 @@ def cache_checks(base):
         page.wait_for_timeout(1500)
         titles = [c["t"] for c in cards(page)]
         check("새로고침 후 직접 입력 장르 카드", len(titles) == 3 and all("육아" in t for t in titles), titles)
+        ctx.close()
+        b.close()
+
+
+def fingerprint_checks(base):
+    print("\n[5-2] 창작 지문 — 시드·화법·말투 DNA·중복 방지 표시")
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--no-sandbox"])
+        ctx = b.new_context(viewport={"width": 1440, "height": 1000})
+        page = ctx.new_page()
+        posts, errs = [], []
+        page.on("pageerror", lambda e: errs.append(str(e)[:200]))
+
+        def gen(route):
+            req = route.request
+            if req.method == "GET":
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"ok": True, "hasKey": True, "version": "3.4"}))
+                return
+            posts.append(req.post_data or "")
+            body = json.dumps({"ok": True, "text": json.dumps(IDEAS, ensure_ascii=False), "model": "gemini-test",
+                               "avoidedAngles": 9, "dedupe": {"checked": 3, "conflicts": 1, "retried": True, "replaced": 1}})
+            route.fulfill(status=200, content_type="application/json", body=body)
+        page.route("**/api/generate*", gen)
+        page.goto(base + "/index.html?server=1", wait_until="networkidle")
+        page.wait_for_timeout(1800)
+
+        seed = page.evaluate("JSON.parse(localStorage.getItem('pdstudio.v1')||'{}').creatorSeed || ''")
+        check("creatorSeed 자동 생성·저장", re.match(r"^cs_[a-z0-9]{10,}$", seed or "") is not None, seed)
+        fp = page.inner_text("#ideaFingerprint")
+        check("지문 표시(시드·화법)", fp.startswith("창작 지문 cs_") and "화법" in fp, fp)
+        check("지문에 회피 각도 수", "다른 창작자 각도 9개 회피" in fp, fp)
+        check("화법 4종 중 하나", any(x in fp for x in ["담백한 관찰자", "친근한 1인칭 수다", "차분한 다큐 내레이션", "직설 팩트형"]), fp)
+
+        ip = posts[-1] if posts else ""
+        check("아이디어 프롬프트에 창작 지문", "[창작 지문" in ip and seed in ip, ip[:200])
+        check("프롬프트에 이번 화법", "이번 화법" in ip, ip[:200])
+        check("프롬프트에 kind=ideas", '"kind":"ideas"' in ip or '"kind": "ideas"' in ip, ip[:160])
+        check("프롬프트가 지문 번호를 포함", "지문 번호" in ip, ip[-200:])
+
+        # 내장 엔진도 시드에 따라 다른 3선
+        def local_titles(seed_val):
+            page.evaluate("(sd) => { const o = JSON.parse(localStorage.getItem('pdstudio.v1') || '{}'); o.creatorSeed = sd; o.ideaCache = null; o.ideaField = '게임'; localStorage.setItem('pdstudio.v1', JSON.stringify(o)); }", seed_val)
+            page.goto(base + "/index.html", wait_until="load")
+            page.wait_for_timeout(900)
+            return page.eval_on_selector_all("#ideaGrid .idea-card > b", "els => els.map(e => e.textContent.trim())")
+        t1 = local_titles("cs_aaaaaaaaaaaaaaaa")
+        t2 = local_titles("cs_zzzzzzzzzzzzzzzz")
+        check("내장 엔진 3선 3개", len(t1) == 3 and len(t2) == 3, [len(t1), len(t2)])
+        check("시드가 다르면 내장 엔진 결과도 달라짐", t1 != t2, [t1, t2])
+        check("오류 0", not errs, errs[:3])
         ctx.close()
         b.close()
 
@@ -587,11 +831,13 @@ def main():
     try:
         static_checks()
         worker_checks(base)
+        dedupe_worker_checks(base)
         home_checks(base)
         prompt_checks(base)
         local_engine_checks(base)
         profile_checks(base)
         cache_checks(base)
+        fingerprint_checks(base)
         mobile_checks(base)
     finally:
         httpd.shutdown()

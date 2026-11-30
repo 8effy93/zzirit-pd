@@ -1810,6 +1810,10 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .idea-field .if-lbl{font-size:10px;color:var(--text-3);white-space:nowrap;margin-right:2px}
 .idea-field .if-note{font-size:9.5px;color:var(--text-3);margin-left:auto;line-height:1.45}
 .idea-field[hidden]{display:none}
+/* v3.4 · 창작 지문 표시 */
+.ti-fp{font-size:9.5px;color:var(--text-3);border:1px dashed rgba(161,146,255,.35);border-radius:999px;padding:2px 8px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.ti-fp[hidden]{display:none}
+.idea-card .ic-axis{font-size:8.5px;color:var(--amber);border:1px solid rgba(255,198,92,.35);background:rgba(255,198,92,.08);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap}
 .cb-genre{margin:2px 0 7px;font-size:9.5px;color:var(--text-3);line-height:1.5}
 .cb-genre b{color:var(--accent);font-weight:600}
 /* v3.4 · 장르 문법 표시 */
@@ -2245,6 +2249,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div class="ti-head">
             <h2 id="todayIdeasTitle"><svg class="ic" style="width:14px;height:14px;color:var(--mint)"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선 <span class="hint">채널 메모리 · 스토리 결 · 클리셰 컷</span></h2>
             <div class="ti-acts">
+              <span class="ti-fp" id="ideaFingerprint" hidden></span>
               <span class="ti-cache" id="ideaCacheTag" hidden></span>
               <button class="btn btn-sm btn-ghost" type="button" id="ideasRefresh"><svg class="ic" style="width:11px;height:11px"><use href="#i-refresh"/></svg>다시 뽑기</button>
             </div>
@@ -3548,6 +3553,10 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <label for="pf-taboo">금기 (쓰지 않을 것)</label>
           <input id="pf-taboo" type="text" placeholder="예: 술·도박·정치, 얼굴 클로즈업, 과장 광고 표현" autocomplete="off">
         </div>
+        <div class="field full">
+          <label for="pf-voice">내 평소 말투 1~2줄 <span class="opt">대사·자막 어투에 강제 반영</span></label>
+          <input id="pf-voice" type="text" maxlength="120" placeholder="예: “~더라고요”로 끝냄 · “진짜” 안 씀 · 한 문장 짧게" autocomplete="off">
+        </div>
       </div>
       <div class="pf-preview" id="pfPreview">조건을 채우면 01~05 결과에 자동으로 반영됩니다. 예산을 비우면 장비 구매 제안을 넣지 않습니다.</div>
       <div class="pf-quick">
@@ -3663,6 +3672,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <li><b>🎯 전용 검증 각도</b> — 장르마다 실제로 터지는 각도 2개(게임 “조건 통제 비교·판단 과정 추적”, 뷰티 “반쪽 비교·지속 실측” 등)를 아이디어 포맷 후보와 런다운 섹션에 넣습니다. 같은 주제라도 장르를 바꾸면 제목과 구성이 달라집니다.</li>
           <li><b>🎥 촬영·구성 포인트</b> — HUD 배율·측정기 프레임·줄자·계기판처럼 그 장르에서 화면으로 증명해야 하는 것을 체크리스트와 콜드 오픈에 반영합니다.</li>
           <li><b>🗂️ 내 채널 기본 장르</b> — 프로필에서 12종 또는 직접 입력 장르를 지정하면 localStorage·백업·클라우드로 함께 저장되고, 홈 3선과 도구가 그 장르 문법으로 시작합니다.</li>
+          <li><b>🛡️ 유저 간 중복 방지 (14일)</b> — 같은 장르로 최근 14일 안에 나간 아이디어·런다운·세계관의 각도만 익명으로 모아, 서버가 한국어 토큰 유사도로 직접 검사합니다. 겹치면 차단 목록을 붙여 <b>1회 자동 재생성</b>하고, 그래도 겹치면 <b>미사용 발상 축(시점 역전·제약 실험·아카이브 해부…)</b>으로 교체해 내보냅니다(런다운·세계관은 🔁 교체 제목·로그라인·콜드 오픈 블록).</li>
+          <li><b>🧬 창작 지문 · 화법 · 편집 리듬</b> — 기기마다 다른 <b>creatorSeed</b>와 4가지 화법(담백한 관찰자 / 친근한 1인칭 수다 / 차분한 다큐 내레이션 / 직설 팩트형), 런다운에는 4가지 편집 리듬(빠른 도파민 교차컷 / 긴 다큐 롱테이크 / 리액션·B롤 대비형 / 1인칭 밀착 관찰형)이 배정됩니다. 홈 3선 위에 <b>창작 지문 · 화법 · 회피 각도 수</b>가 표시되고, 프로필의 <b>내 평소 말투 1~2줄</b>이 대사·자막 어투에 반영됩니다.</li>
         </ul>
       </div>
       <div class="news-block">
@@ -4178,7 +4189,10 @@ const state = {
   ideaChips: [],
   ideaField: '',
   storyTone: '',
-  ideaCache: null
+  ideaCache: null,
+  creatorSeed: '',
+  varIdx: 0,
+  avoidCount: 0
 };
 
 function save(){
@@ -4198,7 +4212,9 @@ function save(){
       ideaChips: state.ideaChips || [],
       ideaField: state.ideaField || '',
       storyTone: state.storyTone || '',
-      ideaCache: state.ideaCache || null
+      ideaCache: state.ideaCache || null,
+      creatorSeed: state.creatorSeed || '',
+      varIdx: Number(state.varIdx) || 0
     }));
   }catch(e){ /* quota or private mode: prototype keeps working in memory */ }
   cloudTouch();
@@ -4223,6 +4239,8 @@ function load(){
     if (typeof o.ideaField === 'string') state.ideaField = o.ideaField.slice(0, 20);
     if (typeof o.storyTone === 'string') state.storyTone = o.storyTone.slice(0, 12);
     if (o.ideaCache && typeof o.ideaCache === 'object' && Array.isArray(o.ideaCache.ideas)) state.ideaCache = o.ideaCache;
+    if (typeof o.creatorSeed === 'string') state.creatorSeed = o.creatorSeed.slice(0, 40);
+    if (typeof o.varIdx === 'number') state.varIdx = o.varIdx;
   }catch(e){ /* ignore corrupted storage */ }
 }
 
@@ -4485,6 +4503,7 @@ function openProfile(){
   $('#pf-budget').value = p.budget || '';
   if ($('#pf-limit')) $('#pf-limit').value = p.limit || '';
   if ($('#pf-taboo')) $('#pf-taboo').value = p.taboo || '';
+  if ($('#pf-voice')) $('#pf-voice').value = p.voice || '';
   updateProfilePreview();
   m.hidden = false;
   setTimeout(() => { try{ $('#pf-name').focus(); }catch(e){} }, 60);
@@ -4507,7 +4526,8 @@ function readProfileForm(){
     tone: $('#pf-tone').value || '',
     budget: ($('#pf-budget').value || '').trim(),
     limit: ($('#pf-limit') ? $('#pf-limit').value || '' : '').trim(),
-    taboo: ($('#pf-taboo') ? $('#pf-taboo').value || '' : '').trim()
+    taboo: ($('#pf-taboo') ? $('#pf-taboo').value || '' : '').trim(),
+    voice: ($('#pf-voice') ? $('#pf-voice').value || '' : '').trim()
   };
 }
 function updateProfilePreview(){
@@ -4528,6 +4548,7 @@ function updateProfilePreview(){
   if (p.tone) bits.push('<b>' + TONE_LABEL[p.tone] + '</b> → ' + toneDirect(p));
   if (p.limit) bits.push('<b>촬영 제약</b> → ' + esc(p.limit) + ' (이 조건을 벗어나는 촬영 제안은 나오지 않습니다)');
   if (p.taboo) bits.push('<b>금기</b> → ' + esc(p.taboo) + ' (아이디어·기획에서 제외)');
+  if (p.voice) bits.push('<b>말투 DNA</b> → ' + esc(p.voice) + ' (대사·자막 어투에 강제 반영)');
   if (p.size) bits.push('<b>' + SIZE_LABEL[p.size] + '</b> → ' + sizeRule(p));
   el.innerHTML = '<b>' + profileSummary(p) + '</b><br>' + bits.join('<br>');
 }
@@ -4551,6 +4572,7 @@ function saveProfile(){
   if (String(p.budget || '').trim()) memoAdd('1편 예산 ' + String(p.budget).trim() + '만 원 이하', 'note', 'auto', { weight: 3 });
   if (String(p.tone || '').trim() && TONE_LABEL[p.tone]) memoAdd('말투: ' + TONE_LABEL[p.tone], 'taste', 'auto', { weight: 3 });
   if (String(p.genre || '').trim()) memoAdd('기본 장르: ' + String(p.genre).trim(), 'note', 'auto', { weight: 3 });
+  if (String(p.voice || '').trim()) memoAdd('말투 DNA: ' + String(p.voice).trim(), 'taste', 'auto', { weight: 3 });
   save();
   renderProfileUI();
   if (typeof renderGenreBadges === 'function') renderGenreBadges();
@@ -4615,6 +4637,7 @@ function profilePromptBlock(){
     p.size ? '- 구독자 규모: ' + SIZE_LABEL[p.size] : '',
     p.face ? '- 얼굴 공개: ' + FACE_LABEL[p.face] + ' → ' + (p.face === 'off' ? '얼굴 클로즈업·표정 연기 금지. 손·오버헤드·화면 녹화·B롤로만 구성.' : p.face === 'part' ? '입 아래·손·목소리 중심. 눈 클로즈업 금지.' : '표정 리액션 허용.') : '',
     p.tone ? '- 선호 말투: ' + TONE_LABEL[p.tone] + ' → ' + toneDirect(p) : '',
+    String(p.voice || '').trim() ? '- 말투 샘플·어미: ' + String(p.voice).trim() + ' → 모든 대사·자막을 이 어미와 호흡으로 쓴다.' : '',
     profileBudget(p) ? '- 1편당 예산: ' + comma(profileBudget(p)) + '만 원 → ' + g.note + ' 이 예산을 넘는 장비·로케이션·섭외 제안 금지.' : '',
     String(p.limit || '').trim() ? '- 촬영 제약: ' + String(p.limit).trim() : '',
     String(p.taboo || '').trim() ? '- 금기(절대 쓰지 말 것): ' + String(p.taboo).trim() : '',
@@ -4695,7 +4718,10 @@ async function serverGenerate(prompt, opts){
         system: o.system || '',
         model: activeModel(),
         temperature: typeof o.temperature === 'number' ? o.temperature : 0.9,
-        maxOutputTokens: o.maxOutputTokens || 2600
+        maxOutputTokens: o.maxOutputTokens || 2600,
+        genre: o.genre || genreLabelNow() || '',
+        kind: o.kind || '',
+        budgetMs: o.budgetMs || 0
       }, o.images && o.images.length ? { images: o.images } : {})),
       signal: ctrl ? ctrl.signal : undefined
     });
@@ -4719,7 +4745,7 @@ async function serverGenerate(prompt, opts){
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.text) throw new Error(data.error || ('서버 AI 오류 HTTP ' + res.status));
-  return { text: data.text, model: data.model || '', images: data.images || 0 };
+  return { text: data.text, model: data.model || '', images: data.images || 0, avoidedAngles: Number(data.avoidedAngles) || 0, genre: data.genre || '' };
 }
 
 async function geminiCall(prompt, opts){
@@ -5543,7 +5569,7 @@ async function generate(tool, opts){
     if (rc && rc.scrollIntoView) setTimeout(() => { try{ rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }, 60);
   }
 
-  const seedBase = hashStr(JSON.stringify(v) + '|' + (o.seed || 0) + '|' + (state.seeds[tool] || 0));
+  const seedBase = hashStr(JSON.stringify(v) + '|' + (o.seed || 0) + '|' + (state.seeds[tool] || 0) + '|' + ensureCreatorSeed() + '|' + (Number(state.varIdx) || 0));
   const rnd = rngFrom(seedBase);
 
   let md = '', used = 'local', errMsg = '', extraNote = '';
@@ -5555,7 +5581,7 @@ async function generate(tool, opts){
       const prompt = engine.prompt(v, rnd) + profilePromptBlock() + brainPromptBlock() + memoPromptBlock();
       if (useServer){
         try{
-          const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: tool === 'script' ? 4096 : 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null, timeoutMs: tool === 'script' ? 60000 : undefined });
+          const r = await serverGenerate(prompt, { system: SYSTEM_PROMPT, maxOutputTokens: tool === 'script' ? 4096 : 2600, temperature: 0.9, signal: aiCtl ? aiCtl.signal : null, timeoutMs: tool === 'script' ? 60000 : undefined, kind: tool === 'script' ? 'script' : tool === 'series' ? 'series' : '', topic: String(v.topic || v.field || '') });
           if (r && r.text && r.text.length > 60){ md = r.text; used = 'server'; }
           else throw new Error('응답이 너무 짧습니다');
         }catch(err){
@@ -5868,7 +5894,7 @@ const PROFILE_EMPTY = { name: '', field: '', size: '', face: '', tone: '', budge
 
 function profileAny(p){
   p = p || state.profile || {};
-  return !!(String(p.name || '').trim() || String(p.field || '').trim() || String(p.genre || '').trim() || String(p.budget || '').trim() || p.size || p.face || p.tone || String(p.limit || '').trim() || String(p.taboo || '').trim());
+  return !!(String(p.name || '').trim() || String(p.field || '').trim() || String(p.genre || '').trim() || String(p.voice || '').trim() || String(p.budget || '').trim() || p.size || p.face || p.tone || String(p.limit || '').trim() || String(p.taboo || '').trim());
 }
 function profileBudget(p){
   const n = parseFloat((p || state.profile || {}).budget);
@@ -6041,6 +6067,7 @@ const ENGINES_COMMENTS = {
         saturationBlock(),
         storyToneBlock(),
         genrePromptBlock(),
+        fingerprintBlock(),
         '',
         '출력 구조:',
         '## 진단 요약 (댓글 수, 반복 키워드 — 위 사전 집계와 같은 숫자, 감정 온도, 한 줄 결론)',
@@ -6523,6 +6550,7 @@ const ENGINES_COMMENTS = {
         (v.script || '(없음)'),
         '',
         genrePromptBlock(),
+        fingerprintBlock(),
         '위 장르 문법의 클리셰가 대본·제목에 있으면 “식상함·품격 감점” 표에 그 항목을 넣고, 이 장르 전용 각도로 바꾼 문장을 대안에 써라.',
         '',
         '출력 구조:',
@@ -6865,6 +6893,8 @@ const ENGINES_COMMENTS = {
       return [
         '채널 주제로 3개월(6부작) 연속 시리즈 기획안을 써라.',
         '',
+        genrePromptBlock(),
+        fingerprintBlock(),
         '채널 주제: ' + v.topic,
         '총 예산: ' + (v.budget || 30) + '만 원',
         '촬영 난이도: ' + (v.difficulty || 'mid'),
@@ -9164,6 +9194,94 @@ function genrePromptBlock(){
     '④ 이 장르 시청자가 쓰는 용어와 상황(예: ' + g.gaps.slice(0, 2).map(x => '“' + x.s + '”').join(', ') + ')을 최소 2개 넣어, 다른 장르 영상과 문장이 겹치지 않게 하라.'
   ].join('\n');
 }
+/* ============================================================
+   v3.4 · 창작 지문 — 기기·계정 고유 시드 + 말투 DNA + 화법 변주
+   같은 날짜·같은 장르라도 창작자마다 다른 문장·다른 각도가 나오게 한다.
+   ============================================================ */
+const SPEECH_STYLES = [
+  { key: '관찰자', name: '담백한 관찰자',
+    direct: '담백한 관찰자 — “~더라 / ~였다 / ~편이었다”로 상황을 먼저 두고, 감정 형용사 대신 장면·수치로 말한다.',
+    coldT: '“{topic} — 직접 겪어보니 처음 생각과 반대였습니다.”',
+    bridgeT: '“여기서 잠깐, 말보다 먼저 이 장면을 보시죠.”',
+    hookT: ['“{kw}, {lim} 조건으로 해보니 결과가 예상과 반대였습니다.”', '“{kw}. {lim} 조건에서 달라진 건 숫자 하나였습니다.”'] },
+  { key: '수다', name: '친근한 1인칭 수다',
+    direct: '친근한 1인칭 수다 — “저는요”, “솔직히” 같은 1인칭으로 말을 걸고 짧은 질문으로 끌고 간다. “여러분” 같은 방송국 호칭은 쓰지 않는다.',
+    coldT: '“{topic}, 잠깐만 같이 봐 주세요. 저도 처음엔 몰랐습니다.”',
+    bridgeT: '“잠깐만요, 여기서 하나 짚고 갈게요.”',
+    hookT: ['“{kw}, 솔직히 {lim} 조건이면 저는 포기할 줄 알았습니다.”', '“{kw} 해봤는데요, {lim} 조건에서 완전히 달라졌습니다.”'] },
+  { key: '다큐', name: '차분한 다큐 내레이션',
+    direct: '차분한 다큐 내레이션 — 3인칭 관찰과 짧은 문장으로 서사만 남긴다. 감탄·과장·느낌표 금지.',
+    coldT: '“{topic}. 그날의 기록은 여기서 시작됩니다.”',
+    bridgeT: '“이 지점에서 상황이 바뀝니다.”',
+    hookT: ['“{kw}. {lim} 조건이 만든 차이는 기록으로 남았습니다.”', '“{kw}의 하루, {lim} 조건에서 관찰한 것들.”'] },
+  { key: '팩트', name: '직설 팩트형',
+    direct: '직설 팩트형 — 결론과 숫자를 먼저 말하고 군더더기를 지운다. 수식어·감탄 없이 단문으로 끊는다.',
+    coldT: '“{topic}. 결론부터 말합니다. 조건은 하나였습니다.”',
+    bridgeT: '“숫자로 확인합니다.”',
+    hookT: ['“{kw}. {lim} 조건, 결론부터 말합니다.”', '“{kw}는 {lim} 조건에서 답이 갈렸습니다. 숫자로 보시죠.”'] }
+];
+const EDIT_STYLES = [
+  { key: '도파민', name: '빠른 도파민 교차컷',
+    direct: '1~2초 컷, 3초마다 자막 교체, 결과→과정을 교차. 정적은 반전 지점 1초만.',
+    cuts: '1~2초 컷 · 3초 자막 교체 · 결과와 과정 교차' },
+  { key: '다큐', name: '호흡 긴 다큐 롱테이크',
+    direct: '한 컷 6~10초 유지, 현장음 중심, 자막은 문장 단위로 천천히. 컷 수를 줄인다.',
+    cuts: '6~10초 롱테이크 · 현장음 중심 · 자막 문장 단위' },
+  { key: '대비', name: '리액션·B롤 대비형',
+    direct: 'A롤 리액션과 B롤 인서트를 번갈아 붙이고, 대비가 생기는 지점에서만 컷한다.',
+    cuts: '리액션 ↔ B롤 교차 · 대비 컷 · 자막은 짧은 명사형' },
+  { key: '밀착', name: '1인칭 밀착 관찰형',
+    direct: '핸드헬드 근접, 손·얼굴 일부만, 말보다 호흡과 소리. 컷은 움직임에 맞춰 끊는다.',
+    cuts: '핸드헬드 근접 · 소리 중심 · 움직임에 맞춘 컷' }
+];
+function editStyle(){
+  ensureCreatorSeed();
+  const seed = String(state.creatorSeed) + '|edit|' + dateKey() + '|' + (Number(state.varIdx) || 0) + '|' + genreLabelNow();
+  return EDIT_STYLES[hashStr(seed) % EDIT_STYLES.length];
+}
+function ensureCreatorSeed(){
+  if (!/^cs_[a-z0-9]{10,}$/.test(String(state.creatorSeed || ''))){
+    const r = () => Math.random().toString(36).slice(2, 10);
+    state.creatorSeed = 'cs_' + r() + r();
+    try{ save(); }catch(e){}
+  }
+  return state.creatorSeed;
+}
+function bumpVariation(){
+  state.varIdx = (Number(state.varIdx) || 0) + 1;
+  try{ save(); }catch(e){}
+  return state.varIdx;
+}
+function speechStyle(){
+  ensureCreatorSeed();
+  const seed = String(state.creatorSeed) + '|' + dateKey() + '|' + (Number(state.varIdx) || 0) + '|' + genreLabelNow();
+  return SPEECH_STYLES[hashStr(seed) % SPEECH_STYLES.length];
+}
+function voiceText(){
+  const p = state.profile || {};
+  const bits = [];
+  if (p.tone && TONE_LABEL[p.tone]) bits.push('선호 말투: ' + TONE_LABEL[p.tone]);
+  if (String(p.voice || '').trim()) bits.push('말투 샘플·어미: ' + String(p.voice).trim());
+  if (String(p.taboo || '').trim()) bits.push('금기어(쓰지 말 것): ' + String(p.taboo).trim());
+  return bits.join(' · ');
+}
+function fingerprintBlock(){
+  const st = speechStyle();
+  return [
+    '',
+    '[창작 지문 — 문장·대사가 다른 창작자와 겹치지 않게 하는 장치]',
+    '- 창작자 고유 시드: ' + ensureCreatorSeed() + ' (이 기기·계정에만 있는 값. 비유·예시·소재 선택에 반영하되 화면에 노출하지 마라.)',
+    voiceText() ? '- 말투 DNA: ' + voiceText() + ' → 같은 뜻이어도 이 사람의 어미·호흡으로 쓴다.' : '- 말투 DNA: 지정 없음 — 상투적인 방송국 어투(“자, 그럼”, “여러분”)를 쓰지 않는다.',
+    '- 이번 화법: **' + st.name + '** — ' + st.direct,
+    '- 아이디어마다 문장 첫머리를 다르게 쓴다. 같은 문장 구조를 두 번 쓰지 않는다.',
+    '(지문 번호 ' + (Number(state.varIdx) || 0) + ' · 매번 다른 화법과 소재를 고를 것)'
+  ].join('\n');
+}
+function fingerprintText(){
+  const st = speechStyle();
+  const n = Number(state.avoidCount) || 0;
+  return '창작 지문 ' + ensureCreatorSeed().slice(0, 11) + '… · 화법 ' + st.name + (n ? ' · 다른 창작자 각도 ' + n + '개 회피' : '');
+}
 function genreClicheBanLine(){
   const g = activeGenre();
   if (!g) return '';
@@ -9232,13 +9350,13 @@ const IDEA_TWISTS = [
   '가장 안 좋았던 결과를 결론으로'
 ];
 function brainIdeas(force){
-  if (force) state.ideaSeed = (state.ideaSeed || 0) + 1;
+  if (force){ state.ideaSeed = (state.ideaSeed || 0) + 1; bumpVariation(); }
   try{ save(); }catch(e){}
   const today = dateKey();
   const c = ideaConstraints();
   const condTxt = ideaCondText();
   const prof = state.profile || {};
-  const baseSeed = today + '|' + (brain.channel ? (brain.channel.id || brain.channel.title) : 'none') + '|' + (state.ideaSeed || 0) + '|' + (condTxt || '-') + '|' + (state.ideaField || '');
+  const baseSeed = today + '|' + (brain.channel ? (brain.channel.id || brain.channel.title) : 'none') + '|' + (state.ideaSeed || 0) + '|' + (condTxt || '-') + '|' + (state.ideaField || '') + '|' + ensureCreatorSeed() + '|' + (Number(state.varIdx) || 0);
   const rnd = rngFrom(hashStr(baseSeed));
   const mem = brain.memory;
   const pool = (brain.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
@@ -9347,7 +9465,9 @@ function brainIdeas(force){
   };
   const hookOf = (kw, lim, tw, i) => {
     const firstTw = String(tw).split(',')[0];
-    const base = [
+    const stl = speechStyle();
+    const styled = (stl && stl.hookT && stl.hookT.length) ? String(stl.hookT[i % stl.hookT.length]).replace('{kw}', kw).replace('{lim}', lim.short) : '';
+    const base = styled || [
       '“' + kw + ', ' + lim.short + ' 조건으로 해봤습니다. ' + firstTw + '.”',
       '“이번엔 ' + kw + '입니다. ' + lim.short + ' 조건. ' + firstTw + '.”',
       '“' + firstTw + ' — ' + kw + objJosa(kw) + ' ' + lim.short + ' 조건으로 다시 해봤습니다.”'
@@ -9463,9 +9583,16 @@ function renderIdeasGrid(){
   const grid = $('#ideaGrid');
   if (!grid) return;
   const ideas = state.ideas || [];
+  const fpEl = $('#ideaFingerprint');
+  if (fpEl){
+    fpEl.hidden = false;
+    fpEl.textContent = fingerprintText();
+    const dd = state.lastDedupe;
+    fpEl.title = '창작 지문 = 이 기기·계정 고유 시드 + 오늘의 화법' + (dd ? (' · 유사도 검사 ' + (dd.checked || 0) + '개 · 재생성 ' + (dd.retried ? '1회' : '안 함') + (dd.replaced ? ' · 축 전환 ' + dd.replaced + '개' : '')) : '');
+  }
   grid.innerHTML = ideas.map((it, i) =>
     '<div class="idea-card" role="button" tabindex="0" data-idea="' + i + '">' +
-      '<span class="ic-top"><span class="ic-n">' + it.idx + '</span><span class="ic-src">' + esc(it.src) + '</span></span>' +
+      '<span class="ic-top"><span class="ic-n">' + it.idx + '</span><span class="ic-src">' + esc(it.src) + '</span>' + (it.axisShifted ? '<span class="ic-axis">자동 축 전환</span>' : '') + '</span>' +
       '<b>' + esc(it.title) + '</b>' +
       (it.logline ? '<span class="ic-logl"><b style="font-size:9px;color:var(--text-3);display:block;font-weight:600;margin-bottom:2px">로그라인</b>' + esc(it.logline) + '</span>' : '') +
       '<dl><dt>포맷 결합</dt><dd>' + esc(it.format || '—') + '</dd>' +
@@ -9515,6 +9642,7 @@ function ideaAiPrompt(prevTitles){
     saturationBlock(),
     storyToneBlock(),
     genrePromptBlock(),
+    fingerprintBlock(),
     '내 채널: ' + (m ? (m.name + ' / 최근 ' + m.n + '편 평균 ' + comma(m.avg)) : (String((state.profile || {}).name || '').trim() || '(아직 없음)')),
     '분야/장르: ' + ((activeGenre() ? activeGenre().label : '') || String((state.profile || {}).field || '').trim() || String(state.ideaField || '').trim() || '일상·브이로그'),
     m && m.best.length ? '고성과 포맷: ' + m.best.map(b => b.label + ' ' + ratioStr(b.ratio)).join(', ') : '',
@@ -9599,10 +9727,12 @@ async function refreshIdeas(opts){
     grid.innerHTML = '<div class="idea-card loading" aria-busy="true"><b>' + (o.auto ? '오늘의 아이디어 3선을 준비하는 중…' : '조건과 제외 목록을 반영해 새 3선을 짜는 중…') + '</b><span style="font-size:10.5px;color:var(--text-3)">보통 5~20초 걸립니다. 기다리지 않아도 내장 엔진 결과로 바로 바뀝니다. 오늘 이 조합은 한 번만 만들고 캐시로 다시 씁니다.</span></div>';
     ideaTag('off');
     try{
-      const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 2600, timeoutMs: 26000 });
+      const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 2600, timeoutMs: 42000, kind: 'ideas', budgetMs: 32000 });
       const arr = parseIdeaJson(r && r.text);
       if (!arr || !arr.length) throw new Error('형식을 읽지 못했습니다');
       const src = '내 채널 기억 + 조건';
+      state.avoidCount = Number(r && r.avoidedAngles) || 0;
+      state.lastDedupe = (r && r.dedupe) || null;
       state.ideas = ensureIdeaStory(arr.map((x, i) => ({
         kind: 'brain', idx: i + 1, src: src,
         kw: String(x.kw || '').trim() || '아이디어',
@@ -9616,7 +9746,8 @@ async function refreshIdeas(opts){
         target: String(x.target || '').trim() || '이 채널 기존 시청자',
         format: String(x.format || '').trim(),
         device: String(x.device || '').trim(),
-        why: String(x.why || '').trim() + (condTxt ? ' · 조건 반영: ' + condTxt.slice(0, 40) : '')
+        why: String(x.why || '').trim() + (condTxt ? ' · 조건 반영: ' + condTxt.slice(0, 40) : ''),
+        axisShifted: !!x.axisShifted
       })), local);
       /* 잘린 응답으로 2개만 남으면 내장 엔진 결과로 3선을 채운다 */
       if (state.ideas.length && state.ideas.length < 3){
@@ -9972,6 +10103,8 @@ const ENGINES_SCRIPT = {
         saturationBlock(),
         storyToneBlock(),
         genrePromptBlock(),
+        fingerprintBlock(),
+        '[편집 리듬 — 이 채널 고정] ' + editStyle().name + ' — ' + editStyle().direct + ' → 런다운 표의 컷 길이·자막 타이밍·화면 전환을 이 리듬으로 짜라.',
         '',
         '아이디어/주제: ' + v.topic,
         '제목: ' + (v.title || '(직접 지어라)'),
@@ -10027,7 +10160,8 @@ const ENGINES_SCRIPT = {
         ? '“' + topic + '” 하나로, “' + st.question + '”라는 물음을 따라가는 ' + total + '분.'
         : '“' + topic + '” 하나로, 시청자가 내일 바로 쓸 판단 기준 하나를 남기고 나가는 ' + total + '분.';
       const intent = (st ? st.promise + ' ' : '') + '남길 한 문장 — “' + topicCore + '는 방법의 문제가 아니라 순서의 문제였다.”';
-      const coldLine = hook || (topic + ', 결론부터 말하면 하나는 버리셔야 합니다.');
+      const stl = speechStyle();
+      const coldLine = hook || String(stl.coldT).replace('{topic}', topicCore);
 
       const L = [];
       L.push('## 🎬 로그라인 & 기획의도 — ' + title);
@@ -10102,13 +10236,20 @@ const ENGINES_SCRIPT = {
       L.push('|---|---|---|---|---|---|---|---|');
       const rows = [
         ['01', '0:00–' + mm(coldEnd), '콜드 오픈', '결과 인서트 → 손 인서트 2컷', '첫 3초 무음, 0:03부터 낮은 BGM', '제목 문장 + 숫자 1개', '“' + coldLine + '”', '결과 컷 없으면 대체 컷(도구·손)으로'],
-        ['02', mm(coldEnd) + '–' + mm(setupEnd), '셋업', '정면 미디엄샷, 컷 4초 이내', 'BGM 유지, 목소리 우선', '조건·약속 2줄', '“' + (st ? st.bridge : '오늘은 결론부터 말하고, 이유를 순서대로 풉니다.') + '”', '말이 길어지면 자막으로 대체'],
+        ['02', mm(coldEnd) + '–' + mm(setupEnd), '셋업', '정면 미디엄샷, 컷 4초 이내', 'BGM 유지, 목소리 우선', '조건·약속 2줄', '“' + (st ? st.bridge : stl.bridgeT) + '”', '말이 길어지면 자막으로 대체'],
         ['03', mm(setupEnd) + '–' + mm(devEnd), '전개 — 첫 시도', 'A롤 + B롤 교차(결과·전후)', '현장음 중심', '과정 3단계', '“가장 쉬운 방법부터 해봤습니다. 조건 하나만 바꿨는데요.”', '실패 컷은 지우지 말고 남긴다'],
         ['04', mm(devEnd) + '–' + mm(twistEnd), '비틀기 — 변수 하나', '전후 2분할, 같은 앵글·조명', '반전 1초 정적', '변수 강조 1장', '“여기서 변수를 하나만 바꿉니다. 이게 이 영상의 전부입니다.”', '반전이 약하면 “실패한 이유”로 재구성'],
         ['05', mm(twistEnd) + '–' + mm(payoffEnd), '회수', '떡밥 3개 화면 복기(인서트)', 'BGM 재상승', '회수 문장 3장', '“처음 던진 질문, 지금 답합니다.”', '숫자·영수증·계기판 중 1개는 반드시 화면에'],
         ['06', mm(payoffEnd) + '–' + mm(endAt), '코다', '와이드 → 결과 클로즈업', '잔잔하게, 마지막 0.5초 무음', '질문 1장 + 다음 편 예고', '“다음 편은 ' + (st ? st.question : '이 질문의 반대편') + '으로 이어집니다.”', '구독 요청은 마지막 3초에 한 번만']
       ];
       rows.forEach(r => L.push('| ' + r.join(' | ') + ' |'));
+      L.push('');
+      L.push('## ✂️ 편집 리듬 — ' + editStyle().name);
+      L.push('');
+      L.push('- ' + editStyle().direct);
+      L.push('- 컷 기준: ' + editStyle().cuts);
+      const es = editStyle().key;
+      L.push('- 이 편 적용: ' + (es === '도파민' ? '결과 컷 ↔ 과정 컷을 2초 간격으로 교차, 자막은 3초마다 교체' : es === '다큐' ? '한 컷 6~10초 유지, 첫 컷은 8초, 현장음을 줄이지 않는다' : es === '대비' ? '리액션 컷 뒤에 반드시 B롤 인서트 1컷, 대비 없는 구간은 컷하지 않는다' : '손·호흡 클로즈업으로 시작, 말보다 소리를 먼저 깔고 움직임에 맞춰 컷'));
       L.push('');
       L.push('## 🎙 브릿지 멘트 3곳');
       L.push('');
@@ -10142,6 +10283,7 @@ const ENGINES_SCRIPT = {
       L.push('- **자막**: 제목 1장, 숫자 3장, 구간 제목 6장, 회수 문장 3장, 엔딩 질문 1장');
       L.push('- **음향**: 첫 3초 무음 · 비틀기 직전 1초 정적 · 코다 마지막 0.5초 무음 · BGM은 -12dB 이하');
       L.push('- **소품**: 결과물, 대조군, 영수증, 체크리스트 종이, 마이크·조명');
+      L.push('- **편집 리듬(' + editStyle().name + ')**: ' + editStyle().cuts);
       if (sg) L.push('- **장르(' + sg.label + ')**: ' + (sg.custom ? '이 분야에서 화면으로 증명할 컷 2개를 먼저 정한다' : sg.shoots[0] + ' · ' + sg.shoots[2]));
       L.push('- **마지막 확인**: 첫 15초에 인사가 없는가 · 모든 떡밥이 회수됐는가 · 엔딩이 질문으로 닫히는가');
       L.push('');
@@ -11112,6 +11254,8 @@ function workroomPayload(){
     ideaField: state.ideaField || '',
     ideaSeed: state.ideaSeed || 0,
     storyTone: state.storyTone || '',
+    creatorSeed: state.creatorSeed || '',
+    varIdx: Number(state.varIdx) || 0,
     settings: { model: state.settings.model }
   };
 }
@@ -11156,6 +11300,8 @@ function workroomApply(o, opts){
     if (typeof o.ideaField === 'string') state.ideaField = o.ideaField;
     if (typeof o.ideaSeed === 'number') state.ideaSeed = o.ideaSeed;
     if (typeof o.storyTone === 'string') state.storyTone = o.storyTone.slice(0, 12);
+    if (typeof o.creatorSeed === 'string' && !state.creatorSeed) state.creatorSeed = o.creatorSeed.slice(0, 40);
+    if (typeof o.varIdx === 'number') state.varIdx = Math.max(Number(state.varIdx) || 0, o.varIdx);
     if (o.memo && Array.isArray(o.memo.items)){
       memo.items = o.memo.items.filter(x => x && x.text).slice(0, MEMO_MAX);
       if (typeof o.memo.auto === 'boolean') memo.auto = o.memo.auto;
@@ -11975,6 +12121,8 @@ function cloudMerge(local, remote){
     ideaChips: scalar('ideaChips', []),
     ideaField: scalar('ideaField', ''),
     storyTone: scalar('storyTone', ''),
+    creatorSeed: scalar('creatorSeed', ''),
+    varIdx: Math.max(Number(L.varIdx) || 0, Number(R.varIdx) || 0),
     settings: { model: (first.settings && first.settings.model) || (second.settings && second.settings.model) || state.settings.model }
   };
   const pb = first.profile || {};
@@ -12960,7 +13108,7 @@ function init(){
     if ($('#pf-taboo')) $('#pf-taboo').value = '';
     updateProfilePreview();
   });
-  ['#pf-name', '#pf-field', '#pf-budget', '#pf-limit', '#pf-taboo'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('input', updateProfilePreview); });
+  ['#pf-name', '#pf-field', '#pf-budget', '#pf-limit', '#pf-taboo', '#pf-voice'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('input', updateProfilePreview); });
   /* v3.4 · 기본 장르 — '직접 입력'을 고르면 입력칸을 연다 */
   $('#pf-genre') && $('#pf-genre').addEventListener('change', () => {
     const sel = $('#pf-genre');

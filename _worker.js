@@ -119,6 +119,216 @@ function geminiKeys(env) {
   return out;
 }
 
+/* ------------------------------------------------------------------
+   v3.4 · 코드 레벨 중복 방어 — 한국어 토큰 유사도 + 미사용 발상 축 교체
+   ------------------------------------------------------------------ */
+const SIM_STOP = new Set(['그리고', '하지만', '그래서', '오늘', '이번', '영상', '진짜', '정말', '우리', '제가', '저는', '이거', '그거',
+  '있는', '없는', '하는', '했던', '대한', '위한', '때문', '경우', '사람', '시청자', '유튜브', '콘텐츠', '아이디어', '것을', '수가',
+  '조건', '비교', '방법', '이야기', '장면', '결과', '이유', '기준', '정도', '부분', '느낌', '모습', '생각']);
+
+function koTokens(text) {
+  const t = String(text || '').toLowerCase().replace(/[^가-힣a-z0-9\s]/g, ' ');
+  return t.split(/\s+/)
+    .map((w) => w.replace(/(은|는|이|가|을|를|의|에|에서|으로|로|와|과|도|만|부터|까지|처럼|보다|이다|였다)$/, ''))
+    .filter((w) => w.length >= 2 && !SIM_STOP.has(w) && !/^\d+$/.test(w));
+}
+
+function simScore(aTokens, bTokens) {
+  const A = new Set(aTokens);
+  const B = new Set(bTokens);
+  let inter = 0;
+  A.forEach((w) => { if (B.has(w)) inter++; });
+  const uni = A.size + B.size - inter;
+  return { jaccard: uni ? inter / uni : 0, inter };
+}
+
+function titleSimilar(a, b) {
+  const norm = (x) => String(x || '').replace(/[\s"'“”‘’.,!?·—:;()\[\]]/g, '');
+  const A = norm(a);
+  const B = norm(b);
+  if (!A || !B) return false;
+  if (A === B) return true;
+  const short = A.length < B.length ? A : B;
+  const long = A.length < B.length ? B : A;
+  return short.length >= 8 && long.indexOf(short) >= 0 && short.length / long.length >= 0.6;
+}
+
+function angleConflicts(items, recent) {
+  const hits = [];
+  (items || []).forEach((it, idx) => {
+    const tks = koTokens(String(it.title || '') + ' ' + String(it.kw || '') + ' ' + String(it.format || ''));
+    (recent || []).forEach((r) => {
+      const rtks = koTokens(String(r.title || '') + ' ' + String(r.keywords || '') + ' ' + String(r.angle_summary || ''));
+      const sc = simScore(tks, rtks);
+      if ((sc.jaccard >= SIM_JACCARD && sc.inter >= 2) || titleSimilar(it.title, r.title)) {
+        hits.push({ index: idx, score: Math.max(sc.jaccard, titleSimilar(it.title, r.title) ? 0.9 : 0), recent: r });
+      }
+    });
+  });
+  return hits;
+}
+
+function parseIdeaItems(text) {
+  let t = String(text || '').trim().replace(/```json/gi, '```').replace(/```/g, '').trim();
+  const a = t.indexOf('[');
+  if (a < 0) return null;
+  const body = t.slice(a);
+  const b = body.lastIndexOf(']');
+  const tries = [];
+  if (b > 0) tries.push(body.slice(0, b + 1));
+  tries.push(body);
+  const cut = body.lastIndexOf('}');
+  if (cut > 0) tries.push(body.slice(0, cut + 1) + ']');
+  for (const raw of tries) {
+    try {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        const ok = arr.filter((x) => x && typeof x === 'object' && x.title);
+        if (ok.length) return ok.slice(0, 6);
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
+/* 재호출 뒤에도 겹치면 통과시키지 않고, 아직 쓰지 않은 발상 축으로 강제 교체한다. */
+const AXES = [
+  { name: '시점 역전', desc: '결과를 만든 사람이 아니라 그 결정을 받아들여야 했던 반대편의 시점에서 다시 본다',
+    title: (kw) => '반대편에서 본 ' + kw, logline: (kw) => kw + '를 당연하게 여긴 쪽이 아니라, 그 결정을 견뎌야 했던 쪽에서 다시 본다.',
+    hook: (kw) => '반대편에서 보면 이 장면은 완전히 다릅니다.', device: '같은 장면을 두 시점으로 나눠 교차 편집' },
+  { name: '제약 실험', desc: '조건 하나를 극단으로 묶고 같은 목표에 다시 도전해 무엇이 무너지는지 본다',
+    title: (kw) => kw + ', 조건 하나만 빼고 다시 해봤습니다', logline: (kw) => kw + '에서 조건 하나만 극단으로 묶으면 무엇이 무너지는지 끝까지 본다.',
+    hook: (kw) => '딱 하나만 뺐습니다. 그런데 결과가 달라졌습니다.', device: '제약 하나만 남기고 전 과정을 기록' },
+  { name: '아카이브 해부', desc: '오래된 기록·영수증·자료를 다시 펼쳐 지금 기준과 대조한다',
+    title: (kw) => '3년 전 기록으로 본 ' + kw, logline: (kw) => kw + '에 남아 있던 옛 기록을 지금 기준으로 다시 해부한다.',
+    hook: (kw) => '옛날 기록을 다시 펼쳐봤습니다. 숫자가 달랐습니다.', device: '과거 자료와 현재를 같은 프레임에' },
+  { name: '현장 대조', desc: '같은 시간대의 두 장소·두 사람을 나란히 놓고 차이만 남긴다',
+    title: (kw) => kw + ', 두 곳에서 같은 시간에 해봤습니다', logline: (kw) => kw + '를 서로 다른 두 조건에서 같은 시간에 진행해 차이만 남긴다.',
+    hook: (kw) => '같은 시간, 두 곳에서 시작했습니다.', device: '분할 화면으로 동시 진행' },
+  { name: '실패 복기', desc: '실패한 시도만 모아 원인을 역추적한다',
+    title: (kw) => kw + '에서 실패한 것만 모았습니다', logline: (kw) => kw + '의 실패만 모아 왜 무너졌는지 역추적한다.',
+    hook: (kw) => '성공은 빼고, 실패만 남겼습니다.', device: '실패 컷을 시간 역순으로 재배치' }
+];
+
+function avoidedAxisNames(recent) {
+  const s = new Set();
+  (recent || []).forEach((r) => AXES.forEach((ax) => { if (String(r.angle_summary || '').indexOf(ax.name) >= 0) s.add(ax.name); }));
+  return s;
+}
+
+function pickAxis(usedAxes, blockedAxes) {
+  const free = AXES.filter((a) => !usedAxes.has(a.name) && !blockedAxes.has(a.name));
+  if (free.length) return free[0];
+  const anyFree = AXES.filter((a) => !usedAxes.has(a.name));
+  return anyFree[0] || null;
+}
+
+function axisRewrite(it, ax) {
+  const kw = String(it.kw || '').trim() || '이 주제';
+  return Object.assign({}, it, {
+    title: ax.title(kw),
+    logline: ax.logline(kw),
+    format: ax.name + ' — ' + ax.desc,
+    device: ax.device,
+    hook: ax.hook(kw),
+    why: '자동 축 전환 — 최근 출고작과 소재가 겹쳐 ' + ax.name + ' 축으로 교체했습니다.',
+    axisShifted: true
+  });
+}
+
+async function recordAnglesServer(env, genre, items) {
+  if (!genre || !items || !items.length) return false;
+  if (!(await ensureAnglesTable(env))) return false;
+  const now = new Date().toISOString();
+  const since = new Date(Date.now() - ANGLES_DAYS * 86400000).toISOString();
+  const stmts = [];
+  items.slice(0, 3).forEach((it) => {
+    const title = String(it.title || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    const keywords = [String(it.kw || '').trim(), String(it.format || '').split(' — ')[0]].filter(Boolean).join(' ').slice(0, 60);
+    const summary = [String(it.kw || '').trim(), String(it.format || '').split(' — ')[0], String(it.title || '').slice(0, 26)].filter(Boolean).join(' · ').slice(0, 90);
+    if (!title && !summary) return;
+    stmts.push(env.DB.prepare('INSERT INTO recent_angles (genre, title, keywords, angle_summary, created_at) VALUES (?, ?, ?, ?, ?)').bind(genre, title, keywords, summary || title, now));
+  });
+  if (!stmts.length) return false;
+  stmts.push(env.DB.prepare('DELETE FROM recent_angles WHERE created_at < ?').bind(since));
+  try {
+    await env.DB.batch(stmts);
+  } catch (_) {
+    for (const st of stmts) { try { await st.run(); } catch (e) {} }
+  }
+  return true;
+}
+
+/* 모델·키 폴백 체인 — 성공 시 { text, model, keyIndex } 를 돌려주고, 실패하면 예외 */
+async function geminiChain(apiKeys, modelCandidates, opts) {
+  const { prompt, systemText, imageParts, temperature } = opts;
+  let lastStatus = 500;
+  let lastMsg = 'Gemini 호출 실패';
+  let quotaHit = false;
+  let keyTried = 0;
+  modelLoop:
+  for (const model of modelCandidates) {
+    for (let ki = 0; ki < apiKeys.length; ki++) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKeys[ki])}`;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, ...imageParts] }],
+            systemInstruction: { role: 'system', parts: [{ text: systemText }] },
+            generationConfig: { temperature, maxOutputTokens: 2800 },
+          }),
+        });
+        keyTried++;
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          const text = (data?.candidates?.[0]?.content?.parts || [])
+            .map((p) => p.text || '')
+            .join('')
+            .trim();
+          if (text) return { text, model, keyIndex: ki };
+        }
+        lastStatus = res.status;
+        lastMsg = data?.error?.message || `HTTP ${res.status}`;
+        if (res.status === 429 || res.status === 503) { quotaHit = true; continue; }
+        if (res.status === 404) continue modelLoop;
+        break modelLoop;
+      } catch (e) {
+        lastStatus = 502;
+        lastMsg = e.message || 'network error';
+      }
+    }
+  }
+  const err = new Error(lastMsg);
+  err.status = lastStatus;
+  err.quota = quotaHit;
+  err.tried = keyTried;
+  throw err;
+}
+
+/* 런다운·세계관 같은 마크다운 결과에서 비교할 '각도 표면'(제목·로그라인·도입부)을 뽑는다 */
+function proseSurface(text) {
+  const t = String(text || '');
+  const log = (t.match(/\|[^|\n]*로그라인[^|\n]*\|([^|\n]{2,120})\|/) || [])[1] || '';
+  const h = (t.match(/^##\s+([^\n]{2,80})/m) || [])[1] || '';
+  /* 로그라인·첫 제목이 있으면 그것만 비교한다(본문 전체를 넣으면 희석되어 겹침을 놓친다) */
+  if (log || h) return (String(log).trim() + ' ' + String(h).trim()).trim();
+  return t.slice(0, 160).trim();
+}
+
+function axisShiftBlock(topic, ax) {
+  return [
+    '> 🔁 **자동 축 전환** — 최근 14일 출고작과 각도가 겹쳐, 제목·로그라인·콜드 오픈을 아래 축으로 교체했습니다.',
+    '> 축: **' + ax.name + '** — ' + ax.desc,
+    '',
+    '**교체 제목** — ' + ax.title(topic),
+    '**교체 로그라인** — ' + ax.logline(topic),
+    '**교체 콜드 오픈 0:00–0:03** — ' + ax.hook(topic),
+    ''
+  ].join('\n');
+}
+
 async function handleGenerate(request, env) {
   const apiKeys = geminiKeys(env);
   if (!apiKeys.length) {
@@ -135,9 +345,6 @@ async function handleGenerate(request, env) {
   if (!prompt) return jsonResponse({ ok: false, error: 'prompt가 비어 있습니다.' }, 400);
   if (prompt.length > 30000) return jsonResponse({ ok: false, error: '입력이 너무 깁니다.' }, 400);
 
-  /* v3.0 · 썸네일 같은 이미지를 Gemini Vision에 함께 보낸다.
-     body.image = { mimeType, data } 또는 body.images = [{mimeType, data}, ...]
-     data는 data URL 접두사가 있어도 되고 없어도 된다. */
   const rawImages = Array.isArray(body.images) ? body.images : (body.image ? [body.image] : []);
   const imageParts = [];
   for (const img of rawImages.slice(0, 2)) {
@@ -163,56 +370,131 @@ async function handleGenerate(request, env) {
     ? Math.min(1.2, Math.max(0, body.temperature))
     : 0.72;
 
-  /* v3.1 · 요청별 system이 오면 서버 지침 뒤에 덧붙인다 (교체하지 않는다) */
   const reqSystem = String(body.system || '').trim();
-  const systemText = reqSystem ? (TV_WRITER_SYSTEM + '\n\n[요청별 추가 지침]\n' + reqSystem.slice(0, 8000)) : TV_WRITER_SYSTEM;
+  let systemText = reqSystem ? (TV_WRITER_SYSTEM + '\n\n[요청별 추가 지침]\n' + reqSystem.slice(0, 8000)) : TV_WRITER_SYSTEM;
 
-  let lastStatus = 500;
-  let lastMsg = 'Gemini 호출 실패';
-  let quotaHit = false;
-  let keyTried = 0;
+  /* v3.4 · 같은 장르로 이미 나간 각도를 읽어 회피 지시를 시스템에 넣는다 */
+  const genre = String(body.genre || '').trim().slice(0, 24);
+  const topic = String(body.topic || '').trim().slice(0, 200);
+  let avoided = [];
+  if (genre && dbReady(env)) {
+    avoided = await recentAngles(env, genre);
+    const block = angleAvoidBlock(avoided, genre);
+    if (block) systemText = systemText + '\n\n' + block;
+  }
 
-  modelLoop:
-  for (const model of candidates) {
-    for (let ki = 0; ki < apiKeys.length; ki++) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKeys[ki])}`;
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }, ...imageParts] }],
-            systemInstruction: { role: 'system', parts: [{ text: systemText }] },
-            generationConfig: { temperature, maxOutputTokens: 2800 },
-          }),
-        });
-        keyTried++;
-        const data = await res.json().catch(() => ({}));
-        if (res.ok) {
-          const text = (data?.candidates?.[0]?.content?.parts || [])
-            .map((p) => p.text || '')
-            .join('')
-            .trim();
-          if (text) {
-            return jsonResponse({ ok: true, text, model, via: 'server', keyIndex: ki, keyCount: apiKeys.length, images: imageParts.length });
-          }
+  const started = Date.now();
+  const budgetMs = Math.min(45000, Math.max(8000, Number(body.budgetMs) || 30000));
+  const kind = String(body.kind || '').trim();
+  let first;
+  try {
+    first = await geminiChain(apiKeys, candidates, { prompt, systemText, imageParts, temperature });
+  } catch (e) {
+    const fail = { ok: false, error: e.message || 'Gemini 호출 실패', keys: apiKeys.length, tried: e.tried || 0 };
+    if (e.quota) { fail.code = 'quota'; fail.hint = '공용 키 할당량을 모두 썼습니다. 설정에서 내 Gemini 키를 연결하면 바로 이어집니다.'; }
+    return jsonResponse(fail, e.status >= 400 ? e.status : 502);
+  }
+
+  let text = first.text;
+  let modelUsed = first.model;
+  const keyIndex = first.keyIndex;
+  const dedupe = { threshold: SIM_JACCARD, window: ANGLES_DAYS, kind: kind || 'auto', checked: 0, conflicts: 0, retried: false, replaced: 0, skipped: '' };
+  const isIdeas = kind === 'ideas' || (!kind && /^\s*(\[|```json)/.test(text));
+  const isProse = kind === 'script' || kind === 'series';
+
+  const retryWith = async (blockList, axisHint) => {
+    const elapsed = Date.now() - started;
+    const est = Math.max(3500, elapsed);
+    if (elapsed + est + 2500 > budgetMs) { dedupe.skipped = 'budget'; return null; }
+    const lines = [
+      '[자동 중복 차단 — 재생성 1회]',
+      '방금 초안이 최근 출고작과 소재·제목이 겹쳤다. 아래 각도는 이번 응답에서 절대 쓰지 마라.',
+      blockList.map((a, i2) => (i2 + 1) + '. ' + a).join('\n'),
+      '같은 장르·같은 주제라도 ' + axisHint + ' 같은 다른 발상 축으로 새로 써라. 겹친 항목의 제목·소재는 유지하지 마라.',
+      '첫머리 문장과 콜드 오픈 구성도 서로 다르게 쓴다.'
+    ];
+    try {
+      const second = await geminiChain(apiKeys, [modelUsed, ...candidates.filter((m) => m !== modelUsed)], { prompt, systemText: systemText + '\n\n' + lines.join('\n'), imageParts, temperature });
+      dedupe.retried = true;
+      return second;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  if (isIdeas && genre && dbReady(env)) {
+    let items = parseIdeaItems(text);
+    if (items && items.length) {
+      dedupe.checked = items.length;
+      let hits = angleConflicts(items, avoided);
+      dedupe.conflicts = hits.length;
+      if (hits.length) {
+        const blockList = hits.map((h) => h.recent.angle_summary || h.recent.title).filter(Boolean).filter((v, i2, arr) => arr.indexOf(v) === i2).slice(0, 8);
+        const second = await retryWith(blockList, '시점 역전 · 제약 실험 · 아카이브 해부');
+        if (second) {
+          const items2 = parseIdeaItems(second.text);
+          if (items2 && items2.length) { text = second.text; items = items2; modelUsed = second.model; }
         }
-        lastStatus = res.status;
-        lastMsg = data?.error?.message || `HTTP ${res.status}`;
-        /* 할당량·과부하 → 보조 키로 넘어간다 */
-        if (res.status === 429 || res.status === 503) { quotaHit = true; continue; }
-        /* 없는 모델 → 다음 모델 */
-        if (res.status === 404) continue modelLoop;
-        break modelLoop;
-      } catch (e) {
-        lastStatus = 502;
-        lastMsg = e.message || 'network error';
+      }
+
+      /* 재생성 뒤에도 겹치는 항목은 통과시키지 않고 미사용 발상 축으로 강제 교체 */
+      const again = angleConflicts(items, avoided);
+      dedupe.conflicts = again.length;
+      if (again.length) {
+        const used = new Set(items.map((it) => String(it.format || '').split(' — ')[0]));
+        const blocked = avoidedAxisNames(avoided);
+        let changed = false;
+        items = items.map((it) => {
+          if (!angleConflicts([it], avoided).length) return it;
+          const ax = pickAxis(used, blocked);
+          if (!ax) return it;
+          used.add(ax.name);
+          changed = true;
+          dedupe.replaced++;
+          return axisRewrite(it, ax);
+        });
+        if (changed) text = JSON.stringify(items);
+      }
+
+      try { await recordAnglesServer(env, genre, items); } catch (_) {}
+    }
+  } else if (isProse && genre && dbReady(env)) {
+    /* S 런다운 · 04 세계관 — 제목·로그라인·도입부를 기준으로 같은 게이트를 건다 */
+    const surface = proseSurface(text);
+    const baseItem = { kw: topic, title: surface.slice(0, 120), format: '', logline: surface };
+    dedupe.checked = 1;
+    let hits = angleConflicts([baseItem], avoided);
+    dedupe.conflicts = hits.length;
+    if (hits.length) {
+      const blockList = hits.map((h) => h.recent.angle_summary || h.recent.title).filter(Boolean).filter((v, i2, arr) => arr.indexOf(v) === i2).slice(0, 8);
+      const second = await retryWith(blockList, '시점 역전 · 제약 실험 · 아카이브 해부 · 실패 복기');
+      if (second) {
+        const s2 = proseSurface(second.text);
+        if (s2) {
+          text = second.text;
+          modelUsed = second.model;
+          baseItem.title = s2.slice(0, 120);
+          baseItem.logline = s2;
+        }
+      }
+      const again = angleConflicts([baseItem], avoided);
+      dedupe.conflicts = again.length;
+      if (again.length) {
+        const ax = pickAxis(new Set(), avoidedAxisNames(avoided));
+        if (ax) {
+          text = axisShiftBlock(topic || '이 주제', ax) + '\n' + text;
+          dedupe.replaced = 1;
+        }
       }
     }
+    try { await recordAnglesServer(env, genre, [{ kw: topic, title: baseItem.title, format: '' }]); } catch (_) {}
   }
-  const fail = { ok: false, error: lastMsg, keys: apiKeys.length, tried: keyTried };
-  if (quotaHit) { fail.code = 'quota'; fail.hint = '공용 키 할당량을 모두 썼습니다. 설정에서 내 Gemini 키를 연결하면 바로 이어집니다.'; }
-  return jsonResponse(fail, lastStatus >= 400 ? lastStatus : 502);
+
+  return jsonResponse({
+    ok: true, text, model: modelUsed, via: 'server', keyIndex,
+    keyCount: apiKeys.length, images: imageParts.length,
+    genre: genre || '', avoidedAngles: avoided.length, dedupe
+  });
 }
 
 async function handleYoutube(request, env) {
@@ -564,6 +846,90 @@ async function ensureRecoveryTable(env) {
   } catch (_) {
     return false;
   }
+}
+
+/* ------------------------------------------------------------------
+   v3.4 · 익명 최근 출고 각도 (recent_angles)
+   - 유저 간 아이디어·대사·구성 중복을 막기 위해, 최근 7일간 이 장르로
+     나간 아이디어의 '각도 요약'만 개인정보 없이 저장한다.
+   - /api/generate 가 이 목록을 읽어 프롬프트에 회피 지시로 넣고,
+     /api/angles 가 새 각도를 기록하며 7일 지난 행을 함께 정리한다.
+   ------------------------------------------------------------------ */
+const ANGLES_DAYS = 14;
+const ANGLES_LIMIT = 18;
+const SIM_JACCARD = 0.35; /* 제목·키워드 토큰 Jaccard 기준치 */
+let ANGLES_TABLE_READY = false;
+
+async function ensureAnglesTable(env) {
+  if (!dbReady(env)) return false;
+  if (ANGLES_TABLE_READY) return true;
+  try {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS recent_angles (id INTEGER PRIMARY KEY AUTOINCREMENT, genre TEXT NOT NULL, title TEXT, keywords TEXT, angle_summary TEXT NOT NULL, created_at TEXT NOT NULL)').run();
+    /* 이전 스키마(3열)로 만들어진 DB도 무중단으로 확장한다. 이미 있으면 오류를 무시한다. */
+    try { await env.DB.prepare('ALTER TABLE recent_angles ADD COLUMN title TEXT').run(); } catch (_) {}
+    try { await env.DB.prepare('ALTER TABLE recent_angles ADD COLUMN keywords TEXT').run(); } catch (_) {}
+    ANGLES_TABLE_READY = true;
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function recentAngles(env, genre) {
+  const g = String(genre || '').trim().slice(0, 24);
+  if (!g) return [];
+  if (!(await ensureAnglesTable(env))) return [];
+  const since = new Date(Date.now() - ANGLES_DAYS * 86400000).toISOString();
+  try {
+    const rows = await env.DB.prepare('SELECT title, keywords, angle_summary FROM recent_angles WHERE genre = ? AND created_at > ? ORDER BY created_at DESC LIMIT ' + ANGLES_LIMIT).bind(g, since).all();
+    return ((rows && rows.results) || []).map((r) => ({ title: String(r.title || '').trim(), keywords: String(r.keywords || '').trim(), angle_summary: String(r.angle_summary || '').trim() })).filter((r) => r.angle_summary || r.title).slice(0, ANGLES_LIMIT);
+  } catch (_) {
+    return [];
+  }
+}
+
+function angleAvoidBlock(list, genre) {
+  if (!list || !list.length) return '';
+  return [
+    '[다른 창작자에게 이미 나간 각도 — 절대 반복 금지 · 장르: ' + genre + ']',
+    list.slice(0, ANGLES_LIMIT).map((a, i) => (i + 1) + '. ' + (typeof a === 'string' ? a : (a.angle_summary || a.title || ''))).join('\n'),
+    '위 각도·제목 패턴·소재와 겹치면 안 된다. 같은 장르에서 이미 나간 접근은 버리고, 완전히 다른 시각·검증 방법·촬영 조건으로 설계하라.',
+    '“버린 뻔한 기획” 표에 위 목록 중 최소 1개를 “다른 창작자에게 이미 나간 각도”라는 이유로 넣어라.'
+  ].join('\n');
+}
+
+async function handleAngles(request, env) {
+  if (request.method === 'GET') {
+    let genre = '';
+    try { genre = new URL(request.url).searchParams.get('genre') || ''; } catch (_) {}
+    const list = await recentAngles(env, genre);
+    return jsonResponse({ ok: true, genre: String(genre || '').slice(0, 24), window: ANGLES_DAYS, count: list.length, angles: list }, 200, { 'cache-control': 'no-store' });
+  }
+  let body;
+  try { body = await request.json(); } catch (_) { return jsonResponse({ ok: false, error: '잘못된 JSON 요청입니다.' }, 400); }
+  const genre = String(body.genre || '').trim().slice(0, 24);
+  const list = Array.isArray(body.angles) ? body.angles : [];
+  if (!genre || !list.length) return jsonResponse({ ok: false, error: 'genre와 angles가 필요합니다.' }, 400);
+  if (!(await ensureAnglesTable(env))) return jsonResponse({ ok: false, code: 'no_db', error: 'DB가 연결되지 않았습니다.' }, 503);
+  const now = new Date().toISOString();
+  const since = new Date(Date.now() - ANGLES_DAYS * 86400000).toISOString();
+  const stmts = [];
+  list.slice(0, 6).forEach((a) => {
+    const obj = (a && typeof a === 'object') ? a : { summary: a };
+    const raw = obj.summary || obj.angle_summary || obj.title || '';
+    const summary = String(raw).replace(/\s+/g, ' ').trim().slice(0, 80);
+    const title = String(obj.title || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    const keywords = String(obj.keywords || obj.kw || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (summary || title) stmts.push(env.DB.prepare('INSERT INTO recent_angles (genre, title, keywords, angle_summary, created_at) VALUES (?, ?, ?, ?, ?)').bind(genre, title, keywords, summary || title, now));
+  });
+  if (!stmts.length) return jsonResponse({ ok: false, error: '기록할 각도가 없습니다.' }, 400);
+  stmts.push(env.DB.prepare('DELETE FROM recent_angles WHERE created_at < ?').bind(since));
+  try {
+    await env.DB.batch(stmts);
+  } catch (_) {
+    try { for (const st of stmts) await st.run(); } catch (e) { return jsonResponse({ ok: false, error: '저장에 실패했습니다.' }, 500); }
+  }
+  return jsonResponse({ ok: true, genre, saved: stmts.length - 1, window: ANGLES_DAYS, prunedBefore: since });
 }
 
 async function verifyPassword(row, password) {
@@ -1534,7 +1900,7 @@ async function handleApi(request, env) {
       ok: true,
       service: 'zzirit-pd-api',
       version: '3.4',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar'],
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,
@@ -1542,7 +1908,7 @@ async function handleApi(request, env) {
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,
       endpoints: [
-        '/api/health', '/api/generate', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context',
+        '/api/health', '/api/generate', '/api/angles', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context',
         '/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me',
         '/api/auth/change-password', '/api/auth/recovery-code', '/api/auth/reset-password', '/api/auth/delete',
         '/api/sync/pull', '/api/sync/push'
@@ -1565,6 +1931,9 @@ async function handleApi(request, env) {
   }
   if (request.method === 'POST' && path === '/api/generate') {
     return handleGenerate(request, env);
+  }
+  if ((request.method === 'GET' || request.method === 'POST') && path === '/api/angles') {
+    return handleAngles(request, env);
   }
   if ((request.method === 'GET' || request.method === 'POST') && path === '/api/youtube') {
     return handleYoutube(request, env);
