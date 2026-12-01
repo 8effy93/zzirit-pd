@@ -5006,22 +5006,36 @@ function histSubject(tool, v){
   if (tool === 'shorts') return pick('title', 'url');
   return pick('title', 'topic');
 }
+const HIST_GENERIC = ['기획의도', '로그라인', '런다운', '큐시트', '요약', '개요', '결론', '도입부', '구간', '점수', '체크리스트', '클리셰 컷', '버린 뻔한 기획', '편집 리듬'];
 function histFromMd(tool, md){
   const t = String(md || '');
-  const m = t.match(/^##\s+[^\n]*?—\s*([^\n]{2,70})$/m);
-  if (m) return m[1].replace(/\*\*/g, '').trim();
-  const lg = t.match(/\|\s*로그라인[^|\n]*\|([^|\n]{2,90})\|/);
-  if (lg) return lg[1].replace(/\*\*/g, '').trim();
-  const h = t.match(/^##\s+([^\n]{2,70})$/m);
-  if (h) return h[1].replace(/[#*]/g, '').trim();
+  const clean = x => String(x || '').replace(/\*\*/g, '').replace(/[`#]/g, '').replace(/[\s·]+$/, '').trim();
+  const generic = x => {
+    const k = clean(x).replace(/\s*\([^)]*\)\s*$/, '').trim();
+    return !k || k.length < 4 || HIST_GENERIC.indexOf(k) >= 0 || /^(기획의도|로그라인|런다운|큐시트)$/.test(k);
+  };
+  /* ① 로그라인 표 — 사용자가 만든 편의 한 줄 요약이 가장 쓸모 있다 */
+  const lg = t.match(/^\|[^|\n]*로그라인[^|\n]*\|([^|\n]{10,140})\|/m);
+  if (lg && !generic(lg[1])) return clean(lg[1]).slice(0, 90);
+  /* ② '머리말 — 실제 문장' 형태의 제목 */
+  const m = t.match(/^##\s+[^\n]*?—\s*([^\n]{6,90})$/m);
+  if (m && !generic(m[1])) return clean(m[1]);
+  /* ③ 일반 제목 — '기획의도' 같은 항목 이름은 건너뛴다 */
+  for (const h of (t.match(/^##\s+([^\n]{2,90})$/gm) || [])){
+    const v = h.replace(/^##\s+/, '');
+    if (!generic(v)) return clean(v);
+  }
   const first = t.split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
-  return first.replace(/^[#*\-\s|]+/, '').slice(0, 46);
+  const f = clean(first.replace(/^[\-\s|]+/, ''));
+  return generic(f) ? '' : f.slice(0, 60);
 }
 function migrateHistTitles(){
   let changed = false;
   (state.history || []).forEach(h => {
     const meta = TOOL_META[h.tool] || {};
-    const generic = !h.title || h.title === meta.name || h.title === '런다운' || /^쇼츠 구간 \d$/.test(String(h.title)) || h.title === '썸네일 배틀룸';
+    const subjPart = String(h.title || '').split(' · ').slice(1).join(' · ').trim();
+    const labelOnly = subjPart && HIST_GENERIC.some(g => subjPart === g || subjPart.indexOf(g + ' ') === 0 || subjPart.indexOf(g + '(') === 0);
+    const generic = !h.title || h.title === meta.name || h.title === '런다운' || /^쇼츠 구간 \d$/.test(String(h.title)) || h.title === '썸네일 배틀룸' || labelOnly;
     if (!generic) return;
     const sub = histFromMd(h.tool, h.md);
     if (!sub) return;

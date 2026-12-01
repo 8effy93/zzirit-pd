@@ -268,7 +268,9 @@ def desktop_checks(base):
           o.history = [{ id: 'old1', tool: 'script', title: '런다운', ts: new Date().toISOString(), engine: 'local',
                          md: '## 🎬 로그라인 & 기획의도 — 새벽 러닝 3일 만에 그만둔 이유\\n\\n본문' },
                        { id: 'old2', tool: 'shorts', title: '쇼츠 구간 3', ts: new Date().toISOString(), engine: 'local',
-                         md: '## 🔥 도파민 구간 3곳\\n\\n본문' }];
+                         md: '## 🔥 도파민 구간 3곳\\n\\n본문' },
+                       { id: 'old3', tool: 'script', title: '런다운', ts: new Date().toISOString(), engine: 'server',
+                         md: '## 🎬 로그라인 & 기획의도\\n\\n| 항목 | 내용 |\\n|---|---|\\n| **로그라인** | 매달 자동으로 빠져나가는 구독료 17건을 모두 해지하고 다시 필요한 것만 골라 등록한 실험 |\\n\\n## 기획의도 (이 편이 끝나고 남길 한 문장)\\n\\n본문' }];
           o.profile = {}; localStorage.setItem('pdstudio.v1', JSON.stringify(o));
         }""")
         pg.goto(base + "/index.html", wait_until="load")
@@ -276,6 +278,8 @@ def desktop_checks(base):
         hist3 = {h.get("id"): h.get("title") for h in pg.evaluate("JSON.parse(localStorage.getItem('pdstudio.v1')||'{}').history||[]")}
         check("예전 런다운 기록 제목 복구", hist3.get("old1") == "런다운 · 새벽 러닝 3일 만에 그만둔 이유", hist3.get("old1"))
         check("예전 쇼츠 기록 제목 복구", hist3.get("old2") == "쇼츠 · 🔥 도파민 구간 3곳" or str(hist3.get("old2", "")).startswith("쇼츠 · "), hist3.get("old2"))
+        old3 = str(hist3.get("old3", ""))
+        check("AI 기록은 로그라인에서 제목 복구", old3.startswith("런다운 · ") and "기획의도" not in old3 and "구독료 17건" in old3, old3)
         check("오류 0 (마이그레이션 후)", not errs, errs[:3])
 
         pg.set_viewport_size({"width": 1440, "height": 1000})
