@@ -270,7 +270,9 @@ def desktop_checks(base):
                        { id: 'old2', tool: 'shorts', title: '쇼츠 구간 3', ts: new Date().toISOString(), engine: 'local',
                          md: '## 🔥 도파민 구간 3곳\\n\\n본문' },
                        { id: 'old3', tool: 'script', title: '런다운', ts: new Date().toISOString(), engine: 'server',
-                         md: '## 🎬 로그라인 & 기획의도\\n\\n| 항목 | 내용 |\\n|---|---|\\n| **로그라인** | 매달 자동으로 빠져나가는 구독료 17건을 모두 해지하고 다시 필요한 것만 골라 등록한 실험 |\\n\\n## 기획의도 (이 편이 끝나고 남길 한 문장)\\n\\n본문' }];
+                         md: '## 🎬 로그라인 & 기획의도\\n\\n| 항목 | 내용 |\\n|---|---|\\n| **로그라인** | 매달 자동으로 빠져나가는 구독료 17건을 모두 해지하고 다시 필요한 것만 골라 등록한 실험 |\\n\\n## 기획의도 (이 편이 끝나고 남길 한 문장)\\n\\n본문' },
+                       { id: 'old4', tool: 'script', title: '런다운 · 🎬 로그라인 & 기획의도', ts: new Date().toISOString(), engine: 'server',
+                         md: '## 로그라인 & 기획의도\\n\\n| 로그라인 | 기획의도 | 이 편이 버린 뻔한 접근 |\\n|---|---|---|\\n| 월 20만 원 생존자가 마주한 30일간의 식단, 배고픔보다 잔인한 건 결핍의 무게다. | 결핍이 이성을 어디까지 무너뜨리는지 관찰한다. | 20만 원 아끼는 꿀팁 나열 |\\n\\n## 떡밥 설계\\n\\n| 떡밥 | 던지는 타임코드 |\\n|---|---|\\n| 20만 원의 봉인 | 0:15 |' }];
           o.profile = {}; localStorage.setItem('pdstudio.v1', JSON.stringify(o));
         }""")
         pg.goto(base + "/index.html", wait_until="load")
@@ -280,6 +282,8 @@ def desktop_checks(base):
         check("예전 쇼츠 기록 제목 복구", hist3.get("old2") == "쇼츠 · 🔥 도파민 구간 3곳" or str(hist3.get("old2", "")).startswith("쇼츠 · "), hist3.get("old2"))
         old3 = str(hist3.get("old3", ""))
         check("AI 기록은 로그라인에서 제목 복구", old3.startswith("런다운 · ") and "기획의도" not in old3 and "구독료 17건" in old3, old3)
+        old4 = str(hist3.get("old4", ""))
+        check("표 머리글이 로그라인인 AI 기록도 복구", old4.startswith("런다운 · 월 20만 원 생존자") and "로그라인" not in old4, old4)
         check("오류 0 (마이그레이션 후)", not errs, errs[:3])
 
         pg.set_viewport_size({"width": 1440, "height": 1000})

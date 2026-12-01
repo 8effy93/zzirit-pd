@@ -5006,35 +5006,60 @@ function histSubject(tool, v){
   if (tool === 'shorts') return pick('title', 'url');
   return pick('title', 'topic');
 }
-const HIST_GENERIC = ['기획의도', '로그라인', '런다운', '큐시트', '요약', '개요', '결론', '도입부', '구간', '점수', '체크리스트', '클리셰 컷', '버린 뻔한 기획', '편집 리듬'];
+const HIST_GENERIC = ['기획의도', '로그라인', '런다운', '큐시트', '요약', '개요', '결론', '도입부', '구간', '점수',
+  '체크리스트', '클리셰', '컷', '버린', '뻔한', '기획', '편집', '리듬', '브릿지', '멘트', '떡밥', '설계', '콜드',
+  '오픈', '훅', '자막', '화면', '음향', '이탈', '지점', '시사회', '리포트', '분석', '결과', '본문', '표', '항목',
+  '내용', '타임코드', '텐션', '곡선', '변수', '대비', '촬영', '구성', '넘기기', '도구', '액션', '다음'];
+function histClean(x){
+  return String(x || '').replace(/\*\*/g, '').replace(/[`#]/g, '')
+    .replace(/^[^0-9A-Za-z가-힣]+/, '').replace(/[\s·]+$/, '').trim();
+}
+function histGeneric(x){
+  const k = histClean(x).replace(/\s*\([^)]*\)\s*$/, '').trim();
+  if (!k || k.length < 5) return true;
+  const toks = k.split(/[^0-9A-Za-z가-힣]+/).filter(Boolean);
+  if (!toks.length) return true;
+  return toks.every(t2 => HIST_GENERIC.indexOf(t2) >= 0);
+}
+function histCells(line){
+  return String(line).replace(/^\|/, '').replace(/\|$/, '').split('|')
+    .map(c => c.replace(/\*\*/g, '').replace(/`/g, '').trim());
+}
 function histFromMd(tool, md){
   const t = String(md || '');
-  const clean = x => String(x || '').replace(/\*\*/g, '').replace(/[`#]/g, '').replace(/[\s·]+$/, '').trim();
-  const generic = x => {
-    const k = clean(x).replace(/\s*\([^)]*\)\s*$/, '').trim();
-    return !k || k.length < 4 || HIST_GENERIC.indexOf(k) >= 0 || /^(기획의도|로그라인|런다운|큐시트)$/.test(k);
-  };
-  /* ① 로그라인 표 — 사용자가 만든 편의 한 줄 요약이 가장 쓸모 있다 */
-  const lg = t.match(/^\|[^|\n]*로그라인[^|\n]*\|([^|\n]{10,140})\|/m);
-  if (lg && !generic(lg[1])) return clean(lg[1]).slice(0, 90);
+  const rows = t.split('\n').map(l => l.trim()).filter(l => l.charAt(0) === '|');
+  /* ① 로그라인 — 표 머리글이 '로그라인'이거나 첫 칸이 '로그라인'인 경우 */
+  for (let i = 0; i < rows.length; i++){
+    if (rows[i].indexOf('로그라인') < 0) continue;
+    const cells = histCells(rows[i]);
+    const at = cells.findIndex(c => c.indexOf('로그라인') >= 0);
+    const cand = [];
+    if (at === 0 && cells[1] && cells[1].length >= 10) cand.push(cells[1]);
+    for (let j = i + 1; j < Math.min(rows.length, i + 4); j++){
+      const rc = histCells(rows[j]);
+      if (rc[at] && rc[at].length >= 10) cand.push(rc[at]);
+    }
+    const pick = cand.map(histClean).find(v => v && !histGeneric(v));
+    if (pick) return pick.slice(0, 90);
+  }
   /* ② '머리말 — 실제 문장' 형태의 제목 */
   const m = t.match(/^##\s+[^\n]*?—\s*([^\n]{6,90})$/m);
-  if (m && !generic(m[1])) return clean(m[1]);
-  /* ③ 일반 제목 — '기획의도' 같은 항목 이름은 건너뛴다 */
+  if (m && !histGeneric(m[1])) return histClean(m[1]);
+  /* ③ 일반 제목 — '로그라인 & 기획의도' 같은 항목 이름은 건너뛴다 */
   for (const h of (t.match(/^##\s+([^\n]{2,90})$/gm) || [])){
     const v = h.replace(/^##\s+/, '');
-    if (!generic(v)) return clean(v);
+    if (!histGeneric(v)) return histClean(v);
   }
   const first = t.split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
-  const f = clean(first.replace(/^[\-\s|]+/, ''));
-  return generic(f) ? '' : f.slice(0, 60);
+  const f = histClean(first.replace(/^[\-\s|]+/, ''));
+  return histGeneric(f) ? '' : f.slice(0, 60);
 }
 function migrateHistTitles(){
   let changed = false;
   (state.history || []).forEach(h => {
     const meta = TOOL_META[h.tool] || {};
     const subjPart = String(h.title || '').split(' · ').slice(1).join(' · ').trim();
-    const labelOnly = subjPart && HIST_GENERIC.some(g => subjPart === g || subjPart.indexOf(g + ' ') === 0 || subjPart.indexOf(g + '(') === 0);
+    const labelOnly = !!subjPart && histGeneric(subjPart);
     const generic = !h.title || h.title === meta.name || h.title === '런다운' || /^쇼츠 구간 \d$/.test(String(h.title)) || h.title === '썸네일 배틀룸' || labelOnly;
     if (!generic) return;
     const sub = histFromMd(h.tool, h.md);
