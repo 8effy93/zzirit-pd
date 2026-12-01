@@ -105,7 +105,7 @@ def worker_checks(base):
     check("_worker.js에 클리셰 금지 목록", "오늘은 ~해봤습니다" in src and "Top 5" in src and "무조건 망함" in src)
     check("_worker.js에 클리셰 컷 필수", "버린 뻔한 기획" in src)
     check("_worker.js에 TV 작가 기법(콜드 오픈·떡밥·런다운)", "콜드 오픈" in src and "떡밥" in src and "런다운" in src)
-    check("_worker.js version 3.4", "version: '3.4'" in src)
+    check("_worker.js version 3.5", "version: '3.5'" in src)
     check("_worker.js capability tv-writer", "tv-writer" in src)
 
     with sync_playwright() as p:
@@ -136,7 +136,7 @@ def worker_checks(base):
           return out;
         }""")
         b.close()
-    check("health version 3.4 (실행)", res["health"].get("version") == "3.4", res["health"])
+    check("health version 3.5 (실행)", res["health"].get("version") == "3.5", res["health"])
     check("health capability tv-writer (실행)", "tv-writer" in (res["health"].get("capabilities") or []), res["health"])
     call = [c for c in res["calls"] if "generativelanguage" in c["url"]]
     body = json.loads(call[-1]["body"]) if call else {}
@@ -153,8 +153,8 @@ def static_checks():
     print("\n[2] 정적 검사 — 버전·클리셰 엔진·금칙어")
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-    check("APP_VERSION v3.4", "const APP_VERSION = 'v3.4'" in html)
-    check("sw.js zziritpd-3.4.0", "zziritpd-3.4.0" in sw)
+    check("APP_VERSION v3.5", "const APP_VERSION = 'v3.5'" in html)
+    check("sw.js zziritpd-3.5.0", "zziritpd-3.5.0" in sw)
     check("SYSTEM_PROMPT에 포화 시장 전제", "포화 상태" in html and "수백 편" in html)
     check("SYSTEM_PROMPT에 TV 작가 기법", "콜드 오픈" in html and "떡밥" in html and "런다운" in html)
     check("스토리 결 4종 상수", all(k in html for k in ("STORY_TONES", "'품격'", "'역전'", "'몰입'", "'해부'")))
@@ -227,6 +227,9 @@ def run():
         check("클리셰 컷 표 노출", "버린 뻔한 기획" in cl and "왜 버렸나" in cl and "대신 쓴 각도" in cl, cl[:120])
         check("클리셰 컷 3줄", pg.locator("#ideaCliche tbody tr").count() == 3)
 
+        if pg.evaluate("document.getElementById('ideaAdv').hidden"):
+            pg.click("#ideaAdvToggle")
+            pg.wait_for_timeout(200)
         pg.click('#storyChips [data-story="역전"]')
         pg.wait_for_timeout(1800)
         check("칩 클릭 → 선택 표시", "on" in (pg.get_attribute('#storyChips [data-story="역전"]', "class") or ""))

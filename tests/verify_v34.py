@@ -65,11 +65,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.4", "const APP_VERSION = 'v3.4'" in idx)
-    check("푸터 v3.4", 'class="foot-ver">v3.4' in idx)
-    check("sw.js zziritpd-3.4.0", "const VERSION = 'zziritpd-3.4.0'" in sw)
-    check("_worker.js version 3.4", "version: '3.4'" in wrk)
-    check("worker-api.js version 3.4", "version: '3.4'" in api)
+    check("APP_VERSION v3.5", "const APP_VERSION = 'v3.5'" in idx)
+    check("푸터 v3.5", 'class="foot-ver">v3.5' in idx)
+    check("sw.js zziritpd-3.5.0", "const VERSION = 'zziritpd-3.5.0'" in sw)
+    check("_worker.js version 3.5", "version: '3.5'" in wrk)
+    check("worker-api.js version 3.5", "version: '3.5'" in api)
     check("health capability genre-grammar", "genre-grammar" in wrk and "genre-grammar" in api)
     check("업데이트 소식 v3.4 블록", 'tagv">v3.4' in idx and "장르 12종" in idx)
     check("서버 지침에 장르 문법", "[장르 문법]" in wrk and "[장르 문법]" in api)
@@ -136,7 +136,7 @@ def static_checks():
     check("말투 샘플 프로필", 'id="pf-voice"' in idx and "말투 샘플·어미" in idx)
     check("지문 프롬프트 블록", "function fingerprintBlock(" in idx and "[창작 지문" in idx)
     check("지문 화면 표시", 'id="ideaFingerprint"' in idx and "자동 축 전환" in idx)
-    check("지문 표시 함수", "function fingerprintText(" in idx and "다른 창작자 각도 " in idx)
+    check("지문 표시 함수", "function fingerprintText(" in idx and "내 스타일 · " in idx and "cs_" not in idx.split("function fingerprintText(")[1].split("\n}")[0])
     check("내장 엔진도 지문 시드 사용", "ensureCreatorSeed() + '|' + (Number(state.varIdx) || 0)" in idx)
     check("서버 응답 avoidedAngles 반영", "avoidedAngles: Number(data.avoidedAngles) || 0" in idx)
     check("S·세계관도 서버 게이트", "kind: tool === 'script' ? 'script' : tool === 'series' ? 'series' : ''" in idx)
@@ -185,7 +185,7 @@ def worker_checks(base):
         res = pg.evaluate(WORKER_JS)
         b.close()
     h = res.get("health") or {}
-    check("health version 3.4", h.get("version") == "3.4", h.get("version"))
+    check("health version 3.5", h.get("version") == "3.5", h.get("version"))
     check("health capability genre-grammar", "genre-grammar" in (h.get("capabilities") or []), h.get("capabilities"))
     check("기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]))
 
@@ -760,8 +760,8 @@ def fingerprint_checks(base):
         seed = page.evaluate("JSON.parse(localStorage.getItem('pdstudio.v1')||'{}').creatorSeed || ''")
         check("creatorSeed 자동 생성·저장", re.match(r"^cs_[a-z0-9]{10,}$", seed or "") is not None, seed)
         fp = page.inner_text("#ideaFingerprint")
-        check("지문 표시(시드·화법)", fp.startswith("창작 지문 cs_") and "화법" in fp, fp)
-        check("지문에 회피 각도 수", "다른 창작자 각도 9개 회피" in fp, fp)
+        check("지문 표시(자연어 스타일)", fp.startswith("내 스타일 · ") and "cs_" not in fp, fp)
+        check("지문에 회피 각도 수", "다른 각도 9개 피함" in fp, fp)
         check("화법 4종 중 하나", any(x in fp for x in ["담백한 관찰자", "친근한 1인칭 수다", "차분한 다큐 내레이션", "직설 팩트형"]), fp)
 
         ip = posts[-1] if posts else ""

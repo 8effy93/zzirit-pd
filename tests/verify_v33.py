@@ -60,11 +60,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.4", "const APP_VERSION = 'v3.4'" in idx)
-    check("푸터 v3.4", 'class="foot-ver">v3.4' in idx)
-    check("sw.js zziritpd-3.4.0", "const VERSION = 'zziritpd-3.4.0'" in sw)
-    check("_worker.js version 3.4", "version: '3.4'" in wrk)
-    check("worker-api.js version 3.4", "version: '3.4'" in api)
+    check("APP_VERSION v3.5", "const APP_VERSION = 'v3.5'" in idx)
+    check("푸터 v3.5", 'class="foot-ver">v3.5' in idx)
+    check("sw.js zziritpd-3.5.0", "const VERSION = 'zziritpd-3.5.0'" in sw)
+    check("_worker.js version 3.5", "version: '3.5'" in wrk)
+    check("worker-api.js version 3.5", "version: '3.5'" in api)
     check("health capability daily-cache", "daily-cache" in wrk)
     check("health capability recovery-reset", "recovery-reset" in wrk)
     check("health capability collab-real-channel", "collab-real-channel" in wrk)
@@ -121,7 +121,7 @@ def static_checks():
     # ⑦ 오타
     for bad in ["합처", "램덤", "(신간)"]:
         check("오타 제거 " + bad, bad not in idx)
-    check("⑥ 안내 문구 수정", "기본은 브라우저 저장" in idx and "클라우드 작업실을 연결하면" in idx)
+    check("⑥ 안내 문구 수정", "처음 쓰는 분을 위한 사용법" in idx and "이 작업실에서 하는 일" in idx)
     check("서버 DB에 저장하지 않고 브라우저에만 둡니다 제거", "서버 DB에 저장하지 않고 브라우저에만 둡니다" not in idx)
 
     for f in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest"):
@@ -303,7 +303,7 @@ def worker_checks(base):
         b.close()
 
     h = res.get("health") or {}
-    check("health version 3.4", h.get("version") == "3.4", h.get("version"))
+    check("health version 3.5", h.get("version") == "3.5", h.get("version"))
     check("health aiKeys 3", h.get("aiKeys") == 3, h.get("aiKeys"))
     check("health capability 3종", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]), h.get("capabilities"))
     check("health endpoints 에 계정 관리 4종", all(e in (h.get("endpoints") or []) for e in ["/api/auth/change-password", "/api/auth/recovery-code", "/api/auth/reset-password", "/api/auth/delete"]))

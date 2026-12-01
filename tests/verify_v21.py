@@ -246,6 +246,10 @@ def run():
         check("카드마다 별로 버튼", pg.eval_on_selector_all("#ideaGrid .idea-card [data-idea-reject]", "els=>els.length") == 3)
 
         first_titles = pg.eval_on_selector_all("#ideaGrid .idea-card b", "els=>els.map(e=>e.textContent)")
+        check("세부 조건 기본 접힘(v3.5)", pg.evaluate("document.getElementById('ideaAdv').hidden") is True)
+        pg.click("#ideaAdvToggle")
+        pg.wait_for_timeout(200)
+        check("세부 조건 펼치기", pg.is_visible('#ideaChips [data-idea-chip="무예산 0원"]'))
         pg.click('#ideaChips [data-idea-chip="무예산 0원"]')
         pg.wait_for_timeout(400)
         zero_titles = pg.eval_on_selector_all("#ideaGrid .idea-card b", "els=>els.map(e=>e.textContent)")

@@ -104,7 +104,7 @@ def run():
 
         print("\n[1] 첫 화면 3단 동선")
         heads = pg.eval_on_selector_all("#panel-home .home-step-head b", "els=>els.map(e=>e.textContent)")
-        check("3단 제목(채널·아이디어·도구)", heads == ["채널 기억시키기", "오늘의 아이디어 3선", "도구 실행 · 최근 작업"], heads)
+        check("3단 제목(채널·아이디어·도구)", heads == ["내 채널 맞추기", "오늘의 아이디어 3선", "도구 실행 · 최근 작업"], heads)
         check("중복 큰 카드 묶음(quickGrid) 제거", pg.locator("#quickGrid").count() == 0)
         check("v3.1: 가벼운 루틴 접기·출근 도장 제거", pg.locator("#panel-home details.home-more").count() == 0 and pg.locator("#stampGrid").count() == 0)
         kids = pg.eval_on_selector_all("#panel-home > *", "els=>els.map(e=>e.className||e.tagName)")
@@ -156,6 +156,9 @@ def run():
         pg.wait_for_timeout(300)
         check("같은 칩 다시 누르면 해제", pg.evaluate("JSON.parse(localStorage.getItem('pdstudio.v1')||'{}').ideaField") in ("", None))
 
+        if pg.evaluate("document.getElementById('ideaAdv').hidden"):
+            pg.click("#ideaAdvToggle")
+            pg.wait_for_timeout(200)
         pg.click('#ideaChips [data-idea-chip="무예산 0원"]')
         pg.wait_for_timeout(400)
         zero = cards(pg)
@@ -261,11 +264,11 @@ def run():
 
         print("\n[6] 버전 · 캐시 · 대외 문구")
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
-        check("푸터 버전 v3.4", "v3.4" in pg.inner_text(".foot-ver"))
+        check("푸터 버전 v3.5", "v3.5" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-3.4.0", "zziritpd-3.4.0" in sw)
+        check("서비스워커 캐시 zziritpd-3.5.0", "zziritpd-3.5.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v3.4", "const APP_VERSION = 'v3.4'" in html)
+        check("APP_VERSION v3.5", "const APP_VERSION = 'v3.5'" in html)
         pg.click("[data-news]")
         pg.wait_for_timeout(300)
         news = pg.inner_text("#newsModal")
