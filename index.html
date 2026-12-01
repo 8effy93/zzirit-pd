@@ -12232,7 +12232,7 @@ function cloudAgo(ts){
   return Math.floor(d / 86400000) + '일 전';
 }
 function cloudStatusText(){
-  if (!cloudIsOn()) return '이 브라우저에만 저장 중';
+  if (!cloudIsOn()) return '이 기기에만 저장 중';
   if (cloud.status === 'saving') return '클라우드 저장 중…';
   if (cloud.status === 'error') return '클라우드 저장 실패 · ' + (cloud.error || '다시 시도') ;
   if (!cloud.savedAt) return '클라우드 연결됨 · 첫 저장 준비';
