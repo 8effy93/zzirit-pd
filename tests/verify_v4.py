@@ -72,8 +72,9 @@ def main():
         check("LAB section removed", page.locator(".nav-sec.lab-sec").count() == 0,
               page.locator(".nav-sec.lab-sec").count())
         live_nav = page.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
-        check("rail order 01–10", live_nav[-10:] == ["comments", "format", "screening", "series", "collab",
-                                                  "thumbnail", "ocean", "autopsy", "quest", "shorts"], live_nav)
+        live_tools = [k for k in live_nav if k in ("comments", "format", "screening", "series", "collab", "thumbnail", "ocean", "autopsy", "quest", "shorts")]
+        check("rail order 01–10", live_tools == ["comments", "format", "screening", "series", "collab",
+                                                 "thumbnail", "ocean", "autopsy", "quest", "shorts"], live_nav)
         check("stage-1 profile chips", page.locator(".badge.profile-chip[data-profile-open]").count() >= 5)
         live_badges = page.locator(".head-badges .badge.live-badge").count()
         check("LIVE badges in stage-1 panels", live_badges >= 5, live_badges)

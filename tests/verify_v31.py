@@ -105,7 +105,7 @@ def worker_checks(base):
     check("_worker.js에 클리셰 금지 목록", "오늘은 ~해봤습니다" in src and "Top 5" in src and "무조건 망함" in src)
     check("_worker.js에 클리셰 컷 필수", "버린 뻔한 기획" in src)
     check("_worker.js에 TV 작가 기법(콜드 오픈·떡밥·런다운)", "콜드 오픈" in src and "떡밥" in src and "런다운" in src)
-    check("_worker.js version 3.7", "version: '3.7'" in src)
+    check("_worker.js version 3.7", "version: '3.8'" in src)
     check("_worker.js capability tv-writer", "tv-writer" in src)
 
     with sync_playwright() as p:
@@ -136,7 +136,7 @@ def worker_checks(base):
           return out;
         }""")
         b.close()
-    check("health version 3.5 (실행)", res["health"].get("version") == "3.7", res["health"])
+    check("health version 3.5 (실행)", res["health"].get("version") == "3.8", res["health"])
     check("health capability tv-writer (실행)", "tv-writer" in (res["health"].get("capabilities") or []), res["health"])
     call = [c for c in res["calls"] if "generativelanguage" in c["url"]]
     body = json.loads(call[-1]["body"]) if call else {}
@@ -153,8 +153,8 @@ def static_checks():
     print("\n[2] 정적 검사 — 버전·클리셰 엔진·금칙어")
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-    check("APP_VERSION v3.7", "const APP_VERSION = 'v3.7'" in html)
-    check("sw.js zziritpd-3.7.1", "zziritpd-3.7.1" in sw)
+    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in html)
+    check("sw.js zziritpd-3.8.0", "zziritpd-3.8.0" in sw)
     check("SYSTEM_PROMPT에 포화 시장 전제", "포화 상태" in html and "수백 편" in html)
     check("SYSTEM_PROMPT에 TV 작가 기법", "콜드 오픈" in html and "떡밥" in html and "런다운" in html)
     check("스토리 결 4종 상수", all(k in html for k in ("STORY_TONES", "'품격'", "'역전'", "'몰입'", "'해부'")))
@@ -218,6 +218,8 @@ def run():
         check("출근 도장 카드 제거", pg.locator("#stampGrid").count() == 0 and pg.locator(".clock-card").count() == 0)
         check("3일 루틴 접기 제거", pg.locator("#panel-home details.home-more").count() == 0)
         check("홈 히어로에 게임형 문구 없음", "출근하셨네요" not in pg.inner_text("#panel-home"))
+        pg.click('.rail [data-nav="ideas"]')
+        pg.wait_for_timeout(400)
         check("스토리 결 칩 4개", pg.locator("#storyChips [data-story]").count() == 4)
         labels = pg.eval_on_selector_all("#storyChips [data-story]", "els=>els.map(e=>e.textContent.trim())")
         check("스토리 결 이름 4종 노출", labels == ["품격·인문 다큐", "관점 역전·이면 탐구", "몰입형 실험 서사", "날카로운 팩트 해부"], labels)
@@ -262,6 +264,8 @@ def run():
         pg4.route("**/api/**", api_trunc)
         pg4.goto(base + "?server=1&trunc=1", wait_until="load")
         pg4.wait_for_timeout(900)
+        pg4.click('.rail [data-nav="ideas"]')
+        pg4.wait_for_timeout(300)
         pg4.click("#ideasRefresh")
         pg4.wait_for_timeout(2500)
         check("잘린 JSON이어도 카드 3개", pg4.locator("#ideaGrid .idea-card").count() == 3, pg4.inner_text("#ideaGrid")[:160])

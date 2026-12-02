@@ -4,7 +4,7 @@
    도구 10개가 그대로 열리게 한다. 생성형 AI(Gemini) 호출과 그 응답은
    절대 캐시하지 않고 네트워크로만 보낸다.
    ============================================================ */
-const VERSION = 'zziritpd-3.7.1';
+const VERSION = 'zziritpd-3.8.0';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 

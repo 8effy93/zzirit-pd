@@ -142,7 +142,7 @@ a{color:inherit}
 .brand-txt b{font-size:15px;letter-spacing:-.01em;font-weight:800}
 .brand-txt i{font-style:normal;font-size:11px;color:var(--text-3);letter-spacing:.02em;margin-top:3px}
 
-.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1;padding-right:2px}
+.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1;min-height:0;padding-right:2px}
 .nav-sec{
   display:flex;align-items:center;gap:8px;
   font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
@@ -727,7 +727,7 @@ details.why-card .why-inner{padding:0 14px 14px}
 .cloud-row .cloud-state::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--text-3);flex:0 0 5px}
 .cloud-row.on .cloud-state{color:var(--mint)}
 .cloud-row.on .cloud-state::before{background:var(--mint);box-shadow:0 0 0 3px rgba(69,227,174,.14)}
-.cloud-row .btn{margin-left:auto}
+.cloud-row .btn{margin-left:auto;flex:0 0 auto}
 .cloud-chip .dot{background:var(--text-3)}
 .cloud-chip.on{border-color:rgba(69,227,174,.45);color:var(--mint)}
 .cloud-chip.on .dot{background:var(--mint);box-shadow:0 0 0 3px rgba(69,227,174,.14)}
@@ -1548,7 +1548,7 @@ textarea{min-height:76px}
   .drawer-head .brand-txt b{font-size:13px}
   .drawer-head .brand-txt i{font-size:9.5px}
   .drawer-head .icon-btn{margin-left:auto}
-  .drawer .nav{display:flex;flex-direction:column;overflow-y:auto;gap:1px}
+  .drawer .nav{display:flex;flex-direction:column;overflow-y:auto;gap:1px;min-height:0;flex:1 1 auto}
   .drawer .nav-sec{display:flex;padding:12px 8px 5px}
   .drawer .nav-item{width:100%;padding:7px 8px;border-radius:6px;gap:9px;border:0;background:transparent}
   .drawer .nav-item:hover{background:var(--surface-2)}
@@ -1806,6 +1806,11 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .home-step-head .hs-hint{font-size:10px;color:var(--text-3);line-height:1.45}
 .home-step{display:flex;flex-direction:column;gap:9px}
 .home-step .profile-strip,.home-step .brain-strip{margin-top:0}
+.home-next{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.home-next .hnext{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.home-next .hnext:hover{border-color:var(--accent);color:var(--text)}
+.home-next .hnext .ic{width:12px;height:12px}
+@media (max-width:760px){ .home-next .hnext{height:30px;padding:0 11px;font-size:11px} }
 .idea-field{margin-bottom:8px;align-items:center}
 .idea-field .if-lbl{font-size:10px;color:var(--text-3);white-space:nowrap;margin-right:2px}
 .idea-field .if-note{font-size:9.5px;color:var(--text-3);margin-left:auto;line-height:1.45}
@@ -2380,6 +2385,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <nav class="nav" aria-label="PD 도구">
       <div class="nav-sec"><span>Desk</span></div>
       <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
+      <button class="nav-item" data-nav="ideas" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>오늘의 기획</b><i>아이디어 3선 · 클리셰 컷</i></span><span class="idx tag">ID</span></button>
       <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
       <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
       <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
@@ -2396,6 +2402,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
       <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span><span class="idx">09</span></button>
       <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
+      <div class="nav-sec"><span>Tools · 전체</span></div>
+      <button class="nav-item" data-nav="toolbox" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span><span class="lbl"><b>도구 모음</b><i>10개 도구 · 최근 작업 · 보관함</i></span><span class="idx tag">ALL</span></button>
     </nav>
 
     <div class="rail-foot">
@@ -2462,7 +2470,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div>
             <div class="date" id="homeDate">오늘</div>
             <h1>주제 한 줄이면, <em>촬영 가능한 구성안</em>까지.</h1>
-            <p>오늘 올릴 주제를 적으면 로그라인·콜드 오픈·런다운(큐시트)까지 한 번에 짭니다. 주제가 없으면 아래 <b>오늘의 아이디어 3선</b>에서 고르세요.</p>
+            <p>오늘 올릴 주제를 적으면 로그라인·콜드 오픈·런다운(큐시트)까지 한 번에 짭니다. 주제가 없으면 <b>오늘의 아이디어 3선</b>에서 골라 시작하세요.</p>
             <form class="quick-start" id="homeQuickForm" novalidate>
               <input id="homeQuickTopic" type="text" maxlength="120" placeholder="오늘 만들 주제 한 줄 (예: 한 달 구독료 17건 해지 실험)" autocomplete="off" spellcheck="false" aria-label="바로 시작할 주제">
               <button class="btn btn-primary" type="submit" id="homeQuickGo"><svg class="ic"><use href="#i-zap"/></svg> 런다운 짜기</button>
@@ -2518,9 +2526,23 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </button>
         </div>
 
-        <div class="home-step-head">
-          <span class="hs-n">02</span><b>오늘의 아이디어 3선</b>
-          <span class="hs-hint">마음에 드는 하나를 누르면 런다운(큐시트)까지 바로 이어집니다</span>
+        <div class="home-next" id="homeNext" aria-label="다음 화면으로">
+          <button class="hnext" type="button" data-nav="ideas"><svg class="ic"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선</button>
+          <button class="hnext" type="button" data-nav="toolbox"><svg class="ic"><use href="#i-grid"/></svg>10개 도구 모음</button>
+          <button class="hnext" type="button" data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg>소재로 4단계 기획</button>
+        </div>
+      </section>
+
+      <!-- ================= 기획 · 오늘의 아이디어 3선 ================= -->
+      <section class="panel" id="panel-ideas" data-panel="ideas" hidden>
+        <div class="panel-head">
+          <span class="panel-num">ID</span>
+          <div>
+            <h1>오늘의 기획</h1>
+            <p class="lead">소재가 없어도 여기서 시작합니다. 내 채널 기억·스토리 결·버린 클리셰를 반영해 새 발상 3안을 뽑고, 하나를 고르면 런다운(큐시트)까지 바로 이어집니다.</p>
+            <div class="panel-tags"><span class="badge">무에서 유 3안</span><span class="badge">클리셰 컷</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
+          </div>
+          <div class="head-badges"><span class="badge">IDEA · 기획</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
         </div>
         <section class="today-ideas" id="todayIdeas" aria-labelledby="todayIdeasTitle">
           <div class="ti-head">
@@ -2589,9 +2611,18 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           </div>
         </section>
 
-        <div class="home-step-head">
-          <span class="hs-n">03</span><b>도구 실행 · 최근 작업</b>
-          <span class="hs-hint">필요한 도구만 골라 쓰세요 · 결과는 최근 작업에 쌓입니다</span>
+      </section>
+
+      <!-- ================= 도구 모음 · 최근 작업 · 보관함 ================= -->
+      <section class="panel" id="panel-toolbox" data-panel="toolbox" hidden>
+        <div class="panel-head">
+          <span class="panel-num">ALL</span>
+          <div>
+            <h1>도구 모음</h1>
+            <p class="lead">필요한 도구만 골라 쓰세요. 결과는 최근 작업에 쌓이고, 백업·클라우드는 맨 아래 보관함에서 챙깁니다.</p>
+            <div class="panel-tags"><span class="badge">01–10 도구</span><span class="badge">최근 작업</span><span class="badge">백업·클라우드</span></div>
+          </div>
+          <div class="head-badges"><span class="badge">ALL · 도구</span></div>
         </div>
 
         <section class="all-tools" aria-labelledby="allToolsTitle">
@@ -4056,7 +4087,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v3.7 · PWA</span>
+        <span class="foot-ver">v3.8 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -4098,6 +4129,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
   <nav class="nav" aria-label="전체 PD 도구">
     <div class="nav-sec"><span>Desk</span></div>
     <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
+    <button class="nav-item" data-nav="ideas" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>오늘의 기획</b><i>아이디어 3선 · 클리셰 컷</i></span><span class="idx tag">ID</span></button>
     <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
     <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
     <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
@@ -4114,6 +4146,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
     <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span><span class="idx">09</span></button>
     <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
+    <div class="nav-sec"><span>Tools · 전체</span></div>
+    <button class="nav-item" data-nav="toolbox" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span><span class="lbl"><b>도구 모음</b><i>10개 도구 · 최근 작업 · 보관함</i></span><span class="idx tag">ALL</span></button>
   </nav>
 
   <div class="drawer-foot">
@@ -4128,7 +4162,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 <nav class="m-tabbar" aria-label="주요 화면">
   <button data-nav="home" aria-current="true"><svg class="ic"><use href="#i-home"/></svg><span>홈</span></button>
   <button data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg><span>작업실</span></button>
-  <button type="button" data-drawer><svg class="ic"><use href="#i-grid"/></svg><span>기획</span></button>
+  <button data-nav="ideas"><svg class="ic"><use href="#i-grid"/></svg><span>기획</span></button>
   <button data-nav="screening"><svg class="ic"><use href="#i-users"/></svg><span>시사회</span></button>
   <button data-nav="thumbnail"><svg class="ic"><use href="#i-image"/></svg><span>썸네일</span></button>
   <button data-nav="quest"><svg class="ic"><use href="#i-sparkles"/></svg><span>미션</span></button>
@@ -4374,7 +4408,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v3.5 — 첫 화면 정리와 이어서 하기</b>입니다. 홈 맨 위에 <b>주제 한 줄 입력칸</b>을 두어 아이디어 3선을 기다리지 않고 바로 런다운으로 넘어갈 수 있게 했고, 아이디어의 <b>스토리 결·조건 칩은 [세부 조건]</b>으로 접었습니다. 런다운 결과에는 <b>시사회까지 한 번에 점검</b> 버튼을 달아 화면을 오가며 다시 입력하지 않아도 됩니다. 모든 결과 카드의 복사 버튼은 <b>전체 복사</b>로 바뀌어 표까지 깔끔한 글로 한 번에 복사됩니다. <b>최근 작업</b>에는 도구 이름 대신 실제 주제·제목(예: 런다운 · 한 달 구독료 17건 해지 실험)이 표시됩니다.</p>
+        <p><b>v3.8 — 메뉴마다 그 화면만</b>입니다. 아래쪽 메뉴(홈·작업실·기획·시사회·썸네일·미션)를 누르면 긴 한 페이지의 그 위치로 내려가던 방식에서, <b>해당 화면 하나만 열리는 방식</b>으로 바꿨습니다. 다른 도구는 숨겨져 스크롤해도 따라 나오지 않습니다. 홈은 <b>주제 한 줄 입력 · 편성 데스크 · 내 채널 맞추기</b>까지만 남기고, 오늘의 아이디어 3선은 <b>기획</b> 화면, 10개 도구·최근 작업·보관함은 <b>도구 모음</b> 화면으로 나눴습니다. 10개 도구·기획 작업실 4단계·채널 메모리·런다운·클라우드 작업실은 그대로입니다.</p>
         <p style="margin-top:10px"><b>v3.4 — 장르 12종과 맞춤 문법</b>입니다. 홈의 장르 칩이 <b>게임 · 일상·브이로그 · 테크·리뷰 · 정보·썰 · 요리·먹방 · 뷰티·패션 · 재테크·경제 · 운동·건강 · 여행·캠핑 · 반려동물 · 음악·창작 · 교육·공부</b> 12종과 <b>직접 입력</b>(자동차·육아·낚시 등)으로 늘었습니다. 고른 장르의 <b>클리셰 · 전용 검증 각도 · 촬영 포인트</b>가 아이디어 3선·S 런다운·01 갈증 레이더·03 시사회의 AI 프롬프트와 내장 엔진 양쪽에 들어가, 장르를 바꾸면 결과 각도가 확실히 달라집니다. <b>내 채널 프로필</b>에 기본 장르를 저장하면 홈과 도구가 그 장르로 시작합니다.</p>
         <p style="margin-top:10px"><b>v3.3 — 계정 관리와 정직한 고지</b>입니다. 클라우드 작업실에 <b>비밀번호 변경 · 복구 코드 발급 · 비밀번호 재설정 · 계정 영구 삭제</b>가 붙었고, 홈의 <b>오늘의 아이디어 3선</b>은 하루 한 번만 AI로 만들고 새로고침에는 캐시로 바로 뜹니다(서버 AI 재호출 없음). 05 합방은 <b>상대 @핸들</b>을 넣으면 실제 채널의 최근 영상 15개를 읽어 비교하고, 내 채널 메모리에는 공개 API로 볼 수 없는 <b>스튜디오 지표(CTR·시청 지속·연령·유입)</b>를 직접 넣을 수 있습니다. AI가 아닌 결과에는 <b>내장 엔진 배지</b>를, 시사회에는 <b>AI 페르소나 시뮬레이션</b>임을 분명히 적습니다.</p>
         <p style="margin-top:10px">v3.2에서는 아이디와 비밀번호만 정하면 작업실 전체가 서버(Cloudflare D1)에 자동 저장되어, 폰에서 짜던 편을 PC에서 그대로 이어가게 했습니다. 처음 로그인할 때는 이 기기의 기록을 서버 내용과 <b>합쳐</b> 하나도 지우지 않습니다. 비밀번호는 PBKDF2-SHA256 <b>랜덤</b> 솔트로 해싱해 저장합니다.</p>
@@ -4385,6 +4419,25 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v3.8</span> 메뉴마다 한 화면만 — 홈 · 기획 · 도구 모음 분리 <span class="when">2026. 12. 2</span></h3>
+        <ul>
+          <li><b>🪟 메뉴마다 그 화면만</b> — 홈·작업실·기획·시사회·썸네일·미션을 누르면 아래에 다른 도구가 이어 붙지 않고 <b>그 화면 하나만</b> 열립니다. 스크롤해도 다른 도구가 따라 나오지 않습니다.</li>
+          <li><b>🏠 홈은 시작 화면만</b> — 주제 한 줄 입력·편성 데스크·내 채널 맞추기까지만 두고, 길게 이어지던 아래 내용은 <b>기획</b>과 <b>도구 모음</b> 화면으로 옮겼습니다.</li>
+          <li><b>💡 기획</b> — 오늘의 아이디어 3선(장르·조건·클리셰 컷)만 모은 화면입니다. 소재가 없어도 여기서 새 발상 3안을 뽑아 바로 런다운으로 넘어갑니다.</li>
+          <li><b>🧰 도구 모음</b> — 10개 도구·사용법·최근 작업·보관함(백업·클라우드)을 한 화면에 모았습니다. 메뉴가 길어져도 스크롤로 모두 닿습니다.</li>
+          <li><b>그대로 쓰던 기능</b> — 10개 도구·기획 작업실 4단계·채널 메모리·런다운·클라우드 작업실은 그대로입니다.</li>
+        </ul>
+      </div>
+      <div class="news-block">
+        <h3><span class="tagv">v3.7</span> 첫 화면은 한 줄로, 고급 도구는 결과 뒤에 <span class="when">2026. 12. 2</span></h3>
+        <ul>
+          <li><b>🧵 01 아이디어 뽑기 단순화</b> — 소재 한 줄(또는 예시 버튼)을 넣고 <b>기발한 3안 뽑기</b> 하나만 먼저 보입니다. 꼬기 횟수·장르·해외 포맷·설계도·페르소나·톤·밈·클린 가드는 [세부 설정 열기] 안으로 접었습니다.</li>
+          <li><b>🎬 02 촬영 순서표</b> — 순서표를 만들기 전에는 촬영 분량 계산기와 텐션 곡선을 접어 두고 [순서표 만들기] 한 버튼만 보여줍니다.</li>
+          <li><b>📺 03 미리보기·대본</b> — 첫 화면은 장편 대본이고, What-If·유튜브 피드·AI 전달 패킷·썸네일 합성기는 필요할 때만 엽니다.</li>
+          <li><b>🗂️ 04 촬영 준비·저장</b> — 검수 체크리스트를 먼저 보여주고, 비공개 메모·마스킹 내보내기는 접었습니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v3.6</span> 기획 작업실 — 소재 하나로 네 단계 <span class="when">2026. 12. 2</span></h3>
         <ul>
@@ -5123,6 +5176,8 @@ function closeDrawer(){
 const TOOL_META = {
   flow:      { num: 'F', name: '기획 작업실', title: '기획 작업실 — 소재 하나로 네 단계 완성', icon: 'zap', hint: '소재 → 순서표 → 미리보기 → 촬영 준비', stage: 'Desk' },
   home:      { num: '00', name: '스튜디오', title: '찌릿PD', icon: 'home',   hint: '편성 데스크 · 오늘의 기획', stage: 'Desk' },
+  ideas:     { num: 'ID', name: '오늘의 기획', title: '오늘의 기획 — 아이디어 3선', icon: 'sparkles', hint: '아이디어 3선 · 클리셰 컷', stage: 'Desk' },
+  toolbox:   { num: 'ALL', name: '도구 모음', title: '10개 도구 모음 · 최근 작업 · 보관함', icon: 'grid', hint: '전체 10개 도구 · 최근 작업 · 보관함', stage: 'Desk' },
   channel:   { num: 'CH', name: '내 채널 메모리', title: '내 채널 메모리 — 채널을 기억시키기', icon: 'brain', hint: '채널 연결 · 메모리 카드', stage: 'Brain' },
   episode:   { num: 'EP', name: '에피소드 프로젝트', title: '한 편 완성 · 에피소드 프로젝트', icon: 'film', hint: '한 편 끝까지 · 성과 복기', stage: 'Brain' },
   script:    { num: 'S', name: '런다운', title: '아이디어 → 방송국 런다운(큐시트)', icon: 'film', hint: '로그라인·콜드 오픈·떡밥 회수', stage: 'Brain' },
@@ -5139,7 +5194,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v3.7';
+const APP_VERSION = 'v3.8';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -5179,7 +5234,8 @@ function showView(key, opts){
   try{ history.replaceState(null, '', '#' + key); }catch(e){ /* file:// may restrict */ }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (key === 'flow') flInit();
-  if (key === 'home') renderHome();
+  if (key === 'home' || key === 'ideas' || key === 'toolbox') renderHome();
+  if (key === 'toolbox') renderToolGrid();
   if (key === 'ocean'){ renderOcean(); if (!oceanState.trends && !oceanState.loading) loadOcean(); }
   if (key === 'thumbnail') initBattle();
   if (key === 'format' || key === 'series' || key === 'collab') applyProfileDefaults(key);
@@ -9330,6 +9386,8 @@ function ideaCacheSet(ideas, source){
   state.ideaCache = { sig: ideaSig(), day: dateKey(), at: new Date().toISOString(), source: source || 'local', ideas: ideas.slice(0, 3) };
   try{ save(); }catch(e){}
 }
+/* 방금 새로 뽑은 캐시 시각 — 화면을 옮겨 다시 그려도 '방금 새로 뽑음' 표시를 유지한다 */
+let ideasFreshAt = '';
 function ideaTag(kind){
   const el = $('#ideaCacheTag');
   if (!el) return;
@@ -9337,6 +9395,7 @@ function ideaTag(kind){
   if (kind === 'off'){ el.hidden = true; el.textContent = ''; el.className = 'ti-cache'; return; }
   el.hidden = false;
   if (kind === 'fresh'){
+    ideasFreshAt = String((c && c.at) || '');
     el.className = 'ti-cache hot';
     el.textContent = '방금 새로 뽑음';
     el.title = '방금 새로 만든 3선입니다. 이제 이 조합은 오늘 캐시로 남아 새로고침해도 AI를 다시 부르지 않습니다.';
@@ -10477,7 +10536,8 @@ function renderIdeas(force){
   const c = force ? null : ideaCacheGet();
   if (c){
     state.ideas = c.ideas;
-    ideaTag('cache');
+    /* 이번 화면에서 방금 뽑은 3선이면 화면을 옮겨도 '방금 새로 뽑음' 그대로 */
+    if (ideasFreshAt && ideasFreshAt === String(c.at || '')) ideaTag('fresh'); else ideaTag('cache');
   } else {
     state.ideas = brainIdeas(!!force);
     /* 강제 재생성(채널 변경·별로 등)일 때만 캐시를 갱신한다.
@@ -15237,11 +15297,7 @@ function init(){
       return;
     }
     if (t.closest('[data-idea-jump]')){
-      showView('home');
-      setTimeout(() => {
-        const box = $('#todayIdeas');
-        if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      showView('ideas');
       return;
     }
     if (t.closest('[data-ep-new]')){

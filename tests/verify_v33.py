@@ -60,11 +60,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.7", "const APP_VERSION = 'v3.7'" in idx)
-    check("푸터 v3.7", 'class="foot-ver">v3.7' in idx)
-    check("sw.js zziritpd-3.7.1", "const VERSION = 'zziritpd-3.7.1'" in sw)
-    check("_worker.js version 3.7", "version: '3.7'" in wrk)
-    check("worker-api.js version 3.7", "version: '3.7'" in api)
+    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in idx)
+    check("푸터 v3.8", 'class="foot-ver">v3.8' in idx)
+    check("sw.js zziritpd-3.8.0", "const VERSION = 'zziritpd-3.8.0'" in sw)
+    check("_worker.js version 3.7", "version: '3.8'" in wrk)
+    check("worker-api.js version 3.7", "version: '3.8'" in api)
     check("health capability daily-cache", "daily-cache" in wrk)
     check("health capability recovery-reset", "recovery-reset" in wrk)
     check("health capability collab-real-channel", "collab-real-channel" in wrk)
@@ -303,7 +303,7 @@ def worker_checks(base):
         b.close()
 
     h = res.get("health") or {}
-    check("health version 3.6", h.get("version") == "3.7", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.8", h.get("version"))
     check("health aiKeys 3", h.get("aiKeys") == 3, h.get("aiKeys"))
     check("health capability 3종", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]), h.get("capabilities"))
     check("health endpoints 에 계정 관리 4종", all(e in (h.get("endpoints") or []) for e in ["/api/auth/change-password", "/api/auth/recovery-code", "/api/auth/reset-password", "/api/auth/delete"]))
@@ -413,8 +413,10 @@ def browser_checks(base):
         page.on("pageerror", lambda e: errors.append(str(e)[:160]))
         route_api(page, posts)
         page.goto(base + "/index.html?server=1", wait_until="networkidle")
-        page.wait_for_selector("#ideaGrid .idea-card", timeout=15000)
+        page.wait_for_selector("#ideaGrid .idea-card", state="attached", timeout=15000)
         page.wait_for_timeout(1200)
+        page.click('.rail [data-nav="ideas"]')
+        page.wait_for_timeout(400)
         check("첫 방문에 3선 표시", page.locator("#ideaGrid .idea-card").count() == 3, page.locator("#ideaGrid .idea-card").count())
         check("첫 방문 AI 호출 1회", len(posts) == 1, len(posts))
         first_titles = page.locator("#ideaGrid .idea-card b").all_inner_texts()
@@ -425,13 +427,15 @@ def browser_checks(base):
 
         # 새로고침 → 캐시로 즉시, AI 호출 0
         page.reload(wait_until="networkidle")
-        page.wait_for_selector("#ideaGrid .idea-card", timeout=15000)
+        page.wait_for_selector("#ideaGrid .idea-card", state="attached", timeout=15000)
         page.wait_for_timeout(1500)
         check("새로고침 후 AI 호출 0회(캐시)", len(posts) == 1, len(posts))
         check("새로고침 후 같은 3선", page.locator("#ideaGrid .idea-card b").all_inner_texts() == first_titles)
         check("캐시 태그 표시", "오늘 캐시" in page.inner_text("#ideaCacheTag"), page.inner_text("#ideaCacheTag"))
 
         # 다시 뽑기 → 1회 더 호출
+        page.click('.rail [data-nav="ideas"]')
+        page.wait_for_timeout(400)
         page.click("#ideasRefresh")
         page.wait_for_timeout(2500)
         check("다시 뽑기 → 새 AI 호출 1회", len(posts) == 2, len(posts))
@@ -441,7 +445,7 @@ def browser_checks(base):
         # 두 번째 탭도 캐시 사용
         page2 = ctx.new_page()
         page2.goto(base + "/index.html?server=1", wait_until="networkidle")
-        page2.wait_for_selector("#ideaGrid .idea-card", timeout=15000)
+        page2.wait_for_selector("#ideaGrid .idea-card", state="attached", timeout=15000)
         page2.wait_for_timeout(1200)
         check("두 번째 탭도 AI 호출 없음", len(posts) == 2, len(posts))
         check("콘솔 오류 0", not errors, errors[:3])
@@ -457,6 +461,8 @@ def browser_checks(base):
         route_api(page, posts, ideas_fail=True)
         page.goto(base + "/index.html?server=1", wait_until="networkidle")
         page.wait_for_timeout(2500)
+        page.click('.rail [data-nav="ideas"]')
+        page.wait_for_timeout(400)
         check("할당량 실패 시 내장 엔진 3선", page.locator("#ideaGrid .idea-card").count() == 3)
         note = page.locator("#ideaEngineNote")
         check("아이디어 영역에 엔진 배지", note.is_visible() and "오프라인/할당량 보호 모드(내장 엔진)" in note.inner_text(), note.inner_text()[:120])

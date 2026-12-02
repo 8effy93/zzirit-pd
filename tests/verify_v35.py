@@ -65,11 +65,11 @@ def static_checks():
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.7", "const APP_VERSION = 'v3.7'" in idx)
-    check("푸터 v3.7", 'class="foot-ver">v3.7' in idx)
-    check("sw.js zziritpd-3.7.1", "const VERSION = 'zziritpd-3.7.1'" in sw)
-    check("_worker.js version 3.7", "version: '3.7'" in wrk)
-    check("worker-api.js version 3.7", "version: '3.7'" in api)
+    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in idx)
+    check("푸터 v3.8", 'class="foot-ver">v3.8' in idx)
+    check("sw.js zziritpd-3.8.0", "const VERSION = 'zziritpd-3.8.0'" in sw)
+    check("_worker.js version 3.7", "version: '3.8'" in wrk)
+    check("worker-api.js version 3.7", "version: '3.8'" in api)
     check("worker capability one-tap-flow", "'one-tap-flow'" in wrk and "'one-tap-flow'" in api)
     check("기존 capability 유지(정적)",
           all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'daily-cache'", "'collab-real-channel'"]))
@@ -149,7 +149,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.6", h.get("version") == "3.7", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.8", h.get("version"))
     check("health capability one-tap-flow", "one-tap-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "daily-cache"]))
 
@@ -186,6 +186,8 @@ def desktop_checks(base):
         fp = pg.inner_text("#ideaFingerprint")
         check("지문 표시가 자연어(해시 없음)", fp.startswith("내 스타일 · ") and "cs_" not in fp, fp)
 
+        pg.click('.rail [data-nav="ideas"]')
+        pg.wait_for_timeout(350)
         check("세부 조건 기본 접힘", pg.evaluate("document.getElementById('ideaAdv').hidden") is True)
         check("스토리 결 칩이 처음엔 안 보임", not pg.is_visible('#storyChips [data-story="역전"]'))
         check("아이디어 카드 3개는 바로 보임", pg.locator("#ideaGrid .idea-card").count() == 3)
@@ -199,6 +201,8 @@ def desktop_checks(base):
         check("다시 눌러 접힘", pg.evaluate("document.getElementById('ideaAdv').hidden") is True)
 
         # 주제 한 줄 → 런다운
+        pg.click('.rail [data-nav="home"]')
+        pg.wait_for_timeout(250)
         pg.fill("#homeQuickTopic", TOPIC)
         pg.click("#homeQuickGo")
         pg.wait_for_selector("#out-script article.md", timeout=20000)
@@ -307,11 +311,14 @@ def mobile_checks(base):
         pg.wait_for_timeout(1300)
         hero = pg.eval_on_selector(".hero", "e => e.getBoundingClientRect().height")
         check("모바일 히어로 높이 컴팩트(<340)", hero < 340, hero)
+        check("모바일 빠른 시작 입력 보임", pg.is_visible("#homeQuickTopic"))
+        pg.click('.m-tabbar button[data-nav="ideas"]')
+        pg.wait_for_timeout(450)
+        check("모바일 기획 탭은 기획 화면만", pg.is_visible("#panel-ideas") and not pg.is_visible("#panel-home"))
         card_y = pg.eval_on_selector("#ideaGrid .idea-card", "e => e.getBoundingClientRect().top + window.scrollY")
         check("첫 아이디어 카드가 2화면 안(y<1500)", card_y < 1500, card_y)
         check("모바일에서도 세부 조건 토글 보임", pg.is_visible("#ideaAdvToggle"))
         check("모바일 기본은 세부 조건 접힘", pg.evaluate("document.getElementById('ideaAdv').hidden") is True)
-        check("모바일 빠른 시작 입력 보임", pg.is_visible("#homeQuickTopic"))
         overflow = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check("가로 넘침 없음", overflow <= 1, overflow)
         pg.click("#ideaAdvToggle")

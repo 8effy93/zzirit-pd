@@ -236,6 +236,8 @@ def run():
         pg.route("https://zzirit-pd-api.8effy93.workers.dev/**", api)
         pg.goto(base)
         pg.wait_for_timeout(1500)
+        pg.click('.rail [data-nav="ideas"]')
+        pg.wait_for_timeout(400)
 
         print("\n[1] 아이디어 조건·제외 UI")
         check("조건 입력칸", pg.is_visible("#ideaCondInput"))
@@ -325,7 +327,7 @@ def run():
         pg.fill('#panel-channel [name="channel"]', "@bench")
 
         print("\n[6b] 롤모델 메모리 + 조건이 아이디어 AI 프롬프트에 함께")
-        pg.click('.rail [data-nav="home"]')
+        pg.click('.rail [data-nav="ideas"]')
         pg.wait_for_timeout(300)
         pg.wait_for_timeout(2700)
         pg.click("#ideasRefresh")

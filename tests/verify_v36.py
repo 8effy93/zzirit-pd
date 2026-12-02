@@ -61,18 +61,18 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.7", "const APP_VERSION = 'v3.7'" in idx)
-    check("푸터 v3.7", 'class="foot-ver">v3.7' in idx)
-    check("sw.js zziritpd-3.7.1", "const VERSION = 'zziritpd-3.7.1'" in sw)
-    check("_worker.js version 3.7", "version: '3.7'" in wrk)
-    check("worker-api.js version 3.7", "version: '3.7'" in api)
+    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in idx)
+    check("푸터 v3.8", 'class="foot-ver">v3.8' in idx)
+    check("sw.js zziritpd-3.8.0", "const VERSION = 'zziritpd-3.8.0'" in sw)
+    check("_worker.js version 3.7", "version: '3.8'" in wrk)
+    check("worker-api.js version 3.7", "version: '3.8'" in api)
     check("capability four-step-flow", "'four-step-flow'" in wrk and "'four-step-flow'" in api)
     check("기존 capability 유지", all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'cloud-sync'", "'one-tap-flow'"]))
 
     check("작업실 패널", 'id="panel-flow"' in idx and 'data-panel="flow"' in idx)
     check("네 단계 탭", all(("data-fltab=\"%s\"" % k) in idx for k in ["idea", "cue", "preview", "shoot"]))
     check("탭 이름 4종", all(t in idx for t in ["아이디어 뽑기", "촬영 순서표", "미리보기·대본", "촬영 준비·저장"]))
-    check("레일·드로어·하단탭·홈에 작업실", idx.count('data-nav="flow"') == 4, idx.count('data-nav="flow"'))
+    check("레일·드로어·하단탭·홈에 작업실", idx.count('data-nav="flow"') == 5, idx.count('data-nav="flow"'))
     check("TOOL_META flow", "flow:      { num: 'F'" in idx)
 
     check("친숙한 소재 5~10번 꼬기", "FL_TWIST_BANK" in idx and "5~10번 꼬기" in idx)
@@ -140,7 +140,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.6", h.get("version") == "3.7", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.8", h.get("version"))
     check("health capability four-step-flow", "four-step-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "cloud-sync"]))
 
@@ -346,7 +346,10 @@ def desktop_checks(base):
         # 기존 화면 회귀
         pg.click('.rail [data-nav="home"]')
         pg.wait_for_timeout(350)
-        check("홈 화면 정상", pg.is_visible("#panel-home") and pg.locator("#ideaGrid .idea-card").count() == 3)
+        check("홈 화면 정상", pg.is_visible("#panel-home") and not pg.is_visible("#panel-ideas"))
+        pg.click('.rail [data-nav="ideas"]')
+        pg.wait_for_timeout(300)
+        check("기획 화면 3선", pg.is_visible("#panel-ideas") and pg.locator("#ideaGrid .idea-card").count() == 3)
         pg.click('.rail [data-nav="script"]')
         pg.wait_for_timeout(300)
         check("기존 런다운 화면 정상", pg.is_visible("#panel-script"))

@@ -104,18 +104,24 @@ def run():
 
         print("\n[1] 첫 화면 3단 동선")
         heads = pg.eval_on_selector_all("#panel-home .home-step-head b", "els=>els.map(e=>e.textContent)")
-        check("3단 제목(채널·아이디어·도구)", heads == ["내 채널 맞추기", "오늘의 아이디어 3선", "도구 실행 · 최근 작업"], heads)
+        check("홈은 채널 맞추기 한 단계만", heads == ["내 채널 맞추기"], heads)
+        check("아이디어·도구는 각자 화면", pg.locator("#panel-ideas #todayIdeas").count() == 1
+              and pg.locator("#panel-toolbox #toolGrid").count() == 1
+              and pg.locator("#panel-toolbox #recentList").count() == 1)
         check("중복 큰 카드 묶음(quickGrid) 제거", pg.locator("#quickGrid").count() == 0)
         check("v3.1: 가벼운 루틴 접기·출근 도장 제거", pg.locator("#panel-home details.home-more").count() == 0 and pg.locator("#stampGrid").count() == 0)
         kids = pg.eval_on_selector_all("#panel-home > *", "els=>els.map(e=>e.className||e.tagName)")
         # v3.0: 작업실 보관함(백업·공유) 카드가 추가되어 11
         check("홈 섹션 수 12 이하", len(kids) <= 12, kids)
         order = pg.evaluate("""() => {
-          const ids = ['profileStrip','todayIdeas','toolGrid','recentList'];
-          const ys = ids.map(id => { const el = document.getElementById(id); return el ? el.getBoundingClientRect().top + window.scrollY : -1; });
-          return ys;
+          const home = document.getElementById('panel-home');
+          const ok = ['profileStrip','homeBrain'].every(id => home.contains(document.getElementById(id)));
+          const vis = [...document.querySelectorAll('[data-panel]')].filter(p => p.offsetParent !== null).map(p => p.id);
+          return { ok, vis };
         }""")
-        check("순서: 채널 → 아이디어 → 도구 → 최근 작업", order == sorted(order) and all(y >= 0 for y in order), order)
+        check("순서: 홈은 채널까지만 · 한 화면만 표시", order["ok"] and order["vis"] == ["panel-home"], order)
+        pg.click('.rail [data-nav="ideas"]')
+        pg.wait_for_timeout(400)
 
         print("\n[2] 채널 없이도 쓸 수 있는 분야 예시")
         check("분야 칩 표시", pg.is_visible("#ideaFieldRow"))
@@ -189,8 +195,9 @@ def run():
         check("사이드바 LAB 섹션 제거(v3.0 전 도구 LIVE)", pg.locator(".nav-sec.lab-sec").count() == 0,
               pg.locator(".nav-sec.lab-sec").count())
         rail = pg.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
-        check("LIVE 그룹: 01–10 순서", rail[-10:] == ["comments", "format", "screening", "series", "collab",
-                                                   "thumbnail", "ocean", "autopsy", "quest", "shorts"], rail)
+        tools = [k for k in rail if k in ("comments", "format", "screening", "series", "collab", "thumbnail", "ocean", "autopsy", "quest", "shorts")]
+        check("LIVE 그룹: 01–10 순서", tools == ["comments", "format", "screening", "series", "collab",
+                                                 "thumbnail", "ocean", "autopsy", "quest", "shorts"], rail)
         check("LAB 표시 없음", pg.locator(".rail .nav-item .mtag.lab").count() == 0,
               pg.locator(".rail .nav-item .mtag.lab").count())
         check("08·10 사이드바에는 LAB 표시 없음",
@@ -264,11 +271,11 @@ def run():
 
         print("\n[6] 버전 · 캐시 · 대외 문구")
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
-        check("푸터 버전 v3.6", "v3.7" in pg.inner_text(".foot-ver"))
+        check("푸터 버전 v3.6", "v3.8" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-3.7.1", "zziritpd-3.7.1" in sw)
+        check("서비스워커 캐시 zziritpd-3.8.0", "zziritpd-3.8.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v3.7", "const APP_VERSION = 'v3.7'" in html)
+        check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in html)
         pg.click("[data-news]")
         pg.wait_for_timeout(300)
         news = pg.inner_text("#newsModal")

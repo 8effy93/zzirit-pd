@@ -206,7 +206,7 @@ def run():
         pg.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v2-channel.png"), full_page=True)
 
         print("\n[3] 기발한 아이디어 3선")
-        pg.click('.rail [data-nav="home"]')
+        pg.click('.rail [data-nav="ideas"]')
         pg.wait_for_timeout(400)
         ideas = pg.eval_on_selector_all("#ideaGrid .idea-card", "els=>els.map(e=>e.innerText)")
         check("아이디어 3개", len(ideas) == 3, len(ideas))
