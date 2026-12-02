@@ -14697,7 +14697,8 @@ function flActPrompt(f, n, ctx){
     '금지: 억지 밈 도배, 근거 없는 어그로, 비속어, “대박·역대급” 남발.',
     '',
     '출력은 설명 없이 JSON 배열만. 각 항목 키: label(구간 이름), title(씬 제목 14자 이내), screen(화면·인서트), sound(음향), subtitle(자막), line(대사), risk(변수 한 줄), tension(1~10). 시간은 앱이 막 구간으로 나누므로 넣지 않는다.',
-    '씬은 10~12개. 각 씬의 line은 실제로 말하는 구어체 4~6문장(약 450~750자)으로 채워 이 막의 목표 분량에 가깝게 쓴다. 같은 말을 반복해 늘리지는 말고, 장면·수치·질문으로 분량을 만든다.'
+    '씬은 12개. 각 씬의 line은 약 ' + Math.round((act.targetChars || 7000) / 12) + '자(±15%)의 구어체로 쓴다. 화면·음향·자막은 짧게, 분량은 line으로 채운다.',
+    '이 막의 line 글자 수 합계가 목표 ' + comma(act.targetChars || 7000) + '자의 80%에 못 미치면 미완성으로 본다. 같은 말을 반복해 늘리지 말고, 장면·수치·질문·반응으로 분량을 만든다.'
   ].filter(Boolean).join('\n');
 }
 function flActScenesFromAI(f, act, arr){
