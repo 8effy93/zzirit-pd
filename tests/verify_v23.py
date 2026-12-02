@@ -266,7 +266,7 @@ def run():
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
         check("푸터 버전 v3.6", "v3.6" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-3.6.0", "zziritpd-3.6.0" in sw)
+        check("서비스워커 캐시 zziritpd-3.6.1", "zziritpd-3.6.1" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
         check("APP_VERSION v3.6", "const APP_VERSION = 'v3.6'" in html)
         pg.click("[data-news]")

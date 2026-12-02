@@ -154,7 +154,7 @@ def static_checks():
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     check("APP_VERSION v3.6", "const APP_VERSION = 'v3.6'" in html)
-    check("sw.js zziritpd-3.6.0", "zziritpd-3.6.0" in sw)
+    check("sw.js zziritpd-3.6.1", "zziritpd-3.6.1" in sw)
     check("SYSTEM_PROMPT에 포화 시장 전제", "포화 상태" in html and "수백 편" in html)
     check("SYSTEM_PROMPT에 TV 작가 기법", "콜드 오픈" in html and "떡밥" in html and "런다운" in html)
     check("스토리 결 4종 상수", all(k in html for k in ("STORY_TONES", "'품격'", "'역전'", "'몰입'", "'해부'")))

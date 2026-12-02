@@ -67,7 +67,7 @@ def static_checks():
 
     check("APP_VERSION v3.6", "const APP_VERSION = 'v3.6'" in idx)
     check("푸터 v3.6", 'class="foot-ver">v3.6' in idx)
-    check("sw.js zziritpd-3.6.0", "const VERSION = 'zziritpd-3.6.0'" in sw)
+    check("sw.js zziritpd-3.6.1", "const VERSION = 'zziritpd-3.6.1'" in sw)
     check("_worker.js version 3.6", "version: '3.6'" in wrk)
     check("worker-api.js version 3.5", "version: '3.6'" in api)
     check("worker capability one-tap-flow", "'one-tap-flow'" in wrk and "'one-tap-flow'" in api)
