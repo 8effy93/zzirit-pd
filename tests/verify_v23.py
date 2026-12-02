@@ -14,8 +14,12 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
-os.makedirs(SHOT_DIR, exist_ok=True)
+SHOT_DIR = os.environ.get("ZZIRIT_SHOT_DIR") or os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except PermissionError:
+    SHOT_DIR = os.path.join(ROOT, "screenshots")
+    os.makedirs(SHOT_DIR, exist_ok=True)
 
 # 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
 BAN_KO = "\uD53C\uD074"
@@ -271,11 +275,11 @@ def run():
 
         print("\n[6] 버전 · 캐시 · 대외 문구")
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
-        check("푸터 버전 v3.6", "v3.8" in pg.inner_text(".foot-ver"))
+        check("푸터 버전 v3.6", "v3.9" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-3.8.0", "zziritpd-3.8.0" in sw)
+        check("서비스워커 캐시 zziritpd-3.9.0", "zziritpd-3.9.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in html)
+        check("APP_VERSION v3.9", "const APP_VERSION = 'v3.9'" in html)
         pg.click("[data-news]")
         pg.wait_for_timeout(300)
         news = pg.inner_text("#newsModal")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-찌릿PD v3.8 검증 — 메뉴별 페이지 완전 분리 (긴 한 페이지 → 화면 하나만)
+찌릿PD v3.9 검증 — 메뉴별 페이지 완전 분리 (긴 한 페이지 → 화면 하나만)
 ① 정적: 버전 3.8 · 17개 패널 · 홈/기획/도구 모음 배치 · 하단탭 매핑 · 레일 항목 · 금칙어/오타/개발용어 0
 ② 데스크톱: 레일 17개 클릭마다 그 패널 하나만 표시(다른 패널 offsetParent 없음) · 긴 스크롤 없음
 ③ 하단 탭 6개: 홈·작업실·기획·시사회·썸네일·미션 → 알맞은 패널 하나만
@@ -68,11 +68,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in idx)
-    check("푸터 v3.8", 'class="foot-ver">v3.8' in idx)
-    check("sw.js zziritpd-3.8.0", "const VERSION = 'zziritpd-3.8.0'" in sw)
-    check("_worker.js version 3.8", "version: '3.8'" in wrk)
-    check("worker-api.js version 3.8", "version: '3.8'" in api)
+    check("APP_VERSION v3.9", "const APP_VERSION = 'v3.9'" in idx)
+    check("푸터 v3.9", 'class="foot-ver">v3.9' in idx)
+    check("sw.js zziritpd-3.9.0", "const VERSION = 'zziritpd-3.9.0'" in sw)
+    check("_worker.js version 3.8", "version: '3.9'" in wrk)
+    check("worker-api.js version 3.8", "version: '3.9'" in api)
 
     panels = re.findall(r'data-panel="([a-z]+)"', idx)
     check("패널 17개", len(panels) == 17, panels)
@@ -146,7 +146,7 @@ def static_checks():
     dev = [w for w in ("localStorage", "캐시 키", "API 키", "JSON.parse", "DOM") if w in home]
     check("홈 화면에 개발 용어 0건", not dev, dev)
 
-    check("업데이트 소식에 v3.8", '<span class="tagv">v3.8</span>' in idx and "메뉴마다 한 화면만" in idx)
+    check("업데이트 소식에 v3.9", '<span class="tagv">v3.9</span>' in idx and "메뉴마다 한 화면만" in idx)
     check("업데이트 소식에 v3.7", '<span class="tagv">v3.7</span>' in idx)
 
 
@@ -171,7 +171,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.8", h.get("version") == "3.8", h.get("version"))
+    check("health version 3.8", h.get("version") == "3.9", h.get("version"))
     caps = h.get("capabilities") or []
     check("기존 capability 유지(four-step-flow·genre-grammar·angle-dedupe·progressive-disclosure)",
           all(c in caps for c in ("four-step-flow", "genre-grammar", "angle-dedupe", "progressive-disclosure")), caps)
@@ -205,7 +205,7 @@ def desktop_checks(base):
         page = ctx.new_page()
         def api(route):
             route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"},
-                          body=json.dumps({"ok": True, "hasKey": False, "version": "3.8", "trends": [], "text": ""}, ensure_ascii=False))
+                          body=json.dumps({"ok": True, "hasKey": False, "version": "3.9", "trends": [], "text": ""}, ensure_ascii=False))
         page.route("https://zzirit-pd-api.8effy93.workers.dev/**", api)
         errs, bad = [], []
         page.on("console", lambda m: errs.append(m.text[:180]) if m.type == "error" else None)
@@ -284,7 +284,7 @@ def mobile_checks(base):
         page = ctx.new_page()
         def api(route):
             route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"},
-                          body=json.dumps({"ok": True, "hasKey": False, "version": "3.8", "trends": [], "text": ""}, ensure_ascii=False))
+                          body=json.dumps({"ok": True, "hasKey": False, "version": "3.9", "trends": [], "text": ""}, ensure_ascii=False))
         page.route("https://zzirit-pd-api.8effy93.workers.dev/**", api)
         errs = []
         page.on("console", lambda m: errs.append(m.text[:180]) if m.type == "error" else None)

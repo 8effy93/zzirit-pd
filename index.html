@@ -2195,6 +2195,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .fl-chart svg{display:block;width:100%;height:auto}
 .fl-chart svg path{pointer-events:none}
 .fl-chart svg line{pointer-events:none}
+.fl-chart svg rect{pointer-events:none}
 .fl-chart .pt{cursor:pointer}
 .fl-chart .pt:hover circle{stroke:#fff;stroke-width:2}
 .fl-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:9.5px;color:var(--text-3);padding:4px 6px 6px}
@@ -2234,11 +2235,31 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .fl-vid .th canvas,.fl-vid .th img{width:100%;height:100%;object-fit:cover;display:block}
 .fl-vid .dur{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.78);color:#fff;font-family:var(--mono);font-size:9px;padding:1px 4px;border-radius:3px}
 .fl-vid .txt{padding:7px 8px 9px}
-.fl-vid .txt b{display:block;font-size:10.5px;line-height:1.4;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.fl-vid .txt span{display:block;font-size:9.5px;color:var(--text-3);margin-top:3px}
+.fl-vid .txt > b{display:-webkit-box;font-size:10.5px;line-height:1.4;color:var(--text);-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.fl-vid .txt > span{display:block;font-size:9.5px;color:var(--text-3);margin-top:3px}
+.fl-vid .txt span b{display:inline;font-family:var(--mono);font-size:9.5px;color:var(--fl-green)}
+.fl-vid .txt .fl-meta-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fl-vid .txt .fl-mchip{display:inline-block;margin-top:0}
 .fl-vid.mine{border-color:rgba(161,146,255,.6);box-shadow:0 0 0 1px rgba(161,146,255,.25) inset}
-.fl-vid.mine .txt b{color:var(--fl-ac)}
+.fl-vid.mine .txt > b{color:var(--fl-ac)}
 .fl-badge{position:absolute;left:5px;top:5px;background:var(--fl-ac);color:#0B0A16;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:3px}
+/* v3.9 · 썸네일 4-Corner Safe Zone — 좌상단 '내 영상' / 우하단 '타임스탬프' / 가운데·좌하단 카피 */
+.fl-thumb{position:relative;aspect-ratio:16/9;background:#0B0C10;overflow:hidden;--fl-thumb-safe:8px}
+.fl-thumb canvas,.fl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.fl-thumb .fl-copy{position:absolute;left:0;top:0;width:900px;height:506.25px;transform-origin:top left;transform:scale(var(--fl-copy-scale,.4));display:flex;flex-direction:column;justify-content:flex-end;padding:14% 8% 20% 8%;box-sizing:border-box;word-break:keep-all;overflow-wrap:normal;font-size:clamp(16px,2.2vw,28px);line-height:1.16;z-index:5;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.72)}
+.fl-thumb .fl-copy .fl-l1{display:block;font-weight:800;color:#fff;letter-spacing:-.02em}
+.fl-thumb .fl-copy .fl-l2{display:block;font-weight:900;color:#C9BEFF;letter-spacing:-.02em}
+.fl-thumb .fl-badge{left:var(--fl-thumb-safe);top:var(--fl-thumb-safe);z-index:15}
+.fl-thumb .dur{position:absolute;right:var(--fl-thumb-safe);bottom:var(--fl-thumb-safe);z-index:20;background:rgba(0,0,0,.78);color:#fff;font-family:var(--mono);font-size:9px;line-height:1.3;padding:1px 4px;border-radius:3px;pointer-events:none}
+.fl-meta-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fl-mchip{display:inline-block;font-size:8.5px;line-height:1.4;color:var(--fl-ac);border:1px solid rgba(161,146,255,.35);border-radius:999px;padding:1px 6px;background:rgba(161,146,255,.08)}
+.fl-bench{position:relative;display:inline-flex;align-items:center;gap:3px;margin-left:4px;font-style:normal;font-size:8.5px;line-height:1.3;color:var(--fl-amber);border:1px solid rgba(255,198,92,.4);border-radius:999px;padding:0 5px;cursor:help;vertical-align:middle}
+.fl-bench .fl-tip{display:none;position:absolute;left:0;top:calc(100% + 5px);z-index:40;width:210px;padding:7px 9px;border-radius:8px;background:#14161C;border:1px solid rgba(255,198,92,.4);color:var(--text-2);font-size:9.5px;line-height:1.5;font-weight:400;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.fl-bench:hover .fl-tip,.fl-bench:focus .fl-tip{display:block}
+.fl-whatif-now{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-family:var(--mono);font-size:9.5px;color:var(--text-3)}
+.fl-whatif-now b{color:var(--fl-green);font-size:11px}
+.fl-switch-inline{flex:0 0 auto;padding:4px 8px;font-size:10px;border-radius:999px}
+.fl-switch-inline input{width:12px;height:12px}
 .fl-script{white-space:pre-wrap;font-size:11.5px;line-height:1.75;color:var(--text-2);border:1px solid var(--line);border-radius:11px;background:var(--bg-2);padding:12px;max-height:520px;overflow:auto;margin-top:9px;font-family:var(--mono)}
 .fl-script b{color:var(--fl-ac)}
 .fl-shorts{display:flex;flex-direction:column;gap:6px;margin-top:9px}
@@ -3922,7 +3943,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 
                 <div data-flsubbody="thumb" hidden>
                   <div class="fl-head"><h3>16:9 썸네일 3안</h3><span class="fl-kicker">내 촬영 컷 + 3어절 카피</span></div>
-                  <div class="fl-feed" id="flThumbOpts" style="grid-template-columns:repeat(3,1fr)"></div>
+                  <div class="fl-feed" id="flThumbOpts"></div>
                   <p class="fl-note">마음에 드는 안을 누르면 아래 합성기에 그 문구가 들어갑니다.</p>
                   <details class="fl-adv" id="flThumbAdv" style="margin-top:10px">
                     <summary>실전 썸네일 합성기 <span class="fl-mini">1280×720 PNG · 내 사진 올리기</span></summary>
@@ -3937,7 +3958,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                           </div>
                         </div>
                         <div>
-                          <label class="fl-label" for="flThBadge">상단 배지 문구</label>
+                          <label class="fl-label" for="flThBadge">포맷 태그 (썸네일 밖 · 제목 아래 메타 칩)</label>
                           <input class="fl-input" id="flThBadge" type="text" maxlength="18" autocomplete="off">
                           <label class="fl-label" for="flThL1" style="margin-top:8px">메인 카피 1줄 (3어절 이하 권장)</label>
                           <input class="fl-input" id="flThL1" type="text" maxlength="22" autocomplete="off">
@@ -3964,13 +3985,14 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                   <div data-flsubbody="mirror">
                     <div class="fl-row" style="justify-content:space-between">
                       <span class="fl-live">예상 지표 미러</span>
+                      <label class="fl-switch fl-switch-inline" title="제목·썸네일 카피를 고칠 때 오른쪽 유튜브 피드 미리보기를 서버 호출 없이 이 브라우저에서만 바로 맞춥니다"><input type="checkbox" id="flLocalMirror" checked><span>실시간 미러 <b id="flLocalMirrorState">ON</b></span></label>
                       <span class="fl-kicker">아래 조건을 켜고 끄면 숫자가 실시간으로 바뀝니다</span>
                     </div>
                     <div class="fl-metrics">
-                      <div class="fl-metric"><span>예상 클릭률 (CTR)</span><b id="flCtr">—</b><i id="flCtrSub">기준 4~6%</i></div>
-                      <div class="fl-metric"><span>초반 30초 잔존율</span><b id="flRet">—</b><i>목표 65%+</i></div>
-                      <div class="fl-metric"><span>평균 시청 지속률</span><b id="flAvd">—</b><i>업계 평균 30%</i></div>
-                      <div class="fl-metric"><span>알고리즘 등급</span><b id="flGrade" class="g">—</b><i id="flGradeSub">조건 반영</i></div>
+                      <div class="fl-metric"><span>예상 클릭률 (CTR) <span class="fl-bench" id="flBenchCtr" tabindex="0" aria-describedby="flBenchTip">벤치마크 시뮬레이션<span class="fl-tip" id="flBenchTip" role="tooltip">업로드 전 입력 조건으로 계산한 학습용 추정치입니다. 실제 유튜브 시청자 데이터가 아니며, 채널 규모·시기·알고리즘에 따라 달라집니다. CTR 목표는 4~6%를 기준으로 잡았습니다.</span></span></span><b id="flCtr" data-flmetric="ctr">—</b><i id="flCtrSub">기준 4~6%</i></div>
+                      <div class="fl-metric"><span>초반 30초 잔존율 <span class="fl-bench" id="flBenchRet" tabindex="0" title="첫 30초를 넘긴 시청자 비율을 조건별로 추정한 값입니다. 실제 채널의 평균 시청 지속 데이터와는 다릅니다.">벤치마크 시뮬레이션</span></span><b id="flRet" data-flmetric="ret">—</b><i>목표 65%+</i></div>
+                      <div class="fl-metric"><span>평균 시청 지속률</span><b id="flAvd" data-flmetric="avd">—</b><i>업계 평균 30%</i></div>
+                      <div class="fl-metric"><span>알고리즘 등급</span><b id="flGrade" class="g" data-flmetric="grade">—</b><i id="flGradeSub">조건 반영</i></div>
                     </div>
                     <div class="fl-split">
                       <div>
@@ -3984,6 +4006,9 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                           <label class="fl-switch"><input type="checkbox" data-flsw="reset" checked><span>15분 간격 중간 리셋 훅 배치</span><span class="g">지속 +6%</span></label>
                           <label class="fl-switch"><input type="checkbox" data-flsw="titleDup" checked><span>제목–썸네일 단어 중복 제거</span><span class="g">CTR +0.4%</span></label>
                           <label class="fl-switch"><input type="checkbox" data-flsw="proof" checked><span>1인칭 실측 증거(영수증·타이머) 삽입</span><span class="g">악플 방어</span></label>
+                        </div>
+                        <div class="fl-whatif-now" id="flWhatIfNow" aria-live="polite">
+                          <span>CTR <b data-flmetric="ctr">—</b></span><span>30초 <b data-flmetric="ret">—</b></span><span>등급 <b data-flmetric="grade">—</b></span>
                         </div>
                         <p class="fl-note" id="flMetricNote">업로드 전 추정치입니다. 실제 CTR·시청 지속은 채널과 시기에 따라 달라집니다.</p>
                       </div>
@@ -4087,7 +4112,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v3.8 · PWA</span>
+        <span class="foot-ver">v3.9 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -4408,7 +4433,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v3.8 — 메뉴마다 그 화면만</b>입니다. 아래쪽 메뉴(홈·작업실·기획·시사회·썸네일·미션)를 누르면 긴 한 페이지의 그 위치로 내려가던 방식에서, <b>해당 화면 하나만 열리는 방식</b>으로 바꿨습니다. 다른 도구는 숨겨져 스크롤해도 따라 나오지 않습니다. 홈은 <b>주제 한 줄 입력 · 편성 데스크 · 내 채널 맞추기</b>까지만 남기고, 오늘의 아이디어 3선은 <b>기획</b> 화면, 10개 도구·최근 작업·보관함은 <b>도구 모음</b> 화면으로 나눴습니다. 10개 도구·기획 작업실 4단계·채널 메모리·런다운·클라우드 작업실은 그대로입니다.</p>
+        <p><b>v3.9 — 화면이 서로 어긋나던 곳 정리</b>입니다. 내부 관리 번호가 화면·API 응답에 새지 않게 막고, 예상 지표(CTR·30초 잔존율·등급)는 <b>한 계산값</b>을 지표·What-If·홈 피드 미러링이 함께 씁니다. 썸네일은 좌상단 <b>내 영상</b>, 우하단 <b>타임스탬프</b>, 가운데·좌하단 <b>카피</b> 구역을 물리적으로 나눠 겹치지 않게 했고, 제목은 어절 단위 두 줄로 나눕니다. 꼬기 슬라이더는 끄는 즉시, 텐션 곡선 숫자는 배경을 깔아 겹치지 않으며, 첫 화면에서는 사이드바가 바로 반응합니다. 제목·카피를 고치면 <b>실시간 미러</b>로 오른쪽 피드가 서버 호출 없이 바로 바뀝니다.</p>
+        <p style="margin-top:10px"><b>v3.8 — 메뉴마다 그 화면만</b>입니다. 아래쪽 메뉴(홈·작업실·기획·시사회·썸네일·미션)를 누르면 긴 한 페이지의 그 위치로 내려가던 방식에서, <b>해당 화면 하나만 열리는 방식</b>으로 바꿨습니다. 다른 도구는 숨겨져 스크롤해도 따라 나오지 않습니다. 홈은 <b>주제 한 줄 입력 · 편성 데스크 · 내 채널 맞추기</b>까지만 남기고, 오늘의 아이디어 3선은 <b>기획</b> 화면, 10개 도구·최근 작업·보관함은 <b>도구 모음</b> 화면으로 나눴습니다. 10개 도구·기획 작업실 4단계·채널 메모리·런다운·클라우드 작업실은 그대로입니다.</p>
         <p style="margin-top:10px"><b>v3.4 — 장르 12종과 맞춤 문법</b>입니다. 홈의 장르 칩이 <b>게임 · 일상·브이로그 · 테크·리뷰 · 정보·썰 · 요리·먹방 · 뷰티·패션 · 재테크·경제 · 운동·건강 · 여행·캠핑 · 반려동물 · 음악·창작 · 교육·공부</b> 12종과 <b>직접 입력</b>(자동차·육아·낚시 등)으로 늘었습니다. 고른 장르의 <b>클리셰 · 전용 검증 각도 · 촬영 포인트</b>가 아이디어 3선·S 런다운·01 갈증 레이더·03 시사회의 AI 프롬프트와 내장 엔진 양쪽에 들어가, 장르를 바꾸면 결과 각도가 확실히 달라집니다. <b>내 채널 프로필</b>에 기본 장르를 저장하면 홈과 도구가 그 장르로 시작합니다.</p>
         <p style="margin-top:10px"><b>v3.3 — 계정 관리와 정직한 고지</b>입니다. 클라우드 작업실에 <b>비밀번호 변경 · 복구 코드 발급 · 비밀번호 재설정 · 계정 영구 삭제</b>가 붙었고, 홈의 <b>오늘의 아이디어 3선</b>은 하루 한 번만 AI로 만들고 새로고침에는 캐시로 바로 뜹니다(서버 AI 재호출 없음). 05 합방은 <b>상대 @핸들</b>을 넣으면 실제 채널의 최근 영상 15개를 읽어 비교하고, 내 채널 메모리에는 공개 API로 볼 수 없는 <b>스튜디오 지표(CTR·시청 지속·연령·유입)</b>를 직접 넣을 수 있습니다. AI가 아닌 결과에는 <b>내장 엔진 배지</b>를, 시사회에는 <b>AI 페르소나 시뮬레이션</b>임을 분명히 적습니다.</p>
         <p style="margin-top:10px">v3.2에서는 아이디와 비밀번호만 정하면 작업실 전체가 서버(Cloudflare D1)에 자동 저장되어, 폰에서 짜던 편을 PC에서 그대로 이어가게 했습니다. 처음 로그인할 때는 이 기기의 기록을 서버 내용과 <b>합쳐</b> 하나도 지우지 않습니다. 비밀번호는 PBKDF2-SHA256 <b>랜덤</b> 솔트로 해싱해 저장합니다.</p>
@@ -4419,6 +4445,16 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v3.9</span> 보이는 숫자·썸네일·첫 반응 정리 <span class="when">2026. 12. 2</span></h3>
+        <ul>
+          <li><b>🔒 내부 번호 비노출</b> — 기획·채널·사용자 내부 키가 화면이나 API 응답에 나오지 않고, 제목이나 ‘이전 기획’ 같은 읽기용 말로 바뀝니다.</li>
+          <li><b>🔁 예상 지표 한 값</b> — CTR·30초 잔존율·등급을 한 번만 계산해 <b>예상 지표 미러 · What-If · 홈 피드 미러링</b> 세 곳이 같은 숫자로 동시에 바뀝니다.</li>
+          <li><b>🖼️ 썸네일 4코너</b> — 좌상단은 ‘내 영상’ 배지, 우하단은 타임스탬프만. 포맷 태그는 썸네일 밖 메타 칩으로 옮기고, 카피는 Safe Zone 안에서 어절 단위 두 줄로 나눕니다.</li>
+          <li><b>🎚️ 즉시 반응</b> — 꼬기 횟수 슬라이더는 드래그하는 순간 라벨·단계·3안이 바뀌고, 텐션 곡선 숫자는 반투명 배경으로 겹치지 않습니다. 첫 화면에서도 사이드바가 바로 열립니다.</li>
+          <li><b>🧪 투명한 추정치</b> — CTR·잔존율 옆에 <b>벤치마크 시뮬레이션</b> 배지와 안내를 붙이고, 제목·카피 수정은 <b>실시간 미러 ON/OFF</b>로 서버 호출 없이 미리보기에 반영합니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v3.8</span> 메뉴마다 한 화면만 — 홈 · 기획 · 도구 모음 분리 <span class="when">2026. 12. 2</span></h3>
         <ul>
@@ -4756,6 +4792,14 @@ function esc(s){
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+/* v3.9 · AI 프롬프트·화면에 내부 키가 섞이지 않게 한 번 더 걸러낸다 */
+const CLIENT_INTERNAL_ID_RE = /\b(cs|ep|ch|usr|doc|prj|run)_[a-z0-9]{6,}\b/gi;
+const CLIENT_UUID_RE = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
+function cleanForAi(text){
+  return String(text == null ? '' : text)
+    .replace(CLIENT_INTERNAL_ID_RE, '이전 기획')
+    .replace(CLIENT_UUID_RE, '이전 기획');
 }
 function hashStr(str){
   let h = 2166136261;
@@ -5194,7 +5238,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v3.8';
+const APP_VERSION = 'v3.9';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -5523,8 +5567,8 @@ async function serverGenerate(prompt, opts){
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.assign({
-        prompt: prompt,
-        system: o.system || '',
+        prompt: cleanForAi(prompt),
+        system: cleanForAi(o.system || ''),
         model: activeModel(),
         temperature: typeof o.temperature === 'number' ? o.temperature : 0.9,
         maxOutputTokens: o.maxOutputTokens || 2600,
@@ -5563,7 +5607,7 @@ async function geminiCall(prompt, opts){
   if (!key) throw new Error('no-key');
   const model = activeModel();
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
-  const parts = [{ text: prompt }];
+  const parts = [{ text: cleanForAi(prompt) }];
   if (o.images && o.images.length){
     o.images.forEach(im => { if (im && im.data) parts.push({ inlineData: { mimeType: im.mimeType || 'image/jpeg', data: im.data } }); });
   }
@@ -5576,7 +5620,7 @@ async function geminiCall(prompt, opts){
     }
   };
   if (o.system){
-    body.systemInstruction = { parts: [{ text: o.system }] };
+    body.systemInstruction = { parts: [{ text: cleanForAi(o.system) }] };
   }
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (!res.ok){
@@ -6522,6 +6566,8 @@ async function generate(tool, opts){
         '| **자극만 앞세운 표현** | -5 | 아니오 — 다만 품격을 깎습니다 | “충격·대박” 대신 확인된 수치와 조건으로 |\n\n' +
         '> 품격 기준 — 결말은 정답 단정 대신 여운을 남기는 질문 한 문장' + (st2 ? ' (' + st2.name + ' 결)' : '') + '.';
     }
+    /* v3.9 · 화면에 내보내기 전 내부 키 한 번 더 제거 */
+    md = cleanForAi(md);
     gp.phase(2, '결과 카드와 지표를 정리하고 있습니다.');
     await sleep(200);
     gp.done();
@@ -10180,7 +10226,7 @@ function fingerprintBlock(){
   return [
     '',
     '[창작 지문 — 문장·대사가 다른 창작자와 겹치지 않게 하는 장치]',
-    '- 창작자 고유 시드: ' + ensureCreatorSeed() + ' (이 기기·계정에만 있는 값. 비유·예시·소재 선택에 반영하되 화면에 노출하지 마라.)',
+    '- 창작자 고유 리듬: 이 기기에서 고른 화법·소재 변주 ' + ((Number(state.varIdx) || 0) + 1) + '번째 (사람이 읽는 값만 넘긴다. 내부 키·시드는 프롬프트에 넣지 않는다.)',
     voiceText() ? '- 말투 DNA: ' + voiceText() + ' → 같은 뜻이어도 이 사람의 어미·호흡으로 쓴다.' : '- 말투 DNA: 지정 없음 — 상투적인 방송국 어투(“자, 그럼”, “여러분”)를 쓰지 않는다.',
     '- 이번 화법: **' + st.name + '** — ' + st.direct,
     '- 아이디어마다 문장 첫머리를 다르게 쓴다. 같은 문장 구조를 두 번 쓰지 않는다.',
@@ -13543,7 +13589,7 @@ function flDefaultState(){
     persona: '', target: '', seed: '', title: '', minutes: 60, tone: 'docu', hook: '',
     steps: [], ideas: [], selected: -1, scenes: [], switches: { cold: true, reset: true, titleDup: true, proof: true },
     thumb: 'A', thumbFields: null, memo: '', mask: true, checks: [], done: {}, meme: 1, memes: [], guards: ['억지 밈 도배', '근거 없는 어그로', '비속어 남발'],
-    rate: 350, avoid: 0, updatedAt: 0, built: false, engine: '', rundownMd: '', thumbImg: '', talkFilter: 'all'
+    rate: 350, avoid: 0, updatedAt: 0, built: false, engine: '', rundownMd: '', thumbImg: '', talkFilter: 'all', localMirror: true
   };
 }
 function flF(){ 
@@ -13635,24 +13681,49 @@ function flKindOf(label, i, n){
   return 'body';
 }
 function flSplitTitle(title){
-  const t = String(title || '').replace(/[“”"']/g, '').trim();
+  const t = String(title || '').replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim();
   if (!t) return ['규칙 하나', '끝까지 버텼다'];
-  const words = t.split(/\s+/).filter(Boolean);
-  const cut = (arr, n) => { let out = ''; for (const w of arr){ if (out && (out + ' ' + w).length > n) break; out = out ? out + ' ' + w : w; } return out || (arr[0] || '').slice(0, n); };
-  if (words.length <= 4) return [cut(words.slice(0, 2), 12) || t.slice(0, 12), cut(words.slice(2), 12) || '결과 공개'];
-  const mid = Math.ceil(words.length / 2);
-  const clean = v => String(v || '').replace(/[—–\-·,:;]+$/g, '').replace(/[—–]/g, '').replace(/\s+/g, ' ').trim();
-  return [clean(cut(words.slice(0, Math.min(3, mid)), 12)), clean(cut(words.slice(Math.min(3, mid), Math.min(8, words.length)), 12)) || '결과 공개'];
+  const words = t.split(' ').filter(Boolean);
+  if (words.length <= 1) return [words[0] || t, '결과 공개'];
+  /* 글자 수로 잘라 단어가 잘리는 일이 없게 — 어절(공백) 경계 중 길이가 가장 고른 곳에서 두 줄로 나눈다. */
+  let best = 1, bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++){
+    const a = words.slice(0, i).join(' ').length;
+    const b = words.slice(i).join(' ').length;
+    const diff = Math.abs(a - b);
+    if (diff < bestDiff){ bestDiff = diff; best = i; }
+  }
+  const top = words.slice(0, best).join(' ');
+  const bottom = words.slice(best).join(' ');
+  return [top || words[0], bottom || '결과 공개'];
+}
+function flTitleLines(title){
+  const a = flSplitTitle(title);
+  return { top_line: a[0], bottom_line: a[1], l1: a[0], l2: a[1] };
+}
+function flNormThumbSet(s, fallback){
+  const src = s || {};
+  let top = String(src.top_line || src.l1 || (fallback && fallback.top_line) || '').trim();
+  let bottom = String(src.bottom_line || src.l2 || (fallback && fallback.bottom_line) || '').trim();
+  /* v3.8 이전에 저장된 카피는 글자 수로 잘려 있을 수 있으니, 어절 경계로 한 번 다시 나눈다 */
+  if (!src.top_line && !src.bottom_line && (src.l1 || src.l2)){
+    const a = flSplitTitle((src.l1 || '') + ' ' + (src.l2 || ''));
+    top = a[0]; bottom = a[1];
+  }
+  return { badge: String(src.badge != null ? src.badge : ((fallback && fallback.badge) || '')), top_line: top, bottom_line: bottom, l1: top, l2: bottom };
 }
 function flThumbFields(f){
-  if (f.thumbFields && f.thumbFields.badge) return f.thumbFields;
   const a = flSplitTitle(f.title || f.material);
-  const set = {
-    A: { badge: f.minutes + '분 현장 실험', l1: a[0] || '규칙 딱 하나', l2: a[1] || '끝까지 버텼다' },
-    B: { badge: f.minutes + '분', l1: '다들 속았다', l2: '진짜 이면 공개' },
-    C: { badge: 'NO SCRIPT', l1: f.minutes + '분의 기록', l2: '결과는 충격' }
+  const td = flTitleLines(f.title || f.material);
+  const auto = {
+    A: { badge: f.minutes + '분 현장 실험', top_line: td.top_line, bottom_line: td.bottom_line, l1: a[0] || '규칙 딱 하나', l2: a[1] || '끝까지 버텼다' },
+    B: { badge: f.minutes + '분', top_line: '다들 속았다', bottom_line: '진짜 이면 공개', l1: '다들 속았다', l2: '진짜 이면 공개' },
+    C: { badge: 'NO SCRIPT', top_line: f.minutes + '분의 기록', bottom_line: '결과는 충격', l1: f.minutes + '분의 기록', l2: '결과는 충격' }
   };
-  return set;
+  if (f.thumbFields && f.thumbFields.badge){
+    return { A: flNormThumbSet(f.thumbFields.A, auto.A), B: flNormThumbSet(f.thumbFields.B, auto.B), C: flNormThumbSet(f.thumbFields.C, auto.C) };
+  }
+  return auto;
 }
 function flCurrentThumb(f){
   const sets = flThumbFields(f);
@@ -13668,17 +13739,48 @@ function flMaskText(t){
 function flColor(kind){ return kind === 'cold' ? '#E9B45F' : kind === 'reset' ? '#FF7A9E' : kind === 'end' ? '#41D3A4' : '#A192FF'; }
 
 /* ---------- 계산 ---------- */
-function flMetrics(f){
-  const s = f.switches || {};
-  let ctr = 5.2 + (f.ideas.length ? 0.6 : 0) + (s.cold ? 0.9 : 0) + (s.titleDup ? 0.4 : 0) + (f.seed ? 0.3 : 0);
-  let ret = 63 + (s.cold ? 8 : 0) + (s.proof ? 3 : 0) + (s.reset ? 2 : 0);
-  let avd = 38 + (s.reset ? 6 : 0) + (s.proof ? 4 : 0) + (s.cold ? 4 : 0);
+/* v3.9 · 예상 지표는 한 곳에서만 계산한다.
+   기본값(flBaseMetrics) + 켜진 What-If 스위치 → deriveMetrics() 하나의 파생 상태.
+   예상 지표 미러·What-If 패널· 홈 피드 미러링 카드가 모두 이 값을 그대로 쓴다. */
+const FL_WHATIF_GAIN = {
+  cold: { ctr: 0.9, ret: 8, avd: 4 },
+  reset: { ret: 2, avd: 6 },
+  titleDup: { ctr: 0.4 },
+  proof: { ret: 3, avd: 4 }
+};
+function flBaseMetrics(f){
+  const ideas = (f.ideas && f.ideas.length) ? 0.6 : 0;
+  const seed = String(f.seed || '').trim() ? 0.3 : 0;
+  return { ctr: 5.2 + ideas + seed, ret: 63, avd: 38 };
+}
+function deriveMetrics(baseMetrics, activeWhatIfSwitches){
+  const b = baseMetrics || { ctr: 5.2, ret: 63, avd: 38 };
+  const s = activeWhatIfSwitches || {};
+  let ctr = Number(b.ctr) || 0, ret = Number(b.ret) || 0, avd = Number(b.avd) || 0;
+  Object.keys(FL_WHATIF_GAIN).forEach(k => {
+    if (!s[k]) return;
+    const g = FL_WHATIF_GAIN[k];
+    ctr += g.ctr || 0; ret += g.ret || 0; avd += g.avd || 0;
+  });
   ctr = Math.min(12, Math.round(ctr * 10) / 10);
-  ret = Math.min(96, ret);
-  avd = Math.min(80, avd);
+  ret = Math.min(96, Math.round(ret));
+  avd = Math.min(80, Math.round(avd));
   const score = Math.max(30, Math.min(99, Math.round(45 + ctr * 3 + ret * 0.25 + avd * 0.25)));
   const grade = score >= 96 ? 'S' : score >= 90 ? 'A' : score >= 82 ? 'B' : 'C';
   return { ctr: ctr, ret: ret, avd: avd, score: score, grade: grade };
+}
+let flMetricMemo = { key: '', value: null };
+function flMetricKey(base, s){
+  return [base.ctr, base.ret, base.avd, !!s.cold, !!s.reset, !!s.titleDup, !!s.proof].join('|');
+}
+function flMetrics(f){
+  const base = flBaseMetrics(f);
+  const s = f.switches || {};
+  const key = flMetricKey(base, s);
+  if (flMetricMemo.key === key && flMetricMemo.value) return flMetricMemo.value;
+  const value = deriveMetrics(base, s);
+  flMetricMemo = { key: key, value: value };
+  return value;
 }
 function flDedupe(f){
   if (!String(f.material || '').trim() && !String(f.title || '').trim()) return 0;
@@ -14013,11 +14115,21 @@ function flRenderChart(){
     const kind = flKindOf(p.s.label, i, scenes.length);
     const show = p.x - lastLab >= 54;
     if (show) lastLab = p.x;
+    const val = Number(p.s.tension) || 6;
+    /* v3.9 · 숫자 라벨 층돌 회피 + 반툼명 다크 백드롭 */
+    const dy = val >= 8 ? 14 : val <= 3 ? -14 : -10;
+    const lx = p.x + (i === 0 ? 10 : 0);
+    const ly = Math.max(padT + 10, Math.min(H - padB - 1, p.y + dy));
+    const anchor = i === 0 ? 'start' : 'middle';
+    const tw = String(val).length * 6.2 + 8;
+    const bx = anchor === 'start' ? lx - 4 : lx - tw / 2;
+    const by = dy > 0 ? ly - 8.5 : ly - 10;
     return '<g class="pt" data-flscene="' + i + '" role="button" tabindex="0" aria-label="씬 ' + (i + 1) + ' ' + flEsc(p.s.title) + '">' +
       '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5.5" fill="' + flColor(kind) + '" stroke="#0A0B0D" stroke-width="1.5"/>' +
-      '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 12).toFixed(1) + '" text-anchor="middle" fill="' + flColor(kind) + '" font-size="10" font-family="monospace">' + (p.s.tension || 6) + '</text>' +
-      (show ? '<text x="' + p.x.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" fill="#A3AAB7" font-size="9" font-family="monospace">' + flFmtTime(p.s.start) + '</text>' +
-      '<text x="' + p.x.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" fill="#6C7481" font-size="8">' + flEsc(String(p.s.label).replace(/ACT \d · /, '')) + '</text>' : '') +
+      '<rect class="lblbd" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + tw.toFixed(1) + '" height="13" rx="4" fill="rgba(8,10,14,.80)"/>' +
+      '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" fill="' + flColor(kind) + '" font-size="10" font-family="monospace">' + val + '</text>' +
+      (show ? '<text x="' + p.x.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="' + (i === 0 ? 'start' : 'middle') + '" fill="#A3AAB7" font-size="9" font-family="monospace">' + flFmtTime(p.s.start) + '</text>' +
+      '<text x="' + p.x.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="' + (i === 0 ? 'start' : 'middle') + '" fill="#6C7481" font-size="8">' + flEsc(String(p.s.label).replace(/ACT \d · /, '')) + '</text>' : '') +
       '</g>';
   }).join('');
   box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="씬별 텐션 곡선">' +
@@ -14060,7 +14172,15 @@ function flRenderPreview(){
   if (f.sub === 'script') flRenderScript();
   if (f.sub === 'shorts') flRenderShorts();
   /* 접힌 고급 도구도 열었을 때 바로 보이도록 미리 그려 둔다 */
-  flRenderMetrics(); flRenderFeed(); flRenderPacket();
+  flRenderMetrics(); flRenderPacket();
+}
+function flSetMetricGroup(root, m){
+  if (!root) return;
+  const val = { ctr: m.ctr.toFixed(1) + '%', ret: m.ret + '%', avd: m.avd + '%', grade: m.grade };
+  $$('[data-flmetric]', root).forEach(el => {
+    const k = el.getAttribute('data-flmetric');
+    if (val[k] != null) el.textContent = val[k];
+  });
 }
 function flRenderMetrics(){
   const f = flF(), m = flMetrics(f);
@@ -14070,8 +14190,14 @@ function flRenderMetrics(){
   set('#flAvd', m.avd + '%');
   set('#flGrade', m.grade);
   set('#flGradeSub', '종합 ' + m.score + '점');
+  flSetMetricGroup($('#flWhatIfNow'), m);
   $$('#flSwitches input[data-flsw]').forEach(inp => { inp.checked = !!f.switches[inp.getAttribute('data-flsw')]; });
+  const lm = $('#flLocalMirror');
+  if (lm) lm.checked = f.localMirror !== false;
+  const lms = $('#flLocalMirrorState');
+  if (lms) lms.textContent = f.localMirror !== false ? 'ON' : 'OFF';
   flRenderRetChart();
+  flRenderFeed(m);
 }
 function flRenderRetChart(){
   const f = flF(), box = $('#flRetChart');
@@ -14110,27 +14236,37 @@ function flRenderRetChart(){
     '<path d="' + area + '" fill="url(#flRetArea)"/>' +
     '<path d="' + line + '" fill="none" stroke="#41D3A4" stroke-width="2"/>' + dots + '</svg>';
 }
-function flFeedCards(f){
+function flFeedCards(f, m){
+  m = m || flMetrics(f);
   const mine = flCurrentThumb(f);
   const mineOut = mine.l1 + ' ' + mine.l2;
   return [
     { t: (String(f.material || '오늘의 주제') + ' 솔직 리뷰 총정리'), ch: '흔한 리뷰 채널 · 조회수 1.2천회', dur: '11:24', mine: false },
-    { t: mineOut, ch: '내 채널 · 예상 CTR ' + flMetrics(f).ctr.toFixed(1) + '% · 등급 ' + flMetrics(f).grade, dur: f.minutes + ':00', mine: true },
+    { t: mineOut, ch: '내 채널 · 예상 CTR ' + m.ctr.toFixed(1) + '% · 등급 ' + m.grade, dur: f.minutes + ':00', mine: true, badge: mine.badge },
     { t: (String(f.material || '오늘의 주제') + ' 초보자 필수 가이드'), ch: '정보 요약 채널 · 조회수 840회', dur: '09:42', mine: false }
   ];
 }
-function flRenderFeed(){
+function flRenderFeed(m){
   const f = flF(), box = $('#flFeed');
   if (!box) return;
-  const cards = flFeedCards(f);
+  m = m || flMetrics(f);
+  const cards = flFeedCards(f, m);
   const data = flThumbDataUrl(f);
+  const mine = flCurrentThumb(f);
   box.innerHTML = cards.map(c => (
     '<div class="fl-vid' + (c.mine ? ' mine' : '') + '">' +
-      '<div class="th">' + (c.mine && data ? '<img src="' + data + '" alt="내 영상 썸네일">' : '<span style="font-size:10px;color:' + (c.mine ? '#A192FF' : '#6C7481') + '">' + (c.mine ? '내 썸네일' : '경쟁 영상') + '</span>') +
-      (c.mine ? '<span class="fl-badge">내 영상</span>' : '') + '<span class="dur">' + flEsc(c.dur) + '</span></div>' +
-      '<div class="txt"><b>' + flEsc(c.t) + '</b><span>' + flEsc(c.ch) + '</span></div>' +
+      '<div class="th fl-thumb">' + (c.mine && data ? '<img src="' + data + '" alt="내 영상 썸네일">' : '<span style="font-size:10px;color:' + (c.mine ? '#A192FF' : '#6C7481') + '">' + (c.mine ? '내 썸네일' : '경쟁 영상') + '</span>') +
+      (c.mine ? '<span class="fl-badge">내 영상</span>' : '') +
+      (c.mine ? '<div class="fl-copy"><span class="fl-l1">' + flEsc(mine.top_line || mine.l1) + '</span><span class="fl-l2">' + flEsc(mine.bottom_line || mine.l2) + '</span></div>' : '') +
+      '<span class="dur">' + flEsc(c.dur) + '</span></div>' +
+      '<div class="txt"><b>' + flEsc(c.t) + '</b>' +
+        (c.mine ? '<div class="fl-meta-chips"><span class="fl-mchip">' + flEsc(c.badge || '') + '</span></div>' : '') +
+        '<span>' + (c.mine
+          ? '내 채널 · CTR <b data-flmetric="ctr">' + m.ctr.toFixed(1) + '%</b> · 30초 <b data-flmetric="ret">' + m.ret + '%</b> · 등급 <b data-flmetric="grade">' + m.grade + '</b>'
+          : flEsc(c.ch)) + '</span></div>' +
     '</div>'
   )).join('');
+  flScaleThumbCopies();
 }
 function flRenderTalk(){
   const f = flF(), box = $('#flTalk');
@@ -14155,6 +14291,14 @@ function flRenderTalk(){
   )).join('');
   $$('#panel-flow [data-fltalk]').forEach(b => b.classList.toggle('on', b.getAttribute('data-fltalk') === filter));
 }
+function flScaleThumbCopies(){
+  $$('#panel-flow .fl-thumb .fl-copy').forEach(c => {
+    const frame = c.parentElement;
+    const w = frame ? frame.clientWidth : 0;
+    if (!w) return;
+    c.style.setProperty('--fl-copy-scale', String(w / 900));
+  });
+}
 function flRenderThumbOpts(){
   const f = flF(), box = $('#flThumbOpts');
   if (!box) return;
@@ -14163,19 +14307,23 @@ function flRenderThumbOpts(){
   const desc = { A: '제목과 단어가 겹치지 않으면서 “도대체 무슨 규칙?” 하는 클릭을 만듭니다.', B: '모바일 피드에서 0.5초 만에 대비가 읽혀 클릭률이 안정적입니다.', C: '장편 다큐 시청층이 좋아하는 차분한 톤으로 신뢰를 높입니다.' };
   box.innerHTML = ['A', 'B', 'C'].map(k => (
     '<div class="fl-vid' + (f.thumb === k ? ' mine' : '') + '">' +
-      '<div class="th"><canvas width="640" height="360" data-flthcanvas="' + k + '" style="width:100%;height:100%"></canvas>' +
-      '<span class="fl-badge">' + (f.thumb === k ? '채택됨' : label[k].slice(0, 3)) + '</span><span class="dur">' + f.minutes + ':00</span></div>' +
-      '<div class="txt"><b>' + flEsc(sets[k].l1 + ' / ' + sets[k].l2) + '</b><span>' + flEsc(desc[k]) + '</span></div>' +
+      '<div class="th fl-thumb" data-flthumbframe="' + k + '"><canvas width="640" height="360" data-flthcanvas="' + k + '" style="width:100%;height:100%"></canvas>' +
+      '<div class="fl-copy"><span class="fl-l1">' + flEsc(sets[k].top_line || sets[k].l1) + '</span><span class="fl-l2">' + flEsc(sets[k].bottom_line || sets[k].l2) + '</span></div>' +
+      '<span class="dur">' + f.minutes + ':00</span></div>' +
+      '<div class="txt"><b>' + flEsc((sets[k].top_line || sets[k].l1) + ' / ' + (sets[k].bottom_line || sets[k].l2)) + '</b>' +
+        '<div class="fl-meta-chips"><span class="fl-mchip">' + flEsc(sets[k].badge) + '</span><span class="fl-mchip">' + flEsc(f.thumb === k ? '채택됨' : label[k].split(' ')[0]) + '</span></div>' +
+        '<span>' + flEsc(desc[k]) + '</span></div>' +
       '<div style="padding:0 8px 9px"><button class="fl-btn' + (f.thumb === k ? ' on' : '') + '" type="button" data-flthumb="' + k + '" style="width:100%">' + (f.thumb === k ? '채택됨 ✓' : '이 안 채택') + '</button></div>' +
     '</div>'
   )).join('');
+  flScaleThumbCopies();
   const cur = flCurrentThumb(f);
   const b = $('#flThBadge'), l1 = $('#flThL1'), l2 = $('#flThL2');
   if (b && document.activeElement !== b) b.value = cur.badge;
   if (l1 && document.activeElement !== l1) l1.value = cur.l1;
   if (l2 && document.activeElement !== l2) l2.value = cur.l2;
 }
-function flThumbDraw(ctx, w, h, f, t){
+function flThumbDraw(ctx, w, h, f, t, mode){
   ctx.clearRect(0, 0, w, h);
   const img = flThumbImg;
   if (img && img.complete && img.naturalWidth){
@@ -14194,56 +14342,72 @@ function flThumbDraw(ctx, w, h, f, t){
   const vg = ctx.createLinearGradient(0, 0, 0, h);
   vg.addColorStop(0, 'rgba(6,7,10,.10)'); vg.addColorStop(0.45, 'rgba(6,7,10,.25)'); vg.addColorStop(1, 'rgba(6,7,10,.92)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
-  const pad = w * 0.052;
-  const bc = Math.max(9, w * 0.020);
-  ctx.font = '700 ' + bc + 'px Pretendard, "Malgun Gothic", sans-serif';
-  const bw = ctx.measureText(t.badge).width + bc * 1.9;
-  const bh = bc * 2.05;
-  ctx.fillStyle = 'rgba(10,11,13,.62)';
-  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(pad, pad, bw, bh, bh / 2); ctx.fill(); }
-  else ctx.fillRect(pad, pad, bw, bh);
-  ctx.strokeStyle = 'rgba(161,146,255,.55)'; ctx.lineWidth = Math.max(1, w / 900);
-  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(pad, pad, bw, bh, bh / 2); ctx.stroke(); }
-  ctx.fillStyle = '#CFC7FF'; ctx.textBaseline = 'middle';
-  ctx.fillText(t.badge, pad + bc * 0.95, pad + bh / 2);
-  const maxW = w - pad * 2 - w * 0.05;
+  /* 화면용(display)은 배경만 — 카피·배지는 DOM 이 Safe Zone 안에서 그린다 */
+  if (mode === 'display') return;
+  /* 내려받기용(full): 카피는 좌하단·가운데, 타임스탬프는 우하단 단독 */
+  const padX = w * 0.08;
+  const padBottom = h * 0.20;
+  const baseSize = Math.max(16, Math.min(28, w * 0.022));
+  const maxW = w - padX * 2;
   const fit = (text, base, weight) => {
     let size = base;
     ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif';
-    while (size > base * 0.42 && ctx.measureText(text).width > maxW){ size -= 2; ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif'; }
+    while (size > base * 0.6 && ctx.measureText(text).width > maxW){ size -= 1; ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif'; }
     return size;
   };
-  const f1 = fit(t.l1, Math.max(18, w * 0.072), '800');
-  const f2 = fit(t.l2, Math.max(20, w * 0.088), '900');
+  const topLine = String(t.top_line || t.l1 || '');
+  const bottomLine = String(t.bottom_line || t.l2 || '');
+  const f2 = fit(bottomLine, baseSize, '900');
+  const f1 = fit(topLine, baseSize * 0.86, '800');
   ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
   ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = w * 0.012; ctx.shadowOffsetY = w * 0.004;
   ctx.font = '800 ' + f1 + 'px Pretendard, "Malgun Gothic", sans-serif';
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillText(t.l1, pad, h - pad - Math.max(20, w * 0.088) * 1.30);
+  ctx.fillText(topLine, padX, h - padBottom - f2 * 1.16);
   ctx.font = '900 ' + f2 + 'px Pretendard, "Malgun Gothic", sans-serif';
   ctx.fillStyle = '#C9BEFF';
-  ctx.fillText(t.l2, pad, h - pad - Math.max(20, w * 0.088) * 0.18);
+  ctx.fillText(bottomLine, padX, h - padBottom);
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  const fs = Math.max(8, w * 0.015);
+  /* 우하단 8px 금지 구역 — 타임스탬프만 */
+  const fs = Math.max(9, w * 0.014);
   ctx.font = '600 ' + fs + 'px Pretendard, sans-serif';
-  ctx.fillStyle = 'rgba(255,255,255,.72)';
+  ctx.fillStyle = 'rgba(255,255,255,.82)';
   ctx.textAlign = 'right';
-  const nm = String((state.profile && state.profile.name) || '찌릿PD').slice(0, 18);
-  ctx.fillText(nm + ' · ' + f.minutes + ':00', w - pad, h - pad * 0.55);
+  ctx.fillText(f.minutes + ':00', w - 8, h - 8);
   ctx.textAlign = 'left';
 }
-function flThumbCanvasFor(f, w, h, t){
+function flThumbCanvasFor(f, w, h, t, mode){
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
-  flThumbDraw(c.getContext('2d'), w, h, f, t);
+  flThumbDraw(c.getContext('2d'), w, h, f, t, mode || 'full');
   return c;
 }
 let flThumbImg = null, flThumbImgSrc = '';
 function flThumbDataUrl(f){
   try{
-    const c = flThumbCanvasFor(f, 640, 360, flCurrentThumb(f));
+    const c = flThumbCanvasFor(f, 640, 360, flCurrentThumb(f), 'display');
     return c.toDataURL('image/jpeg', 0.82);
   }catch(e){ return ''; }
+};
+function flRefreshThumbCopyDom(){
+  const f = flF(), sets = flThumbFields(f);
+  ['A', 'B', 'C'].forEach(k => {
+    const frame = document.querySelector('#panel-flow [data-flthumbframe="' + k + '"]');
+    if (!frame) return;
+    const s = sets[k] || {};
+    const e1 = frame.querySelector('.fl-l1'), e2 = frame.querySelector('.fl-l2');
+    if (e1) e1.textContent = s.top_line || s.l1 || '';
+    if (e2) e2.textContent = s.bottom_line || s.l2 || '';
+    const card = frame.closest('.fl-vid');
+    if (card){
+      const b = card.querySelector('.txt b');
+      if (b) b.textContent = (s.top_line || s.l1 || '') + ' / ' + (s.bottom_line || s.l2 || '');
+      const chip = card.querySelector('.fl-mchip');
+      if (chip) chip.textContent = s.badge || '';
+    }
+  });
+  flScaleThumbCopies();
 }
 function flDrawThumb(){
   const f = flF();
@@ -14257,15 +14421,16 @@ function flDrawThumb(){
     }
   }
   const c = $('#flThumbCanvas');
-  if (c) flThumbDraw(c.getContext('2d'), c.width, c.height, f, flCurrentThumb(f));
+  if (c) flThumbDraw(c.getContext('2d'), c.width, c.height, f, flCurrentThumb(f), 'full');
   flRefreshThumbCanvases();
 }
 function flRefreshThumbCanvases(){
   const f = flF(), sets = flThumbFields(f);
   $$('#panel-flow [data-flthcanvas]').forEach(cv => {
     const k = cv.getAttribute('data-flthcanvas');
-    try{ flThumbDraw(cv.getContext('2d'), cv.width, cv.height, f, sets[k]); }catch(e){}
+    try{ flThumbDraw(cv.getContext('2d'), cv.width, cv.height, f, sets[k], 'display'); }catch(e){}
   });
+  flRefreshThumbCopyDom();
 }
 function flRenderScript(){
   const f = flF(), box = $('#flScript');
@@ -14683,9 +14848,17 @@ function flBindFlow(){
     const t = e.target;
     const f = flF();
     if (t.id === 'flMaterial'){ f.material = t.value.slice(0, 60); f.steps = flBuildSteps(f.material, f.twists); f.built = false; flRenderSteps(); flSave(); return; }
-    if (t.id === 'flTwist'){ f.twists = Number(t.value) || 7; f.steps = flBuildSteps(f.material, f.twists); flRenderSteps(); flRenderIdeas(); flSave(); return; }
+    if (t.id === 'flTwist'){
+      f.twists = Number(t.value) || 7;
+      f.steps = flBuildSteps(f.material, f.twists);
+      /* v3.9 · 드래그하는 즉시(onInput) 라벨·단계·3안 미리보기를 같이 갱신 */
+      const twOut = $('#flTwistOut'); if (twOut) twOut.textContent = f.twists + '번';
+      const twTxt = $('#flTwistTxt'); if (twTxt) twTxt.textContent = f.twists + '번 · ' + (f.twists >= 9 ? '극한' : f.twists >= 7 ? '추천' : '가볍게');
+      const tw = $('#flTwist'); if (tw && String(tw.value) !== String(f.twists)) tw.value = f.twists;
+      flRenderSteps(); flRenderIdeas(); flSave(); return;
+    }
     if (t.id === 'flMinCustom'){ const v = Math.max(1, Math.min(240, Number(t.value) || 60)); f.minutes = v; f.built = false; flRenderIdeas(); flRender(); flSave(); return; }
-    if (t.id === 'flTitle'){ f.title = t.value.slice(0, 120); f.thumbFields = null; flSave(); return; }
+    if (t.id === 'flTitle'){ f.title = t.value.slice(0, 120); f.thumbFields = null; flSave(); if (f.localMirror !== false){ flRefreshThumbCopyDom(); flRenderFeed(); } return; }
     if (t.id === 'flHook'){ f.hook = t.value.slice(0, 200); flSave(); return; }
     if (t.id === 'flPersona'){ f.persona = t.value.slice(0, 80); flSave(); return; }
     if (t.id === 'flTarget'){ f.target = t.value.slice(0, 80); flSave(); return; }
@@ -14695,10 +14868,12 @@ function flBindFlow(){
       const sets = flThumbFields(f);
       const cur = Object.assign({}, sets[f.thumb] || sets.A);
       if (t.id === 'flThBadge') cur.badge = t.value.slice(0, 18);
-      if (t.id === 'flThL1') cur.l1 = t.value.slice(0, 22);
-      if (t.id === 'flThL2') cur.l2 = t.value.slice(0, 22);
+      if (t.id === 'flThL1'){ cur.top_line = t.value.slice(0, 22); cur.l1 = cur.top_line; }
+      if (t.id === 'flThL2'){ cur.bottom_line = t.value.slice(0, 22); cur.l2 = cur.bottom_line; }
       f.thumbFields = Object.assign({}, sets, { [f.thumb]: cur });
-      flSave(); flDrawThumb(); return;
+      flSave(); flDrawThumb();
+      if (f.localMirror !== false){ flRefreshThumbCopyDom(); flRenderFeed(); }
+      return;
     }
     if (t.id === 'flMemeLv'){ f.meme = Number(t.value) || 0; const o = $('#flMemeOut'); if (o) o.textContent = 'Lv.' + f.meme; flSave(); return; }
   });
@@ -14708,6 +14883,13 @@ function flBindFlow(){
     if (t.id === 'flTone'){ f.tone = t.value; f.built = false; flSave(); return; }
     if (t.id === 'flRate'){ f.rate = Number(t.value) || 350; flSave(); flRenderCue(); return; }
     if (t.id === 'flMask'){ f.mask = !!t.checked; flSave(); return; }
+    if (t.id === 'flLocalMirror'){
+      f.localMirror = !!t.checked;
+      const lms = $('#flLocalMirrorState'); if (lms) lms.textContent = f.localMirror ? 'ON' : 'OFF';
+      flSave();
+      if (f.localMirror){ flRefreshThumbCopyDom(); flRenderFeed(); flDrawThumb(); }
+      return;
+    }
     const sw = t.getAttribute && t.getAttribute('data-flsw');
     if (sw){ f.switches[sw] = !!t.checked; flSave(); flRenderMetrics(); return; }
     const ck = t.getAttribute && t.getAttribute('data-flcheck');
@@ -15127,6 +15309,13 @@ function decorateButtons(){
   });
 }
 function init(){
+  /* v3.9 · 라우팅을 가장 먼저 붙인다 — 서버 AI 헬스체크·홈 렌더링이 끝나기 전에도 사이드바가 바로 반응한다. */
+  document.addEventListener('click', e => {
+    const nav = e.target && e.target.closest && e.target.closest('[data-nav]');
+    if (!nav) return;
+    e.preventDefault();
+    showView(nav.getAttribute('data-nav'));
+  });
   load();
   migrateHistTitles();
   state.ideaAdv = false;
@@ -15139,7 +15328,8 @@ function init(){
   updateEngineUI();
   renderProfileUI();
   applyProfileAll();
-  detectServerAI();
+  /* v3.9 · 헬스체크는 첫 화면·라우팅과 완전히 분리한 비동기 작업으로 미룬다. */
+  setTimeout(() => { try{ detectServerAI(); }catch(e){ /* 배지만 내장 엔진으로 남긴다 */ } }, 0);
   renderHome();
   renderOcean();
   initQuest();
@@ -15360,14 +15550,7 @@ function init(){
     const list = currentIdeas();
     if (list[idx]) startEpisode(list[idx]);
   });
-  // nav
-  document.addEventListener('click', e => {
-    const nav = e.target.closest('[data-nav]');
-    if (nav){
-      e.preventDefault();
-      showView(nav.getAttribute('data-nav'));
-    }
-  });
+  // nav (v3.9 · init 첫머리에서 이미 연결했다 — 중복 등록하지 않는다)
   $('#recentList') && $('#recentList').addEventListener('click', e => {
     const li = e.target.closest('[data-hist]');
     if (li) openHistory(li.getAttribute('data-hist'));
@@ -15535,7 +15718,7 @@ function init(){
   });
 
   // timer for the clock
-  window.addEventListener('resize', () => { if (window.innerWidth > 900) closeDrawer(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) closeDrawer(); if (typeof flScaleThumbCopies === 'function') flScaleThumbCopies(); });
 
   // deep link
   const hash = (location.hash || '').replace('#', '');

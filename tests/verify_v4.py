@@ -15,8 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 18942
-SHOT = os.path.join(os.path.dirname(ROOT), "..", "downloads", "youtube-pd-stage1-v4.png")
-SHOT = os.path.abspath(SHOT)
+SHOT = os.environ.get("ZZIRIT_SHOT_DIR") and os.path.join(os.environ["ZZIRIT_SHOT_DIR"], "youtube-pd-stage1-v4.png") or os.path.abspath(os.path.join(os.path.dirname(ROOT), "..", "downloads", "youtube-pd-stage1-v4.png"))
 
 passed = []
 failed = []
@@ -47,6 +46,7 @@ def start_server():
 
 
 def main():
+    global SHOT
     httpd = start_server()
     base = "http://127.0.0.1:%d/index.html" % PORT
     console_errors = []
@@ -202,7 +202,11 @@ def main():
         page.wait_for_timeout(400)
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(300)
-        os.makedirs(os.path.dirname(SHOT), exist_ok=True)
+        try:
+            os.makedirs(os.path.dirname(SHOT), exist_ok=True)
+        except PermissionError:
+            SHOT = os.path.join(ROOT, "screenshots", os.path.basename(SHOT))
+            os.makedirs(os.path.dirname(SHOT), exist_ok=True)
         page.screenshot(path=SHOT, full_page=False)
         check("screenshot saved", os.path.exists(SHOT) and os.path.getsize(SHOT) > 50000, SHOT)
 

@@ -15,8 +15,12 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
-os.makedirs(SHOT_DIR, exist_ok=True)
+SHOT_DIR = os.environ.get("ZZIRIT_SHOT_DIR") or os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except PermissionError:
+    SHOT_DIR = os.path.join(ROOT, "screenshots")
+    os.makedirs(SHOT_DIR, exist_ok=True)
 
 # 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
 BAN_KO = "\uD53C\uD074"

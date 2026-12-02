@@ -81,8 +81,52 @@ async function rateLimit(request) {
   }
 }
 
+/* ------------------------------------------------------------------
+   v3.9 · 내부 ID 노출 차단 (Output Sanitizer)
+   - cs_/ep_/ch_/usr_/doc_/prj_/run_ 로 시작하는 내부 키와 UUID 는
+     사용자에게 보이는 응답 어디에도 그대로 나가지 않는다.
+   - 같은 객체에 사람이 읽을 제목이 있으면 그 제목으로, 없으면
+     '이전 기획' 같은 읽기용 말로 바꾼다.
+   ------------------------------------------------------------------ */
+const INTERNAL_ID_RE = /\b(cs|ep|ch|usr|doc|prj|run)_[a-z0-9]{6,}\b/gi;
+const UUID_RE = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
+const INTERNAL_ID_LABEL = { cs: '이 채널', ep: '이 기획', ch: '이 채널', usr: '사용자', doc: '이전 기획', prj: '이전 기획', run: '이전 기획' };
+
+function stripInternalIds(text, fallback) {
+  if (typeof text !== 'string') return text;
+  return text
+    .replace(INTERNAL_ID_RE, (m, prefix) => fallback || INTERNAL_ID_LABEL[String(prefix).toLowerCase()] || '이전 기획')
+    .replace(UUID_RE, fallback || '이전 기획');
+}
+
+function readablePayloadLabel(obj) {
+  if (!obj || typeof obj !== 'object') return '';
+  const keys = ['title', 'planTitle', 'channelTitle', 'channelName', 'name', 'topic'];
+  for (const k of keys) {
+    const v = obj[k];
+    if (typeof v !== 'string') continue;
+    const t = v.trim();
+    if (!t) continue;
+    if (/\b(cs|ep|ch|usr|doc|prj|run)_[a-z0-9]{6,}\b/i.test(t) || /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i.test(t)) continue;
+    return t.slice(0, 60);
+  }
+  return '';
+}
+
+function sanitizeApiPayload(value, contextLabel) {
+  if (typeof value === 'string') return stripInternalIds(value, contextLabel);
+  if (Array.isArray(value)) return value.map((v) => sanitizeApiPayload(v, contextLabel));
+  if (value && typeof value === 'object') {
+    const label = readablePayloadLabel(value) || contextLabel || '';
+    const out = {};
+    for (const k of Object.keys(value)) out[k] = sanitizeApiPayload(value[k], label);
+    return out;
+  }
+  return value;
+}
+
 function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
+  return new Response(JSON.stringify(sanitizeApiPayload(payload)), {
     status,
     headers: {
       'content-type': 'application/json; charset=utf-8',
@@ -341,7 +385,7 @@ async function handleGenerate(request, env) {
     return jsonResponse({ ok: false, error: '잘못된 JSON 요청입니다.' }, 400);
   }
 
-  const prompt = String(body.prompt || '').trim();
+  const prompt = stripInternalIds(String(body.prompt || '').trim());
   if (!prompt) return jsonResponse({ ok: false, error: 'prompt가 비어 있습니다.' }, 400);
   if (prompt.length > 30000) return jsonResponse({ ok: false, error: '입력이 너무 깁니다.' }, 400);
 
@@ -370,12 +414,12 @@ async function handleGenerate(request, env) {
     ? Math.min(1.2, Math.max(0, body.temperature))
     : 0.72;
 
-  const reqSystem = String(body.system || '').trim();
+  const reqSystem = stripInternalIds(String(body.system || '').trim());
   let systemText = reqSystem ? (TV_WRITER_SYSTEM + '\n\n[요청별 추가 지침]\n' + reqSystem.slice(0, 8000)) : TV_WRITER_SYSTEM;
 
   /* v3.4 · 같은 장르로 이미 나간 각도를 읽어 회피 지시를 시스템에 넣는다 */
   const genre = String(body.genre || '').trim().slice(0, 24);
-  const topic = String(body.topic || '').trim().slice(0, 200);
+  const topic = stripInternalIds(String(body.topic || '').trim().slice(0, 200));
   let avoided = [];
   if (genre && dbReady(env)) {
     avoided = await recentAngles(env, genre);
@@ -1899,8 +1943,8 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '3.8',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure'],
+      version: '3.9',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,

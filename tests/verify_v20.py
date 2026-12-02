@@ -14,8 +14,12 @@ import urllib.parse
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
-os.makedirs(SHOT_DIR, exist_ok=True)
+SHOT_DIR = os.environ.get("ZZIRIT_SHOT_DIR") or os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except PermissionError:
+    SHOT_DIR = os.path.join(ROOT, "screenshots")
+    os.makedirs(SHOT_DIR, exist_ok=True)
 
 passed, failed = [], []
 

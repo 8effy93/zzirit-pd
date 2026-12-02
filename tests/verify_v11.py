@@ -14,7 +14,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads", "zzirit-pd-v1.1-local.png"))
+SHOT = os.environ.get("ZZIRIT_SHOT_DIR") and os.path.join(os.environ["ZZIRIT_SHOT_DIR"], "zzirit-pd-v1.1-local.png") or os.path.abspath(os.path.join(ROOT, "..", "..", "downloads", "zzirit-pd-v1.1-local.png"))
 
 passed, failed = [], []
 
@@ -45,6 +45,7 @@ SERVER_TEXT = ("# 서버 AI 응답\n\n## 빈틈 주제\n\n### 전기요금 폭�
 
 
 def main():
+    global SHOT
     httpd, port = start_server()
     base = "http://127.0.0.1:%d/index.html" % port
     console_errors, page_errors, bad_responses = [], [], []
@@ -263,7 +264,11 @@ def main():
         local.wait_for_timeout(200)
         local.evaluate("window.scrollTo(0,0)")
         local.wait_for_timeout(300)
-        os.makedirs(os.path.dirname(SHOT), exist_ok=True)
+        try:
+            os.makedirs(os.path.dirname(SHOT), exist_ok=True)
+        except PermissionError:
+            SHOT = os.path.join(ROOT, "screenshots", os.path.basename(SHOT))
+            os.makedirs(os.path.dirname(SHOT), exist_ok=True)
         local.screenshot(path=SHOT)
         check("screenshot saved", os.path.exists(SHOT) and os.path.getsize(SHOT) > 40000, SHOT)
 

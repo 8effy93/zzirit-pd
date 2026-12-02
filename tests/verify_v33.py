@@ -20,8 +20,12 @@ import time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
-os.makedirs(SHOT_DIR, exist_ok=True)
+SHOT_DIR = os.environ.get("ZZIRIT_SHOT_DIR") or os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except PermissionError:
+    SHOT_DIR = os.path.join(ROOT, "screenshots")
+    os.makedirs(SHOT_DIR, exist_ok=True)
 
 # 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
 BAN_KO = "\uD53C\uD074"
@@ -60,11 +64,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in idx)
-    check("푸터 v3.8", 'class="foot-ver">v3.8' in idx)
-    check("sw.js zziritpd-3.8.0", "const VERSION = 'zziritpd-3.8.0'" in sw)
-    check("_worker.js version 3.7", "version: '3.8'" in wrk)
-    check("worker-api.js version 3.7", "version: '3.8'" in api)
+    check("APP_VERSION v3.9", "const APP_VERSION = 'v3.9'" in idx)
+    check("푸터 v3.9", 'class="foot-ver">v3.9' in idx)
+    check("sw.js zziritpd-3.9.0", "const VERSION = 'zziritpd-3.9.0'" in sw)
+    check("_worker.js version 3.7", "version: '3.9'" in wrk)
+    check("worker-api.js version 3.7", "version: '3.9'" in api)
     check("health capability daily-cache", "daily-cache" in wrk)
     check("health capability recovery-reset", "recovery-reset" in wrk)
     check("health capability collab-real-channel", "collab-real-channel" in wrk)
@@ -303,7 +307,7 @@ def worker_checks(base):
         b.close()
 
     h = res.get("health") or {}
-    check("health version 3.6", h.get("version") == "3.8", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.9", h.get("version"))
     check("health aiKeys 3", h.get("aiKeys") == 3, h.get("aiKeys"))
     check("health capability 3종", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]), h.get("capabilities"))
     check("health endpoints 에 계정 관리 4종", all(e in (h.get("endpoints") or []) for e in ["/api/auth/change-password", "/api/auth/recovery-code", "/api/auth/reset-password", "/api/auth/delete"]))

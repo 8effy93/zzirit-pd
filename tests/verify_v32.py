@@ -19,8 +19,12 @@ import uuid
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
-os.makedirs(SHOT_DIR, exist_ok=True)
+SHOT_DIR = os.environ.get("ZZIRIT_SHOT_DIR") or os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except PermissionError:
+    SHOT_DIR = os.path.join(ROOT, "screenshots")
+    os.makedirs(SHOT_DIR, exist_ok=True)
 
 # 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
 BAN_KO = "\uD53C\uD074"
@@ -57,12 +61,12 @@ def static_checks():
     idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     wrk = open(os.path.join(ROOT, "_worker.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in idx)
-    check("sw.js zziritpd-3.8.0", "zziritpd-3.8.0" in sw)
-    check("_worker.js version 3.7", "version: '3.8'" in wrk)
+    check("APP_VERSION v3.9", "const APP_VERSION = 'v3.9'" in idx)
+    check("sw.js zziritpd-3.9.0", "zziritpd-3.9.0" in sw)
+    check("_worker.js version 3.7", "version: '3.9'" in wrk)
     check("_worker.js db 상태 필드", "db: await dbStatus(env)" in wrk)
     check("_worker.js capability cloud-sync", "cloud-sync" in wrk)
-    check("푸터 v3.8", "v3.8 · PWA" in idx)
+    check("푸터 v3.9", "v3.9 · PWA" in idx)
     check("home 배너(ver-strip) 제거", 'id="verStrip"' not in idx)
     check("S 버튼 '런다운 짜기'", "런다운 짜기" in idx and "방송 구성 짜기" not in idx)
     check("'방송 구성' 잔여 문구 0건", "방송 구성" not in idx)
@@ -209,7 +213,7 @@ def worker_checks(base):
         b.close()
 
     h = res["health"] or {}
-    check("health version 3.6", h.get("version") == "3.8", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.9", h.get("version"))
     check("health db true (D1 연결)", h.get("db") is True, h.get("db"))
     check("health cloud-sync capability", "cloud-sync" in (h.get("capabilities") or []))
     check("health auth 스펙 노출", (h.get("auth") or {}).get("hash") == "PBKDF2-SHA256" and (h.get("auth") or {}).get("iterations", 0) >= 100000, h.get("auth"))

@@ -65,11 +65,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in idx)
-    check("푸터 v3.8", 'class="foot-ver">v3.8' in idx)
-    check("sw.js zziritpd-3.8.0", "const VERSION = 'zziritpd-3.8.0'" in sw)
-    check("_worker.js version 3.7", "version: '3.8'" in wrk)
-    check("worker-api.js version 3.7", "version: '3.8'" in api)
+    check("APP_VERSION v3.9", "const APP_VERSION = 'v3.9'" in idx)
+    check("푸터 v3.9", 'class="foot-ver">v3.9' in idx)
+    check("sw.js zziritpd-3.9.0", "const VERSION = 'zziritpd-3.9.0'" in sw)
+    check("_worker.js version 3.7", "version: '3.9'" in wrk)
+    check("worker-api.js version 3.7", "version: '3.9'" in api)
     check("health capability genre-grammar", "genre-grammar" in wrk and "genre-grammar" in api)
     check("업데이트 소식 v3.4 블록", 'tagv">v3.4' in idx and "장르 12종" in idx)
     check("서버 지침에 장르 문법", "[장르 문법]" in wrk and "[장르 문법]" in api)
@@ -185,7 +185,7 @@ def worker_checks(base):
         res = pg.evaluate(WORKER_JS)
         b.close()
     h = res.get("health") or {}
-    check("health version 3.6", h.get("version") == "3.8", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.9", h.get("version"))
     check("health capability genre-grammar", "genre-grammar" in (h.get("capabilities") or []), h.get("capabilities"))
     check("기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]))
 
@@ -775,7 +775,8 @@ def fingerprint_checks(base):
         check("화법 4종 중 하나", any(x in fp for x in ["담백한 관찰자", "친근한 1인칭 수다", "차분한 다큐 내레이션", "직설 팩트형"]), fp)
 
         ip = posts[-1] if posts else ""
-        check("아이디어 프롬프트에 창작 지문", "[창작 지문" in ip and seed in ip, ip[:200])
+        check("아이디어 프롬프트에 창작 지문", "[창작 지문" in ip and "창작자 고유 리듬" in ip, ip[:200])
+        check("프롬프트에 내부 시드(cs_) 없음", seed not in ip and "cs_" not in ip, ip[:200])
         check("프롬프트에 이번 화법", "이번 화법" in ip, ip[:200])
         check("프롬프트에 kind=ideas", '"kind":"ideas"' in ip or '"kind": "ideas"' in ip, ip[:160])
         check("프롬프트가 지문 번호를 포함", "지문 번호" in ip, ip[-200:])

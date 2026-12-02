@@ -18,8 +18,12 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOT_DIR = os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
-os.makedirs(SHOT_DIR, exist_ok=True)
+SHOT_DIR = os.environ.get("ZZIRIT_SHOT_DIR") or os.path.abspath(os.path.join(ROOT, "..", "..", "downloads"))
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except PermissionError:
+    SHOT_DIR = os.path.join(ROOT, "screenshots")
+    os.makedirs(SHOT_DIR, exist_ok=True)
 
 # 금칙어는 소스에도 그대로 남기지 않도록 코드포인트로 만든다
 BAN_KO = "\uD53C\uD074"
@@ -105,7 +109,7 @@ def worker_checks(base):
     check("_worker.js에 클리셰 금지 목록", "오늘은 ~해봤습니다" in src and "Top 5" in src and "무조건 망함" in src)
     check("_worker.js에 클리셰 컷 필수", "버린 뻔한 기획" in src)
     check("_worker.js에 TV 작가 기법(콜드 오픈·떡밥·런다운)", "콜드 오픈" in src and "떡밥" in src and "런다운" in src)
-    check("_worker.js version 3.7", "version: '3.8'" in src)
+    check("_worker.js version 3.7", "version: '3.9'" in src)
     check("_worker.js capability tv-writer", "tv-writer" in src)
 
     with sync_playwright() as p:
@@ -136,7 +140,7 @@ def worker_checks(base):
           return out;
         }""")
         b.close()
-    check("health version 3.5 (실행)", res["health"].get("version") == "3.8", res["health"])
+    check("health version 3.5 (실행)", res["health"].get("version") == "3.9", res["health"])
     check("health capability tv-writer (실행)", "tv-writer" in (res["health"].get("capabilities") or []), res["health"])
     call = [c for c in res["calls"] if "generativelanguage" in c["url"]]
     body = json.loads(call[-1]["body"]) if call else {}
@@ -153,8 +157,8 @@ def static_checks():
     print("\n[2] 정적 검사 — 버전·클리셰 엔진·금칙어")
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-    check("APP_VERSION v3.8", "const APP_VERSION = 'v3.8'" in html)
-    check("sw.js zziritpd-3.8.0", "zziritpd-3.8.0" in sw)
+    check("APP_VERSION v3.9", "const APP_VERSION = 'v3.9'" in html)
+    check("sw.js zziritpd-3.9.0", "zziritpd-3.9.0" in sw)
     check("SYSTEM_PROMPT에 포화 시장 전제", "포화 상태" in html and "수백 편" in html)
     check("SYSTEM_PROMPT에 TV 작가 기법", "콜드 오픈" in html and "떡밥" in html and "런다운" in html)
     check("스토리 결 4종 상수", all(k in html for k in ("STORY_TONES", "'품격'", "'역전'", "'몰입'", "'해부'")))
