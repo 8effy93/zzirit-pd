@@ -13730,13 +13730,15 @@ function flSceneFromAI(x, i, total, n, base){
   const ten = flTensionArr(n || 10);
   /* 모델이 한 칸이라도 비우면 같은 순서의 내장 씬으로 채운다 — 01번 씬부터 빈칸 없이 */
   const pick = k => String((x && x[k]) || '').trim() || String((base && base[k]) || '').trim();
+  /* 모델이 대사에 따옴표를 넣어 와도 화면에서 한 번만 감싸이게 한다 */
+  const cleanLine = v => String(v || '').trim().replace(/^[“”"']+/, '').replace(/[“”"']+$/, '');
   const rawLabel = String((x && x.label) || '').trim();
   return {
     no: i + 1, start: start, end: end, t: flFmtTime(start) + '–' + flFmtTime(end),
-    label: labels.indexOf(rawLabel) >= 0 ? rawLabel : (labels[i] || rawLabel || ('씬 ' + (i + 1))),
+    label: labels[i] || rawLabel || ('씬 ' + (i + 1)),
     title: pick('title') || ('씬 ' + (i + 1)),
     screen: pick('screen'), sound: pick('sound'),
-    subtitle: pick('subtitle'), line: pick('line'),
+    subtitle: pick('subtitle'), line: cleanLine(pick('line')),
     risk: pick('risk'), tension: Number(x && x.tension) || ten[i] || 6
   };
 }
@@ -13750,7 +13752,8 @@ function flRepairScenes(f){
     const pick = k => String(s[k] || '').trim() || String(b[k] || '').trim();
     return Object.assign({}, s, {
       title: pick('title') || ('씬 ' + (i + 1)),
-      screen: pick('screen'), sound: pick('sound'), subtitle: pick('subtitle'), line: pick('line'), risk: pick('risk')
+      screen: pick('screen'), sound: pick('sound'), subtitle: pick('subtitle'),
+      line: String(pick('line') || '').replace(/^[“”"']+/, '').replace(/[“”"']+$/, ''), risk: pick('risk')
     });
   });
 }
