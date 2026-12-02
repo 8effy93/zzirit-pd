@@ -2356,17 +2356,17 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 /* 패널 */
 .fl-mirror{display:none;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(161,146,255,.09),rgba(10,11,13,.25));padding:10px;min-width:0;align-self:flex-start}
 .fl-wrap.mirror-on .fl-mirror{display:flex}
-.flm-top{display:flex;align-items:center;gap:6px}
+.flm-top{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .flm-privacy{flex:1;font-size:9.5px;color:#9BEBCD;border:1px solid rgba(65,211,164,.4);background:rgba(65,211,164,.08);border-radius:999px;padding:4px 8px;line-height:1.3;text-align:center}
 .flm-close{display:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text-2);font-size:13px;line-height:1;cursor:pointer;font-family:inherit}
-.flm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.flm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;flex:0 0 auto}
 .flm-tabs button{border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);border-radius:7px;font-size:9.5px;padding:5px 2px;cursor:pointer;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flm-tabs button[aria-selected="true"]{border-color:rgba(161,146,255,.6);color:var(--text);background:rgba(161,146,255,.14);font-weight:700}
-.flm-stage{position:relative;min-height:180px}
+.flm-stage{position:relative;flex:1 1 auto;min-height:140px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
 .flm-fit{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#0B0B0E;width:100%}
 .flm-fit>div{transform-origin:top left;position:absolute;top:0;left:0}
 .flm-screen{color:#F1F1F1;font-family:Roboto,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;overflow:hidden;position:relative}
-.flm-warn{font-size:9.5px;color:var(--fl-amber);line-height:1.45;margin:6px 2px 0}
+.flm-warn{font-size:9.5px;color:var(--fl-amber);line-height:1.45;margin:6px 2px 0;position:sticky;bottom:0;z-index:4;background:#121318;border-top:1px solid rgba(233,180,95,.28);padding:5px 6px;border-radius:6px}
 .flm-empty{font-size:10px;color:var(--text-3);line-height:1.6;padding:14px 10px;text-align:center}
 
 /* PC 홈 피드 (1280px 디자인) */
@@ -2435,7 +2435,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .fl-emph{color:#FFD166;font-weight:900;font-style:normal}
 
 /* 하단 진단 */
-.flm-acts{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.flm-acts{border-top:1px solid var(--line);padding-top:8px;padding-bottom:2px;display:flex;flex-direction:column;gap:6px;position:sticky;bottom:0;z-index:6;flex:0 0 auto;background:linear-gradient(180deg,rgba(18,19,24,0),#121318 34%)}
 .flm-diag{width:100%;border:1px solid rgba(161,146,255,.5);background:rgba(161,146,255,.12);color:var(--text);border-radius:9px;padding:8px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
 .flm-diag:hover{background:rgba(161,146,255,.2)}
 .flm-diag[disabled]{opacity:.55;cursor:default}
@@ -2452,7 +2452,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .flm-backdrop{display:none;position:fixed;inset:0;background:rgba(4,5,8,.62);z-index:58}
 @media (max-width:1279px){
   .fl-wrap.mirror-on .fl-mirror{display:none}
-  .fl-wrap.mirror-on.fl-mirror-open .fl-mirror{display:flex;position:fixed;left:8px;right:8px;bottom:0;top:auto;max-height:86vh;overflow:auto;z-index:70;box-shadow:0 -10px 40px rgba(0,0,0,.75);border-color:rgba(161,146,255,.45);background:#0F1117;border-radius:14px 14px 0 0;padding-bottom:92px}
+  .fl-wrap.mirror-on.fl-mirror-open .fl-mirror{display:flex;position:fixed;left:8px;right:8px;bottom:calc(56px + env(safe-area-inset-bottom, 0px));top:auto;height:auto;max-height:82vh;overflow:hidden;z-index:70;box-shadow:0 -10px 40px rgba(0,0,0,.75);border-color:rgba(161,146,255,.45);background:#0F1117;border-radius:14px;padding-bottom:10px}
   .fl-wrap.mirror-on .flm-fab{display:inline-flex}
   .fl-wrap.mirror-open .flm-fab{display:none !important}
   .fl-wrap.mirror-open .flm-backdrop{display:block}
@@ -3848,7 +3848,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <button class="fl-btn on" id="flGuideBtn" type="button" aria-pressed="true">가이드 ON</button>
             <button class="fl-btn" id="flSecretBtn" type="button" aria-pressed="false" title="켜면 이번 편 내용을 저장하지 않고 창을 닫을 때 지웁니다">시크릿 모드</button>
             <button class="fl-btn" id="flBlurBtn" type="button" title="녹화·공유 화면에서 내용을 가립니다">화면 블러 잠금</button>
-            <label class="fl-mirror-toggle off" id="flMirrorToggleWrap" title="실시간 미러 ON/OFF — 고치는 즉시 시청자 화면으로 이 기기 안에서만 반영합니다"><input type="checkbox" id="flMirrorToggle" checked aria-label="실시간 미러 ON/OFF"><span id="flMirrorToggleTxt">실시간 미러 ON</span><b id="flMirrorToggleState">ON</b></label>
+            <label class="fl-mirror-toggle off" id="flMirrorToggleWrap" title="실시간 미러 ON/OFF — 고치는 즉시 시청자 화면으로 이 기기 안에서만 반영합니다"><input type="checkbox" id="flMirrorToggle" checked aria-label="실시간 미러 ON/OFF"><span id="flMirrorToggleTxt">실시간 미러 ON</span></label>
             <span class="fl-score" title="입력한 조건으로 계산한 추정치입니다">남들과 안 겹치는 정도 <b id="flDedupe">—</b></span>
           </div>
 
@@ -4325,7 +4325,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v4.0 · PWA</span>
+        <span class="foot-ver">v4.1 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -4658,6 +4658,15 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v4.1</span> 장편 ACT 이어쓰기 · 미러 화면 정리 · 아이디어 대기시간 <span class="when">2026. 12. 3</span></h3>
+        <ul>
+          <li><b>🎬 ACT별 이어쓰기</b> — 02 촬영 순서표에서 <b>ACT N 상세 씬·대본 이어쓰기</b>를 누르면 그 막의 씬과 대본이 기존 순서표에 합쳐지고, 위쪽 <b>현재 자수 / 목표 자수</b> 게이지가 부드럽게 올라갑니다. 예전에 만든 장편 기획도 막 구조를 되살려 버튼이 뜹니다.</li>
+          <li><b>📱 모바일 미러 정리</b> — 390px 피드가 패널 높이에 맞게 줄어들어 아래 안내 문구와 겹치지 않고, <b>지금 수정본 AI 진단받기</b> 버튼은 어느 화면에서도 아래에 붙어 있습니다.</li>
+          <li><b>🩺 진단 대기 표시</b> — 진단을 누르면 응답이 올 때까지 <b>서버 AI가 수정본을 진단하는 중…</b>만 보이고, 실제로 실패했을 때만 기기 참고 의견을 알립니다.</li>
+          <li><b>⚡ 아이디어 대기시간</b> — 오늘의 기획 다시 뽑기가 42초에 끊기지 않도록 55초까지 기다리고, 프롬프트 출력도 짧게 정리했습니다. 상단 토글의 ON 표기도 한 번만 나옵니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v4.0</span> 03 서버 AI · 장편 ACT · 실시간 미러 <span class="when">2026. 12. 2</span></h3>
         <ul>
@@ -5464,7 +5473,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v4.0';
+const APP_VERSION = 'v4.1';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -10840,7 +10849,8 @@ function ideaAiPrompt(prevTitles){
     (prevTitles && prevTitles.length) ? '이전에 제안했던 3선(다시 쓰지 말 것): ' + prevTitles.join(' / ') : '',
     (brain.rejected || []).length ? '사용자가 별로라고 한 방향(절대 반복 금지): ' + brain.rejected.slice(0, 10).map(r => (r.kw || '') + '·' + (r.format || '')).join(' / ') : '',
     '',
-    '출력은 설명 없이 JSON 배열만. 각 항목 키: kw(2~12자 핵심어), title(제목), logline(이 편이 남길 한 문장 — 인사말 아님, 판단 기준·질문), format(이종 포맷 결합 — 예: 숨은 인과 추적 — 결과에서 원인으로), device(제약·반전), thumb(썸네일 문구 5~9자), hook(첫 3초 대사, 인사 없이 사건·질문의 한복판, 따옴표 없이), target(주 시청자), why(위 메모리 중 무엇을 근거로 했는지 한 줄), cliche(이 각도에서 일부러 버린 뻔한 접근 한 줄), clicheWhy(왜 버렸는지 + 대신 쓴 각도).',
+    '출력은 설명 없이 JSON 배열만. 각 항목 키: kw(2~12자 핵심어), title(제목 40자 이내), logline(이 편이 남길 한 문장 — 인사말 아님, 판단 기준·질문), format(이종 포맷 결합 — 예: 숨은 인과 추적 — 결과에서 원인으로), device(제약·반전), thumb(썸네일 문구 5~9자), hook(첫 3초 대사, 인사 없이 사건·질문의 한복판, 따옴표 없이), target(주 시청자), why(위 메모리 중 무엇을 근거로 했는지 한 줄), cliche(이 각도에서 일부러 버린 뻔한 접근 한 줄), clicheWhy(왜 버렸는지 + 대신 쓴 각도).',
+    '각 값은 한 줄로 쓰고, title 40자·logline 60자·나머지 50자 이내. 길게 풀지 말고 바로 쓴다.',
     '3개 모두 “오늘은 ~해봤습니다”·Top5 리스트·억지 자극·흔한 브이로그가 아니어야 하고, 세 개의 logline은 서로 다른 문장이어야 한다.',
     '3개는 서로 다른 포맷·다른 핵심어여야 하고, 조건과 금기를 어기면 안 된다.',
     '제목은 “OO N번 실험” 같은 기계적 문구를 쓰지 말고, 실제로 말할 법한 자연스러운 문장으로 써라.',
@@ -10912,7 +10922,7 @@ async function refreshIdeas(opts){
     grid.innerHTML = '<div class="idea-card loading" aria-busy="true"><b>' + (o.auto ? '오늘의 아이디어 3선을 준비하는 중…' : '조건과 제외 목록을 반영해 새 3선을 짜는 중…') + '</b><span style="font-size:10.5px;color:var(--text-3)">보통 5~20초 걸립니다. 기다리지 않아도 내장 엔진 결과로 바로 바뀝니다. 오늘 이 조합은 한 번만 만들고 캐시로 다시 씁니다.</span></div>';
     ideaTag('off');
     try{
-      const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 2600, timeoutMs: 42000, kind: 'ideas', budgetMs: 32000 });
+      const r = await serverGenerate(ideaAiPrompt(prev), { temperature: 1.0, maxOutputTokens: 2400, timeoutMs: 55000, kind: 'ideas', budgetMs: 45000 });
       const arr = parseIdeaJson(r && r.text);
       if (!arr || !arr.length) throw new Error('형식을 읽지 못했습니다');
       const src = '내 채널 기억 + 조건';
@@ -14186,7 +14196,7 @@ function flIdeaPrompt(f){
     '제목은 실제로 말할 법한 자연스러운 문장으로, 소재 이름을 반드시 포함한다.',
     '억지 자극·Top5 리스트·흔한 브이로그·언박싱은 금지.',
     '',
-    '출력은 설명 없이 JSON 배열만. 키: tag(접근 이름 12자 이내), why(왜 먹히는지 8자 이내), title(제목), note(왜 신선한지 한 문장), format(결합 포맷), device(제약·반전 한 줄), hook(첫 3초 대사, 인사 없이), target(주 시청자).',
+    '출력은 설명 없이 JSON 배열만. 키: tag(접근 이름 12자 이내), why(왜 먹히는지 8자 이내), title(제목 40자 이내), note(왜 신선한지 한 문장 60자 이내), format(결합 포맷), device(제약·반전 한 줄 50자 이내), hook(첫 3초 대사, 인사 없이 40자 이내), target(주 시청자 20자 이내).',
     '정확히 3개.'
   ].filter(Boolean).join('\n');
 }
@@ -14589,6 +14599,23 @@ function flActsFromOutline(f){
     status: 'pending', scenes: [], chars: 0, engine: ''
   }));
 }
+/* v4.1 · v3.x에서 만든 장편 기획처럼 acts가 비어 있어도, 씬이 있으면 막 구조를 되살려
+   ACT별 상세 씬·대본 버튼이 항상 뜨게 한다. 이미 있던 씬은 시작 시간으로 막에 배정한다. */
+function flEnsureActs(f){
+  if (!flLongMode(f)) return false;
+  if (f.acts && f.acts.length) return false;
+  const hasScenes = !!(f.scenes && f.scenes.length);
+  if (!hasScenes && !(f.outline && f.outline.acts && f.outline.acts.length)) return false;
+  const outline = (f.outline && f.outline.acts && f.outline.acts.length) ? f.outline : flLocalOutline(f);
+  f.outline = outline;
+  f.acts = flActsFromOutline(f);
+  (f.scenes || []).forEach(s => {
+    const a = f.acts.find(x => Number(s.start) >= x.start - 0.5 && Number(s.start) < x.end - 0.5) || f.acts[0];
+    if (a) s.act = a.n;
+    s.label = String(s.label || '').replace(/^ACT \d+ · /, '');
+  });
+  return true;
+}
 function flBuildLongEpisode(f, outline, arr, localScenes, total){
   f.outline = outline || flLocalOutline(f);
   f.acts = flActsFromOutline(f);
@@ -14670,12 +14697,12 @@ function flActPrompt(f, n, ctx){
     '금지: 억지 밈 도배, 근거 없는 어그로, 비속어, “대박·역대급” 남발.',
     '',
     '출력은 설명 없이 JSON 배열만. 각 항목 키: label(구간 이름), title(씬 제목 14자 이내), screen(화면·인서트), sound(음향), subtitle(자막), line(대사), risk(변수 한 줄), tension(1~10). 시간은 앱이 막 구간으로 나누므로 넣지 않는다.',
-    '씬은 8~10개. 이 막의 목표 분량에 맞게 대사를 충분히 길게 쓴다.'
+    '씬은 10~12개. 각 씬의 line은 실제로 말하는 구어체 4~6문장(약 450~750자)으로 채워 이 막의 목표 분량에 가깝게 쓴다. 같은 말을 반복해 늘리지는 말고, 장면·수치·질문으로 분량을 만든다.'
   ].filter(Boolean).join('\n');
 }
 function flActScenesFromAI(f, act, arr){
   const span = Math.max(1, act.end - act.start);
-  const got = arr.slice(0, 10);
+  const got = arr.slice(0, 12);
   return got.map((x, i) => {
     const start = act.start + span * (i / got.length);
     const end = act.start + span * ((i + 1) / got.length);
@@ -14773,19 +14800,41 @@ function flGenerateAct(n){
 function flScriptCharCount(f){
   return (f.scenes || []).reduce((s, x) => s + String(x.line || '').length, 0);
 }
-function flRenderCharProgress(f){
+let flCharShown = 0;
+let flCharRaf = 0;
+function flRenderCharProgress(f, animate){
   const bar = $('#flCharBar'), txt = $('#flCharText');
   if (!bar || !txt) return;
   const target = Math.max(1, (Number(f.minutes) || 0) * (Number(f.rate) || 350));
   const cur = flScriptCharCount(f);
-  bar.style.width = Math.min(100, Math.round(cur / target * 100)) + '%';
   const acts = f.acts || [];
   const done = acts.filter(a => a.status === 'done').length;
-  txt.textContent = '현재 작성된 대본 ' + comma(cur) + '자 / 목표 ' + comma(target) + '자' + (acts.length ? ' (ACT ' + done + '/' + acts.length + ' 완료)' : '');
+  const label = v => '현재 작성된 대본 ' + comma(v) + '자 / 목표 ' + comma(target) + '자' + (acts.length ? ' (ACT ' + done + '/' + acts.length + ' 완료)' : '');
+  const paint = v => {
+    bar.style.width = Math.min(100, (v / target) * 100) + '%';
+    txt.textContent = label(v);
+    flCharShown = v;
+  };
+  if (flCharRaf){ try{ cancelAnimationFrame(flCharRaf); }catch(e){} flCharRaf = 0; }
+  const from = Number(flCharShown) || 0;
+  if (animate !== false && Math.abs(cur - from) > 1 && typeof requestAnimationFrame === 'function'){
+    const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    const step = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 700));
+      const e = 1 - Math.pow(1 - p, 3);
+      paint(from + (cur - from) * e);
+      if (p < 1) flCharRaf = requestAnimationFrame(step);
+      else { flCharRaf = 0; paint(cur); }
+    };
+    flCharRaf = requestAnimationFrame(step);
+    return;
+  }
+  paint(cur);
 }
 function flRenderActs(){
   const f = flF(), card = $('#flActsCard'), box = $('#flActs');
   if (!card || !box) return;
+  if (flEnsureActs(f)) { /* 예전 기획 복구 — 화면에만 반영하고 저장은 다음 저장 때 함께 */ }
   const long = flLongMode(f);
   const acts = f.acts || [];
   card.hidden = !(long && acts.length);
@@ -14804,7 +14853,7 @@ function flRenderActs(){
       (a.resetHook ? '<div class="fl-act-line"><b>리셋 훅</b> ' + flEsc(a.resetHook) + '</div>' : '') +
       (a.plants && a.plants.length ? '<div class="fl-act-line"><b>떡밥</b> ' + flEsc(a.plants.join(' · ')) + '</div>' : '') +
       '<button class="fl-act-cta" type="button" data-flactgen="' + a.n + '"' + (a.status === 'working' ? ' disabled' : '') + '>' +
-        'ACT ' + a.n + ' 상세 씬·대본 생성 (목표 ~' + comma(a.targetChars || 7000) + '자)' + (a.status === 'done' ? ' · 다시 생성' : '') + '</button>' +
+        'ACT ' + a.n + ' 상세 씬·대본 이어쓰기 (목표 ~' + comma(a.targetChars || 7000) + '자)' + (a.status === 'done' ? ' · 다시 생성' : '') + '</button>' +
       (ctx ? '<div class="fl-act-ctx">직전 ACT 마지막 2씬 ' + ctx.lastTwo.length + '개 · 미회수 떡밥 ' + ctx.open.length + '개를 함께 넘깁니다</div>' : '') +
     '</div>';
   }).join('');
@@ -14916,23 +14965,30 @@ function flMirrorHtml(f, view){
 function flMirrorScale(){
   const panel = $('#flMirrorPanel');
   if (!panel) return;
-  $$('#flMirrorBody .flm-fit').forEach(fit => {
+  const fits = $$('#flMirrorBody .flm-fit');
+  if (!fits.length) return;
+  fits.forEach(fit => {
     const w = Number(fit.getAttribute('data-w')) || 390;
     const h = Number(fit.getAttribute('data-h')) || 700;
-    const avail = fit.clientWidth || (panel.clientWidth - 22);
-    if (!avail || avail < 40) return;
-    const s = Math.min(1, Math.max(0.2, avail / w));
+    const availW = fit.clientWidth || (panel.clientWidth - 22);
+    if (!availW || availW < 40) return;
+    const s = Math.min(1, Math.max(0.2, availW / w));
     const inner = fit.firstElementChild;
     if (inner) inner.style.transform = 'scale(' + s + ')';
     fit.style.height = Math.round(h * s) + 'px';
   });
   const t = $('#flmMTitle'), w2 = $('#flmTitleWarn');
   if (t && w2){
+    /* 2줄 클램프에 실제로 잘렸는지 — 클램프를 잠깐 풀고 전체 높이를 잰다 */
     const clamped = t.clientHeight;
-    const pc = t.style.webkitLineClamp, pd = t.style.display;
-    t.style.webkitLineClamp = 'unset'; t.style.display = 'block';
+    const prev = { d: t.style.display, c: t.style.webkitLineClamp, o: t.style.webkitBoxOrient };
+    t.style.display = 'block';
+    t.style.webkitLineClamp = 'unset';
+    t.style.webkitBoxOrient = 'unset';
     const full = t.scrollHeight;
-    t.style.webkitLineClamp = pc; t.style.display = pd;
+    t.style.display = prev.d || '';
+    t.style.webkitLineClamp = prev.c || '';
+    t.style.webkitBoxOrient = prev.o || '';
     w2.hidden = !(full > clamped + 1);
   }
 }
@@ -14946,7 +15002,6 @@ function flRenderMirror(){
   if (tg) tg.checked = on;
   const tw = $('#flMirrorToggleWrap'); if (tw) tw.classList.toggle('off', !on);
   const tx = $('#flMirrorToggleTxt'); if (tx) tx.textContent = on ? '실시간 미러 ON' : '실시간 미러 OFF';
-  const ts = $('#flMirrorToggleState'); if (ts) ts.textContent = on ? 'ON' : 'OFF';
   if (!on){ body.innerHTML = ''; return; }
   $$('#flMirrorPanel [data-flmview]').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-flmview') === flMirrorView())));
   body.innerHTML = flMirrorHtml(f, flMirrorView());
@@ -14956,11 +15011,17 @@ function flRenderMirror(){
 function flRenderDiag(){
   const f = flF(), box = $('#flMirrorDiagBox');
   if (!box) return;
+  if (f._diagLoading){
+    box.innerHTML = '<b>서버 AI 진단</b>서버 AI가 수정본을 진단하는 중…';
+    return;
+  }
   const d = f.diag;
   if (!d){ box.innerHTML = ''; return; }
   const src = d.source === 'ai'
     ? '<b>서버 AI 진단 <span class="fl-pkg-src">AI</span></b>'
-    : '<b>서버 AI 연결 지연 — 이 기기 참고 의견</b>';
+    : (d.source === 'off'
+      ? '<b>서버 AI가 꺼져 있어 이 기기 참고 의견</b>'
+      : '<b>서버 AI 응답이 없어 이 기기 참고 의견</b>');
   box.innerHTML = src + '<ul>' + (d.lines || []).map(l => '<li>' + flEsc(l) + '</li>').join('') + '</ul>' +
     '<span class="fix">수정 제안 — ' + flEsc(d.suggestion || '') + '</span>';
 }
@@ -14993,17 +15054,19 @@ function flMirrorDiagnose(){
   if (!String(f.title || '').trim()){ toast('먼저 제목을 입력해 주세요'); return; }
   if (btn.disabled) return;
   btn.disabled = true;
+  f._diagLoading = true;
   const prev = btn.textContent;
   btn.textContent = '진단 중…';
-  box.innerHTML = '<b>서버 AI 진단</b>제목·썸네일 카피·첫 3초 훅을 보내고 있습니다.';
+  flRenderDiag();
   const done = (diag) => {
+    f._diagLoading = false;
     f.diag = diag;
     fSaveQuiet();
     flRenderDiag();
     btn.disabled = false; btn.textContent = prev;
   };
   if (state.serverAI === false){
-    done({ source: 'local', lines: flLocalDiagLines(f), suggestion: '서버 AI에 연결되면 같은 수정본으로 다시 진단해 보세요.', at: Date.now() });
+    done({ source: 'off', lines: flLocalDiagLines(f), suggestion: '서버 AI를 켜면 같은 수정본으로 다시 진단해 보세요.', at: Date.now() });
     return;
   }
   const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
@@ -15161,6 +15224,7 @@ function flRenderIdeas(){
 }
 function flRenderCue(){
   const f = flF();
+  flEnsureActs(f);
   const hasCue = !!(f.scenes && f.scenes.length);
   const ce = $('#flCueEmpty'), cr = $('#flCueResults');
   if (ce) ce.hidden = hasCue;
@@ -15734,7 +15798,7 @@ async function flGenerateIdeas(){
   const local = flLocalIdeas(f);
   try{
     if (state.serverAI !== false){
-      const r = await serverGenerate(flIdeaPrompt(f), { temperature: 1.0, maxOutputTokens: 2600, timeoutMs: 42000, kind: 'ideas', budgetMs: 32000 });
+      const r = await serverGenerate(flIdeaPrompt(f), { temperature: 1.0, maxOutputTokens: 2400, timeoutMs: 55000, kind: 'ideas', budgetMs: 45000 });
       const arr = flParseJsonArr(r && r.text);
       if (!arr || !arr.length) throw new Error('형식을 읽지 못했습니다');
       f.avoid = Number(r && r.avoidedAngles) || 0;

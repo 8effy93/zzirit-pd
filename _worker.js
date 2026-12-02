@@ -2124,9 +2124,10 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '4.0',
+      version: '4.1',
       capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror',
-        'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis'],
+        'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis',
+        'act-legacy-recover', 'mirror-fit-height', 'diag-loading-state', 'ideas-55s'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,
