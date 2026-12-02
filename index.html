@@ -15041,7 +15041,11 @@ function renderScreeningShared(){
     box.innerHTML = '<div class="screp-empty">기획 작업실 01에서 기획을 먼저 고르면, 그 제목·썸네일·첫 3초로 만든 시사회가 여기에 그대로 표시됩니다.</div>';
     return;
   }
-  const chip = s.source === 'ai' ? '<span class="screp-chip">서버 AI</span>' : '<span class="screp-chip" style="color:var(--fl-amber);border-color:rgba(233,180,95,.4)">임시 초안</span>';
+  const chip = s.source === 'ai'
+    ? '<span class="screp-chip">서버 AI</span>'
+    : (s.status === 'fallback'
+      ? '<span class="screp-chip" style="color:var(--fl-amber);border-color:rgba(233,180,95,.4)">임시 초안</span>'
+      : '<span class="screp-chip" style="color:var(--text-3);border-color:var(--line)">대기</span>');
   let html = '<div class="screp-empty"><b>' + esc(title) + '</b> · ' + (s.minutes || 0) + '분 · 같은 상태 스토어(episode.screening) ' + chip + '</div>';
   if (s.status === 'loading') html += '<div class="screp-item">서버 AI가 시사회를 만들고 있습니다…</div>';
   else if (s.pkg && Array.isArray(s.pkg.screening_critiques)){
