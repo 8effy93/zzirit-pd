@@ -13010,6 +13010,11 @@ function cloudMerge(local, remote){
       if (!a) return b; if (!b) return a;
       return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
     })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
     ideas: scalar('ideas', null),
     ideaCache: (() => {
       const a = (L.ideaCache && Array.isArray(L.ideaCache.ideas) && L.ideaCache.ideas.length) ? L.ideaCache : null;
@@ -13919,9 +13924,15 @@ function flRenderRetChart(){
   const line = pts.map((p, i) => (i ? 'L' : 'M') + px(p.t).toFixed(1) + ' ' + py(p.v).toFixed(1)).join(' ');
   const area = line + ' L' + px(total) + ' ' + py(0) + ' L' + px(0) + ' ' + py(0) + ' Z';
   const avgY = py(30);
-  const dots = pts.map((p, i) => '<circle cx="' + px(p.t).toFixed(1) + '" cy="' + py(p.v).toFixed(1) + '" r="3.5" fill="#41D3A4"/>' +
-    '<text x="' + px(p.t).toFixed(1) + '" y="' + (py(p.v) - 8).toFixed(1) + '" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '" fill="#A3AAB7" font-size="9" font-family="monospace">' + Math.round(p.v) + '%</text>' +
-    '<text x="' + px(p.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '" fill="#6C7481" font-size="8.5" font-family="monospace">' + (p.t === 0 ? '0:00' : p.t === 30 ? '0:30' : flTimeLabel(p.t)) + '</text>').join('');
+  let lastLbl = -99;
+  const dots = pts.map((p, i) => {
+    const show = i === 0 || i === pts.length - 1 || px(p.t) - lastLbl >= 52;
+    if (show) lastLbl = px(p.t);
+    return '<circle cx="' + px(p.t).toFixed(1) + '" cy="' + py(p.v).toFixed(1) + '" r="3.5" fill="#41D3A4"/>' +
+      '<text x="' + px(p.t).toFixed(1) + '" y="' + (py(p.v) - 8).toFixed(1) + '" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '" fill="#A3AAB7" font-size="9" font-family="monospace">' + Math.round(p.v) + '%</text>' +
+      (show ? '<text x="' + px(p.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '" fill="#6C7481" font-size="8.5" font-family="monospace">' + (p.t === 0 ? '0:00' : flTimeLabel(p.t)) + '</text>' : '') +
+      '';
+  }).join('');
   box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="예상 시청자 잔존율">' +
     '<defs><linearGradient id="flRetArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41D3A4" stop-opacity=".3"/><stop offset="1" stop-color="#41D3A4" stop-opacity="0"/></linearGradient></defs>' +
     '<line x1="' + padL + '" y1="' + avgY + '" x2="' + (W - padR) + '" y2="' + avgY + '" stroke="#6C7481" stroke-width="1" stroke-dasharray="3 4"/>' +
@@ -14025,23 +14036,23 @@ function flThumbDraw(ctx, w, h, f, t){
   if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(pad, pad, bw, bh, bh / 2); ctx.stroke(); }
   ctx.fillStyle = '#CFC7FF'; ctx.textBaseline = 'middle';
   ctx.fillText(t.badge, pad + bc * 0.95, pad + bh / 2);
-  const maxW = w - pad * 2;
+  const maxW = w - pad * 2 - w * 0.05;
   const fit = (text, base, weight) => {
     let size = base;
     ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif';
-    while (size > base * 0.55 && ctx.measureText(text).width > maxW){ size -= 2; ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif'; }
+    while (size > base * 0.42 && ctx.measureText(text).width > maxW){ size -= 2; ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif'; }
     return size;
   };
-  const f1 = fit(t.l1, Math.max(20, w * 0.082), '800');
-  const f2 = fit(t.l2, Math.max(22, w * 0.100), '900');
+  const f1 = fit(t.l1, Math.max(18, w * 0.072), '800');
+  const f2 = fit(t.l2, Math.max(20, w * 0.088), '900');
   ctx.textBaseline = 'alphabetic';
   ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = w * 0.012; ctx.shadowOffsetY = w * 0.004;
   ctx.font = '800 ' + f1 + 'px Pretendard, "Malgun Gothic", sans-serif';
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillText(t.l1, pad, h - pad - Math.max(22, w * 0.100) * 1.30);
+  ctx.fillText(t.l1, pad, h - pad - Math.max(20, w * 0.088) * 1.30);
   ctx.font = '900 ' + f2 + 'px Pretendard, "Malgun Gothic", sans-serif';
   ctx.fillStyle = '#C9BEFF';
-  ctx.fillText(t.l2, pad, h - pad - Math.max(22, w * 0.100) * 0.18);
+  ctx.fillText(t.l2, pad, h - pad - Math.max(20, w * 0.088) * 0.18);
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
   const fs = Math.max(8, w * 0.015);
   ctx.font = '600 ' + fs + 'px Pretendard, sans-serif';
