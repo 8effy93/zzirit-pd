@@ -13744,13 +13744,14 @@ function flSceneFromAI(x, i, total, n, base){
 }
 function flRepairScenes(f){
   if (!f.scenes || !f.scenes.length) return;
-  const need = f.scenes.some(s => !String(s.screen || '').trim() || !String(s.sound || '').trim() || !String(s.subtitle || '').trim() || !String(s.line || '').trim() || !String(s.title || '').trim());
-  if (!need) return;
   const base = flLocalScenes(f);
+  const labels = flSceneLabels(f.scenes.length);
+  /* 예전에 저장된 순서표도 빈칸·구간 이름·겹따옴표를 이 자리에서 한 번 정리한다 */
   f.scenes = f.scenes.map((s, i) => {
     const b = base[Math.min(i, base.length - 1)] || {};
     const pick = k => String(s[k] || '').trim() || String(b[k] || '').trim();
     return Object.assign({}, s, {
+      label: labels[i] || s.label || ('씬 ' + (i + 1)),
       title: pick('title') || ('씬 ' + (i + 1)),
       screen: pick('screen'), sound: pick('sound'), subtitle: pick('subtitle'),
       line: String(pick('line') || '').replace(/^[“”"']+/, '').replace(/[“”"']+$/, ''), risk: pick('risk')
