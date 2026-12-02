@@ -398,6 +398,19 @@ def ai_checks(base):
         scenes = pg.inner_text("#flScenes")
         check("서버 AI 순서표 반영", "AI 씬 1" in scenes and "AI 씬 10" in scenes, scenes[:120])
         check("AI 씬 시간 반영", "0:00" in scenes and "1:00:00" in scenes, scenes[:80])
+        tcs = pg.eval_on_selector_all("#flScenes .fl-scene .tc", "els => els.map(e => e.textContent)")
+        def sec(v):
+            p = [int(x) for x in v.split(":")]
+            return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
+        spans = [x.split("–") for x in tcs]
+        ok = len(spans) == 10
+        prev = 0
+        for a0, b0 in spans:
+            if sec(b0) <= sec(a0) or sec(a0) != prev:
+                ok = False
+            prev = sec(b0)
+        check("AI 씬 시간이 겹치지 않고 이어짐", ok, tcs)
+        check("AI 씬 마지막이 60분", sec(spans[-1][1]) == 3600, spans[-1])
         check("AI 경로 오류 0", not errs, errs[:3])
         pg.screenshot(path=os.path.join(SHOT_DIR, "verify-v36-ai.png"), full_page=False)
         ctx.close()

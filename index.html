@@ -13005,6 +13005,11 @@ function cloudMerge(local, remote){
       if (!a) return b; if (!b) return a;
       return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
     })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
     ideas: scalar('ideas', null),
     ideaCache: (() => {
       const a = (L.ideaCache && Array.isArray(L.ideaCache.ideas) && L.ideaCache.ideas.length) ? L.ideaCache : null;
@@ -13473,6 +13478,14 @@ function flSceneLabels(n){
   if (n <= 8) return ['콜드 오픈', 'ACT 1 · 셋업', 'ACT 1 · 탐색', 'ACT 1 · 리셋 훅', 'ACT 2 · 반전', 'ACT 3 · 절정', '엔딩·회수', '엔딩·회수'];
   return ['콜드 오픈', 'ACT 1 · 셋업', 'ACT 1 · 탐색', 'ACT 1 · 리셋 훅', 'ACT 2 · 심화', 'ACT 2 · 반전', 'ACT 2 · 리셋 훅', 'ACT 3 · 절정', '엔딩·회수', '엔딩·회수'];
 }
+function flFractions(n){
+  const ten = [0, 0.0055, 0.08, 0.22, 0.35, 0.48, 0.62, 0.75, 0.88, 0.95, 1];
+  const eight = [0, 0.01, 0.09, 0.2, 0.34, 0.5, 0.66, 0.87, 1];
+  const six = [0, 0.02, 0.16, 0.38, 0.62, 0.85, 1];
+  if (n <= 6) return six.slice(0, n + 1);
+  if (n <= 8) return eight.slice(0, n + 1);
+  return ten.slice(0, n + 1);
+}
 function flTensionArr(n){
   const base10 = [9, 5, 6, 8, 7, 9, 8, 10, 7, 6];
   const base8 = [9, 5, 7, 8, 7, 10, 8, 6];
@@ -13602,10 +13615,7 @@ function flLocalScenes(f){
   const mins = Number(f.minutes) || 60;
   const n = flSceneCount(mins);
   const total = mins * 60;
-  const fr10 = [0, 0.0055, 0.08, 0.22, 0.35, 0.48, 0.62, 0.75, 0.88, 0.95, 1];
-  const fr8 = [0, 0.01, 0.09, 0.2, 0.34, 0.5, 0.66, 0.87, 1];
-  const fr6 = [0, 0.02, 0.16, 0.38, 0.62, 0.85, 1];
-  const fr = n <= 6 ? fr6 : n <= 8 ? fr8 : fr10;
+  const fr = flFractions(n);
   const labels = flSceneLabels(n);
   const tension = flTensionArr(n);
   const seed = String(f.seed || '').trim() || ('무기·편의 기능을 봉인하고 ' + m + '의 기본 동선만 ' + mins + '분 추적');
@@ -13637,20 +13647,19 @@ function flLocalScenes(f){
     tension: Math.max(1, Math.min(10, tension[i] || 6))
   }));
 }
-function flSceneFromAI(x, i, total, mins){
-  const t = String(x.t || x.time || '').replace(/\s/g, '');
-  let start = 0, end = 0;
-  const mm = t.match(/(\d{1,2}:\d{2}(?::\d{2})?)[–~-](\d{1,2}:\d{2}(?::\d{2})?)/);
-  const parse = s => { const p = s.split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
-  if (mm){ start = parse(mm[1]); end = parse(mm[2]); }
-  else { const seg = total / 10; start = i * seg; end = (i + 1) * seg; }
+function flSceneFromAI(x, i, total, n){
+  /* 시간은 모델에게 맡기지 않는다 — 씬 수와 전체 길이로 앱이 직접 나눈다(겹침·역행 방지) */
+  const fr = flFractions(n || 10);
+  const start = fr[i] * total, end = fr[i + 1] * total;
+  const labels = flSceneLabels(n || 10);
+  const ten = flTensionArr(n || 10);
   return {
     no: i + 1, start: start, end: end, t: flFmtTime(start) + '–' + flFmtTime(end),
-    label: String(x.label || flSceneLabels(10)[i] || ('씬 ' + (i + 1))),
+    label: String(x.label || labels[i] || ('씬 ' + (i + 1))),
     title: String(x.title || '').trim() || ('씬 ' + (i + 1)),
     screen: String(x.screen || '').trim(), sound: String(x.sound || '').trim(),
     subtitle: String(x.subtitle || '').trim(), line: String(x.line || '').trim(),
-    risk: String(x.risk || '').trim(), tension: Number(x.tension) || flTensionArr(10)[i] || 6
+    risk: String(x.risk || '').trim(), tension: Number(x.tension) || ten[i] || 6
   };
 }
 
@@ -13698,7 +13707,7 @@ function flScenePrompt(f){
     '규칙: 0:00은 인사 없이 사건 한복판. 30분 이상이면 15분 간격 중간 리셋 훅을 넣는다. 각 씬 대사는 실제로 말할 수 있는 구어체 1~3문장. 통념을 숫자로 반박하는 지점을 중반에 둔다.',
     '금지: 억지 밈 도배, 근거 없는 어그로, 비속어, “대박·역대급” 남발.',
     '',
-    '출력은 설명 없이 JSON 배열만. 각 항목 키: t("0:00–0:20" 형식), label(구간 이름), title(씬 제목 12자 이내), screen(화면·인서트), sound(음향), subtitle(자막), line(대사), risk(이 씬에서 터질 수 있는 변수 한 줄), tension(1~10).',
+    '출력은 설명 없이 JSON 배열만. 각 항목 키: label(구간 이름), title(씬 제목 12자 이내), screen(화면·인서트), sound(음향), subtitle(자막), line(대사), risk(이 씬에서 터질 수 있는 변수 한 줄), tension(1~10). 시간(t)은 앱이 전체 길이로 자동 계산하므로 넣지 않는다.',
     '정확히 ' + n + '개.'
   ].filter(Boolean).join('\n');
 }
@@ -14327,7 +14336,10 @@ async function flGenerateCue(){
       const arr = flParseJsonArr(r && r.text);
       if (!arr || arr.length < 4) throw new Error('형식을 읽지 못했습니다');
       f.avoid = Math.max(Number(f.avoid) || 0, Number(r && r.avoidedAngles) || 0);
-      f.scenes = arr.slice(0, 10).map((x, i) => flSceneFromAI(x, i, total, f.minutes));
+      const want = flSceneCount(f.minutes);
+      const got = arr.slice(0, want);
+      while (got.length < want) got.push({ label: flSceneLabels(want)[got.length] || '', title: '', screen: '', sound: '', subtitle: '', line: '', risk: '' });
+      f.scenes = got.map((x, i) => flSceneFromAI(x, i, total, got.length));
       f.engine = 'ai';
       if (note) note.textContent = 'AI가 만든 순서표입니다. 씬을 눌러 확인하고, 필요하면 다시 짜세요.';
     } else throw new Error('서버 AI 없음');
