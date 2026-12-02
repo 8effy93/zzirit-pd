@@ -2102,7 +2102,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 }
 /* ==== FLOW CSS START ==== */
 /* ============================================================
-   v3.6 · 기획 작업실 — 4단계 (아이디어 → 촬영 순서표 → 미리보기·대본 → 촬영 준비·저장)
+   v3.7 · 기획 작업실 — 4단계 (아이디어 → 촬영 순서표 → 미리보기·대본 → 촬영 준비·저장)
    ============================================================ */
 .fl-wrap{--fl-ac:#A192FF;--fl-ac2:#7C6BFF;--fl-green:#41D3A4;--fl-amber:#E9B45F;--fl-pink:#FF7A9E;--fl-cyan:#5FD0E8;display:flex;flex-direction:column;gap:12px;max-width:1180px;margin:0 auto;padding:14px 0 40px}
 .fl-wrap *{box-sizing:border-box}
@@ -2268,6 +2268,33 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .fl-tag{font-size:9.5px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--text-3)}
 .fl-tag.ok{color:var(--fl-green);border-color:rgba(65,211,164,.35)}
 .fl-warn{font-size:10.5px;color:var(--fl-amber);line-height:1.55}
+.fl-adv{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.fl-adv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 13px;font-size:12px;font-weight:600;color:var(--text-2)}
+.fl-adv>summary::-webkit-details-marker{display:none}
+.fl-adv>summary::after{content:"▾";margin-left:auto;color:var(--text-3);font-size:11px;transition:transform .18s}
+.fl-adv[open]>summary::after{transform:rotate(180deg)}
+.fl-adv[open]>summary{border-bottom:1px solid var(--line);color:var(--text)}
+.fl-adv>summary:hover{color:var(--text)}
+.fl-adv .fl-adv-body{padding:12px 13px;display:flex;flex-direction:column;gap:10px}
+.fl-adv .fl-adv-body>.fl-card{border:0;padding:0;background:transparent}
+.fl-start{padding:16px}
+.fl-start h2{font-size:15px}
+.fl-start .fl-input{font-size:14px;padding:12px 14px}
+.fl-start .fl-cta{padding:13px 18px;font-size:13.5px}
+.fl-cue-empty{padding:24px 18px;border-style:dashed;text-align:center}
+.fl-cue-empty h2{justify-content:center}
+.fl-cue-empty h2::before{display:none}
+.fl-cue-empty .fl-sub{max-width:520px;margin:6px auto 0}
+.fl-picked{border-color:rgba(161,146,255,.32)}
+.hero-actions.hero-links{gap:6px 16px;margin-top:15px;align-items:center}
+.hero-actions.hero-links .btn{height:auto;padding:0;border:0;background:none;box-shadow:none;color:var(--text-3);font-size:11px;gap:5px}
+.hero-actions.hero-links .btn:hover{color:var(--text)}
+.hero-actions.hero-links .sep{color:var(--line);font-size:10px;user-select:none}
+@media (max-width:760px){ .hero-actions.hero-links{gap:4px 12px} .hero-actions.hero-links .sep{display:none} }
+@media (min-width:981px){
+  .home-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+  .home-step .profile-strip,.home-step .brain-strip{height:100%;min-width:0}
+}
 @media (max-width:980px){
   .fl-formats{grid-template-columns:repeat(2,1fr)}
   .fl-ideas{grid-template-columns:1fr}
@@ -2440,10 +2467,12 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <input id="homeQuickTopic" type="text" maxlength="120" placeholder="오늘 만들 주제 한 줄 (예: 한 달 구독료 17건 해지 실험)" autocomplete="off" spellcheck="false" aria-label="바로 시작할 주제">
               <button class="btn btn-primary" type="submit" id="homeQuickGo"><svg class="ic"><use href="#i-zap"/></svg> 런다운 짜기</button>
             </form>
-            <div class="hero-actions">
-              <button class="btn btn-ghost" type="button" data-idea-jump><svg class="ic"><use href="#i-sparkles"/></svg> 오늘의 아이디어 3선 보기</button>
-              <button class="btn btn-ghost" type="button" data-nav="comments"><svg class="ic"><use href="#i-radar"/></svg> 댓글에서 주제 찾기</button>
-              <button class="btn btn-ghost" type="button" data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg> 소재 하나로 4단계 작업실 <span class="fl-new">NEW</span></button>
+            <div class="hero-actions hero-links">
+              <button class="btn" type="button" data-idea-jump><svg class="ic"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선</button>
+              <span class="sep">·</span>
+              <button class="btn" type="button" data-nav="comments"><svg class="ic"><use href="#i-radar"/></svg>댓글에서 주제 찾기</button>
+              <span class="sep">·</span>
+              <button class="btn" type="button" data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg>소재로 4단계 기획 <span class="fl-new">NEW</span></button>
             </div>
           </div>
           <div class="hero-side">
@@ -3609,14 +3638,15 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <span><b>처음이면 아래 소재 버튼 하나만 눌러보세요.</b> 편의점 삼각김밥이나 지하철 출근길처럼 누구나 아는 일상 소재를 골라 <b>5~10번 꼬면</b>, 남들이 생각 못 한 기획 3개가 나옵니다. 내 채널 기억과 장르는 자동으로 들어갑니다.</span>
               </div>
 
-              <div class="fl-card" style="margin-top:12px">
+              <div class="fl-card fl-start" style="margin-top:12px">
                 <div class="fl-head">
                   <div>
-                    <h2>친숙한 소재 → 세상에 없는 아이디어 (5~10번 꼬기)</h2>
-                    <p class="fl-sub">누구나 아는 흔한 소재 하나만 고르세요. 5~10번 자연스럽게 꼬아서 “이건 아무도 생각 못 했다” 싶은 기획 3개를 만듭니다.</p>
+                    <h2>소재 하나로 기획 3안 뽑기</h2>
+                    <p class="fl-sub">흔한 소재 하나면 충분합니다. 5~10번 꼬아서 남들이 못 만든 기획 3개를 만듭니다. 내 채널 기억과 장르는 자동으로 들어갑니다.</p>
                   </div>
-                  <button class="fl-btn" id="flRerollBtn" type="button">결 변주 리롤</button>
                 </div>
+                <label class="fl-label" for="flMaterial" style="margin-top:10px">소재 또는 주제 한 줄</label>
+                <input class="fl-input" id="flMaterial" type="text" placeholder="예: 편의점 삼각김밥, 지하철 출근길, 동네 빨래방" autocomplete="off">
                 <div class="fl-chips" id="flMaterials">
                   <button class="fl-chip" type="button" data-flmat="편의점 삼각김밥">편의점 삼각김밥</button>
                   <button class="fl-chip" type="button" data-flmat="지하철 출근길">지하철 출근길</button>
@@ -3625,57 +3655,131 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                   <button class="fl-chip" type="button" data-flmat="오픈월드 게임">오픈월드 게임</button>
                   <button class="fl-chip" type="button" data-flmat="다이소 5천 원">다이소 5천 원</button>
                 </div>
-                <div class="fl-two" style="margin-top:10px">
-                  <div>
-                    <label class="fl-label" for="flMaterial">친숙한 출발 소재 (직접 입력 가능)</label>
-                    <input class="fl-input" id="flMaterial" type="text" placeholder="예: 편의점 삼각김밥, 지하철 출근길, 동네 빨래방" autocomplete="off">
-                  </div>
-                  <div>
-                    <label class="fl-label" for="flTwist">몇 번 꼬아볼까요? <span class="fl-mini" id="flTwistTxt">7번 · 추천</span></label>
+                <button class="fl-cta wide" id="flIdeaBtn" type="button" style="margin-top:12px">⚡ 기발한 3안 뽑기</button>
+                <p class="fl-note" id="flIdeaNote">AI가 응답하지 않으면 같은 조건으로 앱이 직접 조합합니다. 결과는 아래에 바로 쌓입니다.</p>
+              </div>
+
+              <details class="fl-adv" id="flIdeaAdv">
+                <summary>세부 설정 열기 <span class="fl-mini">꼬기 횟수 · 장르 · 해외 포맷 · 설계도 · 연출</span></summary>
+                <div class="fl-adv-body">
+                  <div class="fl-card">
+                    <div class="fl-head">
+                      <div>
+                        <h2>몇 번 꼬아볼까요?</h2>
+                        <p class="fl-sub">5번은 가볍게, 7번은 추천, 10번은 극한입니다.</p>
+                      </div>
+                      <button class="fl-btn" id="flRerollBtn" type="button">결 변주 리롤</button>
+                    </div>
+                    <label class="fl-label" for="flTwist" style="margin-top:10px">꼬기 횟수 <span class="fl-mini" id="flTwistTxt">7번 · 추천</span></label>
                     <div class="fl-slider">
                       <input id="flTwist" type="range" min="5" max="10" step="1" value="7" aria-label="몇 번 꼬아볼까요?">
                       <output id="flTwistOut">7번</output>
                     </div>
                     <div class="fl-scale"><span>5번</span><span>6번</span><span>7번 추천</span><span>8번</span><span>9번</span><span>10번 극한</span></div>
                   </div>
-                </div>
-                <button class="fl-cta wide" id="flIdeaBtn" type="button" style="margin-top:12px">⚡ 기발한 3안 뽑기</button>
-                <p class="fl-note" id="flIdeaNote">AI가 응답하지 않으면 같은 조건으로 앱이 직접 조합합니다. 결과는 아래에 바로 쌓입니다.</p>
-              </div>
 
-              <div class="fl-card">
-                <div class="fl-head">
-                  <h2>채널 장르 · 해외 히트 포맷 결합</h2>
-                  <span class="fl-kicker">한국에서 아직 비어 있는 구조 5종</span>
-                </div>
-                <div class="fl-chips" id="flGenres"></div>
-                <div class="fl-formats" id="flFormats"></div>
-              </div>
+                  <div class="fl-card">
+                    <div class="fl-head">
+                      <h2>채널 장르 · 해외 히트 포맷 결합</h2>
+                      <span class="fl-kicker">한국에서 아직 비어 있는 구조 5종</span>
+                    </div>
+                    <div class="fl-chips" id="flGenres"></div>
+                    <div class="fl-formats" id="flFormats"></div>
+                  </div>
 
-              <div class="fl-card">
-                <div class="fl-head">
-                  <h2 id="flStepTitle">‘소재’에서 시작해 7번 꼬아낸 설계도</h2>
-                  <span class="fl-kicker">친숙하게 시작해서 예상 못 한 결말로</span>
-                </div>
-                <div class="fl-steps" id="flSteps"></div>
-              </div>
+                  <div class="fl-card">
+                    <div class="fl-head">
+                      <h2 id="flStepTitle">‘소재’에서 시작해 7번 꼬아낸 설계도</h2>
+                      <span class="fl-kicker">친숙하게 시작해서 예상 못 한 결말로</span>
+                    </div>
+                    <div class="fl-steps" id="flSteps"></div>
+                  </div>
 
-              <div class="fl-card">
+                  <div class="fl-card">
+                    <div class="fl-head">
+                      <h2>연출 세부</h2>
+                      <span class="fl-kicker">비워 두면 내 채널 기억 기준으로 채웁니다</span>
+                    </div>
+                    <div class="fl-two" style="margin-top:10px">
+                      <div>
+                        <label class="fl-label" for="flPersona">내 채널 고유 시선 · 페르소나</label>
+                        <input class="fl-input" id="flPersona" type="text" placeholder="예: 겉핥기 리뷰 싫어하는 집요한 현장 검증 PD" autocomplete="off">
+                      </div>
+                      <div>
+                        <label class="fl-label" for="flTarget">핵심 타겟 시청자</label>
+                        <input class="fl-input" id="flTarget" type="text" placeholder="예: 뻔한 리뷰에 지친 2030" autocomplete="off">
+                      </div>
+                    </div>
+                    <div style="margin-top:10px">
+                      <label class="fl-label" for="flSeed">남들과 안 겹치게 만드는 — 나만의 경험·조건 1줄 <span class="fl-tag ok" id="flSeedTag">고유 시드</span></label>
+                      <input class="fl-input" id="flSeed" type="text" placeholder="예: 예산 0원, 장비는 폰 1대, 무기 없이 60분" autocomplete="off">
+                    </div>
+                    <div class="fl-two" style="margin-top:10px">
+                      <div>
+                        <label class="fl-label" for="flTone">채널 말투·톤</label>
+                        <select class="fl-select" id="flTone">
+                          <option value="docu">몰입 다큐·관찰 (차분·집요함)</option>
+                          <option value="talk">친근·수다 (솔직 현장 토크)</option>
+                          <option value="cool">냉철·해부 (데이터·팩트 중심)</option>
+                          <option value="tension">텐션·챌린지 (빠른 리액션)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="fl-label" for="flHook">첫 3초 훅 (콜드 오픈)</label>
+                        <input class="fl-input" id="flHook" type="text" placeholder="인사 없이 사건 한복판에서 시작" autocomplete="off">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="fl-card" id="flMemeCard">
+                    <div class="fl-head">
+                      <h2>유행어 · 밈 · 실무 용어 믹서</h2>
+                      <span class="fl-kicker">억지 밈은 걸러내고, 채널 톤에 맞는 표현만 씁니다</span>
+                    </div>
+                    <div id="flMemeBody">
+                      <div class="fl-slider" style="margin-top:10px">
+                        <span class="fl-mini">밈 농도</span>
+                        <input id="flMemeLv" type="range" min="0" max="3" step="1" value="1" aria-label="밈 농도">
+                        <output id="flMemeOut">Lv.1</output>
+                      </div>
+                      <div class="fl-scale"><span>Lv.0 표준어</span><span>Lv.1 절제</span><span>Lv.2 자연 믹스</span><span>Lv.3 하이텐션</span></div>
+                      <div class="fl-chips" id="flMemes"></div>
+                      <div class="fl-divider"></div>
+                      <div class="fl-label">클린 가드 — 대본·자막에서 자동으로 거릅니다</div>
+                      <div class="fl-chipbar" id="flGuards">
+                        <span class="fl-tag" data-flguard="억지 밈 도배">억지 밈 도배 <button class="fl-btn" type="button" data-flguarddel="억지 밈 도배" aria-label="삭제">×</button></span>
+                        <span class="fl-tag" data-flguard="근거 없는 어그로">근거 없는 어그로 <button class="fl-btn" type="button" data-flguarddel="근거 없는 어그로" aria-label="삭제">×</button></span>
+                        <span class="fl-tag" data-flguard="비속어 남발">비속어 남발 <button class="fl-btn" type="button" data-flguarddel="비속어 남발" aria-label="삭제">×</button></span>
+                      </div>
+                      <div class="fl-row" style="margin-top:7px">
+                        <input class="fl-input" id="flGuardInput" type="text" placeholder="금지 표현 추가 (예: 대박, 역대급 남발)" style="flex:1;min-width:160px" autocomplete="off">
+                        <button class="fl-btn" type="button" id="flGuardAdd">차단</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="fl-card" style="margin-top:12px">
                 <div class="fl-head">
                   <h2>기획 3안</h2>
-                  <span class="fl-kicker">마음에 드는 안을 고르면 02 촬영 순서표로 넘어갑니다</span>
+                  <span class="fl-kicker">마음에 드는 안을 고르면 아래 ‘선택한 기획’에 들어갑니다</span>
                 </div>
                 <div class="fl-ideas" id="flIdeas"></div>
               </div>
 
-              <div class="fl-card">
+              <div class="fl-card fl-picked" id="flPickedCard" style="margin-top:12px">
                 <div class="fl-head">
-                  <h2>선택된 기획 확정 &amp; 장편 시간 설정</h2>
+                  <div>
+                    <h2>선택한 기획</h2>
+                    <p class="fl-sub" id="flPickedSub">3안 중 하나를 고르면 제목이 여기에 들어옵니다.</p>
+                  </div>
                   <button class="fl-btn" id="flResetEpBtn" type="button">이번 편만 초기화</button>
                 </div>
-                <p class="fl-sub">1분 쇼츠부터 60분·90분 장편까지 고르면 씬 구성이 자동으로 바뀝니다.</p>
-                <div class="fl-row" id="flMins" style="margin-top:9px">
-                  <span class="fl-kicker">최종 편집 목표 길이</span>
+                <label class="fl-label" for="flTitle" style="margin-top:10px">확정 영상 제목</label>
+                <input class="fl-input" id="flTitle" type="text" placeholder="3안 중 하나를 고르면 자동으로 채워집니다" autocomplete="off">
+                <div class="fl-row" id="flMins" style="margin-top:10px">
+                  <span class="fl-kicker">최종 편집 길이</span>
                   <button class="fl-chip small" type="button" data-flmin="1">1분 쇼츠</button>
                   <button class="fl-chip small" type="button" data-flmin="12">12분 표준</button>
                   <button class="fl-chip small" type="button" data-flmin="25">25분 미드</button>
@@ -3685,69 +3789,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                   <input class="fl-num" id="flMinCustom" type="number" min="1" max="240" value="60" style="width:74px" aria-label="직접 입력(분)">
                   <span class="fl-mini">분</span>
                 </div>
-                <div class="fl-two" style="margin-top:10px">
-                  <div>
-                    <label class="fl-label" for="flPersona">내 채널 고유 시선 · 페르소나</label>
-                    <input class="fl-input" id="flPersona" type="text" placeholder="예: 겉핥기 리뷰 싫어하는 집요한 현장 검증 PD" autocomplete="off">
-                  </div>
-                  <div>
-                    <label class="fl-label" for="flTarget">핵심 타겟 시청자</label>
-                    <input class="fl-input" id="flTarget" type="text" placeholder="예: 뻔한 리뷰에 지친 2030" autocomplete="off">
-                  </div>
-                </div>
-                <div style="margin-top:10px">
-                  <label class="fl-label" for="flSeed">남들과 안 겹치게 만드는 — 나만의 경험·조건 1줄 <span class="fl-tag ok" id="flSeedTag">고유 시드</span></label>
-                  <input class="fl-input" id="flSeed" type="text" placeholder="예: 예산 0원, 장비는 폰 1대, 무기 없이 60분" autocomplete="off">
-                </div>
-                <div style="margin-top:10px">
-                  <label class="fl-label" for="flTitle">확정 영상 제목</label>
-                  <input class="fl-input" id="flTitle" type="text" placeholder="3안 중 하나를 고르면 자동으로 채워집니다" autocomplete="off">
-                </div>
-                <div class="fl-two" style="margin-top:10px">
-                  <div>
-                    <label class="fl-label" for="flTone">채널 말투·톤</label>
-                    <select class="fl-select" id="flTone">
-                      <option value="docu">몰입 다큐·관찰 (차분·집요함)</option>
-                      <option value="talk">친근·수다 (솔직 현장 토크)</option>
-                      <option value="cool">냉철·해부 (데이터·팩트 중심)</option>
-                      <option value="tension">텐션·챌린지 (빠른 리액션)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="fl-label" for="flHook">첫 3초 훅 (콜드 오픈)</label>
-                    <input class="fl-input" id="flHook" type="text" placeholder="인사 없이 사건 한복판에서 시작" autocomplete="off">
-                  </div>
-                </div>
-                <button class="fl-cta wide" id="flCueBtn" type="button" style="margin-top:12px">🎬 촬영 순서표 · 대본 한 번에 만들기</button>
+                <button class="fl-cta wide" id="flCueBtn" type="button" style="margin-top:12px">🎬 촬영 순서표 만들기</button>
                 <p class="fl-note" id="flCueNote">02에서 씬별 화면·음향·자막·대사를 만들고, 03에서 예상 반응까지 이어서 봅니다.</p>
-              </div>
-
-              <div class="fl-card" id="flMemeCard">
-                <div class="fl-head">
-                  <h2>유행어 · 밈 · 실무 용어 믹서</h2>
-                  <button class="fl-btn" id="flMemeToggle" type="button" aria-expanded="false">펼치기</button>
-                </div>
-                <p class="fl-sub">억지 밈은 걸러내고, 채널 톤에 맞는 표현만 대본·자막에 넣습니다.</p>
-                <div id="flMemeBody" hidden>
-                  <div class="fl-slider" style="margin-top:10px">
-                    <span class="fl-mini">밈 농도</span>
-                    <input id="flMemeLv" type="range" min="0" max="3" step="1" value="1" aria-label="밈 농도">
-                    <output id="flMemeOut">Lv.1</output>
-                  </div>
-                  <div class="fl-scale"><span>Lv.0 표준어</span><span>Lv.1 절제</span><span>Lv.2 자연 믹스</span><span>Lv.3 하이텐션</span></div>
-                  <div class="fl-chips" id="flMemes"></div>
-                  <div class="fl-divider"></div>
-                  <div class="fl-label">클린 가드 — 대본·자막에서 자동으로 거릅니다</div>
-                  <div class="fl-chipbar" id="flGuards">
-                    <span class="fl-tag" data-flguard="억지 밈 도배">억지 밈 도배 <button class="fl-btn" type="button" data-flguarddel="억지 밈 도배" aria-label="삭제">×</button></span>
-                    <span class="fl-tag" data-flguard="근거 없는 어그로">근거 없는 어그로 <button class="fl-btn" type="button" data-flguarddel="근거 없는 어그로" aria-label="삭제">×</button></span>
-                    <span class="fl-tag" data-flguard="비속어 남발">비속어 남발 <button class="fl-btn" type="button" data-flguarddel="비속어 남발" aria-label="삭제">×</button></span>
-                  </div>
-                  <div class="fl-row" style="margin-top:7px">
-                    <input class="fl-input" id="flGuardInput" type="text" placeholder="금지 표현 추가 (예: 대박, 역대급 남발)" style="flex:1;min-width:160px" autocomplete="off">
-                    <button class="fl-btn" type="button" id="flGuardAdd">차단</button>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -3757,6 +3800,12 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <span class="i">i</span>
                 <span><b>02 촬영 순서표는 순서대로 찍고 편집하시면 됩니다.</b> 예상 촬영 시간과 대본 분량·컷 수가 자동으로 계산됩니다. 텐션 곡선의 점을 누르면 그 씬으로 바로 내려갑니다.</span>
               </div>
+              <div class="fl-card fl-cue-empty" id="flCueEmpty" style="margin-top:12px" hidden>
+                <h2>아직 순서표가 없습니다</h2>
+                <p class="fl-sub">01에서 기획을 고르고 아래 버튼을 누르면, 씬별 화면·음향·자막·대사와 텐션 곡선이 한 번에 만들어집니다.</p>
+                <button class="fl-cta" id="flCueEmptyBtn" type="button" style="margin-top:10px">🎬 순서표 만들기</button>
+              </div>
+              <div id="flCueResults" style="display:contents">
               <div class="fl-card" style="margin-top:12px">
                 <div class="fl-head">
                   <div>
@@ -3800,60 +3849,33 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                   <button class="fl-btn" id="flCopyCue" type="button">순서표 복사</button>
                 </div>
               </div>
+              </div>
             </div>
 
             <!-- ============ 03 ============ -->
             <div data-flbody="preview" hidden>
               <div class="fl-help">
                 <span class="i">i</span>
-                <span><b>03 미리보기·대본은 올리기 전 반응을 미리 보는 화면입니다.</b> 조건 스위치를 켜고 끄면 예상 클릭률과 잔존율 곡선이 바로 바뀝니다. 예상 악플·썸네일·대본·쇼츠를 한 번에 챙기세요.</span>
+                <span><b>03 미리보기·대본은 대본과 예상 반응을 확인하는 화면입니다.</b> 먼저 장편 대본을 보고, 필요할 때 시사회·썸네일·쇼츠를 엽니다. 예상 지표와 피드 미러링은 아래 고급 도구에 있습니다.</span>
               </div>
               <div class="fl-card" style="margin-top:12px">
                 <div class="fl-head">
                   <div>
-                    <h2>미리보기 · 시사회 · 대본 · 쇼츠</h2>
-                    <p class="fl-sub" id="flPrevSub">시사회 예상 댓글 · 16:9 썸네일 3안 · 구어체 대본 · 45초 쇼츠 컷보드를 한 화면에서 확인합니다.</p>
+                    <h2>대본 · 시사회 · 썸네일 · 쇼츠</h2>
+                    <p class="fl-sub" id="flPrevSub">대본을 먼저 확인하고, 올리기 전 반응과 썸네일·쇼츠는 필요한 것만 열어 보세요.</p>
                   </div>
                 </div>
                 <div class="fl-subtabs" role="tablist" aria-label="미리보기 종류">
-                  <button class="fl-subtab" type="button" data-flsub="mirror" aria-selected="true">실시간 미러링</button>
+                  <button class="fl-subtab" type="button" data-flsub="script" aria-selected="true">장편 대본</button>
                   <button class="fl-subtab" type="button" data-flsub="talk" aria-selected="false">시사회·악플</button>
                   <button class="fl-subtab" type="button" data-flsub="thumb" aria-selected="false">썸네일</button>
-                  <button class="fl-subtab" type="button" data-flsub="script" aria-selected="false">장편 대본</button>
                   <button class="fl-subtab" type="button" data-flsub="shorts" aria-selected="false">쇼츠 추출</button>
-                  <button class="fl-subtab" type="button" data-flsub="packet" aria-selected="false">AI 전달 패킷</button>
                 </div>
 
-                <div data-flsubbody="mirror" style="margin-top:10px">
-                  <div class="fl-row" style="justify-content:space-between">
-                    <span class="fl-live">예상 지표 미러</span>
-                    <span class="fl-kicker">아래 조건을 켜고 끄면 숫자가 실시간으로 바뀝니다</span>
-                  </div>
-                  <div class="fl-metrics">
-                    <div class="fl-metric"><span>예상 클릭률 (CTR)</span><b id="flCtr">—</b><i id="flCtrSub">기준 4~6%</i></div>
-                    <div class="fl-metric"><span>초반 30초 잔존율</span><b id="flRet">—</b><i>목표 65%+</i></div>
-                    <div class="fl-metric"><span>평균 시청 지속률</span><b id="flAvd">—</b><i>업계 평균 30%</i></div>
-                    <div class="fl-metric"><span>알고리즘 등급</span><b id="flGrade" class="g">—</b><i id="flGradeSub">조건 반영</i></div>
-                  </div>
-                  <div class="fl-split">
-                    <div>
-                      <div class="fl-kicker" style="margin-bottom:4px">실시간 시청자 잔존율 곡선</div>
-                      <div class="fl-chart" id="flRetChart"></div>
-                    </div>
-                    <div>
-                      <div class="fl-kicker" style="margin-bottom:4px">조건 스위치 (What-If)</div>
-                      <div class="fl-switches" id="flSwitches">
-                        <label class="fl-switch"><input type="checkbox" data-flsw="cold" checked><span>0:00–0:04 인사 삭제 · 증거 컷 선공개</span><span class="g">30초 +8%</span></label>
-                        <label class="fl-switch"><input type="checkbox" data-flsw="reset" checked><span>15분 간격 중간 리셋 훅 배치</span><span class="g">지속 +6%</span></label>
-                        <label class="fl-switch"><input type="checkbox" data-flsw="titleDup" checked><span>제목–썸네일 단어 중복 제거</span><span class="g">CTR +0.4%</span></label>
-                        <label class="fl-switch"><input type="checkbox" data-flsw="proof" checked><span>1인칭 실측 증거(영수증·타이머) 삽입</span><span class="g">악플 방어</span></label>
-                      </div>
-                      <p class="fl-note" id="flMetricNote">업로드 전 추정치입니다. 실제 CTR·시청 지속은 채널과 시기에 따라 달라집니다.</p>
-                    </div>
-                  </div>
-                  <div class="fl-divider"></div>
-                  <div class="fl-head"><h3>실제 유튜브 홈 피드 미러링 (경쟁 영상 사이에서 내 영상이 보일까?)</h3><span class="fl-kicker">가운데가 내 영상</span></div>
-                  <div class="fl-feed" id="flFeed"></div>
+                <div data-flsubbody="script" style="margin-top:10px">
+                  <div class="fl-head"><h3>장편 대본</h3><span class="fl-kicker" id="flScriptMeta">씬에서 자동으로 이어 붙입니다</span></div>
+                  <div class="fl-row" style="margin-top:8px"><button class="fl-btn" id="flScriptCopy" type="button">대본 전체 복사</button><button class="fl-btn" id="flScriptMd" type="button">MD로 저장</button></div>
+                  <div class="fl-script" id="flScript"></div>
                 </div>
 
                 <div data-flsubbody="talk" hidden>
@@ -3868,35 +3890,34 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 </div>
 
                 <div data-flsubbody="thumb" hidden>
-                  <div class="fl-head"><h3>16:9 썸네일 3안 · 합성기</h3><span class="fl-kicker">내 촬영 컷 + 3어절 카피 → PNG 저장</span></div>
+                  <div class="fl-head"><h3>16:9 썸네일 3안</h3><span class="fl-kicker">내 촬영 컷 + 3어절 카피</span></div>
                   <div class="fl-feed" id="flThumbOpts" style="grid-template-columns:repeat(3,1fr)"></div>
-                  <div class="fl-divider"></div>
-                  <div class="fl-head"><h3>실전 썸네일 합성기 (1280×720 PNG)</h3><span class="fl-tag ok" id="flThumbSafe">유튜브 정책 안전</span></div>
-                  <div class="fl-split">
-                    <div>
-                      <canvas id="flThumbCanvas" width="1280" height="720" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#0B0C10"></canvas>
-                      <div class="fl-row" style="margin-top:8px">
-                        <button class="fl-cta" id="flThumbDl" type="button">1280×720 PNG 다운로드</button>
-                        <label class="fl-btn" for="flThumbFile" style="cursor:pointer">내 촬영 사진 올리기</label>
-                        <input id="flThumbFile" type="file" accept="image/*" hidden>
+                  <p class="fl-note">마음에 드는 안을 누르면 아래 합성기에 그 문구가 들어갑니다.</p>
+                  <details class="fl-adv" id="flThumbAdv" style="margin-top:10px">
+                    <summary>실전 썸네일 합성기 <span class="fl-mini">1280×720 PNG · 내 사진 올리기</span></summary>
+                    <div class="fl-adv-body">
+                      <div class="fl-split">
+                        <div>
+                          <canvas id="flThumbCanvas" width="1280" height="720" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#0B0C10"></canvas>
+                          <div class="fl-row" style="margin-top:8px">
+                            <button class="fl-cta" id="flThumbDl" type="button">1280×720 PNG 다운로드</button>
+                            <label class="fl-btn" for="flThumbFile" style="cursor:pointer">내 촬영 사진 올리기</label>
+                            <input id="flThumbFile" type="file" accept="image/*" hidden>
+                          </div>
+                        </div>
+                        <div>
+                          <label class="fl-label" for="flThBadge">상단 배지 문구</label>
+                          <input class="fl-input" id="flThBadge" type="text" maxlength="18" autocomplete="off">
+                          <label class="fl-label" for="flThL1" style="margin-top:8px">메인 카피 1줄 (3어절 이하 권장)</label>
+                          <input class="fl-input" id="flThL1" type="text" maxlength="22" autocomplete="off">
+                          <label class="fl-label" for="flThL2" style="margin-top:8px">강조 카피 2줄 (핵심 반전)</label>
+                          <input class="fl-input" id="flThL2" type="text" maxlength="22" autocomplete="off">
+                          <p class="fl-note">실존 인물 합성·타사 로고·본편에 없는 허위 장면은 제재 대상입니다. 직접 찍은 컷 + 직접 쓴 문구를 권장합니다.</p>
+                          <span class="fl-tag ok" id="flThumbSafe">유튜브 정책 안전</span>
+                        </div>
                       </div>
                     </div>
-                    <div>
-                      <label class="fl-label" for="flThBadge">상단 배지 문구</label>
-                      <input class="fl-input" id="flThBadge" type="text" maxlength="18" autocomplete="off">
-                      <label class="fl-label" for="flThL1" style="margin-top:8px">메인 카피 1줄 (3어절 이하 권장)</label>
-                      <input class="fl-input" id="flThL1" type="text" maxlength="22" autocomplete="off">
-                      <label class="fl-label" for="flThL2" style="margin-top:8px">강조 카피 2줄 (핵심 반전)</label>
-                      <input class="fl-input" id="flThL2" type="text" maxlength="22" autocomplete="off">
-                      <p class="fl-note">실존 인물 합성·타사 로고·본편에 없는 허위 장면은 제재 대상입니다. 직접 찍은 컷 + 직접 쓴 문구를 권장합니다.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div data-flsubbody="script" hidden>
-                  <div class="fl-head"><h3>장편 대본</h3><span class="fl-kicker" id="flScriptMeta">씬에서 자동으로 이어 붙입니다</span></div>
-                  <div class="fl-row" style="margin-top:8px"><button class="fl-btn" id="flScriptCopy" type="button">대본 전체 복사</button><button class="fl-btn" id="flScriptMd" type="button">MD로 저장</button></div>
-                  <div class="fl-script" id="flScript"></div>
+                  </details>
                 </div>
 
                 <div data-flsubbody="shorts" hidden>
@@ -3904,44 +3925,61 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                   <div class="fl-shorts" id="flShorts"></div>
                   <div class="fl-row" style="margin-top:9px"><button class="fl-btn" id="flShortsCopy" type="button">45초 쇼츠 컷보드 복사</button></div>
                 </div>
-
-                <div data-flsubbody="packet" hidden>
-                  <div class="fl-head"><h3>AI 전달 패킷</h3><span class="fl-kicker">노션·슬랙·다른 AI에 그대로 붙여넣기</span></div>
-                  <div class="fl-row" style="margin-top:8px"><button class="fl-btn" id="flPacketCopy" type="button">패킷 복사</button></div>
-                  <div class="fl-packet" id="flPacket"></div>
-                </div>
               </div>
-            </div>
 
-            <!-- ============ 04 ============ -->
+              <details class="fl-adv" id="flPrevAdv">
+                <summary>예상 지표 · What-If · 유튜브 피드 <span class="fl-mini">고급 · 올리기 전 반응 추정</span></summary>
+                <div class="fl-adv-body">
+                  <div data-flsubbody="mirror">
+                    <div class="fl-row" style="justify-content:space-between">
+                      <span class="fl-live">예상 지표 미러</span>
+                      <span class="fl-kicker">아래 조건을 켜고 끄면 숫자가 실시간으로 바뀝니다</span>
+                    </div>
+                    <div class="fl-metrics">
+                      <div class="fl-metric"><span>예상 클릭률 (CTR)</span><b id="flCtr">—</b><i id="flCtrSub">기준 4~6%</i></div>
+                      <div class="fl-metric"><span>초반 30초 잔존율</span><b id="flRet">—</b><i>목표 65%+</i></div>
+                      <div class="fl-metric"><span>평균 시청 지속률</span><b id="flAvd">—</b><i>업계 평균 30%</i></div>
+                      <div class="fl-metric"><span>알고리즘 등급</span><b id="flGrade" class="g">—</b><i id="flGradeSub">조건 반영</i></div>
+                    </div>
+                    <div class="fl-split">
+                      <div>
+                        <div class="fl-kicker" style="margin-bottom:4px">실시간 시청자 잔존율 곡선</div>
+                        <div class="fl-chart" id="flRetChart"></div>
+                      </div>
+                      <div>
+                        <div class="fl-kicker" style="margin-bottom:4px">조건 스위치 (What-If)</div>
+                        <div class="fl-switches" id="flSwitches">
+                          <label class="fl-switch"><input type="checkbox" data-flsw="cold" checked><span>0:00–0:04 인사 삭제 · 증거 컷 선공개</span><span class="g">30초 +8%</span></label>
+                          <label class="fl-switch"><input type="checkbox" data-flsw="reset" checked><span>15분 간격 중간 리셋 훅 배치</span><span class="g">지속 +6%</span></label>
+                          <label class="fl-switch"><input type="checkbox" data-flsw="titleDup" checked><span>제목–썸네일 단어 중복 제거</span><span class="g">CTR +0.4%</span></label>
+                          <label class="fl-switch"><input type="checkbox" data-flsw="proof" checked><span>1인칭 실측 증거(영수증·타이머) 삽입</span><span class="g">악플 방어</span></label>
+                        </div>
+                        <p class="fl-note" id="flMetricNote">업로드 전 추정치입니다. 실제 CTR·시청 지속은 채널과 시기에 따라 달라집니다.</p>
+                      </div>
+                    </div>
+                    <div class="fl-divider"></div>
+                    <div class="fl-head"><h3>실제 유튜브 홈 피드 미러링 (경쟁 영상 사이에서 내 영상이 보일까?)</h3><span class="fl-kicker">가운데가 내 영상</span></div>
+                    <div class="fl-feed" id="flFeed"></div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="fl-adv" id="flPacketAdv">
+                <summary>AI 전달 패킷 <span class="fl-mini">노션·슬랙·다른 AI에 그대로 붙여넣기</span></summary>
+                <div class="fl-adv-body">
+                  <div data-flsubbody="packet">
+                    <div class="fl-row"><button class="fl-btn" id="flPacketCopy" type="button">패킷 복사</button></div>
+                    <div class="fl-packet" id="flPacket"></div>
+                  </div>
+                </div>
+              </details>
+            </div>
             <div data-flbody="shoot" hidden>
               <div class="fl-help">
                 <span class="i">i</span>
                 <span><b>04 촬영 준비·저장은 비공개 메모를 가리고, 체크리스트로 빠짐없이 챙기는 단계입니다.</b> 내 채널 스타일은 기억하고, 이번 편 기획만 깔끔하게 비우거나 시크릿 모드로 남기지 않고 작업할 수 있습니다.</span>
               </div>
-              <div class="fl-card" style="margin-top:12px">
-                <div class="fl-head">
-                  <div>
-                    <h2>안전 내보내기 &amp; 민감정보 마스킹</h2>
-                    <p class="fl-sub">편집자·외주 팀에 전달할 때 협찬 단가·엠바고·비공개 제보처가 자동으로 가려집니다.</p>
-                  </div>
-                  <label class="fl-switch" style="flex:0 0 auto"><input type="checkbox" id="flMask" checked><span>비공개 메모 자동 마스킹</span></label>
-                </div>
-                <label class="fl-label" for="flMemo" style="margin-top:10px">비공개 프로덕션 메모 (엠바고 · 협찬 단가 · 섭외 연락처)</label>
-                <textarea class="fl-input" id="flMemo" rows="3" placeholder="예: 엠바고 12/10 22시 / 협찬 단가 300만 원 / 섭외 담당 010-0000-0000"></textarea>
-                <div class="fl-export">
-                  <button class="fl-cta" id="flExpMd" type="button">📋 전체 기획·대본 마크다운 복사</button>
-                  <button class="fl-cta ghost" id="flExpCsv" type="button">⬇ 편집자용 큐시트 CSV</button>
-                  <button class="fl-cta ghost" id="flExpPdf" type="button">🖨 현장용 PDF 인쇄</button>
-                </div>
-                <p class="fl-note" id="flExpNote">마스킹이 켜져 있으면 비공개 메모는 결과물에 들어가지 않고, 금액·연락처 같은 민감한 표현은 ▮▮로 가립니다.</p>
-              </div>
-
-              <div class="fl-split">
-                <div class="fl-card">
-                  <div class="fl-head"><h2>현장 돌발 변수 대비</h2><span class="fl-kicker" id="flVarGenre">내 장르 기준</span></div>
-                  <div class="fl-vars" id="flVars"></div>
-                </div>
+              <div class="fl-split" style="margin-top:12px">
                 <div class="fl-card">
                   <div class="fl-head"><h2>촬영·편집 최종 검수</h2><span class="fl-kicker"><b id="flCheckDone">0</b> / <b id="flCheckAll">6</b> 완료</span></div>
                   <div class="fl-prog"><i id="flCheckBar" style="width:0%"></i></div>
@@ -3950,6 +3988,10 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                     <input class="fl-input" id="flCheckInput" type="text" placeholder="검수 항목 추가" style="flex:1;min-width:120px" autocomplete="off">
                     <button class="fl-btn" type="button" id="flCheckAdd">추가</button>
                   </div>
+                </div>
+                <div class="fl-card">
+                  <div class="fl-head"><h2>현장 돌발 변수 대비</h2><span class="fl-kicker" id="flVarGenre">내 장르 기준</span></div>
+                  <div class="fl-vars" id="flVars"></div>
                 </div>
               </div>
 
@@ -3964,8 +4006,31 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                   <button class="fl-btn" id="flNewEp" type="button">이번 편 기획만 초기화 (채널 기억 유지)</button>
                   <button class="fl-btn" id="flClearAll" type="button">이 작업실 데이터 비우기</button>
                 </div>
-                <p class="fl-note">초기화는 되돌릴 수 없습니다. 필요한 기획은 먼저 <b>마크다운 복사</b>나 <b>CSV</b>로 내려받아 두세요.</p>
+                <p class="fl-note">초기화는 되돌릴 수 없습니다. 필요한 기획은 먼저 마크다운 복사나 CSV로 내려받아 두세요.</p>
               </div>
+
+              <details class="fl-adv" id="flShootAdv">
+                <summary>비공개 메모 · 마스킹 내보내기 <span class="fl-mini">편집자·외주 팀에 넘길 때</span></summary>
+                <div class="fl-adv-body">
+                  <div class="fl-card">
+                    <div class="fl-head">
+                      <div>
+                        <h2>안전 내보내기 &amp; 민감정보 마스킹</h2>
+                        <p class="fl-sub">편집자·외주 팀에 전달할 때 협찬 단가·엠바고·비공개 제보처가 자동으로 가려집니다.</p>
+                      </div>
+                      <label class="fl-switch" style="flex:0 0 auto"><input type="checkbox" id="flMask" checked><span>비공개 메모 자동 마스킹</span></label>
+                    </div>
+                    <label class="fl-label" for="flMemo" style="margin-top:10px">비공개 프로덕션 메모 (엠바고 · 협찬 단가 · 섭외 연락처)</label>
+                    <textarea class="fl-input" id="flMemo" rows="3" placeholder="예: 엠바고 12/10 22시 / 협찬 단가 300만 원 / 섭외 담당 010-0000-0000"></textarea>
+                    <div class="fl-export">
+                      <button class="fl-cta" id="flExpMd" type="button">📋 전체 기획·대본 마크다운 복사</button>
+                      <button class="fl-cta ghost" id="flExpCsv" type="button">⬇ 편집자용 큐시트 CSV</button>
+                      <button class="fl-cta ghost" id="flExpPdf" type="button">🖨 현장용 PDF 인쇄</button>
+                    </div>
+                    <p class="fl-note" id="flExpNote">마스킹이 켜져 있으면 비공개 메모는 결과물에 들어가지 않고, 금액·연락처 같은 민감한 표현은 ▮▮로 가립니다.</p>
+                  </div>
+                </div>
+              </details>
 
               <div class="fl-card" id="flPrintCard" style="display:none">
                 <h2>현장용 인쇄본</h2>
@@ -3991,7 +4056,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v3.6 · PWA</span>
+        <span class="foot-ver">v3.7 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -5074,7 +5139,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v3.6';
+const APP_VERSION = 'v3.7';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -13368,7 +13433,7 @@ async function cloudSyncTick(){
 
 /* ==== FLOW JS START ==== */
 /* ============================================================
-   v3.6 · 기획 작업실 — 친숙한 소재 → 4단계 (01 아이디어 · 02 촬영 순서표 · 03 미리보기·대본 · 04 촬영 준비·저장)
+   v3.7 · 기획 작업실 — 친숙한 소재 → 4단계 (01 아이디어 · 02 촬영 순서표 · 03 미리보기·대본 · 04 촬영 준비·저장)
    기존 백엔드(서버 AI·장르 문법·중복 방지·채널 기억·PD 메모·클라우드)를 그대로 쓰고,
    화면과 흐름만 네 단계로 묶었다.
    ============================================================ */
@@ -13413,7 +13478,7 @@ const FL_TONE_LABEL = { docu: '몰입 다큐·관찰', talk: '친근·수다', c
 
 function flDefaultState(){
   return {
-    tab: 'idea', sub: 'mirror', guide: true, secret: false,
+    tab: 'idea', sub: 'script', guide: true, secret: false,
     material: '', twists: 7, genre: '', format: '',
     persona: '', target: '', seed: '', title: '', minutes: 60, tone: 'docu', hook: '',
     steps: [], ideas: [], selected: -1, scenes: [], switches: { cold: true, reset: true, titleDup: true, proof: true },
@@ -13657,20 +13722,37 @@ function flLocalScenes(f){
     tension: Math.max(1, Math.min(10, tension[i] || 6))
   }));
 }
-function flSceneFromAI(x, i, total, n){
+function flSceneFromAI(x, i, total, n, base){
   /* 시간은 모델에게 맡기지 않는다 — 씬 수와 전체 길이로 앱이 직접 나눈다(겹침·역행 방지) */
   const fr = flFractions(n || 10);
   const start = fr[i] * total, end = fr[i + 1] * total;
   const labels = flSceneLabels(n || 10);
   const ten = flTensionArr(n || 10);
+  /* 모델이 한 칸이라도 비우면 같은 순서의 내장 씬으로 채운다 — 01번 씬부터 빈칸 없이 */
+  const pick = k => String((x && x[k]) || '').trim() || String((base && base[k]) || '').trim();
+  const rawLabel = String((x && x.label) || '').trim();
   return {
     no: i + 1, start: start, end: end, t: flFmtTime(start) + '–' + flFmtTime(end),
-    label: String(x.label || labels[i] || ('씬 ' + (i + 1))),
-    title: String(x.title || '').trim() || ('씬 ' + (i + 1)),
-    screen: String(x.screen || '').trim(), sound: String(x.sound || '').trim(),
-    subtitle: String(x.subtitle || '').trim(), line: String(x.line || '').trim(),
-    risk: String(x.risk || '').trim(), tension: Number(x.tension) || ten[i] || 6
+    label: labels.indexOf(rawLabel) >= 0 ? rawLabel : (labels[i] || rawLabel || ('씬 ' + (i + 1))),
+    title: pick('title') || ('씬 ' + (i + 1)),
+    screen: pick('screen'), sound: pick('sound'),
+    subtitle: pick('subtitle'), line: pick('line'),
+    risk: pick('risk'), tension: Number(x && x.tension) || ten[i] || 6
   };
+}
+function flRepairScenes(f){
+  if (!f.scenes || !f.scenes.length) return;
+  const need = f.scenes.some(s => !String(s.screen || '').trim() || !String(s.sound || '').trim() || !String(s.subtitle || '').trim() || !String(s.line || '').trim() || !String(s.title || '').trim());
+  if (!need) return;
+  const base = flLocalScenes(f);
+  f.scenes = f.scenes.map((s, i) => {
+    const b = base[Math.min(i, base.length - 1)] || {};
+    const pick = k => String(s[k] || '').trim() || String(b[k] || '').trim();
+    return Object.assign({}, s, {
+      title: pick('title') || ('씬 ' + (i + 1)),
+      screen: pick('screen'), sound: pick('sound'), subtitle: pick('subtitle'), line: pick('line'), risk: pick('risk')
+    });
+  });
 }
 
 /* ---------- AI 요청 ---------- */
@@ -13716,6 +13798,7 @@ function flScenePrompt(f){
     steps,
     '규칙: 0:00은 인사 없이 사건 한복판. 30분 이상이면 15분 간격 중간 리셋 훅을 넣는다. 각 씬 대사는 실제로 말할 수 있는 구어체 1~3문장. 통념을 숫자로 반박하는 지점을 중반에 둔다.',
     '금지: 억지 밈 도배, 근거 없는 어그로, 비속어, “대박·역대급” 남발.',
+    '모든 씬의 화면·음향·자막·대사·변수를 실제 문장으로 채운다. 빈칸이나 항목 이름만 넣지 않는다. “버린 뻔한 기획”은 씬이 아니므로 넣지 않는다.',
     '',
     '출력은 설명 없이 JSON 배열만. 각 항목 키: label(구간 이름), title(씬 제목 12자 이내), screen(화면·인서트), sound(음향), subtitle(자막), line(대사), risk(이 씬에서 터질 수 있는 변수 한 줄), tension(1~10). 시간(t)은 앱이 전체 길이로 자동 계산하므로 넣지 않는다.',
     '정확히 ' + n + '개.'
@@ -13745,6 +13828,14 @@ function flRender(){
     dna.textContent = nm ? (nm + (gr ? ' · ' + gr : '')) : (gr ? ('장르 ' + gr) : '채널 기억 없음');
     if (dnaWrap) dnaWrap.title = nm ? ('내 채널 프로필: ' + nm + (gr ? ' · ' + gr : '')) : '프로필에서 채널명·장르를 넣으면 자동으로 반영됩니다';
   }
+  const pickedSub = $('#flPickedSub');
+  if (pickedSub){
+    const sel = f.ideas[f.selected];
+    pickedSub.textContent = sel ? ('안 ' + (f.selected + 1) + ' · ' + sel.title) : '3안 중 하나를 고르면 제목이 여기에 들어옵니다.';
+  }
+  /* 아직 고른 기획이 없으면 ‘선택한 기획’ 카드는 접어 둔다 — 첫 화면에는 소재 입력과 3안 뽑기만 */
+  const pickedCard = $('#flPickedCard');
+  if (pickedCard) pickedCard.hidden = !(f.ideas.length || String(f.title || '').trim());
   const dd = flDedupe(f);
   ['#flDedupe', '#flSaveDedupe'].forEach(sel => { const el = $(sel); if (el) el.textContent = dd ? (dd + '점') : '—'; });
   $$('#panel-flow .fl-tab').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-fltab') === f.tab)));
@@ -13770,6 +13861,7 @@ function flRender(){
   const rateEl = $('#flRate'); if (rateEl) rateEl.value = String(f.rate || 350);
   const memoEl = $('#flMemo'); if (memoEl && document.activeElement !== memoEl) memoEl.value = f.memo || '';
   const maskEl = $('#flMask'); if (maskEl) maskEl.checked = !!f.mask;
+  flRepairScenes(f);
   flRenderSteps();
   flRenderIdeas();
   flRenderCue();
@@ -13806,12 +13898,16 @@ function flRenderIdeas(){
       '<span class="why">' + flEsc(x.why || '신선한 각도') + '</span>' +
       '<h4>' + flEsc(x.title) + '</h4>' +
       '<p>' + flEsc(x.note || '') + '</p>' +
-      '<div class="acts"><button class="fl-cta" type="button" data-flpick="' + i + '" style="width:100%;padding:8px 10px;font-size:11.5px">이 기획으로 ' + f.minutes + '분 순서표</button></div>' +
+      '<div class="acts"><button class="fl-cta" type="button" data-flpick="' + i + '" style="width:100%;padding:8px 10px;font-size:11.5px">이 기획 고르기</button></div>' +
     '</div>'
   )).join('');
 }
 function flRenderCue(){
   const f = flF();
+  const hasCue = !!(f.scenes && f.scenes.length);
+  const ce = $('#flCueEmpty'), cr = $('#flCueResults');
+  if (ce) ce.hidden = hasCue;
+  if (cr) cr.style.display = hasCue ? 'contents' : 'none';
   const mins = Number(f.minutes) || 60;
   const n = f.scenes.length || flSceneCount(mins);
   const rate = Number(f.rate) || 350;
@@ -13888,14 +13984,19 @@ function flRenderScenes(){
 }
 function flRenderPreview(){
   const f = flF();
+  /* 예전에 고른 값이 남아 있어도 대본부터 보여 준다 (고급 도구는 접힌 채로) */
+  if (f.sub === 'mirror' || f.sub === 'packet' || !f.sub) f.sub = 'script';
   $$('#panel-flow .fl-subtab').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-flsub') === f.sub)));
-  $$('#panel-flow [data-flsubbody]').forEach(b => { b.hidden = b.getAttribute('data-flsubbody') !== f.sub; });
-  if (f.sub === 'mirror'){ flRenderMetrics(); flRenderFeed(); }
+  $$('#panel-flow [data-flsubbody]').forEach(b => {
+    const k = b.getAttribute('data-flsubbody');
+    b.hidden = (k === 'mirror' || k === 'packet') ? false : (k !== f.sub);
+  });
   if (f.sub === 'talk') flRenderTalk();
   if (f.sub === 'thumb'){ flRenderThumbOpts(); flDrawThumb(); }
   if (f.sub === 'script') flRenderScript();
   if (f.sub === 'shorts') flRenderShorts();
-  if (f.sub === 'packet') flRenderPacket();
+  /* 접힌 고급 도구도 열었을 때 바로 보이도록 미리 그려 둔다 */
+  flRenderMetrics(); flRenderFeed(); flRenderPacket();
 }
 function flRenderMetrics(){
   const f = flF(), m = flMetrics(f);
@@ -14355,7 +14456,7 @@ async function flGenerateCue(){
       const want = flSceneCount(f.minutes);
       const got = arr.slice(0, want);
       while (got.length < want) got.push({ label: flSceneLabels(want)[got.length] || '', title: '', screen: '', sound: '', subtitle: '', line: '', risk: '' });
-      f.scenes = got.map((x, i) => flSceneFromAI(x, i, total, got.length));
+      f.scenes = got.map((x, i) => flSceneFromAI(x, i, total, got.length, localScenes[Math.min(i, localScenes.length - 1)]));
       f.engine = 'ai';
       if (note) note.textContent = 'AI가 만든 순서표입니다. 씬을 눌러 확인하고, 필요하면 다시 짜세요.';
     } else throw new Error('서버 AI 없음');
@@ -14464,7 +14565,12 @@ function flBindFlow(){
     const mb = t.closest('[data-flmin]');
     if (mb){ const f = flF(); f.minutes = Number(mb.getAttribute('data-flmin')) || 60; f.built = false; flSave(); flRender(); return; }
     const pick = t.closest('[data-flpick]');
-    if (pick){ flPickIdea(Number(pick.getAttribute('data-flpick'))); flShowTab('idea'); return; }
+    if (pick){
+      flPickIdea(Number(pick.getAttribute('data-flpick')));
+      const pc = $('#flPickedCard');
+      if (pc && pc.scrollIntoView){ try{ pc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){} }
+      return;
+    }
     const sub = t.closest('[data-flsub]');
     if (sub){ const f = flF(); f.sub = sub.getAttribute('data-flsub'); flSave(); flRender(); return; }
     const sc = t.closest('[data-flscene]');
@@ -14479,7 +14585,7 @@ function flBindFlow(){
     if (gd){ const f = flF(); const v = gd.getAttribute('data-flguarddel'); f.guards = (f.guards || []).filter(x => x !== v); flSave(); flRender(); return; }
     if (t.closest('#flIdeaBtn')){ flGenerateIdeas(); return; }
     if (t.closest('#flRerollBtn')){ const f = flF(); f.twists = f.twists >= 10 ? 5 : f.twists + 1; f.steps = flBuildSteps(f.material, f.twists); flSave(); flRender(); return; }
-    if (t.closest('#flCueBtn') || t.closest('#flRegenCue')){ flGenerateCue(); return; }
+    if (t.closest('#flCueBtn') || t.closest('#flRegenCue') || t.closest('#flCueEmptyBtn')){ flGenerateCue(); return; }
     if (t.closest('#flToPreview')){ flShowTab('preview'); return; }
     if (t.closest('#flCopyCue')){ copyText(flCueText(flF())).then(ok => toast(ok ? '순서표를 복사했습니다' : '복사가 막혔습니다 · CSV를 써 주세요')); return; }
     if (t.closest('#flScriptCopy')){ copyText(flScriptText(flF())).then(ok => toast(ok ? '대본을 복사했습니다' : '복사가 막혔습니다 · MD 저장을 써 주세요')); return; }

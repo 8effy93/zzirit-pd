@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-찌릿PD v3.6 검증 — 기획 작업실(4단계) 통합
+찌릿PD v3.7 검증 — 기획 작업실(4단계) 통합
 ① 정적: 버전 3.6 · 작업실 패널·네 단계 탭 · 금칙어 0 · 개발자 용어 0 · 어미 중복 오타 0 · 명칭 통일(시크릿 모드)
 ② 워커: /api/health 3.6 + four-step-flow + 기존 capability 유지
 ③ 데스크톱: 소재 선택 → 3안 → 순서표(계산기·텐션 곡선 클릭 이동) → 미리보기(지표·What-If·피드·썸네일 PNG·대본·쇼츠·패킷) → 저장(마스킹·체크리스트·시크릿)
@@ -61,11 +61,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.6", "const APP_VERSION = 'v3.6'" in idx)
-    check("푸터 v3.6", 'class="foot-ver">v3.6' in idx)
-    check("sw.js zziritpd-3.6.3", "const VERSION = 'zziritpd-3.6.3'" in sw)
-    check("_worker.js version 3.6", "version: '3.6'" in wrk)
-    check("worker-api.js version 3.6", "version: '3.6'" in api)
+    check("APP_VERSION v3.7", "const APP_VERSION = 'v3.7'" in idx)
+    check("푸터 v3.7", 'class="foot-ver">v3.7' in idx)
+    check("sw.js zziritpd-3.7.1", "const VERSION = 'zziritpd-3.7.1'" in sw)
+    check("_worker.js version 3.7", "version: '3.7'" in wrk)
+    check("worker-api.js version 3.7", "version: '3.7'" in api)
     check("capability four-step-flow", "'four-step-flow'" in wrk and "'four-step-flow'" in api)
     check("기존 capability 유지", all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'cloud-sync'", "'one-tap-flow'"]))
 
@@ -140,7 +140,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.6", h.get("version") == "3.6", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.7", h.get("version"))
     check("health capability four-step-flow", "four-step-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "cloud-sync"]))
 
@@ -170,6 +170,7 @@ def desktop_checks(base):
         check("첫 화면 오류 0", not errs, errs[:3])
 
         open_flow(pg)
+        pg.evaluate("document.getElementById('flIdeaAdv').open = true")
         check("작업실 열림", pg.is_visible("#panel-flow"))
         check("작업실 제목", pg.inner_text("#crumbName") == "기획 작업실", pg.inner_text("#crumbName"))
         check("01 탭 기본 선택", pg.get_attribute('[data-fltab="idea"]', "aria-selected") == "true")
@@ -239,6 +240,7 @@ def desktop_checks(base):
         # 미리보기
         pg.click('[data-fltab="preview"]')
         pg.wait_for_timeout(400)
+        pg.evaluate("document.getElementById('flPrevAdv').open = true")
         check("CTR 표시", pg.inner_text("#flCtr").endswith("%"), pg.inner_text("#flCtr"))
         check("30초 잔존율", pg.inner_text("#flRet").endswith("%"))
         check("AVD", pg.inner_text("#flAvd").endswith("%"))
@@ -263,6 +265,7 @@ def desktop_checks(base):
 
         pg.click('[data-flsub="thumb"]')
         pg.wait_for_timeout(400)
+        pg.evaluate("document.getElementById('flThumbAdv').open = true")
         check("썸네일 3안", pg.locator("#flThumbOpts .fl-vid").count() == 3)
         check("썸네일 캔버스", pg.locator("#flThumbCanvas").count() == 1)
         dim = pg.evaluate("() => { const c = document.getElementById('flThumbCanvas'); return [c.width, c.height]; }")
@@ -287,7 +290,7 @@ def desktop_checks(base):
         check("쇼츠 4비트", pg.locator("#flShorts .fl-beat").count() == 4)
         check("쇼츠 45초", "0:35–0:45" in pg.inner_text("#flShorts"))
 
-        pg.click('[data-flsub="packet"]')
+        pg.evaluate("document.getElementById('flPacketAdv').open = true")
         pg.wait_for_timeout(250)
         check("패킷에 제목·씬", "찌릿PD 기획 패킷" in pg.inner_text("#flPacket") and "씬 구성" in pg.inner_text("#flPacket"))
 
@@ -300,6 +303,8 @@ def desktop_checks(base):
         check("체크 진행률", pg.inner_text("#flCheckDone") == "1", pg.inner_text("#flCheckDone"))
         check("돌발 변수 3개", pg.locator("#flVars .fl-var").count() == 3)
 
+        pg.evaluate("document.getElementById('flShootAdv').open = true")
+        pg.wait_for_timeout(150)
         pg.fill("#flMemo", "엠바고 12/10 22시 / 협찬 단가 300만 원 / 담당 010-1234-5678")
         pg.wait_for_timeout(200)
         pg.click("#flExpMd")
@@ -387,6 +392,7 @@ def ai_checks(base):
         pg.goto(base + "/index.html?server=1", wait_until="load")
         pg.wait_for_timeout(1400)
         open_flow(pg)
+        pg.evaluate("document.getElementById('flIdeaAdv').open = true")
         pg.click('[data-flmat="지하철 출근길"]')
         pg.click("#flIdeaBtn")
         pg.wait_for_timeout(1500)
@@ -432,6 +438,7 @@ def mobile_checks(base):
         pg.click('.m-tabbar [data-nav="flow"]')
         pg.wait_for_timeout(450)
         check("모바일 작업실 열림", pg.is_visible("#panel-flow"))
+        pg.evaluate("document.getElementById('flIdeaAdv').open = true")
         ov = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check("가로 넘침 없음", ov <= 1, ov)
         pg.click('[data-flmat="다이소 5천 원"]')
