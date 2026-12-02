@@ -1,3 +1,8 @@
 tools/patch_v33_*.py
 tools/smoke_auth.py
 tools/check_syntax.py
+
+# v4.0 작업용 패치/스모크
+patch/
+tests/__pycache__/
+tests/test_photo.png

@@ -7,6 +7,8 @@
  *   GET/POST /api/channel -> YouTube Data API v3 채널 정보 + 최근 업로드 12~15개
  *   GET  /api/trends   -> YouTube 인기 급상승(videos.chart=mostPopular) 국가·카테고리별
  *   GET  /api/video-context -> 영상 제목·설명·챕터·자막 시도·타임코드 댓글 한 번에
+ *   POST /api/studio/package -> 시사회·썸네일 3안·경쟁 피드·What-If 사유 (서버 AI)
+ *   POST /api/studio/diagnose -> 수정본 제목·카피·훅 직설 진단
  */
 
 const CORS_HEADERS = {
@@ -48,6 +50,8 @@ const TV_WRITER_SYSTEM = [
 const RL_WINDOW = 60; // 초
 const RL_CAP = {
   '/api/generate': 20,
+  '/api/studio/package': 10,
+  '/api/studio/diagnose': 20,
   '/api/auth/login': 12,
   '/api/auth/register': 6,
   '/api/auth/change-password': 8,
@@ -306,6 +310,7 @@ async function recordAnglesServer(env, genre, items) {
 /* 모델·키 폴백 체인 — 성공 시 { text, model, keyIndex } 를 돌려주고, 실패하면 예외 */
 async function geminiChain(apiKeys, modelCandidates, opts) {
   const { prompt, systemText, imageParts, temperature } = opts;
+  const maxOut = Math.min(8192, Math.max(256, Number(opts.maxOutputTokens) || 2800));
   let lastStatus = 500;
   let lastMsg = 'Gemini 호출 실패';
   let quotaHit = false;
@@ -321,7 +326,7 @@ async function geminiChain(apiKeys, modelCandidates, opts) {
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }, ...imageParts] }],
             systemInstruction: { role: 'system', parts: [{ text: systemText }] },
-            generationConfig: { temperature, maxOutputTokens: 2800 },
+            generationConfig: { temperature, maxOutputTokens: maxOut },
           }),
         });
         keyTried++;
@@ -413,6 +418,7 @@ async function handleGenerate(request, env) {
   const temperature = typeof body.temperature === 'number'
     ? Math.min(1.2, Math.max(0, body.temperature))
     : 0.72;
+  const maxOutputTokens = Math.min(8192, Math.max(256, Number(body.maxOutputTokens) || 2800));
 
   const reqSystem = stripInternalIds(String(body.system || '').trim());
   let systemText = reqSystem ? (TV_WRITER_SYSTEM + '\n\n[요청별 추가 지침]\n' + reqSystem.slice(0, 8000)) : TV_WRITER_SYSTEM;
@@ -432,7 +438,7 @@ async function handleGenerate(request, env) {
   const kind = String(body.kind || '').trim();
   let first;
   try {
-    first = await geminiChain(apiKeys, candidates, { prompt, systemText, imageParts, temperature });
+    first = await geminiChain(apiKeys, candidates, { prompt, systemText, imageParts, temperature, maxOutputTokens });
   } catch (e) {
     const fail = { ok: false, error: e.message || 'Gemini 호출 실패', keys: apiKeys.length, tried: e.tried || 0 };
     if (e.quota) { fail.code = 'quota'; fail.hint = '공용 키 할당량을 모두 썼습니다. 설정에서 내 Gemini 키를 연결하면 바로 이어집니다.'; }
@@ -458,7 +464,7 @@ async function handleGenerate(request, env) {
       '첫머리 문장과 콜드 오픈 구성도 서로 다르게 쓴다.'
     ];
     try {
-      const second = await geminiChain(apiKeys, [modelUsed, ...candidates.filter((m) => m !== modelUsed)], { prompt, systemText: systemText + '\n\n' + lines.join('\n'), imageParts, temperature });
+      const second = await geminiChain(apiKeys, [modelUsed, ...candidates.filter((m) => m !== modelUsed)], { prompt, systemText: systemText + '\n\n' + lines.join('\n'), imageParts, temperature, maxOutputTokens });
       dedupe.retried = true;
       return second;
     } catch (_) {
@@ -539,6 +545,181 @@ async function handleGenerate(request, env) {
     keyCount: apiKeys.length, images: imageParts.length,
     genre: genre || '', avoidedAngles: avoided.length, dedupe
   });
+}
+
+
+/* ============================================================
+   v4.0 · POST /api/studio/package
+   - 01 기획안 + 02 촬영 순서표 + 채널 DNA → 시사회 3종 · 썸네일 3안 ·
+     경쟁 피드 2개 · What-If 사유를 JSON 하나로 돌려준다.
+   - 사람이 읽는 제목·요약만 받고, 응답은 jsonResponse의 Output Sanitizer를 지난다.
+   ============================================================ */
+const PACKAGE_SYSTEM = [
+  TV_WRITER_SYSTEM,
+  '[이 작업의 목적] 업로드 전 점검용 패키지를 만든다. 실제로 생성된 씬 번호와 규칙을 인용하고, 고정 문구를 쓰지 않는다.',
+  '[금지] "솔직 리뷰 총정리" 같은 상투적 제목, 존재하지 않는 채널·조회수를 사실처럼 단정하는 표현, 이모지 남발, 과장·홍보 말투.',
+  '[형식] 설명 없이 JSON 하나만 출력한다. 모든 문장은 한국어 완성형으로 쓴다.'
+].join('\n');
+
+const DIAG_SYSTEM = [
+  '너는 한국 유튜브 채널을 10년 넘게 운영해 온 편집장이다.',
+  '[역할] 지금 수정 중인 제목·썸네일 카피·첫 3초 훅만 보고 클릭률과 이탈 리스크를 직설적으로 짚는다.',
+  '[금지] 칭찬 먼저 하기, 일반론, 과장·홍보 말투. 근거 없는 단정도 쓰지 않는다.',
+  '[형식] 설명 없이 JSON 하나만. {"lines":["리스크 1","리스크 2"],"suggestion":"가장 먼저 고칠 한 가지"}'
+].join('\n');
+
+function clampText(v, n) {
+  return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+}
+function pkgNum(v, fb) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fb;
+}
+function parseJsonObject(text) {
+  const raw = String(text || '').replace(/```json/gi, '```').replace(/```/g, '').trim();
+  const a = raw.indexOf('{');
+  const b = raw.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(raw.slice(a, b + 1)); } catch (_) { return null; }
+}
+
+function buildPackagePrompt(body) {
+  const plan = (body && body.plan) || {};
+  const cue = (body && body.cue) || {};
+  const dna = (body && body.dna) || {};
+  const scenes = Array.isArray(cue.scenes) ? cue.scenes.slice(0, 24) : [];
+  const lines = scenes.map((s) => 'SCENE ' + clampText(s.no, 4) + ' [' + clampText(s.time, 18) + '] ' + clampText(s.title, 40) +
+    ' / 화면: ' + clampText(s.screen, 60) + ' / 자막: ' + clampText(s.subtitle, 50) + ' / 대사: ' + clampText(s.line, 140));
+  const thumb = plan.thumb_copy || {};
+  return [
+    '아래 장편 기획의 업로드 전 패키지를 만든다.',
+    '제목: ' + clampText(plan.title, 120),
+    '주제: ' + clampText(plan.topic, 120),
+    '길이: ' + pkgNum(plan.minutes, 10) + '분 / 톤: ' + clampText(plan.tone, 20),
+    plan.genre ? '장르: ' + clampText(plan.genre, 20) : '',
+    plan.persona ? '채널 시선: ' + clampText(plan.persona, 80) : '',
+    plan.target ? '타겟: ' + clampText(plan.target, 80) : '',
+    plan.seed ? '고유 조건: ' + clampText(plan.seed, 160) : '',
+    plan.hook ? '첫 3초 훅: ' + clampText(plan.hook, 180) : '',
+    (thumb.top_line || thumb.bottom_line) ? '현재 썸네일 카피: ' + clampText(thumb.top_line, 20) + ' / ' + clampText(thumb.bottom_line, 20) : '',
+    '채널 DNA: ' + [clampText(dna.channel, 40), clampText(dna.genre, 20), clampText(dna.tone, 20)].filter(Boolean).join(' · '),
+    Array.isArray(cue.acts) && cue.acts.length ? '막 구조: ' + cue.acts.map((a) => 'ACT ' + a.n + ' ' + clampText(a.title, 40)).join(' / ') : '',
+    '촬영 순서표:',
+    ...(lines.length ? lines : ['(씬이 아직 없으면 제목·주제만으로 판단한다)']),
+    '',
+    '아래 JSON 하나만 출력한다.',
+    '{"screening_critiques":[{"scene":4,"at":"SCENE 4 [12:00–15:00]","quote":"그 씬의 규칙·대사 한 구절을 그대로","critique":"허점을 찌르는 악플·혹평 1~2문장","fix":"이 기획에서 바로 고칠 수 있는 처방 1문장","checklist":"체크리스트용 15자 이내 항목"},{"scene":2,"at":"...","quote":"...","critique":"...","fix":"...","checklist":"..."},{"scene":7,"at":"...","quote":"...","critique":"...","fix":"...","checklist":"..."}],"thumbnails":{"A":{"top_line":"8~12자","bottom_line":"8~12자","emphasis_word":"한 단어","visual_direction":"어떤 컷을 쓰면 좋은지 한 줄"},"B":{"top_line":"8~12자","bottom_line":"8~12자","emphasis_word":"한 단어","visual_direction":"한 줄"},"C":{"top_line":"8~12자","bottom_line":"8~12자","emphasis_word":"한 단어","visual_direction":"한 줄"}},"competitor_feed":[{"title":"실제로 검색될 법한 경쟁 영상 제목","channel":"채널명","views":"조회수 18만회 · 2주 전"},{"title":"...","channel":"...","views":"..."}],"what_if_deltas":{"cold":{"ctr":0.4,"ret":8,"reason":"이 기획에 맞는 근거 1줄"},"reset":{"ctr":0,"ret":6,"reason":"..."},"titleDup":{"ctr":0.4,"ret":0,"reason":"..."},"proof":{"ctr":0,"ret":3,"reason":"..."}}}',
+    'screening_critiques는 정확히 3개, thumbnails는 A/B/C 3안, competitor_feed는 정확히 2개, what_if_deltas는 cold/reset/titleDup/proof 4개를 모두 넣는다.',
+    '썸네일 카피는 어절 단위로 읽히는 완성형 8~12자로 쓴다. 제목과 같은 단어를 그대로 반복하지 않는다.',
+    '경쟁 영상 제목에 "솔직 리뷰 총정리" 같은 고정 문구를 쓰지 않는다.'
+  ].filter(Boolean).join('\n');
+}
+
+function normalizePackage(obj) {
+  if (!obj || typeof obj !== 'object') return null;
+  const crit = Array.isArray(obj.screening_critiques) ? obj.screening_critiques : null;
+  const th = obj.thumbnails && typeof obj.thumbnails === 'object' ? obj.thumbnails : null;
+  const comp = Array.isArray(obj.competitor_feed) ? obj.competitor_feed : null;
+  if (!crit || !th || !comp) return null;
+  const critOut = crit.slice(0, 3).map((c, i) => ({
+    scene: Number(c && c.scene) || (i + 1),
+    at: clampText(c && c.at, 30),
+    quote: clampText(c && (c.quote || c.evidence), 180),
+    critique: clampText(c && (c.critique || c.text || c.comment), 320),
+    fix: clampText(c && (c.fix || c.prescription || c.solution), 320),
+    checklist: clampText(c && (c.checklist || c.check || c.todo), 90),
+  })).filter((c) => c.critique);
+  if (critOut.length < 3) return null;
+  const thumbs = {};
+  ['A', 'B', 'C'].forEach((k) => {
+    const x = th[k] || th[String(k).toLowerCase()] || {};
+    const top = clampText(x.top_line || x.top, 20);
+    const bottom = clampText(x.bottom_line || x.bottom, 20);
+    thumbs[k] = top && bottom ? {
+      top_line: top,
+      bottom_line: bottom,
+      emphasis_word: clampText(x.emphasis_word || x.emphasis, 12),
+      visual_direction: clampText(x.visual_direction || x.direction, 90),
+    } : null;
+  });
+  if (!thumbs.A || !thumbs.B || !thumbs.C) return null;
+  const competitors = comp.slice(0, 2).map((c) => ({
+    title: clampText(c && c.title, 90),
+    channel: clampText(c && (c.channel || c.channel_name), 40),
+    views: clampText(c && (c.views || c.view_count || c.meta), 40),
+  })).filter((c) => c.title);
+  if (competitors.length < 2) return null;
+  const w = obj.what_if_deltas && typeof obj.what_if_deltas === 'object' ? obj.what_if_deltas : {};
+  const deltas = {};
+  [['cold', 'cold'], ['reset', 'reset'], ['titleDup', 'title_dup'], ['proof', 'proof']].forEach((pair) => {
+    const r = w[pair[0]] || w[pair[1]] || {};
+    deltas[pair[0]] = {
+      ctr: pkgNum(r.ctr, 0),
+      ret: pkgNum(r.ret != null ? r.ret : r.retention, 0),
+      reason: clampText(r.reason || r.why, 140),
+    };
+  });
+  return { screening_critiques: critOut, thumbnails: thumbs, competitor_feed: competitors, what_if_deltas: deltas };
+}
+
+async function handleStudioPackage(request, env) {
+  const apiKeys = geminiKeys(env);
+  if (!apiKeys.length) {
+    return jsonResponse({ ok: false, code: 'no_server_key', error: '서버에 GEMINI_API_KEY가 없습니다.' }, 501);
+  }
+  let body;
+  try { body = await request.json(); } catch (_) { return jsonResponse({ ok: false, error: '잘못된 JSON 요청입니다.' }, 400); }
+  const prompt = stripInternalIds(buildPackagePrompt(body));
+  if (!prompt) return jsonResponse({ ok: false, error: '요청이 비어 있습니다.' }, 400);
+  if (prompt.length > 29000) return jsonResponse({ ok: false, error: '입력이 너무 깁니다.' }, 400);
+  try {
+    const first = await geminiChain(apiKeys, MODEL_CHAIN, {
+      prompt, systemText: PACKAGE_SYSTEM, imageParts: [], temperature: 0.85, maxOutputTokens: 4096,
+    });
+    const obj = parseJsonObject(first.text);
+    if (!obj) return jsonResponse({ ok: false, code: 'unreadable', error: 'AI 응답을 JSON으로 읽지 못했습니다.' }, 502);
+    const pkg = normalizePackage(obj);
+    if (!pkg) return jsonResponse({ ok: false, code: 'incomplete', error: 'AI가 필요한 항목을 다 채우지 못했습니다.' }, 502);
+    return jsonResponse({ ok: true, source: 'ai', model: first.model, package: pkg });
+  } catch (e) {
+    const fail = { ok: false, code: e.quota ? 'quota' : 'ai_unavailable', error: e.message || 'Gemini 호출 실패' };
+    if (e.quota) fail.hint = '공용 키 할당량을 모두 썼습니다. 잠시 뒤 다시 시도해 주세요.';
+    return jsonResponse(fail, e.status >= 400 ? e.status : 502);
+  }
+}
+
+async function handleStudioDiagnose(request, env) {
+  const apiKeys = geminiKeys(env);
+  if (!apiKeys.length) {
+    return jsonResponse({ ok: false, code: 'no_server_key', error: '서버에 GEMINI_API_KEY가 없습니다.' }, 501);
+  }
+  let body;
+  try { body = await request.json(); } catch (_) { return jsonResponse({ ok: false, error: '잘못된 JSON 요청입니다.' }, 400); }
+  const t = (body && body.text) || {};
+  const prompt = [
+    '지금 수정 중인 영상의 제목·썸네일 카피·첫 3초 훅이다. 클릭률과 이탈 리스크를 직설적으로 짚는다.',
+    '제목: ' + clampText(t.title, 120),
+    '썸네일 상단: ' + clampText(t.top_line, 30),
+    '썸네일 하단: ' + clampText(t.bottom_line, 30),
+    t.emphasis_word ? '강조어: ' + clampText(t.emphasis_word, 20) : '',
+    '첫 3초 훅: ' + clampText(t.hook, 200),
+    '길이: ' + pkgNum(t.minutes, 0) + '분 / 장르: ' + clampText(t.genre, 20),
+    '',
+    'JSON 하나만: {"lines":["클릭률 리스크 1문장","이탈 리스크 1문장"],"suggestion":"가장 먼저 고칠 한 가지"}',
+    'lines는 정확히 2개. 추상어 대신 이 제목·카피의 실제 단어를 짚어 쓴다.'
+  ].filter(Boolean).join('\n');
+  try {
+    const first = await geminiChain(apiKeys, MODEL_CHAIN, {
+      prompt, systemText: DIAG_SYSTEM, imageParts: [], temperature: 0.6, maxOutputTokens: 1200,
+    });
+    const obj = parseJsonObject(first.text);
+    const lines = obj && Array.isArray(obj.lines) ? obj.lines.map((l) => clampText(l, 180)).filter(Boolean).slice(0, 2) : [];
+    if (lines.length < 2) return jsonResponse({ ok: false, code: 'unreadable', error: '진단 결과를 읽지 못했습니다.' }, 502);
+    return jsonResponse({ ok: true, source: 'ai', model: first.model, diagnosis: { lines, suggestion: clampText(obj.suggestion, 200) } });
+  } catch (e) {
+    const fail = { ok: false, code: e.quota ? 'quota' : 'ai_unavailable', error: e.message || 'Gemini 호출 실패' };
+    return jsonResponse(fail, e.status >= 400 ? e.status : 502);
+  }
 }
 
 async function handleYoutube(request, env) {
@@ -1943,8 +2124,9 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '3.9',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror'],
+      version: '4.0',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror',
+        'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,
@@ -1955,7 +2137,8 @@ async function handleApi(request, env) {
         '/api/health', '/api/generate', '/api/angles', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context',
         '/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me',
         '/api/auth/change-password', '/api/auth/recovery-code', '/api/auth/reset-password', '/api/auth/delete',
-        '/api/sync/pull', '/api/sync/push'
+        '/api/sync/pull', '/api/sync/push',
+        '/api/studio/package', '/api/studio/diagnose'
       ],
       auth: { hash: 'PBKDF2-SHA256', iterations: PBKDF2_ITERATIONS, session: 'db-token', sessionDays: Math.round(SESSION_TTL_MS / 86400000), recovery: 'one-time-code', reset: true, delete: true },
       rateLimit: { windowSec: RL_WINDOW, generatePerMinute: RL_CAP['/api/generate'], otherPerMinute: RL_CAP.default },
@@ -1975,6 +2158,12 @@ async function handleApi(request, env) {
   }
   if (request.method === 'POST' && path === '/api/generate') {
     return handleGenerate(request, env);
+  }
+  if (request.method === 'POST' && path === '/api/studio/package') {
+    return handleStudioPackage(request, env);
+  }
+  if (request.method === 'POST' && path === '/api/studio/diagnose') {
+    return handleStudioDiagnose(request, env);
   }
   if ((request.method === 'GET' || request.method === 'POST') && path === '/api/angles') {
     return handleAngles(request, env);

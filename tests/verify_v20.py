@@ -189,7 +189,7 @@ def run():
         cards = pg.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.querySelector('.tc-num').textContent)")
         check("홈 10개 도구 카드가 01~10 순서", cards == [f"{i:02d}" for i in range(1, 11)], cards)
         import re as _re
-        check("v3.x 버전 표기(푸터)", bool(_re.search(r"v3\.\d", pg.inner_text(".foot-ver"))), pg.inner_text(".foot-ver")[:60])
+        check("v3.x 버전 표기(푸터)", bool(_re.search(r"v4\.\d", pg.inner_text(".foot-ver"))), pg.inner_text(".foot-ver")[:60])
         navs = pg.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
         check("Brain 작업실 메뉴 3종(채널·에피소드·방송 구성)", all(k in navs for k in ("channel", "episode", "script")), navs)
 

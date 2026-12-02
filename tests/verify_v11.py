@@ -70,7 +70,7 @@ def main():
         import re as _re
         # v3.2: 첫 화면을 차지하던 버전 배너는 없애고, 버전은 푸터·업데이트 소식 모달에서 확인한다
         check("first screen has no version banner", page.locator("#verStrip").count() == 0)
-        check("footer version v3.x", bool(_re.search(r"v3\.\d", page.locator(".foot-ver").inner_text())))
+        check("footer version v3.x", bool(_re.search(r"v4\.\d", page.locator(".foot-ver").inner_text())))
 
         page.click(".foot-links [data-news]")
         page.wait_for_timeout(300)
@@ -256,7 +256,7 @@ def main():
 
         print("\n[9] 캐시 버전")
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw cache version 3.x", bool(_re.search(r"zziritpd-3\.\d+\.\d+", sw)), sw[:120])
+        check("sw cache version 3.x", bool(_re.search(r"zziritpd-4\.\d+\.\d+", sw)), sw[:120])
 
         print("\n[10] 스크린샷")
         local.set_viewport_size({"width": 1440, "height": 1000})

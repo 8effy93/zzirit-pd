@@ -64,11 +64,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.9", "const APP_VERSION = 'v3.9'" in idx)
-    check("푸터 v3.9", 'class="foot-ver">v3.9' in idx)
-    check("sw.js zziritpd-3.9.0", "const VERSION = 'zziritpd-3.9.0'" in sw)
-    check("_worker.js version 3.7", "version: '3.9'" in wrk)
-    check("worker-api.js version 3.7", "version: '3.9'" in api)
+    check("APP_VERSION v4.0", "const APP_VERSION = 'v4.0'" in idx)
+    check("푸터 v4.0", 'class="foot-ver">v4.0' in idx)
+    check("sw.js zziritpd-4.0.0", "const VERSION = 'zziritpd-4.0.0'" in sw)
+    check("_worker.js version 3.7", "version: '4.0'" in wrk)
+    check("worker-api.js version 3.7", "version: '4.0'" in api)
     check("health capability daily-cache", "daily-cache" in wrk)
     check("health capability recovery-reset", "recovery-reset" in wrk)
     check("health capability collab-real-channel", "collab-real-channel" in wrk)
@@ -307,7 +307,7 @@ def worker_checks(base):
         b.close()
 
     h = res.get("health") or {}
-    check("health version 3.6", h.get("version") == "3.9", h.get("version"))
+    check("health version 3.6", h.get("version") == "4.0", h.get("version"))
     check("health aiKeys 3", h.get("aiKeys") == 3, h.get("aiKeys"))
     check("health capability 3종", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]), h.get("capabilities"))
     check("health endpoints 에 계정 관리 4종", all(e in (h.get("endpoints") or []) for e in ["/api/auth/change-password", "/api/auth/recovery-code", "/api/auth/reset-password", "/api/auth/delete"]))
