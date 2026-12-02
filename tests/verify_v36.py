@@ -61,11 +61,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.0", "const APP_VERSION = 'v4.0'" in idx)
-    check("푸터 v4.0", 'class="foot-ver">v4.0' in idx)
-    check("sw.js zziritpd-4.0.0", "const VERSION = 'zziritpd-4.0.0'" in sw)
-    check("_worker.js version 3.7", "version: '4.0'" in wrk)
-    check("worker-api.js version 3.7", "version: '4.0'" in api)
+    check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in idx)
+    check("푸터 v4.1", 'class="foot-ver">v4.1' in idx)
+    check("sw.js zziritpd-4.1.0", "const VERSION = 'zziritpd-4.1.0'" in sw)
+    check("_worker.js version 3.7", "version: '4.1'" in wrk)
+    check("worker-api.js version 3.7", "version: '4.1'" in api)
     check("capability four-step-flow", "'four-step-flow'" in wrk and "'four-step-flow'" in api)
     check("기존 capability 유지", all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'cloud-sync'", "'one-tap-flow'"]))
 
@@ -140,7 +140,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.6", h.get("version") == "4.0", h.get("version"))
+    check("health version 3.6", h.get("version") == "4.1", h.get("version"))
     check("health capability four-step-flow", "four-step-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "cloud-sync"]))
 

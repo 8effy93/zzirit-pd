@@ -118,11 +118,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.0", "const APP_VERSION = 'v4.0'" in idx)
-    check("푸터 v4.0", 'class="foot-ver">v4.0' in idx)
-    check("sw.js zziritpd-4.0.0", "const VERSION = 'zziritpd-4.0.0'" in sw)
-    check("_worker.js version 4.0", "version: '4.0'" in wrk)
-    check("worker-api.js version 4.0", "version: '4.0'" in api)
+    check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in idx)
+    check("푸터 v4.1", 'class="foot-ver">v4.1' in idx)
+    check("sw.js zziritpd-4.1.0", "const VERSION = 'zziritpd-4.1.0'" in sw)
+    check("_worker.js version 4.1", "version: '4.1'" in wrk)
+    check("worker-api.js version 4.1", "version: '4.1'" in api)
 
     # PART A
     check("POST /api/studio/package 라우터", "'/api/studio/package'" in wrk and "'/api/studio/package'" in api)
@@ -142,7 +142,7 @@ def static_checks():
     # PART B
     check("장편 모드 20분 기준", "const FL_LONG_MIN = 20;" in idx)
     check("마스터 아웃라인 프롬프트", "function flOutlinePrompt(" in idx and "마스터 아웃라인" in idx)
-    check("ACT 카드 버튼", "상세 씬·대본 생성 (목표 ~" in idx)
+    check("ACT 카드 버튼", "상세 씬·대본 이어쓰기 (목표 ~" in idx)
     check("직전 2씬 + 미회수 떡밥 주입", "직전 ACT 마지막 2씬" in idx and "미회수 떡밥" in idx)
     check("분량 진행 바", 'id="flCharBar"' in idx and "현재 작성된 대본 " in idx)
     check("ACT 완료 표기", "(ACT ' + done + '/' + acts.length + ' 완료)" in idx)
@@ -236,7 +236,7 @@ def worker_checks(base):
         check("깨진 JSON은 400", bad.get("status") == 400, bad)
 
         h = res.get("health") or {}
-        check("health version 4.0", h.get("version") == "4.0", h.get("version"))
+        check("health version 4.1", h.get("version") == "4.1", h.get("version"))
         check("health capabilities", all(x in (h.get("caps") or []) for x in ["studio-package", "long-form-act", "act-context-carry", "local-mirror-3view", "manual-ai-diagnosis"]), h.get("caps"))
         check("health endpoints", "/api/studio/package" in (h.get("eps") or []) and "/api/studio/diagnose" in (h.get("eps") or []))
 
@@ -355,7 +355,7 @@ def desktop_checks(base):
         check("60분 → ACT 카드", pg.locator("#flActs .fl-act").count() == 3, pg.locator("#flActs .fl-act").count())
         check("ACT 카드가 보임", pg.is_visible("#flActsCard"))
         check("전체 씬 스켈레톤 10", pg.locator("#flScenes .fl-scene").count() == 10)
-        check("ACT 버튼 라벨", "ACT 1 상세 씬·대본 생성 (목표 ~7,000자)" in pg.inner_text("#flActs .fl-act:first-child"), pg.inner_text("#flActs .fl-act:first-child")[:120])
+        check("ACT 버튼 라벨", "ACT 1 상세 씬·대본 이어쓰기 (목표 ~7,000자)" in pg.inner_text("#flActs .fl-act:first-child"), pg.inner_text("#flActs .fl-act:first-child")[:120])
         check("진행 바 초기", "ACT 0/3 완료" in pg.inner_text("#flCharText"), pg.inner_text("#flCharText"))
         check("마스터 아웃라인 요청", any("마스터 아웃라인" in x for x in box["gen"]))
 
