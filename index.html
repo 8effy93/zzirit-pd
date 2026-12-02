@@ -13015,6 +13015,11 @@ function cloudMerge(local, remote){
       if (!a) return b; if (!b) return a;
       return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
     })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
     ideas: scalar('ideas', null),
     ideaCache: (() => {
       const a = (L.ideaCache && Array.isArray(L.ideaCache.ideas) && L.ideaCache.ideas.length) ? L.ideaCache : null;
@@ -13558,7 +13563,7 @@ function flDedupe(f){
 
 /* ---------- 7단계 설계도 ---------- */
 function flBuildSteps(material, twists){
-  const m = String(material || '이 소재').trim() || '이 소재';
+  const m = String(material || '').trim() || '오늘 다룰 소재';
   const n = Math.max(5, Math.min(10, Number(twists) || 7));
   return FL_TWIST_BANK.slice(0, n).map(x => ({ tag: x.tag, key: x.key, text: x.text(m) }));
 }

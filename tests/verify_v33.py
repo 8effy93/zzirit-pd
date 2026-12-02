@@ -62,7 +62,7 @@ def static_checks():
 
     check("APP_VERSION v3.6", "const APP_VERSION = 'v3.6'" in idx)
     check("푸터 v3.6", 'class="foot-ver">v3.6' in idx)
-    check("sw.js zziritpd-3.6.2", "const VERSION = 'zziritpd-3.6.2'" in sw)
+    check("sw.js zziritpd-3.6.3", "const VERSION = 'zziritpd-3.6.3'" in sw)
     check("_worker.js version 3.6", "version: '3.6'" in wrk)
     check("worker-api.js version 3.5", "version: '3.6'" in api)
     check("health capability daily-cache", "daily-cache" in wrk)
