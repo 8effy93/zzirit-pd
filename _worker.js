@@ -1899,8 +1899,8 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '3.5',
-      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow'],
+      version: '3.6',
+      capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,

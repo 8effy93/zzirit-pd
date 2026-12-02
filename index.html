@@ -2062,6 +2062,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .quick-start .btn .ic{width:13px;height:13px}
 .hero-actions .btn{height:30px;font-size:11px;color:var(--text-2)}
 .hero-actions .btn .ic{width:12px;height:12px}
+.hero-actions .fl-new{font-size:8px;letter-spacing:.4px;color:#0B0A16;background:var(--mint);border-radius:3px;padding:1px 4px;margin-left:2px;font-weight:800}
 .idea-adv-toggle{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:var(--text-2)}
 .idea-adv-toggle[aria-expanded="true"]{border-color:rgba(161,146,255,.5);color:var(--text)}
 .idea-adv{margin:2px 0 8px;padding:9px 10px 3px;border:1px dashed var(--line);border-radius:10px;background:var(--surface-2)}
@@ -2099,6 +2100,197 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
   .brain-strip .bs-tag.soft{display:none}
   .idea-adv-toggle{margin-left:0}
 }
+/* ==== FLOW CSS START ==== */
+/* ============================================================
+   v3.6 · 기획 작업실 — 4단계 (아이디어 → 촬영 순서표 → 미리보기·대본 → 촬영 준비·저장)
+   ============================================================ */
+.fl-wrap{--fl-ac:#A192FF;--fl-ac2:#7C6BFF;--fl-green:#41D3A4;--fl-amber:#E9B45F;--fl-pink:#FF7A9E;--fl-cyan:#5FD0E8;display:flex;flex-direction:column;gap:12px;max-width:1180px;margin:0 auto;padding:14px 0 40px}
+.fl-wrap *{box-sizing:border-box}
+.fl-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(161,146,255,.07),rgba(161,146,255,0));}
+.fl-dna{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--surface)}
+.fl-dna b{color:var(--text);font-family:var(--mono);font-size:10.5px;letter-spacing:.5px}
+.fl-dna .dot{width:6px;height:6px;border-radius:50%;background:var(--fl-green);box-shadow:0 0 0 3px rgba(65,211,164,.14)}
+.fl-top .sp{flex:1}
+.fl-state{font-size:11px;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);border-radius:999px;padding:5px 10px}
+.fl-state.secret{border-color:rgba(233,180,95,.5);color:var(--fl-amber);background:rgba(233,180,95,.08)}
+.fl-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text-2);cursor:pointer;font-family:inherit}
+.fl-btn:hover{color:var(--text);border-color:rgba(161,146,255,.45)}
+.fl-btn.on{color:var(--fl-ac);border-color:rgba(161,146,255,.5);background:rgba(161,146,255,.1)}
+.fl-btn[disabled]{opacity:.5;cursor:default}
+.fl-score{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--text-3)}
+.fl-score b{font-family:var(--mono);font-size:16px;color:var(--fl-green);letter-spacing:-.5px}
+.fl-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.fl-tabs::-webkit-scrollbar{display:none}
+.fl-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.fl-tab i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.fl-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--fl-ac),#8B7BFF);border-color:transparent;color:#0B0A16;font-weight:700}
+.fl-tab[aria-selected="true"] i{color:rgba(11,10,22,.6)}
+.fl-body{display:flex;flex-direction:column;gap:12px}
+.fl-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px}
+.fl-card.tight{padding:12px}
+.fl-card h2,.fl-card h3{margin:0;font-size:13.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl-card h2::before,.fl-card h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--fl-ac);flex:0 0 auto}
+.fl-card h3{font-size:12.5px}
+.fl-sub{margin:3px 0 0;font-size:11.5px;color:var(--text-3);line-height:1.6}
+.fl-sub b{color:var(--text-2);font-weight:600}
+.fl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fl-help{display:flex;gap:9px;align-items:flex-start;margin-top:10px;padding:10px 12px;border:1px solid rgba(161,146,255,.22);border-radius:10px;background:rgba(161,146,255,.05);font-size:11.5px;color:var(--text-2);line-height:1.65}
+.fl-help .i{width:17px;height:17px;border-radius:50%;border:1px solid rgba(161,146,255,.5);color:var(--fl-ac);display:grid;place-items:center;font-size:10px;flex:0 0 auto;margin-top:1px}
+.fl-help.off{display:none}
+.fl-help b{color:var(--text)}
+.fl-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fl-chip{border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--text-2);font-size:11.5px;padding:6px 11px;cursor:pointer;font-family:inherit}
+.fl-chip:hover{border-color:rgba(161,146,255,.45);color:var(--text)}
+.fl-chip.on{border-color:rgba(65,211,164,.55);background:rgba(65,211,164,.12);color:#9BEBCD;font-weight:600}
+.fl-chip.small{font-size:10.5px;padding:4px 9px}
+.fl-kicker{font-size:10.5px;color:var(--text-3);letter-spacing:.2px}
+.fl-label{display:block;font-size:11px;color:var(--text-2);margin:0 0 5px}
+.fl-input,.fl-select,.fl-num{width:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;color:var(--text);font-family:inherit;font-size:12.5px;padding:9px 11px;outline:none}
+.fl-input:focus,.fl-select:focus,.fl-num:focus{border-color:rgba(161,146,255,.55)}
+.fl-input::placeholder{color:var(--text-3)}
+.fl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fl-formats{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+.fl-fmt{text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:9px 10px;cursor:pointer;font-family:inherit;color:var(--text-2);min-height:78px}
+.fl-fmt b{display:block;font-size:11.5px;color:var(--text);line-height:1.35}
+.fl-fmt em{display:block;font-style:normal;font-size:9.5px;color:var(--fl-ac);margin:3px 0 3px;letter-spacing:.2px}
+.fl-fmt span{display:block;font-size:9.5px;color:var(--text-3);line-height:1.45}
+.fl-fmt.on{border-color:rgba(161,146,255,.65);background:rgba(161,146,255,.1)}
+.fl-fmt.on b{color:var(--fl-ac)}
+.fl-slider{display:flex;align-items:center;gap:10px;margin-top:6px}
+.fl-slider input[type=range]{flex:1;accent-color:var(--fl-ac2);height:4px}
+.fl-slider output{font-family:var(--mono);font-size:11px;color:var(--fl-ac);min-width:52px;text-align:right}
+.fl-scale{display:flex;justify-content:space-between;font-size:9.5px;color:var(--text-3);margin-top:2px}
+.fl-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;background:linear-gradient(135deg,#8B7BFF,#6C5CE0);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;padding:11px 18px;cursor:pointer;box-shadow:0 10px 22px -14px rgba(124,107,255,.9)}
+.fl-cta:hover{filter:brightness(1.06)}
+.fl-cta[disabled]{opacity:.55;cursor:default;filter:grayscale(.3)}
+.fl-cta.wide{width:100%}
+.fl-cta.ghost{background:transparent;border:1px solid var(--line);color:var(--text-2);box-shadow:none;font-weight:600}
+.fl-cta.ghost:hover{border-color:rgba(161,146,255,.5);color:var(--text)}
+.fl-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}
+.fl-step{border:1px solid var(--line);border-left:3px solid var(--fl-ac);border-radius:9px;background:var(--surface-2);padding:8px 10px}
+.fl-step b{display:block;font-size:9.5px;color:var(--fl-ac);font-family:var(--mono);letter-spacing:.4px;margin-bottom:2px}
+.fl-step span{font-size:11px;color:var(--text-2);line-height:1.55}
+.fl-ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.fl-idea{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:11px;display:flex;flex-direction:column;gap:6px}
+.fl-idea .tag{font-size:9.5px;color:var(--fl-ac);letter-spacing:.3px}
+.fl-idea .why{font-size:10px;color:var(--fl-green);border:1px solid rgba(65,211,164,.3);border-radius:999px;padding:2px 7px;align-self:flex-start}
+.fl-idea h4{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--text);font-weight:700}
+.fl-idea p{margin:0;font-size:10.5px;color:var(--text-3);line-height:1.55}
+.fl-idea .acts{margin-top:auto;padding-top:7px}
+.fl-empty{border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;font-size:11.5px;color:var(--text-3);line-height:1.7}
+.fl-empty b{color:var(--text-2)}
+.fl-calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.fl-stat{border:1px solid var(--line);border-radius:11px;background:var(--surface-2);padding:10px 11px}
+.fl-stat span{display:block;font-size:10px;color:var(--text-3)}
+.fl-stat b{display:block;font-family:var(--mono);font-size:19px;color:var(--text);letter-spacing:-.5px;margin:3px 0 1px}
+.fl-stat i{display:block;font-style:normal;font-size:9.5px;color:var(--text-3);line-height:1.4}
+.fl-chart{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(161,146,255,.05),rgba(161,146,255,0));padding:10px 8px 4px;overflow:hidden}
+.fl-chart svg{display:block;width:100%;height:auto}
+.fl-chart svg path{pointer-events:none}
+.fl-chart svg line{pointer-events:none}
+.fl-chart .pt{cursor:pointer}
+.fl-chart .pt:hover circle{stroke:#fff;stroke-width:2}
+.fl-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:9.5px;color:var(--text-3);padding:4px 6px 6px}
+.fl-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+.fl-scenes{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.fl-scene{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:9px 11px;cursor:pointer;scroll-margin:100px}
+.fl-scene:hover{border-color:rgba(161,146,255,.45)}
+.fl-scene.focus{border-color:var(--fl-ac);box-shadow:0 0 0 1px rgba(161,146,255,.35) inset}
+.fl-scene .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl-scene .no{font-family:var(--mono);font-size:10px;color:var(--fl-ac);border:1px solid rgba(161,146,255,.35);border-radius:5px;padding:1px 5px}
+.fl-scene .tc{font-family:var(--mono);font-size:10.5px;color:var(--fl-cyan)}
+.fl-scene .lb{font-size:9.5px;color:var(--text-3);border:1px solid var(--line);border-radius:999px;padding:1px 6px}
+.fl-scene .ttl{font-size:12px;font-weight:600;color:var(--text);flex:1;min-width:140px}
+.fl-scene .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:5px;font-size:10.5px;color:var(--text-3);line-height:1.55}
+.fl-scene .meta b{color:var(--text-2);font-weight:600;margin-right:4px}
+.fl-scene .meta .line{grid-column:1/-1;color:var(--text-2)}
+.fl-subtabs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.fl-subtab{border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);border-radius:8px;padding:6px 10px;font-size:11px;cursor:pointer;font-family:inherit}
+.fl-subtab[aria-selected="true"]{border-color:rgba(161,146,255,.6);color:var(--fl-ac);background:rgba(161,146,255,.1);font-weight:600}
+.fl-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.fl-metric{border:1px solid var(--line);border-radius:11px;background:var(--surface-2);padding:9px 11px}
+.fl-metric span{font-size:10px;color:var(--text-3)}
+.fl-metric b{display:block;font-family:var(--mono);font-size:22px;color:var(--text);letter-spacing:-.6px;margin:2px 0}
+.fl-metric b.g{color:var(--fl-green)}
+.fl-metric i{font-style:normal;font-size:9.5px;color:var(--text-3)}
+.fl-live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;color:var(--fl-green)}
+.fl-live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--fl-green);animation:flpulse 1.6s infinite}
+@keyframes flpulse{0%,100%{opacity:1}50%{opacity:.25}}
+.fl-split{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-top:10px}
+.fl-switches{display:flex;flex-direction:column;gap:6px}
+.fl-switch{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);padding:7px 9px;cursor:pointer;font-size:11px;color:var(--text-2)}
+.fl-switch input{accent-color:var(--fl-ac2);width:14px;height:14px;flex:0 0 auto}
+.fl-switch .g{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--fl-green);white-space:nowrap}
+.fl-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.fl-vid{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.fl-vid .th{position:relative;aspect-ratio:16/9;background:#0B0C10;display:grid;place-items:center;overflow:hidden}
+.fl-vid .th canvas,.fl-vid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.fl-vid .dur{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.78);color:#fff;font-family:var(--mono);font-size:9px;padding:1px 4px;border-radius:3px}
+.fl-vid .txt{padding:7px 8px 9px}
+.fl-vid .txt b{display:block;font-size:10.5px;line-height:1.4;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fl-vid .txt span{display:block;font-size:9.5px;color:var(--text-3);margin-top:3px}
+.fl-vid.mine{border-color:rgba(161,146,255,.6);box-shadow:0 0 0 1px rgba(161,146,255,.25) inset}
+.fl-vid.mine .txt b{color:var(--fl-ac)}
+.fl-badge{position:absolute;left:5px;top:5px;background:var(--fl-ac);color:#0B0A16;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:3px}
+.fl-script{white-space:pre-wrap;font-size:11.5px;line-height:1.75;color:var(--text-2);border:1px solid var(--line);border-radius:11px;background:var(--bg-2);padding:12px;max-height:520px;overflow:auto;margin-top:9px;font-family:var(--mono)}
+.fl-script b{color:var(--fl-ac)}
+.fl-shorts{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.fl-beat{display:grid;grid-template-columns:74px 1fr;gap:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:8px 10px}
+.fl-beat .t{font-family:var(--mono);font-size:10px;color:var(--fl-cyan)}
+.fl-beat .t b{display:block;color:var(--fl-ac);font-size:9.5px;letter-spacing:.3px;margin-top:2px}
+.fl-beat p{margin:0;font-size:10.5px;color:var(--text-3);line-height:1.55}
+.fl-beat p.q{color:var(--text-2);margin-top:3px}
+.fl-packet{white-space:pre-wrap;font-size:10.5px;line-height:1.65;border:1px solid var(--line);border-radius:11px;background:var(--bg-2);padding:12px;color:var(--text-2);max-height:420px;overflow:auto;margin-top:9px}
+.fl-checks{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.fl-check{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);padding:7px 9px;font-size:10.5px;color:var(--text-2);line-height:1.5}
+.fl-check input{accent-color:var(--fl-green);margin-top:2px}
+.fl-check b{color:var(--fl-ac);font-weight:600;flex:0 0 auto;font-size:9.5px;border:1px solid rgba(161,146,255,.3);border-radius:4px;padding:0 4px}
+.fl-check.done span{text-decoration:line-through;color:var(--text-3)}
+.fl-prog{height:5px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:8px}
+.fl-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--fl-ac),var(--fl-green));border-radius:99px;transition:width .25s}
+.fl-vars{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.fl-var{border:1px solid var(--line);border-left:3px solid var(--fl-amber);border-radius:8px;background:var(--surface-2);padding:7px 9px;font-size:10.5px;color:var(--text-3);line-height:1.55}
+.fl-var b{display:block;font-size:10.5px;color:var(--text-2);margin-bottom:2px}
+.fl-export{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.fl-export .fl-cta{padding:10px 8px;font-size:11.5px}
+.fl-note{font-size:10.5px;color:var(--text-3);line-height:1.6;margin-top:8px}
+.fl-note b{color:var(--text-2)}
+.fl-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:9.5px;color:var(--text-3);padding:2px 4px}
+.fl-foot .sp{flex:1}
+.fl-blurred{filter:blur(7px);pointer-events:none;user-select:none}
+.fl-unblur{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(6,7,10,.55);color:#fff;font-size:13px;cursor:pointer;backdrop-filter:blur(2px)}
+.fl-unblur b{display:block;text-align:center;font-size:15px;margin-bottom:6px}
+.fl-chipbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.fl-mini{font-size:10px;color:var(--text-3)}
+.fl-divider{height:1px;background:var(--line);margin:10px 0}
+.fl-tag{font-size:9.5px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--text-3)}
+.fl-tag.ok{color:var(--fl-green);border-color:rgba(65,211,164,.35)}
+.fl-warn{font-size:10.5px;color:var(--fl-amber);line-height:1.55}
+@media (max-width:980px){
+  .fl-formats{grid-template-columns:repeat(2,1fr)}
+  .fl-ideas{grid-template-columns:1fr}
+  .fl-split{grid-template-columns:1fr}
+  .fl-metrics{grid-template-columns:repeat(2,1fr)}
+  .fl-calc{grid-template-columns:repeat(2,1fr)}
+  .fl-feed{grid-template-columns:1fr}
+  .fl-export{grid-template-columns:1fr}
+  .fl-three,.fl-two{grid-template-columns:1fr}
+  .fl-steps{grid-template-columns:1fr}
+}
+@media print{
+  body.fl-printing .rail,body.fl-printing .topbar,body.fl-printing .m-header,body.fl-printing .m-tabbar,body.fl-printing .drawer,body.fl-printing .app-footer,body.fl-printing .fl-top,body.fl-printing .fl-tabs{display:none !important}
+  body.fl-printing .panel[hidden]{display:none !important}
+  body.fl-printing .panel:not(#panel-flow){display:none !important}
+  body.fl-printing #panel-flow .fl-card:not(#flPrintCard){display:none !important}
+  body.fl-printing #panel-flow{padding:0}
+  body.fl-printing #flPrintCard{border:0;background:#fff;color:#000}
+  body.fl-printing #flPrintCard *{color:#000 !important}
+  body.fl-printing .fl-print-body{display:block !important;white-space:pre-wrap;font-size:11pt;line-height:1.6}
+}
+.fl-print-body{display:none}
+/* ==== FLOW CSS END ==== */
 </style>
 </head>
 <body>
@@ -2161,6 +2353,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <nav class="nav" aria-label="PD 도구">
       <div class="nav-sec"><span>Desk</span></div>
       <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
+      <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
       <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
       <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
       <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
@@ -2250,6 +2443,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <div class="hero-actions">
               <button class="btn btn-ghost" type="button" data-idea-jump><svg class="ic"><use href="#i-sparkles"/></svg> 오늘의 아이디어 3선 보기</button>
               <button class="btn btn-ghost" type="button" data-nav="comments"><svg class="ic"><use href="#i-radar"/></svg> 댓글에서 주제 찾기</button>
+              <button class="btn btn-ghost" type="button" data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg> 소재 하나로 4단계 작업실 <span class="fl-new">NEW</span></button>
             </div>
           </div>
           <div class="hero-side">
@@ -3386,6 +3580,410 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
       </section>
 
+<!-- ==== FLOW PANEL START ==== -->
+      <!-- ================= FLOW · 기획 작업실 ================= -->
+      <section class="panel" id="panel-flow" data-panel="flow" hidden>
+        <div class="fl-wrap" id="flWrap">
+          <div class="fl-top">
+            <span class="fl-dna" id="flDna" title="내 채널 프로필에서 가져온 기억"><span class="dot"></span><b>CH</b><span id="flDnaTxt">채널 기억 없음</span></span>
+            <span class="fl-state" id="flStateTxt">이번 편: 이 기기에 저장</span>
+            <span class="sp"></span>
+            <button class="fl-btn on" id="flGuideBtn" type="button" aria-pressed="true">가이드 ON</button>
+            <button class="fl-btn" id="flSecretBtn" type="button" aria-pressed="false" title="켜면 이번 편 내용을 저장하지 않고 창을 닫을 때 지웁니다">시크릿 모드</button>
+            <button class="fl-btn" id="flBlurBtn" type="button" title="녹화·공유 화면에서 내용을 가립니다">화면 블러 잠금</button>
+            <span class="fl-score" title="입력한 조건으로 계산한 추정치입니다">남들과 안 겹치는 정도 <b id="flDedupe">—</b></span>
+          </div>
+
+          <div class="fl-tabs" role="tablist" aria-label="기획 4단계">
+            <button class="fl-tab" type="button" role="tab" data-fltab="idea" aria-selected="true"><i>01</i>아이디어 뽑기</button>
+            <button class="fl-tab" type="button" role="tab" data-fltab="cue" aria-selected="false"><i>02</i>촬영 순서표</button>
+            <button class="fl-tab" type="button" role="tab" data-fltab="preview" aria-selected="false"><i>03</i>미리보기·대본</button>
+            <button class="fl-tab" type="button" role="tab" data-fltab="shoot" aria-selected="false"><i>04</i>촬영 준비·저장</button>
+          </div>
+
+          <div class="fl-body" id="flBody">
+            <!-- ============ 01 ============ -->
+            <div data-flbody="idea">
+              <div class="fl-help fl-help-idea">
+                <span class="i">i</span>
+                <span><b>처음이면 아래 소재 버튼 하나만 눌러보세요.</b> 편의점 삼각김밥이나 지하철 출근길처럼 누구나 아는 일상 소재를 골라 <b>5~10번 꼬면</b>, 남들이 생각 못 한 기획 3개가 나옵니다. 내 채널 기억과 장르는 자동으로 들어갑니다.</span>
+              </div>
+
+              <div class="fl-card" style="margin-top:12px">
+                <div class="fl-head">
+                  <div>
+                    <h2>친숙한 소재 → 세상에 없는 아이디어 (5~10번 꼬기)</h2>
+                    <p class="fl-sub">누구나 아는 흔한 소재 하나만 고르세요. 5~10번 자연스럽게 꼬아서 “이건 아무도 생각 못 했다” 싶은 기획 3개를 만듭니다.</p>
+                  </div>
+                  <button class="fl-btn" id="flRerollBtn" type="button">결 변주 리롤</button>
+                </div>
+                <div class="fl-chips" id="flMaterials">
+                  <button class="fl-chip" type="button" data-flmat="편의점 삼각김밥">편의점 삼각김밥</button>
+                  <button class="fl-chip" type="button" data-flmat="지하철 출근길">지하철 출근길</button>
+                  <button class="fl-chip" type="button" data-flmat="당근마켓 무료나눔">당근마켓 무료나눔</button>
+                  <button class="fl-chip" type="button" data-flmat="동네 24시 빨래방">동네 24시 빨래방</button>
+                  <button class="fl-chip" type="button" data-flmat="오픈월드 게임">오픈월드 게임</button>
+                  <button class="fl-chip" type="button" data-flmat="다이소 5천 원">다이소 5천 원</button>
+                </div>
+                <div class="fl-two" style="margin-top:10px">
+                  <div>
+                    <label class="fl-label" for="flMaterial">친숙한 출발 소재 (직접 입력 가능)</label>
+                    <input class="fl-input" id="flMaterial" type="text" placeholder="예: 편의점 삼각김밥, 지하철 출근길, 동네 빨래방" autocomplete="off">
+                  </div>
+                  <div>
+                    <label class="fl-label" for="flTwist">몇 번 꼬아볼까요? <span class="fl-mini" id="flTwistTxt">7번 · 추천</span></label>
+                    <div class="fl-slider">
+                      <input id="flTwist" type="range" min="5" max="10" step="1" value="7" aria-label="몇 번 꼬아볼까요?">
+                      <output id="flTwistOut">7번</output>
+                    </div>
+                    <div class="fl-scale"><span>5번</span><span>6번</span><span>7번 추천</span><span>8번</span><span>9번</span><span>10번 극한</span></div>
+                  </div>
+                </div>
+                <button class="fl-cta wide" id="flIdeaBtn" type="button" style="margin-top:12px">⚡ 기발한 3안 뽑기</button>
+                <p class="fl-note" id="flIdeaNote">AI가 응답하지 않으면 같은 조건으로 앱이 직접 조합합니다. 결과는 아래에 바로 쌓입니다.</p>
+              </div>
+
+              <div class="fl-card">
+                <div class="fl-head">
+                  <h2>채널 장르 · 해외 히트 포맷 결합</h2>
+                  <span class="fl-kicker">한국에서 아직 비어 있는 구조 5종</span>
+                </div>
+                <div class="fl-chips" id="flGenres"></div>
+                <div class="fl-formats" id="flFormats"></div>
+              </div>
+
+              <div class="fl-card">
+                <div class="fl-head">
+                  <h2 id="flStepTitle">‘소재’에서 시작해 7번 꼬아낸 설계도</h2>
+                  <span class="fl-kicker">친숙하게 시작해서 예상 못 한 결말로</span>
+                </div>
+                <div class="fl-steps" id="flSteps"></div>
+              </div>
+
+              <div class="fl-card">
+                <div class="fl-head">
+                  <h2>기획 3안</h2>
+                  <span class="fl-kicker">마음에 드는 안을 고르면 02 촬영 순서표로 넘어갑니다</span>
+                </div>
+                <div class="fl-ideas" id="flIdeas"></div>
+              </div>
+
+              <div class="fl-card">
+                <div class="fl-head">
+                  <h2>선택된 기획 확정 &amp; 장편 시간 설정</h2>
+                  <button class="fl-btn" id="flResetEpBtn" type="button">이번 편만 초기화</button>
+                </div>
+                <p class="fl-sub">1분 쇼츠부터 60분·90분 장편까지 고르면 씬 구성이 자동으로 바뀝니다.</p>
+                <div class="fl-row" id="flMins" style="margin-top:9px">
+                  <span class="fl-kicker">최종 편집 목표 길이</span>
+                  <button class="fl-chip small" type="button" data-flmin="1">1분 쇼츠</button>
+                  <button class="fl-chip small" type="button" data-flmin="12">12분 표준</button>
+                  <button class="fl-chip small" type="button" data-flmin="25">25분 미드</button>
+                  <button class="fl-chip small" type="button" data-flmin="45">45분 심층</button>
+                  <button class="fl-chip small on" type="button" data-flmin="60">60분 장편</button>
+                  <button class="fl-chip small" type="button" data-flmin="90">90분 다큐</button>
+                  <input class="fl-num" id="flMinCustom" type="number" min="1" max="240" value="60" style="width:74px" aria-label="직접 입력(분)">
+                  <span class="fl-mini">분</span>
+                </div>
+                <div class="fl-two" style="margin-top:10px">
+                  <div>
+                    <label class="fl-label" for="flPersona">내 채널 고유 시선 · 페르소나</label>
+                    <input class="fl-input" id="flPersona" type="text" placeholder="예: 겉핥기 리뷰 싫어하는 집요한 현장 검증 PD" autocomplete="off">
+                  </div>
+                  <div>
+                    <label class="fl-label" for="flTarget">핵심 타겟 시청자</label>
+                    <input class="fl-input" id="flTarget" type="text" placeholder="예: 뻔한 리뷰에 지친 2030" autocomplete="off">
+                  </div>
+                </div>
+                <div style="margin-top:10px">
+                  <label class="fl-label" for="flSeed">남들과 안 겹치게 만드는 — 나만의 경험·조건 1줄 <span class="fl-tag ok" id="flSeedTag">고유 시드</span></label>
+                  <input class="fl-input" id="flSeed" type="text" placeholder="예: 예산 0원, 장비는 폰 1대, 무기 없이 60분" autocomplete="off">
+                </div>
+                <div style="margin-top:10px">
+                  <label class="fl-label" for="flTitle">확정 영상 제목</label>
+                  <input class="fl-input" id="flTitle" type="text" placeholder="3안 중 하나를 고르면 자동으로 채워집니다" autocomplete="off">
+                </div>
+                <div class="fl-two" style="margin-top:10px">
+                  <div>
+                    <label class="fl-label" for="flTone">채널 말투·톤</label>
+                    <select class="fl-select" id="flTone">
+                      <option value="docu">몰입 다큐·관찰 (차분·집요함)</option>
+                      <option value="talk">친근·수다 (솔직 현장 토크)</option>
+                      <option value="cool">냉철·해부 (데이터·팩트 중심)</option>
+                      <option value="tension">텐션·챌린지 (빠른 리액션)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="fl-label" for="flHook">첫 3초 훅 (콜드 오픈)</label>
+                    <input class="fl-input" id="flHook" type="text" placeholder="인사 없이 사건 한복판에서 시작" autocomplete="off">
+                  </div>
+                </div>
+                <button class="fl-cta wide" id="flCueBtn" type="button" style="margin-top:12px">🎬 촬영 순서표 · 대본 한 번에 만들기</button>
+                <p class="fl-note" id="flCueNote">02에서 씬별 화면·음향·자막·대사를 만들고, 03에서 예상 반응까지 이어서 봅니다.</p>
+              </div>
+
+              <div class="fl-card" id="flMemeCard">
+                <div class="fl-head">
+                  <h2>유행어 · 밈 · 실무 용어 믹서</h2>
+                  <button class="fl-btn" id="flMemeToggle" type="button" aria-expanded="false">펼치기</button>
+                </div>
+                <p class="fl-sub">억지 밈은 걸러내고, 채널 톤에 맞는 표현만 대본·자막에 넣습니다.</p>
+                <div id="flMemeBody" hidden>
+                  <div class="fl-slider" style="margin-top:10px">
+                    <span class="fl-mini">밈 농도</span>
+                    <input id="flMemeLv" type="range" min="0" max="3" step="1" value="1" aria-label="밈 농도">
+                    <output id="flMemeOut">Lv.1</output>
+                  </div>
+                  <div class="fl-scale"><span>Lv.0 표준어</span><span>Lv.1 절제</span><span>Lv.2 자연 믹스</span><span>Lv.3 하이텐션</span></div>
+                  <div class="fl-chips" id="flMemes"></div>
+                  <div class="fl-divider"></div>
+                  <div class="fl-label">클린 가드 — 대본·자막에서 자동으로 거릅니다</div>
+                  <div class="fl-chipbar" id="flGuards">
+                    <span class="fl-tag" data-flguard="억지 밈 도배">억지 밈 도배 <button class="fl-btn" type="button" data-flguarddel="억지 밈 도배" aria-label="삭제">×</button></span>
+                    <span class="fl-tag" data-flguard="근거 없는 어그로">근거 없는 어그로 <button class="fl-btn" type="button" data-flguarddel="근거 없는 어그로" aria-label="삭제">×</button></span>
+                    <span class="fl-tag" data-flguard="비속어 남발">비속어 남발 <button class="fl-btn" type="button" data-flguarddel="비속어 남발" aria-label="삭제">×</button></span>
+                  </div>
+                  <div class="fl-row" style="margin-top:7px">
+                    <input class="fl-input" id="flGuardInput" type="text" placeholder="금지 표현 추가 (예: 대박, 역대급 남발)" style="flex:1;min-width:160px" autocomplete="off">
+                    <button class="fl-btn" type="button" id="flGuardAdd">차단</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ 02 ============ -->
+            <div data-flbody="cue" hidden>
+              <div class="fl-help">
+                <span class="i">i</span>
+                <span><b>02 촬영 순서표는 순서대로 찍고 편집하시면 됩니다.</b> 예상 촬영 시간과 대본 분량·컷 수가 자동으로 계산됩니다. 텐션 곡선의 점을 누르면 그 씬으로 바로 내려갑니다.</span>
+              </div>
+              <div class="fl-card" style="margin-top:12px">
+                <div class="fl-head">
+                  <div>
+                    <h2>프로덕션 분량 · 원본 촬영 시간 계산기</h2>
+                    <p class="fl-sub">최종 편집 길이와 말의 속도로 촬영 분량을 계산합니다.</p>
+                  </div>
+                  <div class="fl-row">
+                    <span class="fl-kicker">말의 속도</span>
+                    <select class="fl-select" id="flRate" style="width:auto">
+                      <option value="350" selected>표준 유튜버 (350자/분)</option>
+                      <option value="280">차분한 다큐 (280자/분)</option>
+                      <option value="420">빠른 토크 (420자/분)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fl-calc">
+                  <div class="fl-stat"><span>최종 편집 길이</span><b id="flCalcLen">60분</b><i id="flCalcLenSub">장편 3막 10씬</i></div>
+                  <div class="fl-stat"><span>예상 원본 촬영</span><b id="flCalcRec">약 3.2시간</b><i id="flCalcRecSub">배율 3.2배</i></div>
+                  <div class="fl-stat"><span>예상 대본 분량</span><b id="flCalcChars">21,000자</b><i>분당 350자 기준</i></div>
+                  <div class="fl-stat"><span>권장 편집 컷 수</span><b id="flCalcCuts">약 450컷</b><i>평균 8초 호흡</i></div>
+                </div>
+              </div>
+              <div class="fl-card">
+                <div class="fl-head">
+                  <h2>텐션 곡선 &amp; 중간 리셋 훅 설계</h2>
+                  <span class="fl-kicker">점을 클릭하면 아래 순서표의 해당 씬으로 이동합니다</span>
+                </div>
+                <div class="fl-chart" id="flChart"></div>
+                <div class="fl-legend">
+                  <span><i style="background:#E9B45F"></i>콜드오픈</span>
+                  <span><i style="background:#FF7A9E"></i>중간 리셋 훅</span>
+                  <span><i style="background:#A192FF"></i>전개·반전</span>
+                  <span><i style="background:#41D3A4"></i>엔딩·회수</span>
+                  <span class="sp" style="flex:1"></span>
+                  <span id="flChartNote"></span>
+                </div>
+                <div class="fl-scenes" id="flScenes"></div>
+                <div class="fl-row" style="margin-top:10px">
+                  <button class="fl-cta" id="flToPreview" type="button">03 미리보기·대본으로 →</button>
+                  <button class="fl-btn" id="flRegenCue" type="button">순서표 다시 짜기</button>
+                  <button class="fl-btn" id="flCopyCue" type="button">순서표 복사</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ 03 ============ -->
+            <div data-flbody="preview" hidden>
+              <div class="fl-help">
+                <span class="i">i</span>
+                <span><b>03 미리보기·대본은 올리기 전 반응을 미리 보는 화면입니다.</b> 조건 스위치를 켜고 끄면 예상 클릭률과 잔존율 곡선이 바로 바뀝니다. 예상 악플·썸네일·대본·쇼츠를 한 번에 챙기세요.</span>
+              </div>
+              <div class="fl-card" style="margin-top:12px">
+                <div class="fl-head">
+                  <div>
+                    <h2>미리보기 · 시사회 · 대본 · 쇼츠</h2>
+                    <p class="fl-sub" id="flPrevSub">시사회 예상 댓글 · 16:9 썸네일 3안 · 구어체 대본 · 45초 쇼츠 컷보드를 한 화면에서 확인합니다.</p>
+                  </div>
+                </div>
+                <div class="fl-subtabs" role="tablist" aria-label="미리보기 종류">
+                  <button class="fl-subtab" type="button" data-flsub="mirror" aria-selected="true">실시간 미러링</button>
+                  <button class="fl-subtab" type="button" data-flsub="talk" aria-selected="false">시사회·악플</button>
+                  <button class="fl-subtab" type="button" data-flsub="thumb" aria-selected="false">썸네일</button>
+                  <button class="fl-subtab" type="button" data-flsub="script" aria-selected="false">장편 대본</button>
+                  <button class="fl-subtab" type="button" data-flsub="shorts" aria-selected="false">쇼츠 추출</button>
+                  <button class="fl-subtab" type="button" data-flsub="packet" aria-selected="false">AI 전달 패킷</button>
+                </div>
+
+                <div data-flsubbody="mirror" style="margin-top:10px">
+                  <div class="fl-row" style="justify-content:space-between">
+                    <span class="fl-live">예상 지표 미러</span>
+                    <span class="fl-kicker">아래 조건을 켜고 끄면 숫자가 실시간으로 바뀝니다</span>
+                  </div>
+                  <div class="fl-metrics">
+                    <div class="fl-metric"><span>예상 클릭률 (CTR)</span><b id="flCtr">—</b><i id="flCtrSub">기준 4~6%</i></div>
+                    <div class="fl-metric"><span>초반 30초 잔존율</span><b id="flRet">—</b><i>목표 65%+</i></div>
+                    <div class="fl-metric"><span>평균 시청 지속률</span><b id="flAvd">—</b><i>업계 평균 30%</i></div>
+                    <div class="fl-metric"><span>알고리즘 등급</span><b id="flGrade" class="g">—</b><i id="flGradeSub">조건 반영</i></div>
+                  </div>
+                  <div class="fl-split">
+                    <div>
+                      <div class="fl-kicker" style="margin-bottom:4px">실시간 시청자 잔존율 곡선</div>
+                      <div class="fl-chart" id="flRetChart"></div>
+                    </div>
+                    <div>
+                      <div class="fl-kicker" style="margin-bottom:4px">조건 스위치 (What-If)</div>
+                      <div class="fl-switches" id="flSwitches">
+                        <label class="fl-switch"><input type="checkbox" data-flsw="cold" checked><span>0:00–0:04 인사 삭제 · 증거 컷 선공개</span><span class="g">30초 +8%</span></label>
+                        <label class="fl-switch"><input type="checkbox" data-flsw="reset" checked><span>15분 간격 중간 리셋 훅 배치</span><span class="g">지속 +6%</span></label>
+                        <label class="fl-switch"><input type="checkbox" data-flsw="titleDup" checked><span>제목–썸네일 단어 중복 제거</span><span class="g">CTR +0.4%</span></label>
+                        <label class="fl-switch"><input type="checkbox" data-flsw="proof" checked><span>1인칭 실측 증거(영수증·타이머) 삽입</span><span class="g">악플 방어</span></label>
+                      </div>
+                      <p class="fl-note" id="flMetricNote">업로드 전 추정치입니다. 실제 CTR·시청 지속은 채널과 시기에 따라 달라집니다.</p>
+                    </div>
+                  </div>
+                  <div class="fl-divider"></div>
+                  <div class="fl-head"><h3>실제 유튜브 홈 피드 미러링 (경쟁 영상 사이에서 내 영상이 보일까?)</h3><span class="fl-kicker">가운데가 내 영상</span></div>
+                  <div class="fl-feed" id="flFeed"></div>
+                </div>
+
+                <div data-flsubbody="talk" hidden>
+                  <div class="fl-head"><h3>업로드 전 시사회 — 예상 악플 · 혹평 직시</h3><span class="fl-kicker">필터링 없는 제3자 시선으로 미리 봅니다</span></div>
+                  <div class="fl-row" style="margin-top:8px">
+                    <button class="fl-chip small on" type="button" data-fltalk="all">전체</button>
+                    <button class="fl-chip small" type="button" data-fltalk="bad">악플·혹평</button>
+                    <button class="fl-chip small" type="button" data-fltalk="good">호평·구독</button>
+                  </div>
+                  <div class="fl-scenes" id="flTalk"></div>
+                  <p class="fl-note">AI 페르소나의 추정 반응입니다. 실제 시청자 데이터가 아니므로 업로드 전 점검용으로만 쓰세요.</p>
+                </div>
+
+                <div data-flsubbody="thumb" hidden>
+                  <div class="fl-head"><h3>16:9 썸네일 3안 · 합성기</h3><span class="fl-kicker">내 촬영 컷 + 3어절 카피 → PNG 저장</span></div>
+                  <div class="fl-feed" id="flThumbOpts" style="grid-template-columns:repeat(3,1fr)"></div>
+                  <div class="fl-divider"></div>
+                  <div class="fl-head"><h3>실전 썸네일 합성기 (1280×720 PNG)</h3><span class="fl-tag ok" id="flThumbSafe">유튜브 정책 안전</span></div>
+                  <div class="fl-split">
+                    <div>
+                      <canvas id="flThumbCanvas" width="1280" height="720" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#0B0C10"></canvas>
+                      <div class="fl-row" style="margin-top:8px">
+                        <button class="fl-cta" id="flThumbDl" type="button">1280×720 PNG 다운로드</button>
+                        <label class="fl-btn" for="flThumbFile" style="cursor:pointer">내 촬영 사진 올리기</label>
+                        <input id="flThumbFile" type="file" accept="image/*" hidden>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="fl-label" for="flThBadge">상단 배지 문구</label>
+                      <input class="fl-input" id="flThBadge" type="text" maxlength="18" autocomplete="off">
+                      <label class="fl-label" for="flThL1" style="margin-top:8px">메인 카피 1줄 (3어절 이하 권장)</label>
+                      <input class="fl-input" id="flThL1" type="text" maxlength="22" autocomplete="off">
+                      <label class="fl-label" for="flThL2" style="margin-top:8px">강조 카피 2줄 (핵심 반전)</label>
+                      <input class="fl-input" id="flThL2" type="text" maxlength="22" autocomplete="off">
+                      <p class="fl-note">실존 인물 합성·타사 로고·본편에 없는 허위 장면은 제재 대상입니다. 직접 찍은 컷 + 직접 쓴 문구를 권장합니다.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div data-flsubbody="script" hidden>
+                  <div class="fl-head"><h3>장편 대본</h3><span class="fl-kicker" id="flScriptMeta">씬에서 자동으로 이어 붙입니다</span></div>
+                  <div class="fl-row" style="margin-top:8px"><button class="fl-btn" id="flScriptCopy" type="button">대본 전체 복사</button><button class="fl-btn" id="flScriptMd" type="button">MD로 저장</button></div>
+                  <div class="fl-script" id="flScript"></div>
+                </div>
+
+                <div data-flsubbody="shorts" hidden>
+                  <div class="fl-head"><h3>쇼츠 추출 (9:16 · 45초)</h3><span class="fl-kicker">본편에서 가장 센 4비트만</span></div>
+                  <div class="fl-shorts" id="flShorts"></div>
+                  <div class="fl-row" style="margin-top:9px"><button class="fl-btn" id="flShortsCopy" type="button">45초 쇼츠 컷보드 복사</button></div>
+                </div>
+
+                <div data-flsubbody="packet" hidden>
+                  <div class="fl-head"><h3>AI 전달 패킷</h3><span class="fl-kicker">노션·슬랙·다른 AI에 그대로 붙여넣기</span></div>
+                  <div class="fl-row" style="margin-top:8px"><button class="fl-btn" id="flPacketCopy" type="button">패킷 복사</button></div>
+                  <div class="fl-packet" id="flPacket"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ 04 ============ -->
+            <div data-flbody="shoot" hidden>
+              <div class="fl-help">
+                <span class="i">i</span>
+                <span><b>04 촬영 준비·저장은 비공개 메모를 가리고, 체크리스트로 빠짐없이 챙기는 단계입니다.</b> 내 채널 스타일은 기억하고, 이번 편 기획만 깔끔하게 비우거나 시크릿 모드로 남기지 않고 작업할 수 있습니다.</span>
+              </div>
+              <div class="fl-card" style="margin-top:12px">
+                <div class="fl-head">
+                  <div>
+                    <h2>안전 내보내기 &amp; 민감정보 마스킹</h2>
+                    <p class="fl-sub">편집자·외주 팀에 전달할 때 협찬 단가·엠바고·비공개 제보처가 자동으로 가려집니다.</p>
+                  </div>
+                  <label class="fl-switch" style="flex:0 0 auto"><input type="checkbox" id="flMask" checked><span>비공개 메모 자동 마스킹</span></label>
+                </div>
+                <label class="fl-label" for="flMemo" style="margin-top:10px">비공개 프로덕션 메모 (엠바고 · 협찬 단가 · 섭외 연락처)</label>
+                <textarea class="fl-input" id="flMemo" rows="3" placeholder="예: 엠바고 12/10 22시 / 협찬 단가 300만 원 / 섭외 담당 010-0000-0000"></textarea>
+                <div class="fl-export">
+                  <button class="fl-cta" id="flExpMd" type="button">📋 전체 기획·대본 마크다운 복사</button>
+                  <button class="fl-cta ghost" id="flExpCsv" type="button">⬇ 편집자용 큐시트 CSV</button>
+                  <button class="fl-cta ghost" id="flExpPdf" type="button">🖨 현장용 PDF 인쇄</button>
+                </div>
+                <p class="fl-note" id="flExpNote">마스킹이 켜져 있으면 비공개 메모는 결과물에 들어가지 않고, 금액·연락처 같은 민감한 표현은 ▮▮로 가립니다.</p>
+              </div>
+
+              <div class="fl-split">
+                <div class="fl-card">
+                  <div class="fl-head"><h2>현장 돌발 변수 대비</h2><span class="fl-kicker" id="flVarGenre">내 장르 기준</span></div>
+                  <div class="fl-vars" id="flVars"></div>
+                </div>
+                <div class="fl-card">
+                  <div class="fl-head"><h2>촬영·편집 최종 검수</h2><span class="fl-kicker"><b id="flCheckDone">0</b> / <b id="flCheckAll">6</b> 완료</span></div>
+                  <div class="fl-prog"><i id="flCheckBar" style="width:0%"></i></div>
+                  <div class="fl-checks" id="flChecks"></div>
+                  <div class="fl-row" style="margin-top:8px">
+                    <input class="fl-input" id="flCheckInput" type="text" placeholder="검수 항목 추가" style="flex:1;min-width:120px" autocomplete="off">
+                    <button class="fl-btn" type="button" id="flCheckAdd">추가</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fl-card">
+                <div class="fl-head"><h2>저장 방식</h2><span class="fl-kicker" id="flSaveState">이 기기에 저장 중</span></div>
+                <div class="fl-metrics" style="grid-template-columns:repeat(3,1fr)">
+                  <div class="fl-stat"><span>이번 편</span><b id="flSaveEp">—</b><i>제목 기준</i></div>
+                  <div class="fl-stat"><span>저장 위치</span><b id="flSaveWhere" style="font-size:13px">이 기기</b><i>클라우드 작업실을 켜면 함께 저장</i></div>
+                  <div class="fl-stat"><span>남들과 안 겹치는 정도</span><b id="flSaveDedupe">—</b><i>입력 조건 기준 추정</i></div>
+                </div>
+                <div class="fl-row" style="margin-top:10px">
+                  <button class="fl-btn" id="flNewEp" type="button">이번 편 기획만 초기화 (채널 기억 유지)</button>
+                  <button class="fl-btn" id="flClearAll" type="button">이 작업실 데이터 비우기</button>
+                </div>
+                <p class="fl-note">초기화는 되돌릴 수 없습니다. 필요한 기획은 먼저 <b>마크다운 복사</b>나 <b>CSV</b>로 내려받아 두세요.</p>
+              </div>
+
+              <div class="fl-card" id="flPrintCard" style="display:none">
+                <h2>현장용 인쇄본</h2>
+                <div class="fl-print-body" id="flPrintBody"></div>
+              </div>
+
+              <div class="fl-foot">
+                <span id="flFootDna">찌릿PD 기획 작업실</span>
+                <span>·</span>
+                <span id="flFootMeta">—</span>
+                <span class="sp"></span>
+                <span id="flFootSave">이 기기에 저장</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+<!-- ==== FLOW PANEL END ==== -->
       <!-- ============ LEGAL FOOTER ============ -->
       <footer class="app-footer" aria-label="법적 고지 및 면책">
       <div class="foot-top">
@@ -3393,7 +3991,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v3.5 · PWA</span>
+        <span class="foot-ver">v3.6 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -3435,6 +4033,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
   <nav class="nav" aria-label="전체 PD 도구">
     <div class="nav-sec"><span>Desk</span></div>
     <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
+    <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
     <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
     <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
     <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
@@ -3463,6 +4062,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 <!-- ============ MOBILE TAB BAR ============ -->
 <nav class="m-tabbar" aria-label="주요 화면">
   <button data-nav="home" aria-current="true"><svg class="ic"><use href="#i-home"/></svg><span>홈</span></button>
+  <button data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg><span>작업실</span></button>
   <button type="button" data-drawer><svg class="ic"><use href="#i-grid"/></svg><span>기획</span></button>
   <button data-nav="screening"><svg class="ic"><use href="#i-users"/></svg><span>시사회</span></button>
   <button data-nav="thumbnail"><svg class="ic"><use href="#i-image"/></svg><span>썸네일</span></button>
@@ -3720,6 +4320,16 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v3.6</span> 기획 작업실 — 소재 하나로 네 단계 <span class="when">2026. 12. 2</span></h3>
+        <ul>
+          <li><b>🧵 친숙한 소재 → 5~10번 꼬기</b> — 편의점 삼각김밥처럼 누구나 아는 소재를 고르고 꼬는 횟수를 정하면, 해외에서 먹힌 구조 5종을 섞어 기획 3안을 만듭니다. 장르·채널 기억·내 고유 조건이 함께 들어갑니다.</li>
+          <li><b>🎬 촬영 순서표</b> — 최종 길이와 말 속도로 원본 촬영 시간·대본 분량·컷 수를 계산하고, 씬별 화면·음향·자막·대사와 텐션 곡선을 한 표에 담습니다. 곡선의 점을 누르면 그 씬으로 내려갑니다.</li>
+          <li><b>📺 미리보기·대본</b> — 조건 스위치를 켜고 끄면 예상 클릭률·30초 잔존율·평균 시청 지속이 바뀌고, 유튜브 홈 피드에서 경쟁 영상 사이에 내 영상이 어떻게 보이는지 확인합니다. 썸네일 3안과 PNG 저장, 장편 대본, 45초 쇼츠, 팀에 넘길 패킷까지 한 화면입니다.</li>
+          <li><b>🗂️ 촬영 준비·저장</b> — 편집자에게 넘길 때 비공개 메모를 가리고 금액·연락처를 ▮▮로 바꿉니다. 마크다운·CSV·PDF 내보내기, 검수 체크리스트, 현장 돌발 변수까지 챙깁니다. 시크릿 모드를 켜면 이번 편은 저장하지 않습니다.</li>
+          <li><b>그대로 쓰던 기능</b> — 10개 도구·채널 메모리·PD 메모·에피소드 프로젝트·클라우드 작업실은 그대로이고, 작업실 기록도 같은 곳에 함께 저장됩니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v3.5</span> 첫 화면 정리 · 주제 한 줄 시작 · 시사회까지 한 번에 · 전체 복사 <span class="when">2026. 12. 1</span></h3>
         <ul>
@@ -4020,7 +4630,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
    ============================================================ */
 const $  = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.prototype.slice.call((el || document).querySelectorAll(s));
-const STORE = 'pdstudio.v1';   // 시제품 초기 이름 그대로 유지 (사용자가 쌓은 기획안 보존)
+const STORE = 'pdstudio.v1';
+const FL_STORE = 'zziritpd.flow.v1';   // 시제품 초기 이름 그대로 유지 (사용자가 쌓은 기획안 보존)
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function esc(s){
@@ -4233,6 +4844,7 @@ function mdToHtml(src){
    ============================================================ */
 const state = {
   view: 'home',
+  flow: null,
   theme: 'dark',
   settings: { apiKey: '', model: 'gemini-3.1-flash-lite' },
   profile: { name: '', field: '', size: '', face: '', tone: '', budget: '', limit: '', taboo: '' },
@@ -4266,13 +4878,15 @@ function save(){
   try{
     localStorage.setItem(STORE, JSON.stringify({
       theme: state.theme,
+      flow: flPersist(),
       settings: state.settings,
       profile: state.profile,
       history: state.history.slice(0, 12).map(h => ({ id: h.id, tool: h.tool, title: h.title, ts: h.ts, engine: h.engine, md: h.md })),
       days: state.days,
       questLog: state.questLog.slice(0, 30),
       greetedToday: state.greetedToday,
-      projects: (state.projects || []).slice(0, 8),
+      flow: flPersist(),
+    projects: (state.projects || []).slice(0, 8),
       projectId: state.projectId || '',
       ideaSeed: state.ideaSeed || 0,
       ideaCond: state.ideaCond || '',
@@ -4292,6 +4906,7 @@ function load(){
     if (!raw) return;
     const o = JSON.parse(raw);
     if (o.theme) state.theme = o.theme;
+    if (o.flow) flApply(o.flow);
     if (o.settings) state.settings = Object.assign(state.settings, o.settings);
     if (o.profile) state.profile = Object.assign({}, state.profile, o.profile);
     if (Array.isArray(o.history)) state.history = o.history;
@@ -4441,6 +5056,7 @@ function closeDrawer(){
    Navigation
    ============================================================ */
 const TOOL_META = {
+  flow:      { num: 'F', name: '기획 작업실', title: '기획 작업실 — 소재 하나로 네 단계 완성', icon: 'zap', hint: '소재 → 순서표 → 미리보기 → 촬영 준비', stage: 'Desk' },
   home:      { num: '00', name: '스튜디오', title: '찌릿PD', icon: 'home',   hint: '편성 데스크 · 오늘의 기획', stage: 'Desk' },
   channel:   { num: 'CH', name: '내 채널 메모리', title: '내 채널 메모리 — 채널을 기억시키기', icon: 'brain', hint: '채널 연결 · 메모리 카드', stage: 'Brain' },
   episode:   { num: 'EP', name: '에피소드 프로젝트', title: '한 편 완성 · 에피소드 프로젝트', icon: 'film', hint: '한 편 끝까지 · 성과 복기', stage: 'Brain' },
@@ -4458,7 +5074,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v3.5';
+const APP_VERSION = 'v3.6';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -4497,6 +5113,7 @@ function showView(key, opts){
   document.title = meta.title + ' · 찌릿PD';
   try{ history.replaceState(null, '', '#' + key); }catch(e){ /* file:// may restrict */ }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (key === 'flow') flInit();
   if (key === 'home') renderHome();
   if (key === 'ocean'){ renderOcean(); if (!oceanState.trends && !oceanState.loading) loadOcean(); }
   if (key === 'thumbnail') initBattle();
@@ -12353,6 +12970,41 @@ function cloudMerge(local, remote){
       items: union((L.memo || {}).items, (R.memo || {}).items, ['id', 'text'], it => Number(it.updatedAt || it.ts || it.at) || 0, MEMO_MAX),
       auto: (typeof (L.memo || {}).auto === 'boolean') ? L.memo.auto : !!(R.memo || {}).auto
     },
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
+    flow: (() => {
+      const a = L.flow || null, b = R.flow || null;
+      if (!a) return b; if (!b) return a;
+      return (Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a;
+    })(),
     ideas: scalar('ideas', null),
     ideaCache: (() => {
       const a = (L.ideaCache && Array.isArray(L.ideaCache.ideas) && L.ideaCache.ideas.length) ? L.ideaCache : null;
@@ -12699,6 +13351,1233 @@ async function cloudSyncTick(){
   }catch(e){ /* 조용히 넘어간다: 다음 주기에 다시 시도 */ }
 }
 
+/* ==== FLOW JS START ==== */
+/* ============================================================
+   v3.6 · 기획 작업실 — 친숙한 소재 → 4단계 (01 아이디어 · 02 촬영 순서표 · 03 미리보기·대본 · 04 촬영 준비·저장)
+   기존 백엔드(서버 AI·장르 문법·중복 방지·채널 기억·PD 메모·클라우드)를 그대로 쓰고,
+   화면과 흐름만 네 단계로 묶었다.
+   ============================================================ */
+const FL_FORMATS = [
+  { key: 'npc', name: 'NPC·시점 역전', from: '해외 Anti-Play 다큐', desc: '주인공·정석 루트를 버리고 제3자·비폭력·역할극 시점으로 관찰', tag: '시점 역전', twist: '이용자·주인공이 아니라 정반대(NPC·운영자·하청·초보) 눈높이로 바꾸기' },
+  { key: 'down', name: '극한 하향 제약', from: '해외 Downgrade Survival', desc: '최신 스펙 대신 최악·초저가 조건으로 버티며 진짜 필요한 것만 역증명', tag: '역설 대결', twist: '가장 핵심적인 편의 수단 하나를 일부러 못 쓰게 막아두기' },
+  { key: 'rule', name: '현실 보드게임 룰', from: '해외 Jet Lag / Dice Rule', desc: '주사위·노선도·낮은 별점 같은 예측 불가 규칙을 현실 공간에 적용', tag: '규칙 실험', twist: '예측 불가 규칙을 하나 정하고, 어기면 처음부터 다시 하는 리스크 걸기' },
+  { key: 'design', name: '일상 속 숨은 공학', from: '해외 Hidden Design Essay', desc: '매일 지나치는 사물·가격·동선 속 숨은 설계를 현장 실측으로 확인', tag: '뒷구조 폭로', twist: '당연하게 쓰던 것의 가격·동선·문장을 직접 재서 숨은 설계를 드러내기' },
+  { key: 'long', name: '60분 현장 딥다이브', from: '해외 TV-Style Long-Form', desc: '3부작 챕터 + 15분 리셋 훅으로 끝까지 몰입시키는 장편 추적 다큐', tag: '장편 추적', twist: '시간·예산 압박을 화면에 고정하고 중간 변수를 갈등으로 키우기' }
+];
+const FL_MEMES = [
+  { t: '기대컨', d: '기대 컨트롤 — 기대를 낮춰 실망을 막는 말', zone: '도입·셋업' },
+  { t: '느좋', d: '분위기·연출이 의외로 좋을 때', zone: 'ACT 2 반전' },
+  { t: '딸깍', d: '단 한 번의 조작으로 해결되는 역설', zone: '전개 요약' },
+  { t: '밤티', d: '기대 이하·허술함을 짚을 때', zone: '단점 검증' },
+  { t: '이 부분 진짜', d: '핵심 디테일 강조 자막', zone: '킬링 포인트' },
+  { t: '아주 난리도 아니야', d: '예상 밖 돌발 혼돈 상황', zone: '현장 변수' },
+  { t: '야르', d: '난관 돌파 직후 짧은 감탄', zone: '클라이맥스' },
+  { t: '한 끗 차이', d: '결과를 갈랐던 결정적 차이', zone: '엔딩 정리' }
+];
+const FL_TWIST_BANK = [
+  { tag: '01단계', key: 'start', text: m => '[친숙한 출발] 누구나 아는 ‘' + m + '’에서 시작하되, 다들 하는 평범한 리뷰·체험 방식은 처음부터 버리기' },
+  { tag: '02단계', key: 'ban', text: m => '[당연한 기능 봉인] ‘' + m + '’에서 가장 편한 수단 1가지를 일부러 못 쓰게 막아두기' },
+  { tag: '03단계', key: 'flip', text: m => '[시선 뒤집기] 이용자·주인공이 아니라 정반대(운영자·하청·초보·뒷정리하는 사람) 눈높이로 바꾸기' },
+  { tag: '04단계', key: 'rule', text: m => '[원코인 탈락 룰] 정한 규칙을 단 한 번이라도 어기면 처음부터 다시 찍는 리스크 걸기' },
+  { tag: '05단계', key: 'clock', text: m => '[시간·예산 압박] 제한 시간과 최소 예산을 화면 구석에 계속 띄워 긴장 유지' },
+  { tag: '06단계', key: 'accident', text: m => '[현장 변수] 중간에 계획이 틀어져도 숨기지 않고 핵심 갈등 사건으로 키우기' },
+  { tag: '07단계', key: 'myth', text: m => '[통념 정면 충돌] “다들 당연히 맞다고 믿던 상식”을 직접 잰 숫자로 정면 반박' },
+  { tag: '08단계', key: 'reverse', text: m => '[결과 → 원인 역추적] 결론을 먼저 보여주고, 왜 그렇게 됐는지 시간을 거꾸로 되짚기' },
+  { tag: '09단계', key: 'double', text: m => '[이중 제약] 서로 충돌하는 두 조건을 동시에 걸고 둘 다 지켜지는지 확인' },
+  { tag: '10단계', key: 'meta', text: m => '[제작 과정 공개] 실패한 테이크와 포기한 계획까지 방송에 넣어 과정 자체를 서사로 만들기' }
+];
+const FL_DEFAULT_CHECKS = [
+  { tag: '독창성', text: '고유 시드(나만의 조건·현장 증거)가 0:00~0:30 안에 화면으로 보인다' },
+  { tag: '장편 호흡', text: '30분 이상이면 15분 간격 중간 리셋 훅과 챕터 카드가 들어갔다' },
+  { tag: '촬영 스펙', text: '1080p 이상 선명도 + 타이머·실측 근거 인서트(B롤)를 확보했다' },
+  { tag: '톤·클린', text: '억지 밈 남발 없이 금지 표현을 대본·자막에서 모두 걸렀다' },
+  { tag: '음향·리텐션', text: '반전 씬 직전 1초 정적과 저작권 안전 BGM을 확인했다' },
+  { tag: 'CTR·보안', text: '썸네일 3어절 카피를 확정하고 외부 공유본에서 비공개 메모를 가렸다' }
+];
+const FL_TONE_LABEL = { docu: '몰입 다큐·관찰', talk: '친근·수다', cool: '냉철·해부', tension: '텐션·챌린지' };
+
+function flDefaultState(){
+  return {
+    tab: 'idea', sub: 'mirror', guide: true, secret: false,
+    material: '', twists: 7, genre: '', format: '',
+    persona: '', target: '', seed: '', title: '', minutes: 60, tone: 'docu', hook: '',
+    steps: [], ideas: [], selected: -1, scenes: [], switches: { cold: true, reset: true, titleDup: true, proof: true },
+    thumb: 'A', thumbFields: null, memo: '', mask: true, checks: [], done: {}, meme: 1, memes: [], guards: ['억지 밈 도배', '근거 없는 어그로', '비속어 남발'],
+    rate: 350, avoid: 0, updatedAt: 0, built: false, engine: '', rundownMd: '', thumbImg: '', talkFilter: 'all'
+  };
+}
+function flF(){ 
+  if (!state.flow || typeof state.flow !== 'object') state.flow = flDefaultState();
+  const d = flDefaultState();
+  Object.keys(d).forEach(k => { if (state.flow[k] === undefined) state.flow[k] = d[k]; });
+  return state.flow;
+}
+function flSave(){
+  const f = flF();
+  f.updatedAt = Date.now();
+  try{
+    if (f.secret) localStorage.removeItem(FL_STORE);
+    else localStorage.setItem(FL_STORE, JSON.stringify(flPersist()));
+  }catch(e){}
+  save();
+}
+function flPersist(){
+  const f = flF();
+  if (f.secret) return null;
+  const out = {};
+  Object.keys(flDefaultState()).forEach(k => { out[k] = f[k]; });
+  if (out.thumbImg && out.thumbImg.length > 900000) out.thumbImg = '';
+  return out;
+}
+function flApply(o){
+  if (!o || typeof o !== 'object') return;
+  const d = flDefaultState();
+  state.flow = Object.assign(d, o);
+  state.flow.switches = Object.assign({ cold: true, reset: true, titleDup: true, proof: true }, o.switches || {});
+  state.flow.done = Object.assign({}, o.done || {});
+  state.flow.checks = Array.isArray(o.checks) && o.checks.length ? o.checks : [];
+  state.flow.steps = Array.isArray(o.steps) ? o.steps : [];
+  state.flow.ideas = Array.isArray(o.ideas) ? o.ideas : [];
+  state.flow.scenes = Array.isArray(o.scenes) ? o.scenes : [];
+  state.flow.hook = o.hook || '';
+}
+function flResetEpisode(keepDna){
+  const f = flF();
+  const keep = keepDna ? { persona: f.persona, target: f.target, tone: f.tone, seed: f.seed, genre: f.genre, guide: f.guide, rate: f.rate, memo: f.memo, mask: f.mask, checks: f.checks, done: f.done, guards: f.guards, memes: f.memes, meme: f.meme } : { guide: f.guide };
+  state.flow = Object.assign(flDefaultState(), keep);
+  flSave();
+  flRender();
+}
+
+/* ---------- 작은 도우미 ---------- */
+function flEsc(v){ return esc(String(v == null ? '' : v)); }
+function flFmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  return m + ':' + String(s).padStart(2, '0');
+}
+function flTimeLabel(sec){
+  const m = Math.round(sec / 60);
+  return (m >= 60 ? (m % 60 === 0 ? (m / 60) + '시간' : Math.floor(m / 60) + '시간 ' + (m % 60) + '분') : m + '분');
+}
+function flMinText(mins){
+  mins = Number(mins) || 0;
+  if (mins < 120) return mins + '분';
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return h + '시간' + (m ? ' ' + m + '분' : '');
+}
+function flSceneCount(mins){ return mins <= 3 ? 6 : mins <= 20 ? 8 : 10; }
+function flSceneLabels(n){
+  if (n <= 6) return ['콜드 오픈', 'ACT 1 · 셋업', 'ACT 2 · 반전', 'ACT 3 · 절정', '엔딩·회수', '엔딩·회수'];
+  if (n <= 8) return ['콜드 오픈', 'ACT 1 · 셋업', 'ACT 1 · 탐색', 'ACT 1 · 리셋 훅', 'ACT 2 · 반전', 'ACT 3 · 절정', '엔딩·회수', '엔딩·회수'];
+  return ['콜드 오픈', 'ACT 1 · 셋업', 'ACT 1 · 탐색', 'ACT 1 · 리셋 훅', 'ACT 2 · 심화', 'ACT 2 · 반전', 'ACT 2 · 리셋 훅', 'ACT 3 · 절정', '엔딩·회수', '엔딩·회수'];
+}
+function flTensionArr(n){
+  const base10 = [9, 5, 6, 8, 7, 9, 8, 10, 7, 6];
+  const base8 = [9, 5, 7, 8, 7, 10, 8, 6];
+  const base6 = [9, 5, 7, 9, 8, 6];
+  const a = n <= 6 ? base6 : n <= 8 ? base8 : base10;
+  return a.slice(0, n);
+}
+function flKindOf(label, i, n){
+  if (/콜드/.test(label)) return 'cold';
+  if (/리셋/.test(label)) return 'reset';
+  if (/엔딩/.test(label)) return 'end';
+  return 'body';
+}
+function flSplitTitle(title){
+  const t = String(title || '').replace(/[“”"']/g, '').trim();
+  if (!t) return ['규칙 하나', '끝까지 버텼다'];
+  const words = t.split(/\s+/).filter(Boolean);
+  const cut = (arr, n) => { let out = ''; for (const w of arr){ if (out && (out + ' ' + w).length > n) break; out = out ? out + ' ' + w : w; } return out || (arr[0] || '').slice(0, n); };
+  if (words.length <= 4) return [cut(words.slice(0, 2), 12) || t.slice(0, 12), cut(words.slice(2), 12) || '결과 공개'];
+  const mid = Math.ceil(words.length / 2);
+  const clean = v => String(v || '').replace(/[—–\-·,:;]+$/g, '').replace(/[—–]/g, '').replace(/\s+/g, ' ').trim();
+  return [clean(cut(words.slice(0, Math.min(3, mid)), 12)), clean(cut(words.slice(Math.min(3, mid), Math.min(8, words.length)), 12)) || '결과 공개'];
+}
+function flThumbFields(f){
+  if (f.thumbFields && f.thumbFields.badge) return f.thumbFields;
+  const a = flSplitTitle(f.title || f.material);
+  const set = {
+    A: { badge: f.minutes + '분 현장 실험', l1: a[0] || '규칙 딱 하나', l2: a[1] || '끝까지 버텼다' },
+    B: { badge: f.minutes + '분', l1: '다들 속았다', l2: '진짜 이면 공개' },
+    C: { badge: 'NO SCRIPT', l1: f.minutes + '분의 기록', l2: '결과는 충격' }
+  };
+  return set;
+}
+function flCurrentThumb(f){
+  const sets = flThumbFields(f);
+  return sets[f.thumb] || sets.A;
+}
+function flMaskText(t){
+  return String(t || '')
+    .replace(/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g, '▮▮▮-▮▮▮▮-▮▮▮▮')
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '▮▮▮@▮▮▮')
+    .replace(/\d[\d,\.]*\s*(만\s*원|천\s*원|억\s*원|원)/g, '▮▮▮원')
+    .replace(/(단가|견적|협찬비)\s*[:：]?\s*[^\n,]{1,18}/g, '$1 ▮▮▮');
+}
+function flColor(kind){ return kind === 'cold' ? '#E9B45F' : kind === 'reset' ? '#FF7A9E' : kind === 'end' ? '#41D3A4' : '#A192FF'; }
+
+/* ---------- 계산 ---------- */
+function flMetrics(f){
+  const s = f.switches || {};
+  let ctr = 5.2 + (f.ideas.length ? 0.6 : 0) + (s.cold ? 0.9 : 0) + (s.titleDup ? 0.4 : 0) + (f.seed ? 0.3 : 0);
+  let ret = 63 + (s.cold ? 8 : 0) + (s.proof ? 3 : 0) + (s.reset ? 2 : 0);
+  let avd = 38 + (s.reset ? 6 : 0) + (s.proof ? 4 : 0) + (s.cold ? 4 : 0);
+  ctr = Math.min(12, Math.round(ctr * 10) / 10);
+  ret = Math.min(96, ret);
+  avd = Math.min(80, avd);
+  const score = Math.max(30, Math.min(99, Math.round(45 + ctr * 3 + ret * 0.25 + avd * 0.25)));
+  const grade = score >= 96 ? 'S' : score >= 90 ? 'A' : score >= 82 ? 'B' : 'C';
+  return { ctr: ctr, ret: ret, avd: avd, score: score, grade: grade };
+}
+function flDedupe(f){
+  if (!String(f.material || '').trim() && !String(f.title || '').trim()) return 0;
+  let s = 62 + (Number(f.twists) || 7) * 2 + (String(f.seed || '').trim() ? 12 : 0) + (f.format ? 6 : 0) + (f.ideas.length ? 4 : 0) + Math.min(8, (Number(f.avoid) || 0) * 2);
+  return Math.min(99, s);
+}
+
+/* ---------- 7단계 설계도 ---------- */
+function flBuildSteps(material, twists){
+  const m = String(material || '이 소재').trim() || '이 소재';
+  const n = Math.max(5, Math.min(10, Number(twists) || 7));
+  return FL_TWIST_BANK.slice(0, n).map(x => ({ tag: x.tag, key: x.key, text: x.text(m) }));
+}
+
+/* ---------- 아이디어 (내장) ---------- */
+function flLocalIdeas(f){
+  const m = String(f.material || '이 소재').trim() || '이 소재';
+  const mins = Number(f.minutes) || 60;
+  const n = Math.max(5, Math.min(10, Number(f.twists) || 7));
+  const fmt = FL_FORMATS.find(x => x.key === f.format) || FL_FORMATS[0];
+  const seed = String(f.seed || '').trim();
+  const t = (a, b, c) => [a, b, c];
+  const titles = t(
+    '흔한 ‘' + m + '’에서 정석 전부 금지 — ' + n + '가지 규칙 걸고 ' + mins + '분 버틴 기록',
+    '다들 거르는 ‘' + m + '’ 최악 조건 vs 정석 루트 — ' + mins + '분 대결에서 벌어진 역전',
+    '우리가 매일 만나는 ‘' + m + '’에 숨은 설계 — ' + mins + '분 정반대 시점으로만 추적'
+  );
+  const why = t('아무도 생각 못 한 발상', '해외 히트 포맷 변주', '저장·공유 폭발형');
+  const tags = t(fmt.name, '극한 하향 제약', '일상 속 숨은 공학');
+  const notes = t(
+    '출발은 누구나 아는 ‘' + m + '’이라 진입장벽이 0인데, ' + n + '번 꼬아놓아 “저게 진짜 돼?” 하고 누르게 됩니다.',
+    '친숙한 대상 + 극한 대결 + 예상 밖 역전이라 처음 찍는 사람도 흐름을 따라가며 결과를 낼 수 있습니다.',
+    '일상 소재에서 아무도 안 보던 뒷구조를 꺼내기 때문에 “이건 신선하다”는 댓글과 공유가 붙습니다.'
+  );
+  const hooks = t(
+    '이 ' + m + ', 오늘은 정석을 전부 금지하고 ' + mins + '분만 버텨보겠습니다.',
+    '다들 피하는 조건부터 시작합니다. ' + mins + '분 뒤에 결론이 뒤집힙니다.',
+    '매일 쓰는 ' + m + ', 오늘은 반대편에서만 봤습니다.'
+  );
+  return [0, 1, 2].map(i => ({
+    tag: tags[i], why: why[i], title: titles[i], note: notes[i],
+    format: fmt.name, device: i === 0 ? FL_TWIST_BANK[3].text(m) : i === 1 ? FL_TWIST_BANK[1].text(m) : FL_TWIST_BANK[6].text(m),
+    hook: hooks[i], target: String(f.target || '').trim() || '이 채널 기존 시청자',
+    seed: seed, source: 'local'
+  }));
+}
+function flParseJsonArr(text){
+  let t = String(text || '').trim().replace(/```json/gi, '```').replace(/```/g, '').trim();
+  const a = t.indexOf('[');
+  if (a < 0) return null;
+  const body = t.slice(a);
+  const tries = [];
+  const b = body.lastIndexOf(']');
+  if (b > 0) tries.push(body.slice(0, b + 1));
+  tries.push(body);
+  tries.push(body.replace(/,\s*$/, '') + ']');
+  const cut = body.lastIndexOf('}');
+  if (cut > 0) tries.push(body.slice(0, cut + 1) + ']');
+  for (let i = 0; i < tries.length; i++){
+    try{ const arr = JSON.parse(tries[i]); if (Array.isArray(arr) && arr.length) return arr; }catch(e){}
+  }
+  return null;
+}
+
+/* ---------- 씬 (내장) ---------- */
+function flLocalScenes(f){
+  const m = String(f.material || '이 소재').trim() || '이 소재';
+  const title = String(f.title || '').trim() || ('‘' + m + '’ ' + f.minutes + '분 실험');
+  const mins = Number(f.minutes) || 60;
+  const n = flSceneCount(mins);
+  const total = mins * 60;
+  const fr10 = [0, 0.0055, 0.08, 0.22, 0.35, 0.48, 0.62, 0.75, 0.88, 0.95, 1];
+  const fr8 = [0, 0.01, 0.09, 0.2, 0.34, 0.5, 0.66, 0.87, 1];
+  const fr6 = [0, 0.02, 0.16, 0.38, 0.62, 0.85, 1];
+  const fr = n <= 6 ? fr6 : n <= 8 ? fr8 : fr10;
+  const labels = flSceneLabels(n);
+  const tension = flTensionArr(n);
+  const seed = String(f.seed || '').trim() || ('무기·편의 기능을 봉인하고 ' + m + '의 기본 동선만 ' + mins + '분 추적');
+  const hook = String(f.hook || '').trim() || ('이 ' + m + ', 오늘은 정석을 전부 금지하고 ' + mins + '분만 해보겠습니다.');
+  const toneEnd = f.tone === 'talk' ? '였어요.' : '였습니다.';
+  const scr = [
+    ['가장 충격적인 현장 컷 3초 선공개 → 타이머 ON', '현장음 → 1초 정적', flMinText(mins) + ' 현장 검증 시작', hook],
+    ['실험 규칙 ' + n + '가지 그래픽 + 고유 조건 인증 인서트', '미니멀 다큐 신스', '왜 이 이상한 규칙을 걸었나', '뻔한 방식 대신, ' + seed + ' — 이 규칙을 끝까지 지키겠습니다.'],
+    ['첫 진입 A롤 + 예상 밖 디테일 클로즈업', '현장음 강조', '1부. 겉보기와 다른 첫인상', '시작할 땐 금방 끝날 줄 알았는데, 초반부터 상식과 다른 구조가 보이기 시작했습니다.'],
+    ['1차 위기 정지 컷 + 새 질문 타이틀 카드', '1초 정적 → 긴장 비트', '중간 리셋 ① 진짜 변수는 따로 있었다', '여기서 끄실 뻔했죠? 이 시점에 계획을 흔드는 돌발 변수가 터집니다.'],
+    ['실측 데이터 그래프 + 1:1 비교 화면', '리드미컬 로우파이', '2부. 숫자로 드러난 이면', '느낌이 아니라 실제 숫자와 시간으로 재보니, 다들 놓친 원인이 선명해졌습니다.'],
+    ['통념이 뒤집히는 결정적 현장 컷', '1초 정적 → 웅장한 신스', '여기서 판이 완전히 뒤집혔다', '솔직히 여기까지는 실패라고 생각했습니다. 그런데 규칙 하나를 깨닫는 순간 모든 게 바뀌었습니다.'],
+    ['최종 관문 예고 B롤 + 남은 시간 카운트다운', '심장박동 퍼커션', '중간 리셋 ② 마지막 관문', '이제 마지막 3부만 남았습니다. 가장 까다로운 조건에서 확인합니다.'],
+    ['최종 돌파 시퀀스 무편집 핵심 컷', '클라이맥스 신스', '3부. 끝까지 버틴 결과', '결론이 이 화면에 담겼습니다. 말보다 결과로 보시죠.'],
+    ['초반 떡밥 회수 요약표 + 추천·비추천 기준', '차분한 아웃트로 피아노', '이번 실험이 남긴 진짜 답', '정리하면 진짜 중요한 건 겉스펙이 아니라 이 한 가지 구조' + toneEnd],
+    ['현장 여운 B롤 + 다음 주제 투표 카드', '페이드 아웃', '다음엔 어떤 규칙으로 검증할까요?', '여러분이라면 어떤 선택을 하셨을까요? 다음 편에서 검증할 제약을 댓글로 남겨주세요.']
+  ];
+  const useIdx = n === 10 ? [0,1,2,3,4,5,6,7,8,9] : n === 8 ? [0,1,2,3,5,7,8,9] : [0,1,5,7,8,9];
+  const srcTitles = ['왜 이 규칙을 걸었나','1부. 첫인상','겉보기와 다른 구조','중간 리셋 ①','2부. 드러난 이면','판이 뒤집힌 순간','중간 리셋 ②','3부. 끝까지 버틴 결과','이번 실험이 남긴 답','다음 검증'];
+  return useIdx.map((src, i) => ({
+    no: i + 1,
+    start: fr[i] * total,
+    end: fr[i + 1] * total,
+    t: flFmtTime(fr[i] * total) + '–' + flFmtTime(fr[i + 1] * total),
+    label: labels[i],
+    title: srcTitles[src] || ('씬 ' + (i + 1)),
+    screen: scr[src][0], sound: scr[src][1], subtitle: scr[src][2], line: scr[src][3],
+    risk: i === 3 || i === 6 ? '지루해질 수 있는 구간 — 변수 장면을 먼저 보여주고 질문을 던진다' : '예상 밖 상황이 나오면 숨기지 말고 갈등으로 키운다',
+    tension: Math.max(1, Math.min(10, tension[i] || 6))
+  }));
+}
+function flSceneFromAI(x, i, total, mins){
+  const t = String(x.t || x.time || '').replace(/\s/g, '');
+  let start = 0, end = 0;
+  const mm = t.match(/(\d{1,2}:\d{2}(?::\d{2})?)[–~-](\d{1,2}:\d{2}(?::\d{2})?)/);
+  const parse = s => { const p = s.split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
+  if (mm){ start = parse(mm[1]); end = parse(mm[2]); }
+  else { const seg = total / 10; start = i * seg; end = (i + 1) * seg; }
+  return {
+    no: i + 1, start: start, end: end, t: flFmtTime(start) + '–' + flFmtTime(end),
+    label: String(x.label || flSceneLabels(10)[i] || ('씬 ' + (i + 1))),
+    title: String(x.title || '').trim() || ('씬 ' + (i + 1)),
+    screen: String(x.screen || '').trim(), sound: String(x.sound || '').trim(),
+    subtitle: String(x.subtitle || '').trim(), line: String(x.line || '').trim(),
+    risk: String(x.risk || '').trim(), tension: Number(x.tension) || flTensionArr(10)[i] || 6
+  };
+}
+
+/* ---------- AI 요청 ---------- */
+function flGenreNow(){ const g = activeGenre && activeGenre(); return (g && g.label) || (state.profile && state.profile.genre) || ''; }
+function flIdeaPrompt(f){
+  const steps = f.steps.map(s => s.tag + ' ' + s.text).join('\n');
+  const fmt = FL_FORMATS.find(x => x.key === f.format);
+  return [
+    '너는 한국 방송사에서 10년 넘게 예능·교양을 기획한 작가 출신 PD다. 지금 바로 찍을 수 있는 기획 3개를 낸다.',
+    '출발 소재: ' + f.material,
+    '꼬는 횟수: ' + f.twists + '번 (아래 설계도를 그대로 따라갈 것)',
+    steps,
+    fmt ? '결합할 해외 포맷: ' + fmt.name + ' — ' + fmt.desc : '',
+    flGenreNow() ? '장르: ' + flGenreNow() : '',
+    String(f.persona || '').trim() ? '내 채널 시선: ' + f.persona : '',
+    String(f.target || '').trim() ? '타겟 시청자: ' + f.target : '',
+    String(f.seed || '').trim() ? '내 고유 조건(반드시 살릴 것): ' + f.seed : '',
+    '목표 길이: ' + f.minutes + '분',
+    '세 안은 서로 다른 포맷·다른 제목이어야 하고, “OO N번 실험” 같은 기계적 문구를 쓰지 않는다.',
+    '제목은 실제로 말할 법한 자연스러운 문장으로, 소재 이름을 반드시 포함한다.',
+    '억지 자극·Top5 리스트·흔한 브이로그·언박싱은 금지.',
+    '',
+    '출력은 설명 없이 JSON 배열만. 키: tag(접근 이름 12자 이내), why(왜 먹히는지 8자 이내), title(제목), note(왜 신선한지 한 문장), format(결합 포맷), device(제약·반전 한 줄), hook(첫 3초 대사, 인사 없이), target(주 시청자).',
+    '정확히 3개.'
+  ].filter(Boolean).join('\n');
+}
+function flScenePrompt(f){
+  const n = flSceneCount(f.minutes);
+  const labels = flSceneLabels(n);
+  const steps = f.steps.map(s => s.tag + ' ' + s.text).join('\n');
+  return [
+    '너는 한국 TV 다큐·예능 작가 출신 PD다. 아래 기획을 촬영 순서표(큐시트)로 만든다.',
+    '제목: ' + f.title,
+    '소재: ' + f.material,
+    '길이: ' + f.minutes + '분 · 씬 ' + n + '개 (아래 구간 이름을 그대로 쓸 것: ' + labels.join(' / ') + ')',
+    flGenreNow() ? '장르: ' + flGenreNow() : '',
+    String(f.persona || '').trim() ? '채널 시선: ' + f.persona : '',
+    String(f.target || '').trim() ? '타겟: ' + f.target : '',
+    String(f.seed || '').trim() ? '고유 조건: ' + f.seed : '',
+    '첫 3초 훅: ' + f.hook,
+    '말투: ' + (FL_TONE_LABEL[f.tone] || '몰입 다큐·관찰'),
+    '설계도:',
+    steps,
+    '규칙: 0:00은 인사 없이 사건 한복판. 30분 이상이면 15분 간격 중간 리셋 훅을 넣는다. 각 씬 대사는 실제로 말할 수 있는 구어체 1~3문장. 통념을 숫자로 반박하는 지점을 중반에 둔다.',
+    '금지: 억지 밈 도배, 근거 없는 어그로, 비속어, “대박·역대급” 남발.',
+    '',
+    '출력은 설명 없이 JSON 배열만. 각 항목 키: t("0:00–0:20" 형식), label(구간 이름), title(씬 제목 12자 이내), screen(화면·인서트), sound(음향), subtitle(자막), line(대사), risk(이 씬에서 터질 수 있는 변수 한 줄), tension(1~10).',
+    '정확히 ' + n + '개.'
+  ].filter(Boolean).join('\n');
+}
+
+/* ---------- 렌더 ---------- */
+function flRender(){
+  if (!$('#panel-flow')) return;
+  const f = flF();
+  const guided = !!f.guide;
+  $$('#panel-flow .fl-help').forEach(el => el.classList.toggle('off', !guided));
+  const gb = $('#flGuideBtn');
+  if (gb){ gb.classList.toggle('on', guided); gb.setAttribute('aria-pressed', String(guided)); gb.textContent = guided ? '가이드 ON' : '가이드 OFF'; }
+  const sb = $('#flSecretBtn');
+  if (sb){ sb.classList.toggle('on', !!f.secret); sb.setAttribute('aria-pressed', String(!!f.secret)); sb.textContent = f.secret ? '시크릿 ON' : '시크릿 모드'; }
+  const st = $('#flStateTxt');
+  if (st){
+    st.textContent = f.secret ? '시크릿 모드 · 저장 안 함, 닫으면 지움' : '이번 편: 이 기기에 저장';
+    st.classList.toggle('secret', !!f.secret);
+  }
+  const dna = $('#flDnaTxt'), dnaWrap = $('#flDna');
+  if (dna){
+    const p = state.profile || {};
+    const nm = String(p.name || '').trim();
+    const gr = flGenreNow();
+    dna.textContent = nm ? (nm + (gr ? ' · ' + gr : '')) : (gr ? ('장르 ' + gr) : '채널 기억 없음');
+    if (dnaWrap) dnaWrap.title = nm ? ('내 채널 프로필: ' + nm + (gr ? ' · ' + gr : '')) : '프로필에서 채널명·장르를 넣으면 자동으로 반영됩니다';
+  }
+  const dd = flDedupe(f);
+  ['#flDedupe', '#flSaveDedupe'].forEach(sel => { const el = $(sel); if (el) el.textContent = dd ? (dd + '점') : '—'; });
+  $$('#panel-flow .fl-tab').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-fltab') === f.tab)));
+  $$('#panel-flow [data-flbody]').forEach(b => { b.hidden = b.getAttribute('data-flbody') !== f.tab; });
+  const genreBox = $('#flGenres');
+  if (genreBox && !genreBox.childElementCount){
+    genreBox.innerHTML = GENRES.map(g => '<button class="fl-chip' + (g.key === f.genre ? ' on' : '') + '" type="button" data-flgenre="' + flEsc(g.key) + '">' + flEsc(g.label) + '</button>').join('') +
+      '<button class="fl-chip' + (f.genre === '__custom' ? ' on' : '') + '" type="button" data-flgenre="__custom">직접 입력</button>';
+  }
+  const fmtBox = $('#flFormats');
+  if (fmtBox && !fmtBox.childElementCount){
+    fmtBox.innerHTML = FL_FORMATS.map(x => '<button class="fl-fmt' + (x.key === f.format ? ' on' : '') + '" type="button" data-flformat="' + x.key + '"><b>' + flEsc(x.name) + '</b><em>' + flEsc(x.from) + '</em><span>' + flEsc(x.desc) + '</span></button>').join('');
+  }
+  const mat = $('#flMaterial'); if (mat && mat.value !== f.material) mat.value = f.material || '';
+  const tw = $('#flTwist'); if (tw && String(tw.value) !== String(f.twists)) tw.value = f.twists;
+  const twOut = $('#flTwistOut'); if (twOut) twOut.textContent = f.twists + '번';
+  const twTxt = $('#flTwistTxt'); if (twTxt) twTxt.textContent = f.twists + '번 · ' + (f.twists >= 9 ? '극한' : f.twists >= 7 ? '추천' : '가볍게');
+  $$('#flMaterials .fl-chip').forEach(b => b.classList.toggle('on', b.getAttribute('data-flmat') === f.material));
+  $$('#panel-flow [data-flmin]').forEach(b => b.classList.toggle('on', Number(b.getAttribute('data-flmin')) === Number(f.minutes)));
+  const mc = $('#flMinCustom'); if (mc && String(mc.value) !== String(f.minutes)) mc.value = f.minutes;
+  ['persona', 'target', 'seed', 'title', 'hook'].forEach(k => { const el = $('#fl' + k.charAt(0).toUpperCase() + k.slice(1)); if (el && el.value !== (f[k] || '')) el.value = f[k] || ''; });
+  const toneEl = $('#flTone'); if (toneEl) toneEl.value = f.tone || 'docu';
+  const rateEl = $('#flRate'); if (rateEl) rateEl.value = String(f.rate || 350);
+  const memoEl = $('#flMemo'); if (memoEl && document.activeElement !== memoEl) memoEl.value = f.memo || '';
+  const maskEl = $('#flMask'); if (maskEl) maskEl.checked = !!f.mask;
+  flRenderSteps();
+  flRenderIdeas();
+  flRenderCue();
+  flRenderPreview();
+  flRenderShoot();
+  const memeBtn = $('#flMemeToggle');
+  if (memeBtn) memeBtn.textContent = $('#flMemeBody') && !$('#flMemeBody').hidden ? '접기' : '펼치기';
+  const memes = $('#flMemes');
+  if (memes && !memes.childElementCount){
+    memes.innerHTML = FL_MEMES.map(x => '<button class="fl-chip' + ((f.memes || []).indexOf(x.t) >= 0 ? ' on' : '') + '" type="button" data-flmeme="' + flEsc(x.t) + '" title="' + flEsc(x.d + ' · 권장 구간: ' + x.zone) + '">' + (f.memes && f.memes.indexOf(x.t) >= 0 ? '✓ ' : '') + flEsc(x.t) + '</button>').join('');
+  }
+  const ml = $('#flMemeLv'); if (ml) ml.value = String(f.meme);
+  const mo = $('#flMemeOut'); if (mo) mo.textContent = 'Lv.' + f.meme;
+  flRenderGuards();
+}
+function flRenderSteps(){
+  const f = flF(), box = $('#flSteps');
+  if (!box) return;
+  if (!f.steps.length) f.steps = flBuildSteps(f.material || '내 소재', f.twists);
+  box.innerHTML = f.steps.map(s => '<div class="fl-step"><b>' + flEsc(s.tag) + '</b><span>' + flEsc(s.text) + '</span></div>').join('');
+  const t = $('#flStepTitle');
+  if (t) t.textContent = '‘' + (f.material || '소재') + '’에서 시작해 ' + f.steps.length + '번 꼬아낸 설계도';
+}
+function flRenderIdeas(){
+  const f = flF(), box = $('#flIdeas');
+  if (!box) return;
+  if (!f.ideas.length){
+    box.innerHTML = '<div class="fl-empty" style="grid-column:1/-1"><b>아직 기획이 없습니다.</b><br>위에서 소재를 고르고 <b>기발한 3안 뽑기</b>를 누르면, 이 소재를 ' + f.twists + '번 꼬아낸 3안이 여기에 쌓입니다.</div>';
+    return;
+  }
+  box.innerHTML = f.ideas.map((x, i) => (
+    '<div class="fl-idea">' +
+      '<span class="tag">안 ' + (i + 1) + ' · ' + flEsc(x.tag || '기획') + '</span>' +
+      '<span class="why">' + flEsc(x.why || '신선한 각도') + '</span>' +
+      '<h4>' + flEsc(x.title) + '</h4>' +
+      '<p>' + flEsc(x.note || '') + '</p>' +
+      '<div class="acts"><button class="fl-cta" type="button" data-flpick="' + i + '" style="width:100%;padding:8px 10px;font-size:11.5px">이 기획으로 ' + f.minutes + '분 순서표</button></div>' +
+    '</div>'
+  )).join('');
+}
+function flRenderCue(){
+  const f = flF();
+  const mins = Number(f.minutes) || 60;
+  const n = f.scenes.length || flSceneCount(mins);
+  const rate = Number(f.rate) || 350;
+  const mult = /게임/.test(flGenreNow()) ? 3.2 : mins >= 45 ? 2.8 : 2.2;
+  const recH = (mins * mult) / 60;
+  const chars = mins * rate;
+  const cuts = Math.round(mins * 60 / 8);
+  const set = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
+  set('#flCalcLen', flMinText(mins));
+  set('#flCalcLenSub', (mins >= 30 ? '장편 3막 ' : '') + n + '씬 구조');
+  set('#flCalcRec', '약 ' + (recH >= 1 ? (Math.round(recH * 10) / 10) + '시간' : Math.round(recH * 60) + '분'));
+  set('#flCalcRecSub', '배율 ' + mult + '배 기준');
+  set('#flCalcChars', comma(chars) + '자');
+  set('#flCalcCuts', '약 ' + comma(cuts) + '컷');
+  const note = $('#flChartNote');
+  if (note) note.textContent = '[' + flTimeLabel(0) + '–' + flTimeLabel(mins * 60) + '] ' + (mins >= 30 ? '15분 간격 리셋 훅 ' + (n >= 8 ? 2 : 1) + '곳' : '중간 반전 1곳');
+  flRenderChart();
+  flRenderScenes();
+}
+function flRenderChart(){
+  const f = flF(), box = $('#flChart');
+  if (!box) return;
+  const scenes = f.scenes.length ? f.scenes : [];
+  if (!scenes.length){
+    box.innerHTML = '<div class="fl-empty">순서표를 만들면 여기에 텐션 곡선이 그려집니다.</div>';
+    return;
+  }
+  const W = 900, H = 260, padL = 34, padR = 18, padT = 26, padB = 46;
+  const total = Number(f.minutes) * 60 || scenes[scenes.length - 1].end || 1;
+  const x = t => padL + (W - padL - padR) * Math.max(0, Math.min(1, t / total));
+  const y = v => padT + (H - padT - padB) * (1 - Math.max(1, Math.min(10, v)) / 10);
+  const pts = scenes.map(s => ({ x: x(s.start), y: y(s.tension || 6), s: s }));
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
+  const area = line + ' L' + pts[pts.length - 1].x.toFixed(1) + ' ' + y(0) + ' L' + pts[0].x.toFixed(1) + ' ' + y(0) + ' Z';
+  let g = '';
+  for (let i = 1; i <= 3; i++){ const yy = y(i * 3); g += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="#252A32" stroke-width="1" stroke-dasharray="2 4"/>' + '<text x="6" y="' + (yy + 3) + '" fill="#6C7481" font-size="9" font-family="monospace">' + (i * 3) + '</text>'; }
+  let lastLab = -99;
+  const dots = pts.map((p, i) => {
+    const kind = flKindOf(p.s.label, i, scenes.length);
+    const show = p.x - lastLab >= 54;
+    if (show) lastLab = p.x;
+    return '<g class="pt" data-flscene="' + i + '" role="button" tabindex="0" aria-label="씬 ' + (i + 1) + ' ' + flEsc(p.s.title) + '">' +
+      '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5.5" fill="' + flColor(kind) + '" stroke="#0A0B0D" stroke-width="1.5"/>' +
+      '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 12).toFixed(1) + '" text-anchor="middle" fill="' + flColor(kind) + '" font-size="10" font-family="monospace">' + (p.s.tension || 6) + '</text>' +
+      (show ? '<text x="' + p.x.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" fill="#A3AAB7" font-size="9" font-family="monospace">' + flFmtTime(p.s.start) + '</text>' +
+      '<text x="' + p.x.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" fill="#6C7481" font-size="8">' + flEsc(String(p.s.label).replace(/ACT \d · /, '')) + '</text>' : '') +
+      '</g>';
+  }).join('');
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="씬별 텐션 곡선">' +
+    '<defs><linearGradient id="flArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A192FF" stop-opacity=".32"/><stop offset="1" stop-color="#A192FF" stop-opacity="0"/></linearGradient></defs>' +
+    g + '<path d="' + area + '" fill="url(#flArea)"/>' +
+    '<path d="' + line + '" fill="none" stroke="#A192FF" stroke-width="2" stroke-linejoin="round"/>' +
+    dots + '</svg>';
+}
+function flRenderScenes(){
+  const f = flF(), box = $('#flScenes');
+  if (!box) return;
+  if (!f.scenes.length){
+    box.innerHTML = '<div class="fl-empty"><b>아직 순서표가 없습니다.</b><br>01에서 기획을 고르거나, 아래 <b>순서표 다시 짜기</b>를 누르면 씬별 화면·음향·자막·대사가 만들어집니다.</div>';
+    return;
+  }
+  box.innerHTML = f.scenes.map((s, i) => (
+    '<div class="fl-scene" id="flScene' + i + '" data-flscene="' + i + '">' +
+      '<div class="top"><span class="no">' + String(i + 1).padStart(2, '0') + '</span><span class="tc">' + flEsc(s.t) + '</span><span class="lb">' + flEsc(s.label) + '</span><span class="ttl">' + flEsc(s.title) + '</span></div>' +
+      '<div class="meta">' +
+        '<div><b>화면</b>' + flEsc(s.screen) + '</div>' +
+        '<div><b>음향</b>' + flEsc(s.sound) + '</div>' +
+        '<div><b>자막</b>' + flEsc(s.subtitle) + '</div>' +
+        '<div><b>변수</b>' + flEsc(s.risk) + '</div>' +
+        '<div class="line"><b>대사</b>“' + flEsc(s.line) + '”</div>' +
+      '</div>' +
+    '</div>'
+  )).join('');
+}
+function flRenderPreview(){
+  const f = flF();
+  $$('#panel-flow .fl-subtab').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-flsub') === f.sub)));
+  $$('#panel-flow [data-flsubbody]').forEach(b => { b.hidden = b.getAttribute('data-flsubbody') !== f.sub; });
+  if (f.sub === 'mirror'){ flRenderMetrics(); flRenderFeed(); }
+  if (f.sub === 'talk') flRenderTalk();
+  if (f.sub === 'thumb'){ flRenderThumbOpts(); flDrawThumb(); }
+  if (f.sub === 'script') flRenderScript();
+  if (f.sub === 'shorts') flRenderShorts();
+  if (f.sub === 'packet') flRenderPacket();
+}
+function flRenderMetrics(){
+  const f = flF(), m = flMetrics(f);
+  const set = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
+  set('#flCtr', m.ctr.toFixed(1) + '%');
+  set('#flRet', m.ret + '%');
+  set('#flAvd', m.avd + '%');
+  set('#flGrade', m.grade);
+  set('#flGradeSub', '종합 ' + m.score + '점');
+  $$('#flSwitches input[data-flsw]').forEach(inp => { inp.checked = !!f.switches[inp.getAttribute('data-flsw')]; });
+  flRenderRetChart();
+}
+function flRenderRetChart(){
+  const f = flF(), box = $('#flRetChart');
+  if (!box) return;
+  const m = flMetrics(f);
+  const W = 560, H = 240, padL = 30, padR = 12, padT = 18, padB = 30;
+  const total = Number(f.minutes) * 60 || 3600;
+  const xs = [0, Math.max(30, total * 0.012), total * 0.25, total * 0.5, total * 0.75, total];
+  const fast = Math.min(26, (100 - m.avd) * 0.5);
+  const val = t => {
+    const drop = fast * (1 - Math.exp(-t / 12));
+    const slow = (100 - fast - m.avd) * Math.pow(t / total, 0.7);
+    let bump = 0;
+    if (f.switches.reset && total >= 1800){ [0.25, 0.62].forEach(r => { if (t > total * r) bump += 6 * Math.exp(-(t - total * r) / (total * 0.12)); }); }
+    return Math.max(28, Math.min(100, 100 - drop - slow + bump));
+  };
+  const px = t => padL + (W - padL - padR) * (t / total);
+  const py = v => padT + (H - padT - padB) * (1 - v / 100);
+  const pts = xs.map(t => ({ t: t, v: val(t) }));
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + px(p.t).toFixed(1) + ' ' + py(p.v).toFixed(1)).join(' ');
+  const area = line + ' L' + px(total) + ' ' + py(0) + ' L' + px(0) + ' ' + py(0) + ' Z';
+  const avgY = py(30);
+  const dots = pts.map((p, i) => '<circle cx="' + px(p.t).toFixed(1) + '" cy="' + py(p.v).toFixed(1) + '" r="3.5" fill="#41D3A4"/>' +
+    '<text x="' + px(p.t).toFixed(1) + '" y="' + (py(p.v) - 8).toFixed(1) + '" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '" fill="#A3AAB7" font-size="9" font-family="monospace">' + Math.round(p.v) + '%</text>' +
+    '<text x="' + px(p.t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '" fill="#6C7481" font-size="8.5" font-family="monospace">' + (p.t === 0 ? '0:00' : p.t === 30 ? '0:30' : flTimeLabel(p.t)) + '</text>').join('');
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="예상 시청자 잔존율">' +
+    '<defs><linearGradient id="flRetArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41D3A4" stop-opacity=".3"/><stop offset="1" stop-color="#41D3A4" stop-opacity="0"/></linearGradient></defs>' +
+    '<line x1="' + padL + '" y1="' + avgY + '" x2="' + (W - padR) + '" y2="' + avgY + '" stroke="#6C7481" stroke-width="1" stroke-dasharray="3 4"/>' +
+    '<text x="' + (W - padR) + '" y="' + (avgY - 4) + '" text-anchor="end" fill="#6C7481" font-size="8.5">업계 평균 30%</text>' +
+    '<path d="' + area + '" fill="url(#flRetArea)"/>' +
+    '<path d="' + line + '" fill="none" stroke="#41D3A4" stroke-width="2"/>' + dots + '</svg>';
+}
+function flFeedCards(f){
+  const mine = flCurrentThumb(f);
+  const mineOut = mine.l1 + ' ' + mine.l2;
+  return [
+    { t: (String(f.material || '오늘의 주제') + ' 솔직 리뷰 총정리'), ch: '흔한 리뷰 채널 · 조회수 1.2천회', dur: '11:24', mine: false },
+    { t: mineOut, ch: '내 채널 · 예상 CTR ' + flMetrics(f).ctr.toFixed(1) + '% · 등급 ' + flMetrics(f).grade, dur: f.minutes + ':00', mine: true },
+    { t: (String(f.material || '오늘의 주제') + ' 초보자 필수 가이드'), ch: '정보 요약 채널 · 조회수 840회', dur: '09:42', mine: false }
+  ];
+}
+function flRenderFeed(){
+  const f = flF(), box = $('#flFeed');
+  if (!box) return;
+  const cards = flFeedCards(f);
+  const data = flThumbDataUrl(f);
+  box.innerHTML = cards.map(c => (
+    '<div class="fl-vid' + (c.mine ? ' mine' : '') + '">' +
+      '<div class="th">' + (c.mine && data ? '<img src="' + data + '" alt="내 영상 썸네일">' : '<span style="font-size:10px;color:' + (c.mine ? '#A192FF' : '#6C7481') + '">' + (c.mine ? '내 썸네일' : '경쟁 영상') + '</span>') +
+      (c.mine ? '<span class="fl-badge">내 영상</span>' : '') + '<span class="dur">' + flEsc(c.dur) + '</span></div>' +
+      '<div class="txt"><b>' + flEsc(c.t) + '</b><span>' + flEsc(c.ch) + '</span></div>' +
+    '</div>'
+  )).join('');
+}
+function flRenderTalk(){
+  const f = flF(), box = $('#flTalk');
+  if (!box) return;
+  const m = String(f.material || '이 소재');
+  const mins = f.minutes;
+  const items = [
+    { k: 'bad', who: '돌려까는 리뷰어', tag: '늘어짐 저격', text: '제목 보고 눌렀는데 ' + mins + '분짜리를 10분이면 끝날 내용으로 늘려놓은 느낌. 중반에 같은 말 반복할 때 껐다.', fix: 'ACT 2 진입(약 ' + Math.round(mins * 0.35) + '분)에 기존 가설을 뒤집는 새 실측 컷을 넣고, 중복 설명은 20% 덜어내세요.' },
+    { k: 'bad', who: '초반 30초 이탈 시청자', tag: '도입부 지루함', text: '그래서 본론이 언제 나옴? 규칙 설명만 1분 넘게 하면 누가 끝까지 보냐. 결론 장면부터 보여주든가.', fix: '0:00–0:05에 설명 대신 가장 센 현장 결과 컷 3초를 먼저 보여주고, 규칙은 자막 카드로 압축하세요.' },
+    { k: 'bad', who: '현실성 지적 비평가', tag: '무리수·공감 부족', text: '신기하긴 한데 ‘' + m + '’에 굳이 저런 규칙을 걸어야 할 이유를 모르겠음. 관심 끌려고 억지 컨셉 잡은 거 아닌가?', fix: 'ACT 1 셋업 30초 안에 “이 제약이 왜 평소엔 못 보던 문제를 드러내는지”를 한 문장으로 못 박으세요.' },
+    { k: 'good', who: '지친 시청자', tag: '구독 전환', text: '한국엔 이런 역발상 실험이 거의 없었는데 ' + mins + '분이 순삭됐다. 다음 편도 이 결로 가주세요.' },
+    { k: 'good', who: '장편 시청자', tag: '체류시간 상승', text: '밥 먹으면서 틀어놨다가 1부 끝날 때 리셋 훅 때문에 끝까지 다 봄. 챕터가 나뉘어 있어서 영화 한 편 본 느낌.' },
+    { k: 'good', who: '트렌드 민감 시청자', tag: '톤·자막 호평', text: '억지로 유행어 도배 안 하고, 결정적 순간에만 표현 한 번 얹은 편집 센스가 좋다.' }
+  ];
+  const filter = f.talkFilter || 'all';
+  const shown = items.filter(x => filter === 'all' || filter === x.k);
+  box.innerHTML = shown.map(x => (
+    '<div class="fl-scene" style="cursor:default">' +
+      '<div class="top"><span class="lb">' + flEsc(x.tag) + '</span><span class="ttl">' + flEsc(x.who) + '</span></div>' +
+      '<div class="meta"><div class="line">“' + flEsc(x.text) + '”</div>' + (x.fix ? '<div class="line" style="color:var(--fl-amber)"><b>사전 방어</b>' + flEsc(x.fix) + '</div>' : '') + '</div>' +
+    '</div>'
+  )).join('');
+  $$('#panel-flow [data-fltalk]').forEach(b => b.classList.toggle('on', b.getAttribute('data-fltalk') === filter));
+}
+function flRenderThumbOpts(){
+  const f = flF(), box = $('#flThumbOpts');
+  if (!box) return;
+  const sets = flThumbFields(f);
+  const label = { A: 'A안 · 호기심 격차형', B: 'B안 · 극한 대비형', C: 'C안 · 숫자·증거형' };
+  const desc = { A: '제목과 단어가 겹치지 않으면서 “도대체 무슨 규칙?” 하는 클릭을 만듭니다.', B: '모바일 피드에서 0.5초 만에 대비가 읽혀 클릭률이 안정적입니다.', C: '장편 다큐 시청층이 좋아하는 차분한 톤으로 신뢰를 높입니다.' };
+  box.innerHTML = ['A', 'B', 'C'].map(k => (
+    '<div class="fl-vid' + (f.thumb === k ? ' mine' : '') + '">' +
+      '<div class="th"><canvas width="640" height="360" data-flthcanvas="' + k + '" style="width:100%;height:100%"></canvas>' +
+      '<span class="fl-badge">' + (f.thumb === k ? '채택됨' : label[k].slice(0, 3)) + '</span><span class="dur">' + f.minutes + ':00</span></div>' +
+      '<div class="txt"><b>' + flEsc(sets[k].l1 + ' / ' + sets[k].l2) + '</b><span>' + flEsc(desc[k]) + '</span></div>' +
+      '<div style="padding:0 8px 9px"><button class="fl-btn' + (f.thumb === k ? ' on' : '') + '" type="button" data-flthumb="' + k + '" style="width:100%">' + (f.thumb === k ? '채택됨 ✓' : '이 안 채택') + '</button></div>' +
+    '</div>'
+  )).join('');
+  const cur = flCurrentThumb(f);
+  const b = $('#flThBadge'), l1 = $('#flThL1'), l2 = $('#flThL2');
+  if (b && document.activeElement !== b) b.value = cur.badge;
+  if (l1 && document.activeElement !== l1) l1.value = cur.l1;
+  if (l2 && document.activeElement !== l2) l2.value = cur.l2;
+}
+function flThumbDraw(ctx, w, h, f, t){
+  ctx.clearRect(0, 0, w, h);
+  const img = flThumbImg;
+  if (img && img.complete && img.naturalWidth){
+    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+    ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#1B1636'); g.addColorStop(0.55, '#141022'); g.addColorStop(1, '#0A0B0D');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(161,146,255,.16)'; ctx.lineWidth = Math.max(1, w / 640);
+    for (let i = 0; i < 6; i++){ ctx.beginPath(); ctx.arc(w * 0.82, h * 0.42, w * (0.10 + i * 0.045), 0, Math.PI * 2); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(161,146,255,.10)';
+    ctx.beginPath(); ctx.moveTo(0, h * 0.55); ctx.lineTo(w * 0.55, h * 0.33); ctx.lineTo(w * 0.62, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+  }
+  const vg = ctx.createLinearGradient(0, 0, 0, h);
+  vg.addColorStop(0, 'rgba(6,7,10,.10)'); vg.addColorStop(0.45, 'rgba(6,7,10,.25)'); vg.addColorStop(1, 'rgba(6,7,10,.92)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+  const pad = w * 0.052;
+  const bc = Math.max(9, w * 0.020);
+  ctx.font = '700 ' + bc + 'px Pretendard, "Malgun Gothic", sans-serif';
+  const bw = ctx.measureText(t.badge).width + bc * 1.9;
+  const bh = bc * 2.05;
+  ctx.fillStyle = 'rgba(10,11,13,.62)';
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(pad, pad, bw, bh, bh / 2); ctx.fill(); }
+  else ctx.fillRect(pad, pad, bw, bh);
+  ctx.strokeStyle = 'rgba(161,146,255,.55)'; ctx.lineWidth = Math.max(1, w / 900);
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(pad, pad, bw, bh, bh / 2); ctx.stroke(); }
+  ctx.fillStyle = '#CFC7FF'; ctx.textBaseline = 'middle';
+  ctx.fillText(t.badge, pad + bc * 0.95, pad + bh / 2);
+  const maxW = w - pad * 2;
+  const fit = (text, base, weight) => {
+    let size = base;
+    ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif';
+    while (size > base * 0.55 && ctx.measureText(text).width > maxW){ size -= 2; ctx.font = weight + ' ' + size + 'px Pretendard, "Malgun Gothic", sans-serif'; }
+    return size;
+  };
+  const f1 = fit(t.l1, Math.max(20, w * 0.082), '800');
+  const f2 = fit(t.l2, Math.max(22, w * 0.100), '900');
+  ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = w * 0.012; ctx.shadowOffsetY = w * 0.004;
+  ctx.font = '800 ' + f1 + 'px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(t.l1, pad, h - pad - Math.max(22, w * 0.100) * 1.30);
+  ctx.font = '900 ' + f2 + 'px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.fillStyle = '#C9BEFF';
+  ctx.fillText(t.l2, pad, h - pad - Math.max(22, w * 0.100) * 0.18);
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  const fs = Math.max(8, w * 0.015);
+  ctx.font = '600 ' + fs + 'px Pretendard, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,.72)';
+  ctx.textAlign = 'right';
+  const nm = String((state.profile && state.profile.name) || '찌릿PD').slice(0, 18);
+  ctx.fillText(nm + ' · ' + f.minutes + ':00', w - pad, h - pad * 0.55);
+  ctx.textAlign = 'left';
+}
+function flThumbCanvasFor(f, w, h, t){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  flThumbDraw(c.getContext('2d'), w, h, f, t);
+  return c;
+}
+let flThumbImg = null, flThumbImgSrc = '';
+function flThumbDataUrl(f){
+  try{
+    const c = flThumbCanvasFor(f, 640, 360, flCurrentThumb(f));
+    return c.toDataURL('image/jpeg', 0.82);
+  }catch(e){ return ''; }
+}
+function flDrawThumb(){
+  const f = flF();
+  if (flThumbImgSrc !== (f.thumbImg || '')){
+    flThumbImgSrc = f.thumbImg || '';
+    flThumbImg = null;
+    if (flThumbImgSrc){
+      const im = new Image();
+      im.onload = () => { flThumbImg = im; flDrawThumb(); flRefreshThumbCanvases(); };
+      im.src = flThumbImgSrc;
+    }
+  }
+  const c = $('#flThumbCanvas');
+  if (c) flThumbDraw(c.getContext('2d'), c.width, c.height, f, flCurrentThumb(f));
+  flRefreshThumbCanvases();
+}
+function flRefreshThumbCanvases(){
+  const f = flF(), sets = flThumbFields(f);
+  $$('#panel-flow [data-flthcanvas]').forEach(cv => {
+    const k = cv.getAttribute('data-flthcanvas');
+    try{ flThumbDraw(cv.getContext('2d'), cv.width, cv.height, f, sets[k]); }catch(e){}
+  });
+}
+function flRenderScript(){
+  const f = flF(), box = $('#flScript');
+  if (!box) return;
+  const md = flScriptText(f);
+  box.textContent = md;
+  const meta = $('#flScriptMeta');
+  if (meta) meta.textContent = f.scenes.length ? (f.scenes.length + '씬 · ' + comma(md.length) + '자') : '순서표를 먼저 만들면 자동으로 채워집니다';
+  if (!f.scenes.length) box.textContent = '아직 대본이 없습니다. 01에서 기획을 고르고 02 순서표를 만들면 씬별 대사가 여기에 이어 붙습니다.';
+}
+function flScriptText(f){
+  if (!f.scenes.length) return '';
+  const head = '[제목] ' + (f.title || '') + '\n' +
+    '[목표] ' + f.minutes + '분 · 톤 ' + (FL_TONE_LABEL[f.tone] || '') + ' · 밈 Lv.' + f.meme + '\n' +
+    (f.persona ? '[내 시선] ' + f.persona + '\n' : '') +
+    (f.seed ? '[고유 시드] ' + f.seed + '\n' : '') +
+    '[클린 가드] ' + (f.guards || []).join(', ') + '\n\n';
+  const body = f.scenes.map(s => (
+    '■ SCENE ' + s.no + ' [' + s.t + ' · ' + s.label + ']\n' +
+    '- 화면: ' + s.screen + '\n' +
+    '- 음향: ' + s.sound + '\n' +
+    '- 자막: ' + s.subtitle + '\n' +
+    '- 대사: "' + s.line + '"\n'
+  )).join('\n');
+  return head + body;
+}
+function flRenderShorts(){
+  const f = flF(), box = $('#flShorts');
+  if (!box) return;
+  if (!f.scenes.length){
+    box.innerHTML = '<div class="fl-empty">순서표를 만들면 본편에서 가장 센 4비트를 45초로 뽑습니다.</div>';
+    return;
+  }
+  const s = f.scenes;
+  const pick = [s[0], s[Math.min(2, s.length - 1)], s[Math.min(3, s.length - 1)], s[s.length - 1]];
+  const times = ['0:00–0:03', '0:03–0:18', '0:18–0:35', '0:35–0:45'];
+  const names = ['BEAT 1 · 3초 훅', 'BEAT 2 · 제약·위기', 'BEAT 3 · 핵심 반전', 'BEAT 4 · 본편 연결'];
+  box.innerHTML = pick.map((sc, i) => (
+    '<div class="fl-beat"><div class="t">' + times[i] + '<b>' + names[i] + '</b></div>' +
+    '<div><p>화면: ' + flEsc(sc.screen) + ' · 자막: ' + flEsc(sc.subtitle) + '</p><p class="q">“' + flEsc(sc.line) + '”</p></div></div>'
+  )).join('');
+}
+function flShortsText(f){
+  if (!f.scenes.length) return '';
+  const s = f.scenes;
+  const pick = [s[0], s[Math.min(2, s.length - 1)], s[Math.min(3, s.length - 1)], s[s.length - 1]];
+  const times = ['0:00–0:03', '0:03–0:18', '0:18–0:35', '0:35–0:45'];
+  const names = ['BEAT 1 · 3초 훅', 'BEAT 2 · 제약·위기', 'BEAT 3 · 핵심 반전', 'BEAT 4 · 본편 연결'];
+  return '[45초 쇼츠 컷보드] ' + (f.title || '') + '\n' + pick.map((sc, i) =>
+    times[i] + ' ' + names[i] + '\n- 화면: ' + sc.screen + '\n- 자막: ' + sc.subtitle + '\n- 대사: ' + sc.line
+  ).join('\n\n');
+}
+function flRenderPacket(){
+  const f = flF(), box = $('#flPacket');
+  if (!box) return;
+  box.textContent = flPacketText(f);
+}
+function flPacketText(f){
+  if (!f.scenes.length) return '순서표를 만들면 팀에 넘길 패킷이 생성됩니다.';
+  return '[찌릿PD 기획 패킷]\n' +
+    '· 장르: ' + (flGenreNow() || '미지정') + '\n' +
+    (f.persona ? '· 채널 시선: ' + f.persona + '\n' : '') +
+    (f.target ? '· 타겟: ' + f.target + '\n' : '') +
+    '· 길이: ' + f.minutes + '분 (' + f.scenes.length + '씬)\n' +
+    '· 제목: ' + f.title + '\n' +
+    (f.seed ? '· 고유 시드: ' + f.seed + '\n' : '') +
+    '· 톤: ' + (FL_TONE_LABEL[f.tone] || '') + ' · 밈 Lv.' + f.meme + '\n' +
+    '· 금지어: ' + (f.guards || []).join(', ') + '\n' +
+    '[씬 구성]\n' + f.scenes.map(s => s.no + '. [' + s.t + ' ' + s.label + '] ' + s.title + ' — ' + s.line).join('\n');
+}
+function flRenderShoot(){
+  const f = flF();
+  ['#flNewEp', '#flClearAll'].forEach(sel => { const el = $(sel); if (el) el.disabled = false; });
+  const saveState = $('#flSaveState');
+  if (saveState) saveState.textContent = f.secret ? '시크릿 모드 — 저장하지 않음' : '이 기기에 저장 중';
+  const where = $('#flSaveWhere');
+  if (where) where.textContent = (typeof cloudIsOn === 'function' && cloudIsOn()) ? '이 기기 + 클라우드' : '이 기기';
+  const ep = $('#flSaveEp');
+  if (ep) ep.textContent = f.title ? (f.title.length > 18 ? f.title.slice(0, 17) + '…' : f.title) : '—';
+  const fm = $('#flFootMeta');
+  if (fm) fm.textContent = (flGenreNow() || '장르 미지정') + ' · ' + f.minutes + '분 · ' + (f.scenes.length || 0) + '씬';
+  const fsave = $('#flFootSave');
+  if (fsave) fsave.textContent = f.secret ? '시크릿 · 저장 안 함' : '이 기기에 저장';
+  flRenderChecks();
+  flRenderVars();
+}
+function flChecks(f){
+  if (!f.checks || !f.checks.length){
+    f.checks = FL_DEFAULT_CHECKS.map(x => ({ tag: x.tag, text: x.text }));
+  }
+  return f.checks;
+}
+function flRenderChecks(){
+  const f = flF(), box = $('#flChecks');
+  if (!box) return;
+  const list = flChecks(f);
+  const done = f.done || {};
+  const doneN = list.filter((c, i) => done['c' + i]).length;
+  box.innerHTML = list.map((c, i) => (
+    '<label class="fl-check' + (done['c' + i] ? ' done' : '') + '"><input type="checkbox" data-flcheck="' + i + '"' + (done['c' + i] ? ' checked' : '') + '><b>' + flEsc(c.tag) + '</b><span>' + flEsc(c.text) + '</span></label>'
+  )).join('');
+  const d = $('#flCheckDone'); if (d) d.textContent = doneN;
+  const a = $('#flCheckAll'); if (a) a.textContent = list.length;
+  const bar = $('#flCheckBar'); if (bar) bar.style.width = Math.round(doneN / Math.max(1, list.length) * 100) + '%';
+}
+function flGuardTag(list){
+  return list.map(g => '<span class="fl-tag">' + flEsc(g) + ' <button class="fl-btn" type="button" data-flguarddel="' + flEsc(g) + '">×</button></span>').join('');
+}
+function flRenderGuards(){
+  const f = flF(), box = $('#flGuards');
+  if (!box) return;
+  box.innerHTML = flGuardTag(f.guards || []);
+}
+function flRenderVars(){
+  const f = flF(), box = $('#flVars');
+  if (!box) return;
+  const g = activeGenre && activeGenre();
+  const vg = $('#flVarGenre');
+  if (vg) vg.textContent = g ? (g.label + ' 현장 기준') : '기본 현장 기준';
+  const m = String(f.material || '이번 소재');
+  const vars = [
+    { t: '촬영이 계획대로 안 될 때', d: '실패 자체를 “설계 한계 발견” 파트로 바꿔 다큐 깊이로 씁니다. 지우지 말고 이유를 말하세요.' },
+    { t: m + ' 관련 대기가 길어질 때', d: '화면에 경과 타이머를 띄우고 8배속 타임랩스 + 현장 관찰 내레이션으로 압축합니다.' },
+    { t: '음악·초상권 경고가 날 때', d: '녹화 전 스트리머 모드나 저작권 안전 음원으로 바꾸고, 인물은 뒷모습·손 위주로 담습니다.' }
+  ];
+  if (g && g.shoots && g.shoots.length) vars[0].d = g.shoots[0] + ' — 안 되면 그 장면을 실패 파트로 쓰세요.';
+  box.innerHTML = vars.map((v, i) => '<div class="fl-var"><b>0' + (i + 1) + ' ' + flEsc(v.t) + '</b>' + flEsc(v.d) + '</div>').join('');
+}
+
+/* ---------- 내보내기 ---------- */
+function flExportMd(f){
+  const m = flMetrics(f);
+  const mask = !!f.mask;
+  const memo = String(f.memo || '').trim();
+  const line = (k, v) => (v ? '- ' + k + ': ' + (mask ? flMaskText(v) : v) + '\n' : '');
+  let md = '# ' + (f.title || '기획안') + '\n\n';
+  md += '> 찌릿PD 기획 작업실 · ' + (flGenreNow() || '장르 미지정') + ' · ' + f.minutes + '분 · ' + f.scenes.length + '씬\n\n';
+  md += '## 한 줄 요약\n\n' + line('출발 소재', f.material) + line('내 시선', f.persona) + line('타겟', f.target) + line('고유 시드', f.seed) + line('톤', FL_TONE_LABEL[f.tone]) + '\n';
+  if (f.hook) md += '**첫 3초**: “' + (mask ? flMaskText(f.hook) : f.hook) + '”\n\n';
+  md += '## 예상 지표 (추정)\n\n- 클릭률 ' + m.ctr.toFixed(1) + '% · 30초 잔존 ' + m.ret + '% · 평균 지속 ' + m.avd + '% · 등급 ' + m.grade + '\n\n';
+  md += '## 촬영 순서표\n\n| # | 시간 | 구간 | 씬 | 화면 | 음향 | 자막 | 대사 |\n|---|---|---|---|---|---|---|---|\n';
+  f.scenes.forEach(s => {
+    const cell = v => (mask ? flMaskText(String(v || '')) : String(v || '')).replace(/\|/g, '/').replace(/\n/g, ' ');
+    md += '| ' + s.no + ' | ' + s.t + ' | ' + cell(s.label) + ' | ' + cell(s.title) + ' | ' + cell(s.screen) + ' | ' + cell(s.sound) + ' | ' + cell(s.subtitle) + ' | ' + cell(s.line) + ' |\n';
+  });
+  md += '\n## 대본\n\n' + flScriptText(f) + '\n';
+  if (memo){
+    md += '\n## 비공개 프로덕션 메모\n\n' + (mask ? '▮▮▮ 비공개 메모는 가려졌습니다 (필요하면 마스킹을 끄고 다시 내보내세요)' : memo) + '\n';
+  }
+  return md;
+}
+function flExportCsv(f){
+  const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\n/g, ' ') + '"';
+  const rows = [['No', '시작', '끝', '구간', '씬', '화면', '음향', '자막', '대사', '변수'].map(cell).join(',')];
+  f.scenes.forEach(s => rows.push([s.no, flFmtTime(s.start), flFmtTime(s.end), s.label, s.title, s.screen, s.sound, s.subtitle, s.line, s.risk].map(cell).join(',')));
+  return '\ufeff' + rows.join('\r\n');
+}
+function flPrint(f){
+  const body = $('#flPrintBody');
+  if (body) body.textContent = flExportMd(f);
+  document.body.classList.add('fl-printing');
+  const card = $('#flPrintCard'); if (card) card.style.display = 'block';
+  const done = () => { document.body.classList.remove('fl-printing'); if (card) card.style.display = 'none'; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했습니다 · 마크다운 복사를 써 주세요'); done(); }
+  setTimeout(done, 4000);
+}
+
+/* ---------- 동작 ---------- */
+async function flGenerateIdeas(){
+  const f = flF();
+  if (!String(f.material || '').trim()){ toast('먼저 오늘의 소재를 골라 주세요'); const el = $('#flMaterial'); if (el) el.focus(); return; }
+  const btn = $('#flIdeaBtn');
+  const prev = btn ? btn.innerHTML : '';
+  f.steps = flBuildSteps(f.material, f.twists);
+  const cd = (typeof coolDown === 'function') ? coolDown('flideas', 2500) : 0;
+  if (cd){ toast('잠깐만요 · ' + cd + '초 뒤에 다시 뽑을 수 있습니다'); return; }
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 3안 만드는 중'; }
+  const note = $('#flIdeaNote');
+  if (note) note.textContent = '소재를 ' + f.twists + '번 꼬아 3안을 만들고 있습니다. 보통 5~20초 걸립니다.';
+  const local = flLocalIdeas(f);
+  try{
+    if (state.serverAI !== false){
+      const r = await serverGenerate(flIdeaPrompt(f), { temperature: 1.0, maxOutputTokens: 2600, timeoutMs: 42000, kind: 'ideas', budgetMs: 32000 });
+      const arr = flParseJsonArr(r && r.text);
+      if (!arr || !arr.length) throw new Error('형식을 읽지 못했습니다');
+      f.avoid = Number(r && r.avoidedAngles) || 0;
+      f.ideas = arr.slice(0, 3).map((x, i) => ({
+        tag: String(x.tag || '').trim() || local[i].tag,
+        why: String(x.why || '').trim() || local[i].why,
+        title: String(x.title || '').trim() || local[i].title,
+        note: String(x.note || '').trim() || local[i].note,
+        format: String(x.format || '').trim() || local[i].format,
+        device: String(x.device || '').trim() || local[i].device,
+        hook: String(x.hook || '').trim() || local[i].hook,
+        target: String(x.target || '').trim() || local[i].target,
+        seed: f.seed, source: 'ai'
+      }));
+      while (f.ideas.length < 3) f.ideas.push(local[f.ideas.length]);
+      f.engine = 'ai';
+      if (note) note.textContent = 'AI가 만든 3안입니다. 마음에 드는 안을 고르세요. (다른 사용자와 겹치면 서버가 각도를 바꿔 다시 만듭니다)';
+    } else throw new Error('서버 AI 없음');
+  }catch(err){
+    f.ideas = local;
+    f.engine = 'local';
+    if (note) note.textContent = 'AI 대신 같은 조건으로 앱이 직접 조합했습니다. 3안은 언제나 다시 뽑을 수 있습니다.';
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = prev; }
+    f.selected = f.ideas.length ? 0 : -1;
+    f.built = false;
+    if (f.ideas.length) flPickIdea(0, true);
+    flRender();
+    flSave();
+  }
+}
+function flPickIdea(i, quiet){
+  const f = flF();
+  const x = f.ideas[i];
+  if (!x) return;
+  f.selected = i;
+  f.title = x.title || f.title;
+  f.hook = x.hook || f.hook;
+  f.target = (x.target && x.target !== '이 채널 기존 시청자') ? x.target : (f.target || x.target || '');
+  if (!f.persona){
+    const p = state.profile || {};
+    f.persona = String(p.tone || '').trim() ? (String(p.name || '내 채널') + ' · ' + p.tone) : (String(p.name || '').trim() ? String(p.name) + ' 톤 그대로' : '겉핥기 대신 직접 확인하는 현장형 PD');
+  }
+  if (!f.seed && x.device) f.seed = x.device;
+  f.thumbFields = null;
+  flSave();
+  if (!quiet){ flRender(); toast('기획을 골랐습니다 · 02 촬영 순서표에서 이어집니다'); }
+}
+async function flGenerateCue(){
+  const f = flF();
+  if (!String(f.title || '').trim() && !String(f.material || '').trim()){ toast('01에서 기획을 먼저 골라 주세요'); return; }
+  if (!String(f.title || '').trim()) f.title = flLocalIdeas(f)[0].title;
+  if (!String(f.hook || '').trim()) f.hook = flLocalIdeas(f)[0].hook;
+  if (!f.steps.length) f.steps = flBuildSteps(f.material, f.twists);
+  const btn = $('#flCueBtn');
+  const prev = btn ? btn.innerHTML : '';
+  if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 순서표 짜는 중'; }
+  const note = $('#flCueNote');
+  if (note) note.textContent = '씬별 화면·음향·자막·대사를 만들고 있습니다. 보통 5~20초 걸립니다.';
+  const total = Number(f.minutes) * 60;
+  const localScenes = flLocalScenes(f);
+  try{
+    if (state.serverAI !== false){
+      const r = await serverGenerate(flScenePrompt(f), { temperature: 0.9, maxOutputTokens: 4096, timeoutMs: 60000, kind: 'script', budgetMs: 45000 });
+      const arr = flParseJsonArr(r && r.text);
+      if (!arr || arr.length < 4) throw new Error('형식을 읽지 못했습니다');
+      f.avoid = Math.max(Number(f.avoid) || 0, Number(r && r.avoidedAngles) || 0);
+      f.scenes = arr.slice(0, 10).map((x, i) => flSceneFromAI(x, i, total, f.minutes));
+      f.engine = 'ai';
+      if (note) note.textContent = 'AI가 만든 순서표입니다. 씬을 눌러 확인하고, 필요하면 다시 짜세요.';
+    } else throw new Error('서버 AI 없음');
+  }catch(err){
+    f.scenes = localScenes;
+    f.engine = 'local';
+    if (note) note.textContent = 'AI 대신 같은 조건으로 앱이 직접 짰습니다. 텐션·분량 계산은 동일하게 적용됩니다.';
+  }finally{
+    if (btn){ btn.disabled = false; btn.innerHTML = prev; }
+    f.built = true;
+    f.rundownMd = flExportMd(f);
+    flSave();
+    flRender();
+    flAttachProject(f);
+    flPushHistory(f);
+    flShowTab('cue');
+    toast(f.engine === 'ai' ? '순서표를 만들었습니다 · 텐션 곡선의 점을 눌러 보세요' : '순서표를 만들었습니다 (내장 엔진)');
+  }
+}
+function flAttachProject(f){
+  try{
+    const id = (typeof epId === 'function') ? epId() : ('ep' + Date.now().toString(36));
+    const p = {
+      id: id, title: f.title, topic: f.material, thumb: (flCurrentThumb(f).l1 || '').slice(0, 8),
+      hook: f.hook ? '“' + f.hook + '”' : '', target: f.target, why: (f.ideas[f.selected] || {}).note || '',
+      kind: 'flow', createdAt: new Date().toISOString(), steps: {}, scriptText: flScriptText(f).slice(0, 2200), score: null, retro: null
+    };
+    state.projects = [p].concat((state.projects || []).filter(x => x.title !== p.title)).slice(0, 8);
+    state.projectId = p.id;
+  }catch(e){}
+}
+function flPushHistory(f){
+  try{
+    const entry = { id: 'h' + Date.now().toString(36), tool: 'flow', title: '기획 작업실 · ' + (f.title || f.material || '새 기획'), ts: new Date().toISOString(), engine: f.engine === 'ai' ? 'server' : 'local', md: flExportMd(f).slice(0, 4000) };
+    state.history = [entry].concat((state.history || []).filter(x => x.title !== entry.title)).slice(0, 12);
+  }catch(e){}
+}
+function flShowTab(t){
+  const f = flF();
+  f.tab = t;
+  flSave();
+  flRender();
+  const wrap = $('#flWrap');
+  if (wrap && wrap.scrollIntoView) { try{ wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
+}
+function flGoScene(i){
+  const el = $('#flScene' + i);
+  if (!el) return;
+  $$('#panel-flow .fl-scene').forEach(x => x.classList.remove('focus'));
+  el.classList.add('focus');
+  try{ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){}
+}
+function flSecretToggle(){
+  const f = flF();
+  f.secret = !f.secret;
+  if (f.secret){
+    try{ localStorage.removeItem(FL_STORE); }catch(e){}
+    toast('시크릿 모드 · 이번 편은 저장하지 않고, 창을 닫으면 지워집니다');
+  } else {
+    flSave();
+    toast('시크릿 모드를 껐습니다 · 이제 이 기기에 저장합니다');
+  }
+  flRender();
+}
+function flBlurOn(){
+  const wrap = $('#flWrap');
+  if (!wrap) return;
+  wrap.classList.add('fl-blurred');
+  const ov = document.createElement('div');
+  ov.className = 'fl-unblur';
+  ov.innerHTML = '<div><b>화면을 가렸습니다</b>눌러서 해제</div>';
+  ov.addEventListener('click', () => { wrap.classList.remove('fl-blurred'); ov.remove(); });
+  document.body.appendChild(ov);
+}
+function flMemeToggle(t){
+  const f = flF();
+  f.memes = f.memes || [];
+  const i = f.memes.indexOf(t);
+  if (i >= 0) f.memes.splice(i, 1); else f.memes.push(t);
+  flSave();
+  const memes = $('#flMemes');
+  if (memes) memes.innerHTML = '';
+  flRender();
+}
+function flBindFlow(){
+  const panel = $('#panel-flow');
+  if (!panel || panel.dataset.flBound) return;
+  panel.dataset.flBound = '1';
+  panel.addEventListener('click', e => {
+    const t = e.target;
+    const tab = t.closest('[data-fltab]');
+    if (tab){ flShowTab(tab.getAttribute('data-fltab')); return; }
+    const mat = t.closest('[data-flmat]');
+    if (mat){ const f = flF(); f.material = mat.getAttribute('data-flmat'); f.steps = flBuildSteps(f.material, f.twists); f.built = false; flSave(); flRender(); return; }
+    const g = t.closest('[data-flgenre]');
+    if (g){
+      const f = flF(); const k = g.getAttribute('data-flgenre');
+      if (k === '__custom'){
+        const v = window.prompt('장르를 직접 입력해 주세요 (예: 자동차, 육아, 낚시)', f.genre && f.genre !== '__custom' ? f.genre : '');
+        if (v && v.trim()){ f.genre = v.trim().slice(0, 20); }
+      } else f.genre = (f.genre === k) ? '' : k;
+      flSave(); flRender(); return;
+    }
+    const fm = t.closest('[data-flformat]');
+    if (fm){ const f = flF(); const k = fm.getAttribute('data-flformat'); f.format = (f.format === k) ? '' : k; f.steps = flBuildSteps(f.material, f.twists); flSave(); flRender(); return; }
+    const mb = t.closest('[data-flmin]');
+    if (mb){ const f = flF(); f.minutes = Number(mb.getAttribute('data-flmin')) || 60; f.built = false; flSave(); flRender(); return; }
+    const pick = t.closest('[data-flpick]');
+    if (pick){ flPickIdea(Number(pick.getAttribute('data-flpick'))); flShowTab('idea'); return; }
+    const sub = t.closest('[data-flsub]');
+    if (sub){ const f = flF(); f.sub = sub.getAttribute('data-flsub'); flSave(); flRender(); return; }
+    const sc = t.closest('[data-flscene]');
+    if (sc){ flGoScene(Number(sc.getAttribute('data-flscene'))); return; }
+    const talk = t.closest('[data-fltalk]');
+    if (talk){ const f = flF(); f.talkFilter = talk.getAttribute('data-fltalk'); flSave(); flRenderTalk(); return; }
+    const th = t.closest('[data-flthumb]');
+    if (th){ const f = flF(); f.thumb = th.getAttribute('data-flthumb'); f.thumbFields = null; flSave(); flRenderThumbOpts(); flDrawThumb(); return; }
+    const mem = t.closest('[data-flmeme]');
+    if (mem){ flMemeToggle(mem.getAttribute('data-flmeme')); return; }
+    const gd = t.closest('[data-flguarddel]');
+    if (gd){ const f = flF(); const v = gd.getAttribute('data-flguarddel'); f.guards = (f.guards || []).filter(x => x !== v); flSave(); flRender(); return; }
+    if (t.closest('#flIdeaBtn')){ flGenerateIdeas(); return; }
+    if (t.closest('#flRerollBtn')){ const f = flF(); f.twists = f.twists >= 10 ? 5 : f.twists + 1; f.steps = flBuildSteps(f.material, f.twists); flSave(); flRender(); return; }
+    if (t.closest('#flCueBtn') || t.closest('#flRegenCue')){ flGenerateCue(); return; }
+    if (t.closest('#flToPreview')){ flShowTab('preview'); return; }
+    if (t.closest('#flCopyCue')){ copyText(flCueText(flF())).then(ok => toast(ok ? '순서표를 복사했습니다' : '복사가 막혔습니다 · CSV를 써 주세요')); return; }
+    if (t.closest('#flScriptCopy')){ copyText(flScriptText(flF())).then(ok => toast(ok ? '대본을 복사했습니다' : '복사가 막혔습니다 · MD 저장을 써 주세요')); return; }
+    if (t.closest('#flScriptMd')){ downloadText('ZZIRIT_PD_대본_' + dateKey() + '.md', flScriptText(flF())); toast('대본을 MD 파일로 저장했습니다'); return; }
+    if (t.closest('#flShortsCopy')){ copyText(flShortsText(flF())).then(ok => toast(ok ? '쇼츠 컷보드를 복사했습니다' : '복사가 막혔습니다')); return; }
+    if (t.closest('#flPacketCopy')){ copyText(flPacketText(flF())).then(ok => toast(ok ? '패킷을 복사했습니다' : '복사가 막혔습니다')); return; }
+    if (t.closest('#flThumbDl')){ flDownloadThumb(); return; }
+    if (t.closest('#flExpMd')){ copyText(flExportMd(flF())).then(ok => toast(ok ? '기획·대본을 마크다운으로 복사했습니다' : '복사가 막혔습니다 · CSV를 써 주세요')); return; }
+    if (t.closest('#flExpCsv')){ downloadText('ZZIRIT_PD_큐시트_' + dateKey() + '.csv', flExportCsv(flF())); toast('편집자용 CSV를 저장했습니다'); return; }
+    if (t.closest('#flExpPdf')){ flPrint(flF()); return; }
+    if (t.closest('#flMemeToggle')){ const b = $('#flMemeBody'); if (b){ b.hidden = !b.hidden; const btn = $('#flMemeToggle'); if (btn){ btn.textContent = b.hidden ? '펼치기' : '접기'; btn.setAttribute('aria-expanded', String(!b.hidden)); } } return; }
+    if (t.closest('#flGuardAdd')){ const f = flF(); const inp = $('#flGuardInput'); const v = inp ? inp.value.trim() : ''; if (v){ f.guards = (f.guards || []).concat(v).slice(0, 8); if (inp) inp.value = ''; flSave(); flRender(); } return; }
+    if (t.closest('#flCheckAdd')){ const f = flF(); const inp = $('#flCheckInput'); const v = inp ? inp.value.trim() : ''; if (v){ flChecks(f).push({ tag: '추가', text: v }); if (inp) inp.value = ''; flSave(); flRender(); } return; }
+    if (t.closest('#flGuideBtn')){ const f = flF(); f.guide = !f.guide; flSave(); flRender(); return; }
+    if (t.closest('#flSecretBtn')){ flSecretToggle(); return; }
+    if (t.closest('#flBlurBtn')){ flBlurOn(); return; }
+    if (t.closest('#flResetEpBtn') || t.closest('#flNewEp')){
+      if (window.confirm('이번 편 기획만 지웁니다. 채널 기억·프로필은 그대로 남습니다. 계속할까요?')){ flResetEpisode(true); toast('이번 편을 비웠습니다'); }
+      return;
+    }
+    if (t.closest('#flClearAll')){
+      if (window.confirm('작업실의 기획·순서표·대본·메모를 모두 지웁니다. 되돌릴 수 없습니다. 계속할까요?')){
+        state.flow = flDefaultState();
+        try{ localStorage.removeItem(FL_STORE); }catch(e){}
+        flSave(); flRender(); toast('작업실 데이터를 비웠습니다');
+      }
+      return;
+    }
+  });
+  panel.addEventListener('input', e => {
+    const t = e.target;
+    const f = flF();
+    if (t.id === 'flMaterial'){ f.material = t.value.slice(0, 60); f.steps = flBuildSteps(f.material, f.twists); f.built = false; flRenderSteps(); flSave(); return; }
+    if (t.id === 'flTwist'){ f.twists = Number(t.value) || 7; f.steps = flBuildSteps(f.material, f.twists); flRenderSteps(); flRenderIdeas(); flSave(); return; }
+    if (t.id === 'flMinCustom'){ const v = Math.max(1, Math.min(240, Number(t.value) || 60)); f.minutes = v; f.built = false; flRenderIdeas(); flRender(); flSave(); return; }
+    if (t.id === 'flTitle'){ f.title = t.value.slice(0, 120); f.thumbFields = null; flSave(); return; }
+    if (t.id === 'flHook'){ f.hook = t.value.slice(0, 200); flSave(); return; }
+    if (t.id === 'flPersona'){ f.persona = t.value.slice(0, 80); flSave(); return; }
+    if (t.id === 'flTarget'){ f.target = t.value.slice(0, 80); flSave(); return; }
+    if (t.id === 'flSeed'){ f.seed = t.value.slice(0, 160); flSave(); return; }
+    if (t.id === 'flMemo'){ f.memo = t.value.slice(0, 1200); flSave(); return; }
+    if (t.id === 'flThBadge' || t.id === 'flThL1' || t.id === 'flThL2'){
+      const sets = flThumbFields(f);
+      const cur = Object.assign({}, sets[f.thumb] || sets.A);
+      if (t.id === 'flThBadge') cur.badge = t.value.slice(0, 18);
+      if (t.id === 'flThL1') cur.l1 = t.value.slice(0, 22);
+      if (t.id === 'flThL2') cur.l2 = t.value.slice(0, 22);
+      f.thumbFields = Object.assign({}, sets, { [f.thumb]: cur });
+      flSave(); flDrawThumb(); return;
+    }
+    if (t.id === 'flMemeLv'){ f.meme = Number(t.value) || 0; const o = $('#flMemeOut'); if (o) o.textContent = 'Lv.' + f.meme; flSave(); return; }
+  });
+  panel.addEventListener('change', e => {
+    const t = e.target;
+    const f = flF();
+    if (t.id === 'flTone'){ f.tone = t.value; f.built = false; flSave(); return; }
+    if (t.id === 'flRate'){ f.rate = Number(t.value) || 350; flSave(); flRenderCue(); return; }
+    if (t.id === 'flMask'){ f.mask = !!t.checked; flSave(); return; }
+    const sw = t.getAttribute && t.getAttribute('data-flsw');
+    if (sw){ f.switches[sw] = !!t.checked; flSave(); flRenderMetrics(); return; }
+    const ck = t.getAttribute && t.getAttribute('data-flcheck');
+    if (ck != null){ const i = 'c' + ck; f.done[i] = !!t.checked; flSave(); flRenderChecks(); return; }
+    if (t.id === 'flThumbFile' && t.files && t.files[0]) flReadThumbFile(t.files[0]);
+  });
+}
+function flCueText(f){
+  if (!f.scenes.length) return '';
+  return '[촬영 순서표] ' + (f.title || '') + '\n' + f.scenes.map(s => s.no + '. ' + s.t + ' [' + s.label + '] ' + s.title + '\n   화면: ' + s.screen + '\n   음향: ' + s.sound + '\n   자막: ' + s.subtitle + '\n   대사: ' + s.line).join('\n');
+}
+function flReadThumbFile(file){
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')){ toast('이미지 파일만 올릴 수 있습니다'); return; }
+  if (file.size > 6 * 1024 * 1024){ toast('6MB 이하 사진을 올려 주세요'); return; }
+  const fr = new FileReader();
+  fr.onload = () => {
+    const f = flF();
+    const raw = String(fr.result || '');
+    const im = new Image();
+    im.onload = () => {
+      try{
+        const c = document.createElement('canvas');
+        const max = 900;
+        const s = Math.min(1, max / Math.max(im.width, im.height));
+        c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        f.thumbImg = c.toDataURL('image/jpeg', 0.8);
+      }catch(e){ f.thumbImg = raw; }
+      flThumbImgSrc = '__reload__';
+      flSave(); flDrawThumb(); flRenderFeed();
+      toast('사진을 올렸습니다 · 아래 미리보기에서 확인하세요');
+    };
+    im.onerror = () => toast('사진을 읽지 못했습니다');
+    im.src = raw;
+  };
+  fr.onerror = () => toast('사진을 읽지 못했습니다');
+  fr.readAsDataURL(file);
+}
+function flDownloadThumb(){
+  const f = flF();
+  try{
+    const c = flThumbCanvasFor(f, 1280, 720, flCurrentThumb(f));
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'ZZIRIT_PD_썸네일_' + dateKey() + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('1280×720 PNG로 저장했습니다');
+  }catch(e){ toast('썸네일을 저장하지 못했습니다'); }
+}
+
+/* 기획 작업실 초기화 — DOM이 준비된 뒤 한 번만 */
+function flInit(){
+  if (!$('#panel-flow')) return;
+  const f = flF();
+  if (!f.checks || !f.checks.length) f.checks = FL_DEFAULT_CHECKS.map(x => ({ tag: x.tag, text: x.text }));
+  if (!f.guards || !f.guards.length) f.guards = ['억지 밈 도배', '근거 없는 어그로', '비속어 남발'];
+  if (!f.steps.length) f.steps = flBuildSteps(f.material || '내 소재', f.twists);
+  if (!f.persona){
+    const p = state.profile || {};
+    if (String(p.name || '').trim()) f.persona = String(p.name).trim() + ' 채널의 화법';
+    if (String(p.tone || '').trim()) f.target = f.target || '';
+  }
+  if (!f.genre){ const g = activeGenre && activeGenre(); if (g) f.genre = g.key; }
+  flBindFlow();
+  flRender();
+}
+/* ==== FLOW JS END ==== */
 /* ============================================================
    Samples — one click, real inputs
    ============================================================ */
@@ -13009,6 +14888,7 @@ function renderNewsTools(){
 }
 function openNews(){
   renderNewsTools();
+  flInit();
   renderToolGrid();
   const m = $('#newsModal');
   if (m) m.hidden = false;

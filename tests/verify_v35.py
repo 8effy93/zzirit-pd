@@ -65,11 +65,11 @@ def static_checks():
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 
-    check("APP_VERSION v3.5", "const APP_VERSION = 'v3.5'" in idx)
-    check("푸터 v3.5", 'class="foot-ver">v3.5' in idx)
-    check("sw.js zziritpd-3.5.0", "const VERSION = 'zziritpd-3.5.0'" in sw)
-    check("_worker.js version 3.5", "version: '3.5'" in wrk)
-    check("worker-api.js version 3.5", "version: '3.5'" in api)
+    check("APP_VERSION v3.6", "const APP_VERSION = 'v3.6'" in idx)
+    check("푸터 v3.6", 'class="foot-ver">v3.6' in idx)
+    check("sw.js zziritpd-3.6.0", "const VERSION = 'zziritpd-3.6.0'" in sw)
+    check("_worker.js version 3.6", "version: '3.6'" in wrk)
+    check("worker-api.js version 3.5", "version: '3.6'" in api)
     check("worker capability one-tap-flow", "'one-tap-flow'" in wrk and "'one-tap-flow'" in api)
     check("기존 capability 유지(정적)",
           all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'daily-cache'", "'collab-real-channel'"]))
@@ -149,7 +149,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.5", h.get("version") == "3.5", h.get("version"))
+    check("health version 3.6", h.get("version") == "3.6", h.get("version"))
     check("health capability one-tap-flow", "one-tap-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "daily-cache"]))
 

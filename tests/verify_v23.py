@@ -189,7 +189,7 @@ def run():
         check("사이드바 LAB 섹션 제거(v3.0 전 도구 LIVE)", pg.locator(".nav-sec.lab-sec").count() == 0,
               pg.locator(".nav-sec.lab-sec").count())
         rail = pg.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")
-        check("LIVE 그룹: 01–10 순서", rail[4:] == ["comments", "format", "screening", "series", "collab",
+        check("LIVE 그룹: 01–10 순서", rail[-10:] == ["comments", "format", "screening", "series", "collab",
                                                    "thumbnail", "ocean", "autopsy", "quest", "shorts"], rail)
         check("LAB 표시 없음", pg.locator(".rail .nav-item .mtag.lab").count() == 0,
               pg.locator(".rail .nav-item .mtag.lab").count())
@@ -264,11 +264,11 @@ def run():
 
         print("\n[6] 버전 · 캐시 · 대외 문구")
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
-        check("푸터 버전 v3.5", "v3.5" in pg.inner_text(".foot-ver"))
+        check("푸터 버전 v3.6", "v3.6" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-3.5.0", "zziritpd-3.5.0" in sw)
+        check("서비스워커 캐시 zziritpd-3.6.0", "zziritpd-3.6.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v3.5", "const APP_VERSION = 'v3.5'" in html)
+        check("APP_VERSION v3.6", "const APP_VERSION = 'v3.6'" in html)
         pg.click("[data-news]")
         pg.wait_for_timeout(300)
         news = pg.inner_text("#newsModal")
