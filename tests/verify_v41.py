@@ -162,7 +162,7 @@ def static_checks():
     check("ACT 복구 호출", "if (flEnsureActs(f))" in idx)
     check("ACT 이어쓰기 라벨", "상세 씬·대본 이어쓰기 (목표 ~" in idx)
     check("ACT 씬 12개 허용", "const got = arr.slice(0, 12);" in idx)
-    check("ACT 대사 길이 지시", "450~750자" in idx)
+    check("ACT 대사 길이 지시", "80%에 못 미치면 미완성" in idx and "씬은 12개" in idx)
     check("분량 게이지 애니메이션", "function flRenderCharProgress(f, animate)" in idx and "requestAnimationFrame(step)" in idx)
 
     # B
