@@ -64,9 +64,11 @@ def main():
         page.wait_for_timeout(700)
         check("tool cards = 10", page.locator("#toolGrid .tool-card").count() == 10,
               page.locator("#toolGrid .tool-card").count())
-        check("tool card numbering 01..10",
-              [page.locator("#toolGrid .tc-num").nth(i).inner_text() for i in range(10)] ==
-              ["%02d" % n for n in range(1, 11)])
+        check("tool card numbering removed (v4.4 배지 정리)",
+              page.locator("#toolGrid .tc-num").count() == 0)
+        check("tool card order kept",
+              page.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.dataset.nav)") ==
+              ["comments", "format", "screening", "series", "collab", "thumbnail", "ocean", "autopsy", "quest", "shorts"])
         import re as _re
         # v3.2: 첫 화면을 차지하던 버전 배너는 없애고, 버전은 푸터·업데이트 소식 모달에서 확인한다
         check("first screen has no version banner", page.locator("#verStrip").count() == 0)

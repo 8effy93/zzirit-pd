@@ -8,6 +8,13 @@
 > 🔗 **지금 바로 써보기 (무료 웹/앱 설치 지원)**: https://zzirit-pd.pages.dev
 > 💬 **사용해 보시고 아쉬운 점이나 "이런 기능도 있으면 좋겠다!" 싶은 아이디어가 있다면 GitHub Issues나 댓글로 편하게 남겨주세요. 하나씩 빠르게 반영하겠습니다!**
 
+> **v4.4 (2026-12-04) — 촬영 현장 락인: 웹 프롬프터 · 편집자 큐시트 · 편집 마커 CSV**
+> ① **🎬 웹 프롬프터** — `02 촬영 순서표`·`03 미리보기·대본`·`04 촬영 준비·저장` 어디서든 **프롬프터로 크게 보기**를 누르면 대사가 화면 가득 뜹니다. 글자 크기(가−/가＋), 자동 스크롤 속도(느리게/빠르게)와 재생·멈춤, **좌우 반전**(텔레프롬프터·빔스플리터), 이전/다음 씬 이동, Esc 닫기. 맞춘 크기·속도·반전은 저장돼 다음에 열어도 그대로입니다.
+> ② **🖨 편집자 큐시트 인쇄 · PDF** — 씬 번호·타임코드·길이·구간·화면·음향·자막·대사를 A4 종이 큐시트로 깔끔하게 인쇄합니다. ACT가 있으면 막별로 묶이고, `window.print()` + `@media print` 전용 레이아웃이라 앱 화면은 인쇄에 섞이지 않습니다.
+> ③ **🎬 편집 마커 CSV** — 프리미어 프로·다빈치 리졸브에서 마커로 불러올 수 있게 `Marker Name, Description, In, Out, Duration, Timecode Rate, Color` 형식으로 내려받습니다. ACT·씬별 타임코드를 24·30·60fps 중 고른 기준으로 계산하고, 마스킹이 켜져 있으면 금액·연락처는 `▮▮`로 가립니다.
+> ④ **🏷️ 배지·칩 마무리** — 화면에 남아 있던 `BETA` 알약, `CH`·`EP`·`S` 태그, 패널 번호(`01`~`10`·`ID`·`ALL`), 도구 카드의 `LIVE` 배지와 숫자를 걷어냈습니다. 작업실은 **한 편을 끝까지 만드는 곳**, 도구함은 **한 번만 빠르게 진단하는 곳**이라고 화면에 적었습니다.
+> ⑤ **🛡️ 공개 폴백 안전망** — `/api/channel`·`/api/trends`가 YouTube Data API 키 오류(401/403)·일일 할당량 초과(429)에도 멈추지 않습니다. 채널은 **공개 채널 페이지**에서, 인기 영상은 **공개 검색**으로 실제 값을 이어 받고(`source: youtube-public-page` / `youtube-public-search`, `degraded: true`), 공식 데이터가 살아 있으면 언제나 공식 경로를 먼저 씁니다.
+
 > **v4.3 (2026-12-03) — 화면 다이어트 · 실제 경쟁 썸네일 · 크리에이터 말투**
 > ① **🪶 작업실 5겹 → 2겹** — 위에서 아래로 쌓여 있던 `진행 바 → 4단계 스텝 바 → 상태·토글 바 → 01~04 탭`을 **하나의 통합 4단계 바**(단계 4개 + 그 단계의 화면 칩)와 **한 줄 툴바**로 합쳤습니다. 진행 바는 지금 편 제목과 다음 단계만, 보조 토글(가이드·시크릿·블러·미러)은 짧은 칩으로 접혀 본문이 그만큼 넓어집니다. 기능은 하나도 지우지 않았습니다.
 > ② **🔧 CSS 깨짐 2건** — `03 미리보기·대본`을 누르면 활성 탭이 거대한 원형으로 부풀던 문제(미러 그리드가 탭 줄 높이를 늘리던 것)와, `06 썸네일 배틀룸`의 **AI 시선·가독성 분석** 버튼 글자가 `AI 시선·가독성 분`으로 잘리던 문제를 고쳤습니다.
@@ -172,6 +179,7 @@
 | `_worker.js` | Pages **Advanced mode** 엔트리 — 같은 API를 `zzirit-pd.pages.dev/api/*`에서도 서비스(`tools/build_pages_worker.py`로 생성) |
 | `tools/build_pages_worker.py` | `worker-api.js` → `_worker.js` 변환 스크립트 |
 | `functions/api/*.js` | 같은 경로의 Pages Functions 사본(참고용 · Pages 직접 업로드는 컴파일하지 않음) |
+| `tests/verify_v44.py` | v4.4 테스트(웹 프롬프터 글자·속도·재생·반전·씬 이동·Esc·상태 유지, 편집 마커 CSV 형식/30·24fps 타임코드/마스킹, 인쇄 큐시트 DOM·`@media print`, `/api/channel`·`/api/trends` 공개 폴백(키 없음·401/403·429·일부 지역), 배지 정리 0건, 390px, 135/135) |
 | `tests/verify_v43.py` | v4.3 테스트(통합 4단계 바·한 줄 툴바·03 탭 부풀음·06 버튼 잘림·개발자 용어 0건·배지 다이어트·`/api/yt/search` 실제 연동/키401 공개검색 폴백/캐시·390px, 93/93) |
 | `tests/verify_v422.py` | v4.2.2 마감 테스트(ACT 메타 씬 제거·모달 8개 불투명+뷰포트 중앙·설정 문구 교체·로그인 5회 실패 잠금·AI IP당 분당 12회·D1 SQL, 93/93) |
 | `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서·장편 180분 상한, 76/76) |
@@ -275,6 +283,28 @@
 - 푸터 `v4.0`, `APP_VERSION 'v4.0'`, `sw.js` `zziritpd-4.0.0`, `/api/health` `"version":"4.0"` + `studio-package`·`long-form-act`·`act-context-carry`·`local-mirror-3view`·`manual-ai-diagnosis`.
 - `tests/verify_v40.py` 신규 **133/133** — 워커 모듈을 브라우저에서 직접 불러 패키지/진단/정규화/샌itizer/에러 경로를 확인하고, 60분 ACT·컨텍스트 주입·진행 바·폴백 배너·미러 3뷰·0ms 반영·수동 진단·390px 시트를 검증합니다.
 - 기존 회귀: v4 89 · v11 53 · v20 44 · v21 63 · v22 29 · v23 67 · v30 80 · v31 87 · v32 106 · v33 152 · v34 222 · v35 104 · v36 132 · v37 114 · v38 167 · v39 107 + v40 133 = **1,749항목 전체 통과**.
+
+## 업데이트 노트 (v4.4, 2026-12-04)
+
+**1. 🎬 웹 프롬프터 (비용 0원)**
+- `#flPrompter` 전체 화면 오버레이 + `flPrompterOpen/Close/Play/Tick/Jump/Size/Speed/Mirror/Key`. 씬마다 번호·타임코드·구간·제목·대사·화면/음향/자막/변수를 크게 그리고, `FLP_SPEEDS = [12,20,30,45,65]`px/s로 자동 스크롤합니다. 설정은 `state.flow.prompter = {size, speed, mirror}`로 이 기기에 저장됩니다.
+- 02·03·04에 각각 `#flPrompterCue`·`#flPrompterScript`·`#flPrompterShoot` 버튼. 대사는 화면 기준 `--flp-size`(22~68px)로 커지고, 좌우 반전은 `.flp-mirror .flp-scene{transform:scaleX(-1)}`로 글자만 뒤집습니다. 스페이스 재생/멈춤, `+`/`-` 글자 크기, Esc 닫기.
+
+**2. 🖨 편집자 큐시트 + 🎬 마커 CSV**
+- `flCueSheetHtml()`이 `#flPrintRoot`에 A4 큐시트를 만들고, `@media print`에서 `body.fl-printing > *:not(#flPrintRoot){display:none}`으로 앱 화면을 지웁니다. ACT 헤더로 묶고 `page-break-inside:avoid`로 씬이 잘리지 않게 합니다.
+- `flExportCsv()`가 `Marker Name,Description,In,Out,Duration,Timecode Rate,Color` 표준 형식(UTF-8 BOM·CRLF)으로 내려받습니다. `flFrameTc(sec, fps)`가 `HH:MM:SS:FF`를 만들고, 24·30·60fps 선택(`#flFps`)을 따릅니다. 마스킹은 `flMaskIf()`를 거쳐 금액·연락처를 `▮▮`로 바꿉니다.
+
+**3. 🏷️ 배지·칩 마무리**
+- `BETA` 알약(`.pro-pill`)·스튜디오 BETA, `.sec-tag`(`4단계`·`01–10`), `.panel-num`(15개), 사이드바 `.idx` 숫자(22개), 도구 카드 `.tc-num`·`LIVE` 배지를 제거했습니다. `#flDna`의 `CH`는 **내 채널**로 바꿨습니다.
+- 작업실 상단에 **“여기는 한 편을 처음부터 끝까지 만드는 작업실입니다 … 도구함은 한 번만 빠르게 진단하는 곳”** 안내를 넣고, 도구함 헤더에도 작업실로 가는 설명을 넣었습니다.
+
+**4. 🛡️ 05·07 공개 폴백**
+- `/api/channel`: 키가 없거나 API가 401/403/429·quotaExceeded면 `publicChannelFallback()`이 `youtube.com/@handle`·`/channel/UC…`·`/videos` 페이지의 `ytInitialData`에서 `channelMetadataRenderer`·`pageHeaderViewModel`·`lockupViewModel`을 읽어 제목·핸들·구독자·영상 수·최근 영상(조회수·길이·게시 시점)을 같은 응답 모양으로 돌려줍니다.
+- `/api/trends`: 같은 상황에서 `publicTrendsFallback()`이 지역별 공개 검색(2개 질의)을 합쳐 실제 영상을 돌려주고 `degraded: true`·`note`로 **공식 인기 차트가 아님**을 밝힙니다. 일부 지역만 실패하면 그 지역만 채우고 나머지는 공식 데이터를 유지합니다(`youtube-data-api + youtube-public-search`). 15분 메모리 캐시.
+
+**5. ✅ 버전·테스트**
+- 푸터 `v4.4`, `APP_VERSION 'v4.4'`, `sw.js` `zziritpd-4.4.0`, `/api/health` `"version":"4.4"` + `trend-public-fallback`·`channel-public-fallback`·`web-prompter`·`editor-cue-sheet`.
+- 신규 `tests/verify_v44.py` **135/135**. 기존 회귀: v4 89 · v11 54 · v20 45 · v21 63 · v22 29 · v23 66 · v30 81 · v31 87 · v32 106 · v33 152 · v34 221 · v35 104 · v36 132 · v37 114 · v38 157 · v39 107 · v40 133 · v41 75 · v42 89 · v421 76 · v422 93 · v43 93 + **v44 135 = 2,301항목 전체 통과**.
 
 ## 업데이트 노트 (v4.3, 2026-12-03)
 

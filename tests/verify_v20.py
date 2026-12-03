@@ -186,8 +186,10 @@ def run():
         pg.wait_for_timeout(1200)
 
         print("\n[1] 홈 구조")
-        cards = pg.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.querySelector('.tc-num').textContent)")
-        check("홈 10개 도구 카드가 01~10 순서", cards == [f"{i:02d}" for i in range(1, 11)], cards)
+        cards = pg.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.dataset.nav)")
+        check("홈 10개 도구 카드 순서 유지", cards == ["comments", "format", "screening", "series", "collab",
+                                                 "thumbnail", "ocean", "autopsy", "quest", "shorts"], cards)
+        check("도구 카드 번호 배지 제거(v4.4)", pg.locator("#toolGrid .tc-num").count() == 0)
         import re as _re
         check("v3.x 버전 표기(푸터)", bool(_re.search(r"v4\.\d", pg.inner_text(".foot-ver"))), pg.inner_text(".foot-ver")[:60])
         navs = pg.eval_on_selector_all(".rail .nav-item", "els=>els.map(e=>e.dataset.nav)")

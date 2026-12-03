@@ -65,11 +65,11 @@ def static_checks():
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in idx)
-    check("푸터 v4.3", 'class="foot-ver">v4.3' in idx)
-    check("sw.js zziritpd-4.3.4", "const VERSION = 'zziritpd-4.3.4'" in sw)
-    check("_worker.js version 3.7", "version: '4.2'" in wrk)
-    check("worker-api.js version 3.7", "version: '4.2'" in api)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.4' in idx)
+    check("sw.js zziritpd-4.4.0", "const VERSION = 'zziritpd-4.4.0'" in sw)
+    check("_worker.js version 3.7", "version: '4.4'" in wrk)
+    check("worker-api.js version 3.7", "version: '4.4'" in api)
     check("worker capability one-tap-flow", "'one-tap-flow'" in wrk and "'one-tap-flow'" in api)
     check("기존 capability 유지(정적)",
           all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'daily-cache'", "'collab-real-channel'"]))
@@ -83,7 +83,7 @@ def static_checks():
     check("홈에서 PBKDF2 없음", "PBKDF2" not in home)
     check("홈에서 AES-GCM 없음", "AES-GCM" not in home)
     check("홈에서 localStorage 없음(보관함 포함)", "localStorage" not in home)
-    check("보관함 안내가 일상어", "작업 기록은 <b>이 기기에 저장</b>되고" in workroom and "PBKDF2" not in workroom)
+    check("보관함 안내가 일상어", "작업 기록은 <b>이 기기에 자동 저장</b>되고" in workroom and "PBKDF2" not in workroom)
     check("LIVE 5종 반영 제거", "LIVE 5종" not in idx)
     check("히어로 자기 홍보 카피 제거", "포화된 시장에서" not in idx and "ChatGPT 대신" not in idx)
     check("히어로 실용 카피", "주제 한 줄이면" in idx and "촬영 가능한 구성안" in idx)
@@ -149,7 +149,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.6", h.get("version") == "4.2", h.get("version"))
+    check("health version 3.6", h.get("version") == "4.4", h.get("version"))
     check("health capability one-tap-flow", "one-tap-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "daily-cache"]))
 

@@ -181,9 +181,9 @@ def main():
     base = "http://127.0.0.1:%d" % port
 
     print("[0] 소스 보존")
-    check("sw 캐시 4.3.1", "const VERSION = 'zziritpd-4.3.4'" in SW, SW[:120])
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in INDEX)
-    check("푸터 v4.3", 'class="foot-ver">v4.3' in INDEX)
+    check("sw 캐시 4.3.1", "const VERSION = 'zziritpd-4.4.0'" in SW, SW[:120])
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in INDEX)
+    check("푸터 v4.3", 'class="foot-ver">v4.4' in INDEX)
     for name, src in [("index.html", INDEX), ("_worker.js", WORKER), ("worker-api.js", WORKER_API), ("sw.js", SW)]:
         low = src.lower()
         check("금칙어 0건 · " + name, "피클" not in src and "pickle" not in low)
@@ -342,7 +342,7 @@ def main():
                    nums: [...document.querySelectorAll('.rail .nav-item .idx:not(.tag)')].filter(t => getComputedStyle(t).display !== 'none').length };
         }""")
         check("사이드바 글자 태그(CH·EP·S) 숨김", idx["n"] >= 3 and idx["shown"] == 0, idx)
-        check("숫자 도구 번호는 유지", idx["nums"] >= 8, idx)
+        check("사이드바 숫자 번호도 정리(v4.4)", idx["nums"] == 0, idx)
 
         print("\n[F] 서버 — /api/yt/search")
         pg.evaluate(JS_LOAD_WORKER)

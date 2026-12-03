@@ -83,11 +83,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in idx)
-    check("푸터 v4.3", 'class="foot-ver">v4.3' in idx)
-    check("sw.js zziritpd-4.3.4", "const VERSION = 'zziritpd-4.3.4'" in sw)
-    check("_worker.js version 3.9", "version: '4.2'" in wrk)
-    check("worker-api.js version 3.9", "version: '4.2'" in api)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.4' in idx)
+    check("sw.js zziritpd-4.4.0", "const VERSION = 'zziritpd-4.4.0'" in sw)
+    check("_worker.js version 3.9", "version: '4.4'" in wrk)
+    check("worker-api.js version 3.9", "version: '4.4'" in api)
 
     # ① Sanitizer
     check("내부 ID 정규식 (cs|ep|ch|usr|doc|prj|run)", r"\b(cs|ep|ch|usr|doc|prj|run)_[a-z0-9]{6,}\b" in wrk)
@@ -202,7 +202,7 @@ def worker_checks(base):
     check("API 응답 text 내부 ID 0", "ep_abc123def" not in text and ("이 기획" in text or "이전 기획" in text), text)
     check("Gemini로 보낸 프롬프트 정화", "ep_abc123def" not in (res.get("seenPrompt") or ""), res.get("seenPrompt"))
     h = res.get("health") or {}
-    check("health version 3.9", h.get("version") == "4.2", h.get("version"))
+    check("health version 3.9", h.get("version") == "4.4", h.get("version"))
     caps = h.get("capabilities") or []
     check("v3.9 capability 3종", all(c in caps for c in ("output-sanitizer", "single-metric-state", "local-mirror")), caps)
     check("기존 capability 유지", all(c in caps for c in ("four-step-flow", "genre-grammar", "angle-dedupe", "progressive-disclosure")), caps)

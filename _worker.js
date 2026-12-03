@@ -1691,11 +1691,281 @@ async function ytFetch(path, apiKey) {
   return { ok: res.ok, status: res.status, data };
 }
 
+/* ------------------------------------------------------------------
+   v4.4 · 공개 페이지 폴백 — YouTube Data API 키가 막히거나(401/403)
+   하루 할당량이 끝나도(429) 05 채널 연결·07 블루오션이 멈추지 않게 한다.
+   키 없이 youtube.com 공개 페이지·공개 검색이 돌려주는 실제 값만 쓴다.
+   ------------------------------------------------------------------ */
+function ytParseCount(text) {
+  const s = String(text || '').replace(/,/g, '');
+  const eok = s.match(/([\d.]+)\s*억/);
+  if (eok) return Math.round(parseFloat(eok[1]) * 1e8);
+  const man = s.match(/([\d.]+)\s*만/);
+  if (man) return Math.round(parseFloat(man[1]) * 1e4);
+  const cheon = s.match(/([\d.]+)\s*천/);
+  if (cheon) return Math.round(parseFloat(cheon[1]) * 1e3);
+  const en = s.match(/([\d.]+)\s*([KMB])\b/i);
+  if (en) {
+    const n = parseFloat(en[1]);
+    const u = en[2].toUpperCase();
+    return Math.round(n * (u === 'B' ? 1e9 : u === 'M' ? 1e6 : 1e3));
+  }
+  const num = s.replace(/[^\d]/g, '');
+  return num ? parseInt(num, 10) : 0;
+}
+
+function ytClockToSec(text) {
+  const parts = String(text || '').trim().split(':').map((x) => parseInt(x, 10));
+  if (parts.length < 2 || parts.some((n) => isNaN(n))) return 0;
+  return parts.reduce((a, b) => a * 60 + b, 0);
+}
+
+function ytDeep(obj, key, out) {
+  const bag = out || [];
+  if (!obj || typeof obj !== 'object') return bag;
+  if (Array.isArray(obj)) {
+    obj.forEach((x) => ytDeep(x, key, bag));
+    return bag;
+  }
+  if (obj[key]) bag.push(obj[key]);
+  Object.keys(obj).forEach((k) => {
+    if (k === key) return;
+    const v = obj[k];
+    if (v && typeof v === 'object') ytDeep(v, key, bag);
+  });
+  return bag;
+}
+
+function ytInitialDataFromHtml(html) {
+  const m = String(html || '').match(/var ytInitialData\s*=\s*(\{[\s\S]*?\});<\/script>/);
+  if (!m) return null;
+  try { return JSON.parse(m[1]); } catch (_) { return null; }
+}
+
+async function ytPublicHtml(path) {
+  try {
+    const res = await fetch('https://www.youtube.com' + path, {
+      headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8' },
+      cf: { cacheTtl: 900 },
+    });
+    if (!res.ok) return { ok: false, status: res.status, html: '' };
+    return { ok: true, status: res.status, html: await res.text() };
+  } catch (e) {
+    return { ok: false, status: 0, html: '', reason: e.message || 'network error' };
+  }
+}
+
+function ytLockupVideo(lk) {
+  if (!lk || !lk.contentId) return null;
+  const meta = ((lk.metadata || {}).lockupMetadataViewModel) || {};
+  const title = String(((meta.title || {}).content) || '').trim();
+  const rows = (((meta.metadata || {}).contentMetadataViewModel || {}).metadataRows) || [];
+  let views = 0;
+  let published = '';
+  rows.forEach((r) => ((r || {}).metadataParts || []).forEach((p, i) => {
+    const txt = String((((p || {}).text || {}).content) || ((p || {}).accessibilityLabel) || '');
+    if (!txt) return;
+    if (/조회수|views?/i.test(txt) || (p.leadingIcon && p.leadingIcon.name === 'PLAY_ARROW_OUTLINED')) views = ytParseCount(txt);
+    else if (i > 0) published = published || txt;
+  }));
+  let duration = '';
+  ytDeep(lk, 'thumbnailBadgeViewModel', []).forEach((b) => {
+    const t = String(b.text || '');
+    if (!duration && /^\d+:\d{2}/.test(t)) duration = t;
+  });
+  const thumb = (ytDeep(lk, 'thumbnailViewModel', [])[0] || {});
+  return {
+    videoId: lk.contentId,
+    url: 'https://www.youtube.com/watch?v=' + lk.contentId,
+    title: cleanText(title, 140),
+    publishedAt: '',
+    publishedText: cleanText(published, 20),
+    duration: ytClockToSec(duration),
+    durationLabel: duration,
+    views,
+    thumb: 'https://i.ytimg.com/vi/' + lk.contentId + '/mqdefault.jpg',
+    thumbHq: 'https://i.ytimg.com/vi/' + lk.contentId + '/hqdefault.jpg',
+    likes: 0,
+    comments: 0,
+  };
+}
+
+function ytPublicChannelPath(spec, input) {
+  if (spec && spec.id) return '/channel/' + spec.id;
+  if (spec && spec.handle) return '/@' + String(spec.handle).replace(/^@/, '');
+  const raw = String(input || '').trim();
+  const h = raw.match(/@([A-Za-z0-9._-]{2,})/);
+  if (h) return '/@' + h[1];
+  const id = raw.match(/(UC[A-Za-z0-9_-]{20,})/);
+  if (id) return '/channel/' + id[1];
+  return '';
+}
+
+async function ytPublicFindChannelId(q) {
+  const r = await ytPublicHtml('/results?search_query=' + encodeURIComponent(q) + '&sp=EgIQAg%253D%253D&hl=ko');
+  if (!r.ok) return '';
+  const m = String(r.html).match(/"channelId":"(UC[A-Za-z0-9_-]{20,})"/);
+  return m ? m[1] : '';
+}
+
+async function publicChannelFallback(spec, input, max) {
+  let path = ytPublicChannelPath(spec, input);
+  if (!path) {
+    const cid = await ytPublicFindChannelId((spec && spec.query) || input);
+    if (!cid) return null;
+    path = '/channel/' + cid;
+  }
+  let page = await ytPublicHtml(path);
+  if (!page.ok) return null;
+  let data = ytInitialDataFromHtml(page.html);
+  if (!data) return null;
+  let lockups = ytDeep(data, 'lockupViewModel', []);
+  if (!lockups.length) {
+    const vids = await ytPublicHtml(path + '/videos');
+    if (vids.ok) {
+      const d2 = ytInitialDataFromHtml(vids.html);
+      if (d2) { data = d2; lockups = ytDeep(d2, 'lockupViewModel', []); }
+    }
+  }
+  if (!lockups.length) return null;
+
+  const cm = ((data.metadata || {}).channelMetadataRenderer) || {};
+  const header = ((((data.header || {}).pageHeaderRenderer || {}).content) || {}).pageHeaderViewModel || {};
+  const hRows = ((((header.metadata || {}).contentMetadataViewModel) || {}).metadataRows) || [];
+  const parts = [];
+  hRows.forEach((r) => ((r || {}).metadataParts || []).forEach((p) => {
+    const txt = String((((p || {}).text || {}).content) || '');
+    if (txt) parts.push(txt);
+  }));
+  let handle = '';
+  let subs = null;
+  let videoCount = 0;
+  parts.forEach((t) => {
+    if (/^@/.test(t)) handle = t;
+    if (/구독자|subscribers?/i.test(t)) subs = ytParseCount(t);
+    if (/동영상|videos?/i.test(t)) videoCount = ytParseCount(t.replace(/동영상|videos?/gi, ''));
+  });
+  const avatars = ytDeep(header, 'avatarViewModel', []);
+  const avSrc = ((((avatars[0] || {}).image) || {}).sources) || [];
+  const cmAvatar = (((cm.avatar || {}).thumbnails) || [])[0] || {};
+
+  const videos = lockups.map(ytLockupVideo).filter(Boolean).slice(0, max);
+  if (!videos.length) return null;
+  const views = videos.map((v) => v.views);
+  const sorted = views.slice().sort((a, b) => a - b);
+  const total = videos.reduce((a, v) => a + v.views, 0);
+
+  return {
+    ok: true,
+    source: 'youtube-public-page',
+    handled: spec && spec.handle ? 'handle' : (spec && spec.id ? 'id' : 'search'),
+    channel: {
+      id: cm.externalId || (spec && spec.id) || '',
+      title: cleanText(cm.title || '', 80),
+      handle: handle || ((spec && spec.handle) || ''),
+      description: cleanText(cm.description || '', 500),
+      publishedAt: '',
+      country: '',
+      thumbnail: avSrc[0] ? (avSrc[0].url || '') : (cmAvatar.url || ''),
+      subscribers: subs,
+      views: 0,
+      videoCount,
+      keywords: '',
+    },
+    videos,
+    stats: {
+      sampleSize: videos.length,
+      avgViews: Math.round(total / videos.length),
+      medianViews: sorted.length ? (sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : Math.round((sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2)) : 0,
+      maxViews: Math.max.apply(null, views),
+      minViews: Math.min.apply(null, views),
+      likeRate: 0,
+      commentRate: 0,
+      avgDuration: Math.round(videos.reduce((a, v) => a + v.duration, 0) / videos.length),
+      source: 'youtube-public-page',
+      fetchedAt: new Date().toISOString(),
+    },
+  };
+}
+
+/* 07 블루오션 — 공식 인기 차트가 막혔을 때 공개 검색으로 실제 영상을 모은다.
+   공식 차트가 아니므로 degraded=true 로 표시하고 화면에서도 그 사실을 적는다. */
+const TREND_FB_TTL = 900;
+const TREND_FB_MEM = new Map();
+const TREND_FB_QUERIES = {
+  KR: ['요즘 인기', '화제'],
+  JP: ['人気 動画', '話題'],
+  US: ['trending videos', 'viral'],
+  GB: ['trending videos', 'viral'],
+  TW: ['熱門 影片', '話題'],
+  HK: ['熱門 影片', '話題'],
+  DE: ['trending videos', 'viral'],
+  FR: ['tendances vidéos', 'viral'],
+  IN: ['trending videos', 'viral'],
+};
+function trendFallbackQueries(region) {
+  return TREND_FB_QUERIES[region] || ['trending videos', 'viral'];
+}
+async function publicTrendsFallback(regions, max) {
+  const key = regions.join(',') + '|' + max;
+  const hit = TREND_FB_MEM.get(key);
+  if (hit && Date.now() - hit.at < TREND_FB_TTL * 1000) return hit.body;
+  const out = {};
+  const errors = [];
+  for (const region of regions) {
+    const seen = {};
+    const items = [];
+    const hl = region === 'KR' ? 'ko' : region === 'JP' ? 'ja' : 'en';
+    for (const q of trendFallbackQueries(region)) {
+      const r = await innertubeSearch(q, { gl: region, hl });
+      (r.items || []).forEach((it) => {
+        if (!it.videoId || seen[it.videoId]) return;
+        seen[it.videoId] = 1;
+        items.push({
+          region,
+          videoId: it.videoId,
+          url: it.url,
+          title: it.title,
+          channelTitle: it.channelTitle,
+          categoryId: '',
+          category: '공개 검색 · 인기',
+          publishedAt: '',
+          publishedText: it.publishedText || '',
+          views: it.views || 0,
+          likes: 0,
+          comments: 0,
+          tags: [],
+          description: '',
+          thumb: it.thumb,
+          thumbHq: it.thumbHq,
+          duration: it.duration || '',
+        });
+      });
+      if (!r.items || !r.items.length) errors.push({ region, status: 502, message: r.reason || '공개 검색 실패' });
+    }
+    items.sort((a, b) => (b.views || 0) - (a.views || 0));
+    out[region] = { region, ok: items.length > 0, items: items.slice(0, max), categories: [{ id: 'public', name: '공개 검색 · 인기' }] };
+  }
+  const total = Object.keys(out).reduce((a, k) => a + out[k].items.length, 0);
+  const body = {
+    ok: total > 0,
+    source: 'youtube-public-search',
+    degraded: true,
+    note: '공식 인기 차트 대신 유튜브 공개 검색으로 모은 실제 영상입니다.',
+    fetchedAt: new Date().toISOString(),
+    regions: out,
+    total,
+    discontinuities: errors,
+  };
+  if (total) {
+    TREND_FB_MEM.set(key, { at: Date.now(), body });
+    if (TREND_FB_MEM.size > 12) TREND_FB_MEM.delete(TREND_FB_MEM.keys().next().value);
+  }
+  return body;
+}
+
 async function handleChannel(request, env) {
   const apiKey = (env && env.YOUTUBE_API_KEY) || '';
-  if (!apiKey) {
-    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '서버에 YOUTUBE_API_KEY가 없습니다.' }, 501);
-  }
 
   let input = '';
   let max = 15;
@@ -1718,6 +1988,13 @@ async function handleChannel(request, env) {
   const spec = parseChannelInput(input);
   if (!spec.id && !spec.handle && !spec.query) {
     return jsonResponse({ ok: false, error: '채널 핸들(@이름), 채널 URL, 채널 ID 중 하나를 넣어 주세요.' }, 400);
+  }
+
+  if (!apiKey) {
+    /* v4.4 · 공식 키가 없어도 공개 채널 페이지에서 읽어 온다 */
+    const fb = await publicChannelFallback(spec, input, max);
+    if (fb) return jsonResponse(fb);
+    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '서버에 YOUTUBE_API_KEY가 없습니다.' }, 501);
   }
 
   const part = 'snippet,statistics,contentDetails,brandingSettings';
@@ -1757,6 +2034,9 @@ async function handleChannel(request, env) {
   }
 
   if (!channel) {
+    /* v4.4 · 키 오류·할당량 초과·검색 실패면 공개 페이지로 이어 받는다 */
+    const fb = await publicChannelFallback(spec, input, max);
+    if (fb) return jsonResponse(fb);
     return jsonResponse({
       ok: false,
       code: 'channel_not_found',
@@ -1817,6 +2097,12 @@ async function handleChannel(request, env) {
         });
       });
     }
+  }
+
+  if (!videos.length) {
+    /* v4.4 · 채널은 찾았는데 업로드 목록이 비면 공개 페이지로 이어 받는다 */
+    const fb = await publicChannelFallback(spec, input, max);
+    if (fb && fb.videos && fb.videos.length) return jsonResponse(fb);
   }
 
   const views = videos.map((v) => v.views);
@@ -1884,15 +2170,19 @@ async function categoryMap(region, apiKey) {
 
 async function handleTrends(request, env) {
   const apiKey = (env && env.YOUTUBE_API_KEY) || '';
-  if (!apiKey) {
-    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '서버에 YOUTUBE_API_KEY가 없습니다.' }, 501);
-  }
   const u = new URL(request.url);
   const rawRegions = String(u.searchParams.get('region') || u.searchParams.get('regions') || 'US,JP,KR');
   const regions = Array.from(new Set(rawRegions.split(',').map((x) => x.trim().toUpperCase()).filter((x) => /^[A-Z]{2}$/.test(x)))).slice(0, 4);
   if (!regions.length) return jsonResponse({ ok: false, error: 'region은 US, JP, KR 같은 두 글자 국가 코드입니다.' }, 400);
   let max = parseInt(u.searchParams.get('max') || '20', 10) || 20;
   max = Math.max(5, Math.min(50, max));
+
+  if (!apiKey) {
+    /* v4.4 · 공식 키가 없어도 공개 검색으로 실제 영상을 계속 보여 준다 */
+    const fb = await publicTrendsFallback(regions, max);
+    if (fb && fb.ok) return jsonResponse(fb);
+    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '서버에 YOUTUBE_API_KEY가 없습니다.' }, 501);
+  }
 
   const out = {};
   const errors = [];
@@ -1939,7 +2229,36 @@ async function handleTrends(request, env) {
   }
 
   const total = Object.keys(out).reduce((a, k) => a + out[k].items.length, 0);
+  /* v4.4 · 일부 지역만 실패했으면 그 지역만 공개 검색으로 채운다 */
+  if (total) {
+    const empty = regions.filter((rg) => !out[rg] || !out[rg].items.length);
+    if (empty.length) {
+      const fb = await publicTrendsFallback(empty, max);
+      if (fb && fb.ok) {
+        empty.forEach((rg) => {
+          if (fb.regions[rg] && fb.regions[rg].items.length) out[rg] = fb.regions[rg];
+        });
+        const merged = Object.keys(out).reduce((a, k) => a + out[k].items.length, 0);
+        const res = jsonResponse({
+          ok: true,
+          source: 'youtube-data-api + youtube-public-search',
+          degraded: true,
+          note: '일부 국가는 공개 검색 결과로 채웠습니다.',
+          fetchedAt: new Date().toISOString(),
+          regions: out,
+          total: merged,
+          discontinuities: errors,
+        });
+        return res;
+      }
+    }
+  }
   if (!total) {
+    const fb = await publicTrendsFallback(regions, max);
+    if (fb && fb.ok) {
+      fb.discontinuities = errors.concat(fb.discontinuities || []);
+      return jsonResponse(fb);
+    }
     return jsonResponse({
       ok: false,
       code: quotaExceeded ? 'quota_exceeded' : 'youtube_failed',
@@ -1977,9 +2296,12 @@ function ytDurationText(iso) {
   return h ? (h + ':' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0')) : (mm + ':' + String(ss).padStart(2, '0'));
 }
 
-async function innertubeSearch(q) {
+async function innertubeSearch(q, opts) {
   /* v4.3 · 키 없이도 실제 유튜브 검색 결과를 얻는 공개 경로(WEB 클라이언트).
-     Data API 키가 막히거나(401/403) 할당량이 없을 때 이 경로로 이어 받는다. */
+     Data API 키가 막히거나(401/403) 할당량이 없을 때 이 경로로 이어 받는다.
+     v4.4 · 지역(gl)·언어(hl)를 넘겨 07 블루오션 대체 목록도 지역에 맞게 받는다. */
+  const gl = String((opts && opts.gl) || 'KR').toUpperCase();
+  const hl = String((opts && opts.hl) || 'ko');
   try {
     const res = await fetch('https://www.youtube.com/youtubei/v1/search?prettyPrint=false', {
       method: 'POST',
@@ -1990,7 +2312,7 @@ async function innertubeSearch(q) {
         'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8',
       },
       body: JSON.stringify({
-        context: { client: { clientName: 'WEB', clientVersion: '2.20240304.00.00', hl: 'ko', gl: 'KR' } },
+        context: { client: { clientName: 'WEB', clientVersion: '2.20240304.00.00', hl: hl, gl: gl } },
         query: q,
       }),
       cf: { cacheTtl: YT_SEARCH_TTL, cacheEverything: true },
@@ -2616,14 +2938,15 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '4.2',
+      version: '4.4',
       capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror',
         'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis',
         'act-legacy-recover', 'mirror-fit-height', 'diag-loading-state', 'ideas-55s',
         'json-mode', 'json-repair', 'json-mode-fallback', 'act-table-guard', 'modal-backdrop', 'news-v41-v40', 'minutes-180-cap',
         'four-tab-ia', 'workspace-steps', 'yt-cache-24h', 'empty-state-escape', 'form-diet',
         'act-meta-scene-filter', 'modal-viewport-center', 'ai-ip-ratelimit', 'login-lockout',
-        'yt-search-rivals', 'yt-search-innertube', 'ui-diet', 'creator-words'],
+        'yt-search-rivals', 'yt-search-innertube', 'ui-diet', 'creator-words',
+        'trend-public-fallback', 'channel-public-fallback', 'web-prompter', 'editor-cue-sheet'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,

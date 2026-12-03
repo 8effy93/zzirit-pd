@@ -175,7 +175,7 @@ def run_worker_sandbox(pg, base):
       out.badBody = await bad.json();
       return out;
     }""")
-    check("health version 3.6", res["health"].get("version") == "4.2", res["health"])
+    check("health version 3.6", res["health"].get("version") == "4.4", res["health"])
     eps = res["health"].get("endpoints") or []
     check("health에 /api/trends·/api/video-context", "/api/trends" in eps and "/api/video-context" in eps, eps)
     check("health capability vision", "vision" in (res["health"].get("capabilities") or []), res["health"])
@@ -248,7 +248,8 @@ def run():
 
         print("\n[1] 06 썸네일 — Gemini Vision 실제 이미지 분석")
         check("사이드바 LAB 태그 제거", pg.locator(".rail .nav-item .mtag.lab").count() == 0)
-        check("도구 카드 06 LIVE", "LIVE" in pg.eval_on_selector("#toolGrid .tool-card[data-nav='thumbnail']", "e=>e.innerText"))
+        check("도구 카드 06 LIVE 배지 제거(v4.4)", "LIVE" not in pg.eval_on_selector("#toolGrid .tool-card[data-nav='thumbnail']", "e=>e.innerText"))
+        check("도구 카드 06 이름 유지", "썸네일 배틀룸" in pg.eval_on_selector("#toolGrid .tool-card[data-nav='thumbnail']", "e=>e.innerText"))
         badge = pg.inner_text("#panel-thumbnail .panel-tags")
         check("06 패널 배지 AI 이미지 분석", "AI 이미지 분석" in badge, badge)
         pg.click(".rail [data-nav='thumbnail']")
@@ -449,7 +450,7 @@ def run():
         pg.goto(base + "?server=1", wait_until="load")
         pg.wait_for_timeout(800)
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
-        check("푸터 v4.3", "v4.3" in pg.inner_text(".foot-ver"))
+        check("푸터 v4.3", "v4.4" in pg.inner_text(".foot-ver"))
         legal = pg.inner_text(".app-footer .legal")
         check("푸터에 암호화·서버 미저장 안내", "암호화" in legal and "저장하지 않습니다" in legal and "AES-GCM" not in legal, legal[:200])
         pg.click("#footLegal")
@@ -459,9 +460,9 @@ def run():
         pg.click("#legalClose")
         pg.wait_for_timeout(200)
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw zziritpd-4.3.4", "zziritpd-4.3.4" in sw)
+        check("sw zziritpd-4.4.0", "zziritpd-4.4.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in html)
+        check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in html)
         leak = []
         for fn in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest", "tools/build_pages_worker.py"):
             txt = open(os.path.join(ROOT, fn), encoding="utf-8").read().lower()
