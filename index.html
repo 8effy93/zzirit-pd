@@ -16651,7 +16651,7 @@ function flMarkerRows(f){
     rows.push({
       name: 'ACT ' + a.n + (a.title ? ' · ' + flCueLine(flMaskIf(f, a.title)) : ''),
       desc: desc || ('ACT ' + a.n + ' 구간'),
-      start: Number(a.start), end: Number(a.end), color: 'Violet'
+      start: Number(a.start), end: Number(a.end), color: 'Purple'
     });
   });
   (f.scenes || []).forEach((s, i) => {
