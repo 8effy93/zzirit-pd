@@ -118,9 +118,9 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
-    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
-    check("sw.js zziritpd-4.2.2", "const VERSION = 'zziritpd-4.2.2'" in sw)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.3' in idx)
+    check("sw.js zziritpd-4.3.0", "const VERSION = 'zziritpd-4.3.0'" in sw)
     check("_worker.js version 4.1", "version: '4.2'" in wrk)
     check("worker-api.js version 4.1", "version: '4.2'" in api)
 

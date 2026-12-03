@@ -149,9 +149,9 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
-    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
-    check("sw.js zziritpd-4.2.2", "const VERSION = 'zziritpd-4.2.2'" in sw)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.3' in idx)
+    check("sw.js zziritpd-4.3.0", "const VERSION = 'zziritpd-4.3.0'" in sw)
     check("_worker.js version 4.1", "version: '4.2'" in wrk)
     check("worker-api.js version 4.1", "version: '4.2'" in api)
     check("health capabilities", "act-legacy-recover" in wrk and "ideas-55s" in wrk)
@@ -180,7 +180,7 @@ def static_checks():
 
     # D
     check("토글 중복 요소 제거", 'id="flMirrorToggleState"' not in idx)
-    check("토글 문구 한 번", idx.count(">실시간 미러 ON</span></label>") == 1)
+    check("토글 문구 한 번", idx.count(">미러 ON</span></label>") == 1)
     check("ideas 타임아웃 55초", "timeoutMs: 55000, kind: 'ideas', budgetMs: 45000" in idx)
     check("ideas 두 곳 모두 55초", idx.count("timeoutMs: 55000, kind: 'ideas'") == 2)
     check("ideas 출력 상한 2400", idx.count("maxOutputTokens: 2400, timeoutMs: 55000") == 2)
@@ -280,7 +280,7 @@ def mirror_checks(base):
         open_flow(pg)
 
         toggle_txt = pg.inner_text("#flMirrorToggleWrap").replace("\n", " ")
-        check("토글 ON 한 번만", toggle_txt.count("실시간 미러 ON") == 1 and "ON ON" not in toggle_txt, toggle_txt)
+        check("토글 ON 한 번만", toggle_txt.count("미러 ON") == 1 and "ON ON" not in toggle_txt, toggle_txt)
         check("토글 안에 state <b> 없음", pg.locator("#flMirrorToggleState").count() == 0)
 
         pg.click('[data-flmview="mobile"]')

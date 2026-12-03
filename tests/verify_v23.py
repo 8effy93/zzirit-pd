@@ -183,7 +183,7 @@ def run():
         check("푸터 데이터 처리: 서버 경유 설명", "서버" in legal and "Gemini" in legal, legal[:200])
         check("푸터: '키를 직접 연결한 경우에만' 표현 제거", "직접 연결한 경우에만" not in legal, legal[:200])
         check("푸터: 서버 DB 미저장 명시", "저장하지 않습니다" in legal, legal[:300])
-        check("푸터: 브라우저 저장 명시", "브라우저" in legal)
+        check("푸터: 이 기기 저장 명시(v4.3 일상어)", "이 기기에 자동 저장" in legal)
         copy_txt = pg.inner_text(".foot-copy")
         check("푸터 하단 문구도 정정", "서버로 보내지 않습니다" not in copy_txt, copy_txt)
         pg.click("#footLegal")
@@ -207,8 +207,8 @@ def run():
         check("08·10 사이드바에는 LAB 표시 없음",
               pg.locator(".rail .nav-item[data-nav='autopsy'] .mtag").count() == 0 and
               pg.locator(".rail .nav-item[data-nav='shorts'] .mtag").count() == 0)
-        check("08 패널 배지 LIVE", pg.locator("#panel-autopsy .head-badges .badge.live-badge").count() == 1)
-        check("10 패널 배지 LIVE", pg.locator("#panel-shorts .head-badges .badge.live-badge").count() == 1)
+        check("08 패널 배지 정리(v4.3)", pg.locator("#panel-autopsy .head-badges .badge.live-badge").count() == 0)
+        check("10 패널 배지 정리(v4.3)", pg.locator("#panel-shorts .head-badges .badge.live-badge").count() == 0)
         check("LAB 패널 배지 0개", pg.locator(".head-badges .badge.sim").count() == 0,
               pg.locator(".head-badges .badge.sim").count())
         grid_txt = pg.eval_on_selector_all("#toolGrid .tool-card", "els=>els.map(e=>e.innerText)")
@@ -275,11 +275,11 @@ def run():
 
         print("\n[6] 버전 · 캐시 · 대외 문구")
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
-        check("푸터 버전 v3.6", "v4.2" in pg.inner_text(".foot-ver"))
+        check("푸터 버전 v3.6", "v4.3" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-4.2.2", "zziritpd-4.2.2" in sw)
+        check("서비스워커 캐시 zziritpd-4.3.0", "zziritpd-4.3.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in html)
+        check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in html)
         pg.click("[data-news]")
         pg.wait_for_timeout(300)
         news = pg.inner_text("#newsModal")

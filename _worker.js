@@ -6,6 +6,7 @@
  *   POST /api/youtube  -> YouTube Data API v3 영상 정보 + 인기 댓글 최대 100개
  *   GET/POST /api/channel -> YouTube Data API v3 채널 정보 + 최근 업로드 12~15개
  *   GET  /api/trends   -> YouTube 인기 급상승(videos.chart=mostPopular) 국가·카테고리별
+ *   GET  /api/yt/search -> 키워드로 실제 유튜브 상위 영상 3개(썸네일·제목·채널·조회수)
  *   GET  /api/video-context -> 영상 제목·설명·챕터·자막 시도·타임코드 댓글 한 번에
  *   POST /api/studio/package -> 시사회·썸네일 3안·경쟁 피드·What-If 사유 (서버 AI)
  *   POST /api/studio/diagnose -> 수정본 제목·카피·훅 직설 진단
@@ -59,6 +60,7 @@ const RL_CAP = {
   '/api/auth/reset-password': 6,
   '/api/auth/delete': 4,
   '/api/sync/push': 40,
+  '/api/yt/search': 20,
   default: 60,
 };
 
@@ -1958,6 +1960,127 @@ async function handleTrends(request, env) {
 }
 
 /* ------------------------------------------------------------------
+   v4.3 · GET /api/yt/search — 키워드로 실제 유튜브 상위 영상(썸네일·제목·채널·조회수)
+   - 06 썸네일 배틀룸에서 실제 경쟁 썸네일 3개와 내 시안을 나란히 놓고 비교한다.
+   - search 1회가 할당량 100을 쓰므로 쿼리·페이지 단위로 30분 캐시하고,
+     '다른 3개'는 nextPageToken으로 이어 받는다.
+   ------------------------------------------------------------------ */
+const YT_SEARCH_TTL = 1800;
+const YT_SEARCH_MEM = new Map();   /* 같은 isolate 안에서 즉시 재사용 */
+const YT_SEARCH_MEM_MAX = 40;
+
+function ytDurationText(iso) {
+  const m = String(iso || '').match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+  if (!m) return '';
+  const sec = (parseInt(m[1] || 0, 10) * 86400) + (parseInt(m[2] || 0, 10) * 3600) + (parseInt(m[3] || 0, 10) * 60) + parseInt(m[4] || 0, 10);
+  const h = Math.floor(sec / 3600), mm = Math.floor((sec % 3600) / 60), ss = sec % 60;
+  return h ? (h + ':' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0')) : (mm + ':' + String(ss).padStart(2, '0'));
+}
+
+async function handleYtSearch(request, env) {
+  const apiKey = (env && env.YOUTUBE_API_KEY) || '';
+  const u = new URL(request.url);
+  const q = cleanText(u.searchParams.get('q') || '', 80);
+  if (!q) return jsonResponse({ ok: false, code: 'missing_query', error: '검색어가 비어 있습니다.' }, 400);
+  const n = Math.min(6, Math.max(3, parseInt(u.searchParams.get('n') || '3', 10) || 3));
+  const pt = cleanText(u.searchParams.get('pt') || '', 180);
+  if (!apiKey) {
+    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '지금은 실시간 검색을 쓸 수 없습니다.' }, 501);
+  }
+
+  const memKey = q.toLowerCase() + '|' + n + '|' + pt;
+  const cacheKey = new Request('https://yt-search.zzirit-pd.invalid/' + encodeURIComponent(memKey), { method: 'GET' });
+  const cachedMem = YT_SEARCH_MEM.get(memKey);
+  if (cachedMem && Date.now() - cachedMem.at < YT_SEARCH_TTL * 1000) {
+    return jsonResponse(Object.assign({}, cachedMem.body, { cached: 'memory' }));
+  }
+  try {
+    if (typeof caches !== 'undefined' && caches.default) {
+      const hit = await caches.default.match(cacheKey);
+      if (hit) {
+        const body = await hit.json();
+        return jsonResponse(Object.assign({}, body, { cached: 'edge' }));
+      }
+    }
+  } catch (_) { /* 캐시 없이 진행 */ }
+
+  let searchPath = 'search?part=snippet&type=video&order=relevance&maxResults=' + n +
+    '&regionCode=KR&relevanceLanguage=ko&q=' + encodeURIComponent(q) +
+    '&key=' + encodeURIComponent(apiKey);
+  if (pt) searchPath += '&pageToken=' + encodeURIComponent(pt);
+  const s = await ytJson(searchPath, apiKey, YT_SEARCH_TTL);
+  if (!s.ok) {
+    const reason = s.data && s.data.error && (s.data.error.errors || [])[0] && s.data.error.errors[0].reason;
+    const quota = reason === 'quotaExceeded';
+    return jsonResponse({
+      ok: false,
+      code: quota ? 'quota_exceeded' : 'youtube_failed',
+      error: quota
+        ? '오늘 검색 할당량이 다 찼습니다. 잠시 뒤 다시 시도하면 실제 영상으로 바꿔 줍니다.'
+        : ('유튜브 검색에 실패했습니다. ' + ((s.data && s.data.error && s.data.error.message) || ('HTTP ' + s.status))),
+    }, quota ? 429 : 502);
+  }
+  const rawItems = (s.data.items || []).filter((it) => it && it.id && it.id.videoId).slice(0, n);
+  const ids = rawItems.map((it) => it.id.videoId);
+
+  /* 조회수·길이는 search 응답에 없으므로 videos 한 번 더(1 unit) */
+  const stats = {};
+  if (ids.length) {
+    const v = await ytJson('videos?part=statistics,contentDetails&id=' + ids.join(',') + '&key=' + encodeURIComponent(apiKey), apiKey, YT_SEARCH_TTL);
+    if (v.ok && Array.isArray(v.data.items)) {
+      v.data.items.forEach((it) => {
+        if (!it || !it.id) return;
+        const st = it.statistics || {};
+        const cd = it.contentDetails || {};
+        stats[it.id] = { views: Number(st.viewCount || 0), duration: ytDurationText(cd.duration) };
+      });
+    }
+  }
+
+  const items = rawItems.map((it) => {
+    const sn = it.snippet || {};
+    const id = it.id.videoId;
+    const st = stats[id] || {};
+    const views = Number(st.views || 0);
+    return {
+      videoId: id,
+      url: 'https://www.youtube.com/watch?v=' + id,
+      title: cleanText(sn.title, 120),
+      channelTitle: cleanText(sn.channelTitle, 60),
+      channelId: String(sn.channelId || ''),
+      publishedAt: String(sn.publishedAt || ''),
+      thumb: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg',
+      thumbHq: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
+      views,
+      viewsText: views >= 10000 ? (Math.round(views / 10000) + '만회') : (views >= 1000 ? (Math.round(views / 1000) + '천회') : (views ? views + '회' : '조회수 비공개')),
+      duration: st.duration || '',
+    };
+  });
+
+  const body = {
+    ok: true,
+    source: 'youtube-data-api · search',
+    query: q,
+    fetchedAt: new Date().toISOString(),
+    items,
+    nextPageToken: (s.data && s.data.nextPageToken) || '',
+  };
+  try {
+    YT_SEARCH_MEM.set(memKey, { at: Date.now(), body });
+    if (YT_SEARCH_MEM.size > YT_SEARCH_MEM_MAX) {
+      const oldest = YT_SEARCH_MEM.keys().next().value;
+      YT_SEARCH_MEM.delete(oldest);
+    }
+  } catch (_) { /* 무시 */ }
+  try {
+    if (typeof caches !== 'undefined' && caches.default) {
+      await caches.default.put(cacheKey, new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'max-age=' + YT_SEARCH_TTL } }));
+    }
+  } catch (_) { /* 무시 */ }
+  return jsonResponse(body);
+}
+
+/* ------------------------------------------------------------------
    v3.0 · /api/video-context — 유튜브 URL 하나로 대본 재료를 모은다
    ① 영상 제목·설명·길이·통계(YouTube Data API)
    ② 공개 자막(youtube.com/watch 페이지의 captionTracks → timedtext) 시도
@@ -2415,7 +2538,8 @@ async function handleApi(request, env) {
         'act-legacy-recover', 'mirror-fit-height', 'diag-loading-state', 'ideas-55s',
         'json-mode', 'json-repair', 'json-mode-fallback', 'act-table-guard', 'modal-backdrop', 'news-v41-v40', 'minutes-180-cap',
         'four-tab-ia', 'workspace-steps', 'yt-cache-24h', 'empty-state-escape', 'form-diet',
-        'act-meta-scene-filter', 'modal-viewport-center', 'ai-ip-ratelimit', 'login-lockout'],
+        'act-meta-scene-filter', 'modal-viewport-center', 'ai-ip-ratelimit', 'login-lockout',
+        'yt-search-rivals', 'ui-diet', 'creator-words'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,
@@ -2423,7 +2547,7 @@ async function handleApi(request, env) {
       hasYoutubeKey: Boolean(env && env.YOUTUBE_API_KEY),
       models: MODEL_CHAIN,
       endpoints: [
-        '/api/health', '/api/generate', '/api/angles', '/api/youtube', '/api/channel', '/api/trends', '/api/video-context',
+        '/api/health', '/api/generate', '/api/angles', '/api/youtube', '/api/channel', '/api/trends', '/api/yt/search', '/api/video-context',
         '/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me',
         '/api/auth/change-password', '/api/auth/recovery-code', '/api/auth/reset-password', '/api/auth/delete',
         '/api/sync/pull', '/api/sync/push',
@@ -2465,6 +2589,9 @@ async function handleApi(request, env) {
   }
   if (request.method === 'GET' && path === '/api/trends') {
     return handleTrends(request, env);
+  }
+  if (request.method === 'GET' && path === '/api/yt/search') {
+    return handleYtSearch(request, env);
   }
   if ((request.method === 'GET' || request.method === 'POST') && path === '/api/video-context') {
     return handleVideoContext(request, env);

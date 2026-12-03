@@ -65,9 +65,9 @@ def static_checks():
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
-    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
-    check("sw.js zziritpd-4.2.2", "const VERSION = 'zziritpd-4.2.2'" in sw)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.3' in idx)
+    check("sw.js zziritpd-4.3.0", "const VERSION = 'zziritpd-4.3.0'" in sw)
     check("_worker.js version 3.7", "version: '4.2'" in wrk)
     check("worker-api.js version 3.7", "version: '4.2'" in api)
     check("worker capability one-tap-flow", "'one-tap-flow'" in wrk and "'one-tap-flow'" in api)

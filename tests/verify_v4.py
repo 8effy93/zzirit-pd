@@ -77,12 +77,12 @@ def main():
                                                  "thumbnail", "ocean", "autopsy", "quest", "shorts"], live_nav)
         check("stage-1 profile chips", page.locator(".badge.profile-chip[data-profile-open]").count() >= 5)
         live_badges = page.locator(".head-badges .badge.live-badge").count()
-        check("LIVE badges in stage-1 panels", live_badges >= 5, live_badges)
+        check("v4.3 배지 다이어트 — 헤더 LIVE 배지 0개", live_badges == 0, live_badges)
         # v3.0: 모든 도구가 LIVE — LAB 배지는 0개
         check("LAB badges removed", page.locator(".head-badges .badge.sim").count() == 0,
               page.locator(".head-badges .badge.sim").count())
         # 01–05 + 방송 구성(S) + 06~10 = 11
-        check("LIVE badges 11 (01–05·S·06–10)", page.locator(".head-badges .badge.live-badge").count() == 11,
+        check("LIVE badges 0 (v4.3 정리)", page.locator(".head-badges .badge.live-badge").count() == 0,
               page.locator(".head-badges .badge.live-badge").count())
 
         print("\n[2] 채널 프로필 저장")
