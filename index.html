@@ -3487,8 +3487,8 @@ body[data-tab="toolbox"] .ws-sub{display:none}
             </div>
             <div class="row">
               <div class="field">
-                <label for="s-len">영상 길이(분)</label>
-                <input id="s-len" name="minutes" type="number" min="1" max="120" value="10" inputmode="numeric">
+                <label for="s-len">영상 길이(분, 최대 180)</label>
+                <input id="s-len" name="minutes" type="number" min="1" max="180" value="10" inputmode="numeric">
               </div>
               <div class="field">
                 <label for="s-aud">주 시청자</label>
@@ -4231,9 +4231,14 @@ body[data-tab="toolbox"] .ws-sub{display:none}
                   <button class="fl-chip small" type="button" data-flmin="45">45분 심층</button>
                   <button class="fl-chip small on" type="button" data-flmin="60">60분 장편</button>
                   <button class="fl-chip small" type="button" data-flmin="90">90분 다큐</button>
-                  <input class="fl-num" id="flMinCustom" type="number" min="1" max="240" value="60" style="width:74px" aria-label="직접 입력(분)">
-                  <span class="fl-mini">분</span>
+                  <button class="fl-chip small" type="button" data-flmin="120">120분</button>
+                  <button class="fl-chip small" type="button" data-flmin="180">180분 최대</button>
+                  <span style="display:inline-flex;align-items:center;gap:4px;flex:0 0 auto">
+                    <input class="fl-num" id="flMinCustom" type="number" min="1" max="180" value="60" style="width:74px" aria-label="직접 입력(분, 최대 180)">
+                    <span class="fl-mini">분</span>
+                  </span>
                 </div>
+                <p class="fl-note" id="flMinNote">장편은 <b>20~180분</b>까지 지원합니다 · <b>최대 180분(3시간)</b>. 20분 이상은 ACT 2~9개로 나눠 씁니다.</p>
                 <button class="fl-cta wide" id="flCueBtn" type="button" style="margin-top:12px">🎬 촬영 순서표 만들기</button>
                 <p class="fl-note" id="flCueNote">02에서 씬별 화면·음향·자막·대사를 만들고, 03에서 예상 반응까지 이어서 봅니다.</p>
               </div>
@@ -4243,7 +4248,7 @@ body[data-tab="toolbox"] .ws-sub{display:none}
             <div data-flbody="cue" hidden>
               <div class="fl-help">
                 <span class="i">i</span>
-                <span><b>02 촬영 순서표는 순서대로 찍고 편집하시면 됩니다.</b> 예상 촬영 시간과 대본 분량·컷 수가 자동으로 계산됩니다. 텐션 곡선의 점을 누르면 그 씬으로 바로 내려갑니다.</span>
+                <span><b>02 촬영 순서표는 순서대로 찍고 편집하시면 됩니다.</b> 예상 촬영 시간과 대본 분량·컷 수가 자동으로 계산됩니다. 텐션 곡선의 점을 누르면 그 씬으로 바로 내려갑니다. 장편은 <b>20~180분(최대 3시간)</b>까지 만들 수 있고, 20분 이상은 ACT 2~9개로 나눠 씁니다.</span>
               </div>
               <div class="fl-card fl-cue-empty" id="flCueEmpty" style="margin-top:12px" hidden>
                 <h2>아직 순서표가 없습니다</h2>
@@ -4867,7 +4872,7 @@ body[data-tab="toolbox"] .ws-sub{display:none}
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
         <p><b>v4.2 — 찌릿PD 2.0 리뉴얼</b>입니다. 화면 16개를 <b>스튜디오 · 에피소드 작업실 · AI 기획 도구함 · 내 채널 메모리</b> 4탭으로 묶고, 스튜디오는 주제 한 줄과 도구 미리보기 두 트랙으로 다시 짰습니다. 에피소드 작업실은 <b>4단계 스텝 바</b>로 한 편을 끝까지 따라가고, 런다운 결과에서 시사회·썸네일로 바로 넘어갑니다.</p>
         <p style="margin-top:10px"><b>v4.1 — 장편 ACT 이어쓰기</b>입니다. 02 촬영 순서표에서 <b>ACT별 상세 씬·대본</b>을 이어 쓰면 그 막의 씬이 순서표에 합쳐지고 현재 자수 / 목표 자수 게이지가 부드럽게 올라갑니다. 모바일 실시간 미러와 AI 진단이 겹치던 곳을 정리하고, 진단 로딩 안내를 한 줄로 바꿨으며, 오늘의 기획 다시 뽑기 대기시간을 55초로 늘렸습니다.</p>
-        <p style="margin-top:10px"><b>v4.0 — 03 시사회 서버 AI 통합</b>입니다. 시사회 혹평·수정 처방·썸네일 카피·경쟁 피드·What-If를 <b>한 번의 서버 AI 응답</b>으로 만들고, 20~180분 장편은 <b>2단계 ACT 분할 엔진</b>으로 나눠 씁니다. PC 홈·모바일 390px·쇼츠 9:16 <b>3종 미러</b>는 서버 호출 없이 이 기기에서 바로 그립니다.</p>
+        <p style="margin-top:10px"><b>v4.0 — 03 시사회 서버 AI 통합</b>입니다. 시사회 혹평·수정 처방·썸네일 카피·경쟁 피드·What-If를 <b>한 번의 서버 AI 응답</b>으로 만들고, <b>20~180분(최대 180분·3시간)</b> 장편은 <b>2단계 ACT 분할 엔진</b>으로 나눠 씁니다. PC 홈·모바일 390px·쇼츠 9:16 <b>3종 미러</b>는 서버 호출 없이 이 기기에서 바로 그립니다.</p>
         <p style="margin-top:10px"><b>v3.9 — 화면이 서로 어긋나던 곳 정리</b>입니다. 내부 관리 번호가 화면·API 응답에 새지 않게 막고, 예상 지표(CTR·30초 잔존율·등급)는 <b>한 계산값</b>을 지표·What-If·홈 피드 미러링이 함께 씁니다. 썸네일은 좌상단 <b>내 영상</b>, 우하단 <b>타임스탬프</b>, 가운데·좌하단 <b>카피</b> 구역을 물리적으로 나눠 겹치지 않게 했고, 제목은 어절 단위 두 줄로 나눕니다. 꼬기 슬라이더는 끄는 즉시, 텐션 곡선 숫자는 배경을 깔아 겹치지 않으며, 첫 화면에서는 사이드바가 바로 반응합니다. 제목·카피를 고치면 <b>실시간 미러</b>로 오른쪽 피드가 서버 호출 없이 바로 바뀝니다.</p>
         <p style="margin-top:10px"><b>v3.8 — 메뉴마다 그 화면만</b>입니다. 아래쪽 메뉴(홈·작업실·기획·시사회·썸네일·미션)를 누르면 긴 한 페이지의 그 위치로 내려가던 방식에서, <b>해당 화면 하나만 열리는 방식</b>으로 바꿨습니다. 다른 도구는 숨겨져 스크롤해도 따라 나오지 않습니다. 홈은 <b>주제 한 줄 입력 · 편성 데스크 · 내 채널 맞추기</b>까지만 남기고, 오늘의 아이디어 3선은 <b>기획</b> 화면, 10개 도구·최근 작업·보관함은 <b>도구 모음</b> 화면으로 나눴습니다. 10개 도구·기획 작업실 4단계·채널 메모리·런다운·클라우드 작업실은 그대로입니다.</p>
         <p style="margin-top:10px"><b>v3.4 — 장르 12종과 맞춤 문법</b>입니다. 홈의 장르 칩이 <b>게임 · 일상·브이로그 · 테크·리뷰 · 정보·썰 · 요리·먹방 · 뷰티·패션 · 재테크·경제 · 운동·건강 · 여행·캠핑 · 반려동물 · 음악·창작 · 교육·공부</b> 12종과 <b>직접 입력</b>(자동차·육아·낚시 등)으로 늘었습니다. 고른 장르의 <b>클리셰 · 전용 검증 각도 · 촬영 포인트</b>가 아이디어 3선·S 런다운·01 갈증 레이더·03 시사회의 AI 프롬프트와 내장 엔진 양쪽에 들어가, 장르를 바꾸면 결과 각도가 확실히 달라집니다. <b>내 채널 프로필</b>에 기본 장르를 저장하면 홈과 도구가 그 장르로 시작합니다.</p>
@@ -4905,7 +4910,7 @@ body[data-tab="toolbox"] .ws-sub{display:none}
         <h3><span class="tagv">v4.0</span> 03 서버 AI · 장편 ACT · 실시간 미러 <span class="when">2026. 12. 2</span></h3>
         <ul>
           <li><b>🧠 03 시사회·썸네일·경쟁 피드</b> — 키워드 치환을 걷어내고 <b>서버 AI</b>가 실제 씬 번호를 인용한 혹평 3종과 수정 처방, 썸네일 A/B/C 카피, 경쟁 영상 2개, What-If 근거를 한 번에 만듭니다. 응답이 늦으면 <b>임시 초안</b> 배너로 분명히 알립니다.</li>
-          <li><b>🎬 장편 ACT 분할</b> — 20분 이상은 먼저 15~20분 단위 막 구조를 잡고, ACT마다 상세 씬·대본을 이어서 만듭니다. ACT 2부터는 직전 막 마지막 2씬과 미회수 떡밥을 함께 넘겨 서사가 끊기지 않습니다.</li>
+          <li><b>🎬 장편 ACT 분할</b> — <b>20~180분(최대 3시간)</b> 장편은 먼저 15~20분 단위 막 구조(최대 9막)를 잡고, ACT마다 상세 씬·대본을 이어서 만듭니다. ACT 2부터는 직전 막 마지막 2씬과 미회수 떡밥을 함께 넘겨 서사가 끊기지 않습니다.</li>
           <li><b>📊 분량 진행 바</b> — 현재 작성된 대본 글자 수와 목표(분×글자/분), 완료한 ACT 수를 한 줄로 보여 줍니다.</li>
           <li><b>👁️ 100% 로컬 실시간 미러</b> — 작업실에서 고치는 즉시 PC 홈 피드·모바일 390px·쇼츠 9:16 화면이 서버 호출 없이 이 기기 안에서만 바뀝니다. 프라이버시 칩과 ON/OFF, 모바일 ‘미러 보기’ 시트를 넣었습니다.</li>
           <li><b>🩺 수동 AI 진단</b> — 타이핑 중에는 아무것도 띄우지 않고, <b>지금 수정본 AI 진단받기</b>를 눌렀을 때만 클릭률·이탈 리스크 2줄과 수정 제안 1개를 받습니다.</li>
@@ -16547,7 +16552,7 @@ function flBindFlow(){
       const tw = $('#flTwist'); if (tw && String(tw.value) !== String(f.twists)) tw.value = f.twists;
       flRenderSteps(); flRenderIdeas(); flSave(); return;
     }
-    if (t.id === 'flMinCustom'){ const v = Math.max(1, Math.min(240, Number(t.value) || 60)); f.minutes = v; f.built = false; flRenderIdeas(); flRender(); flSave(); return; }
+    if (t.id === 'flMinCustom'){ const v = Math.max(1, Math.min(180, Number(t.value) || 60)); f.minutes = v; t.value = String(v); f.built = false; flRenderIdeas(); flRender(); flSave(); return; }
     if (t.id === 'flTitle'){ f.title = t.value.slice(0, 120); f.thumbFields = null; flSave(); flSyncScreening(f); if (f.localMirror !== false){ flRefreshThumbCopyDom(); flRenderFeed(); } flRenderMirror(); return; }
     if (t.id === 'flHook'){ f.hook = t.value.slice(0, 200); flSave(); flSyncScreening(f); flRenderMirror(); return; }
     if (t.id === 'flPersona'){ f.persona = t.value.slice(0, 80); flSave(); return; }

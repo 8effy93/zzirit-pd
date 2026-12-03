@@ -122,6 +122,16 @@ def static_checks():
     check("health capability json-mode", "json-mode" in api and "json-mode" in wrk)
     check("health capability act-table-guard", "act-table-guard" in api)
 
+    # E. 장편 180분 상한
+    check("길이 입력 max=180", 'id="flMinCustom" type="number" min="1" max="180"' in idx)
+    check("120·180분 선택 칩", 'data-flmin="120">120분' in idx and 'data-flmin="180">180분 최대' in idx)
+    check("180분 안내 문구", 'id="flMinNote"' in idx and "최대 180분(3시간)" in idx)
+    check("입력값 180분 클램프", "Math.min(180, Number(t.value) || 60)" in idx)
+    check("02 안내에 20~180분", "20~180분(최대 3시간)" in idx)
+    check("시사회 길이 입력 max=180", 'id="s-len" name="minutes" type="number" min="1" max="180"' in idx)
+    check("v4.0 소식에 20~180분", "20~180분(최대 180분·3시간)" in idx and "2단계 ACT 분할 엔진" in idx)
+    check("v4.0 본문에 최대 9막", "최대 9막" in idx)
+
 
 def parser_checks(base):
     print("\n[2] 브라우저 — 방어 파서 단위 검증")
@@ -317,6 +327,34 @@ def act_flow_check(base):
         b.close()
 
 
+def minutes_limit_check(base):
+    print("\n[6] 브라우저 — 장편 20~180분 상한 UI")
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--no-sandbox"])
+        ctx = b.new_context(viewport={"width": 1440, "height": 1000}, locale="ko-KR")
+        ctx.add_init_script("localStorage.setItem('pdstudio.v1', JSON.stringify({flow:{title:'테스트 장편', material:'테스트', minutes:60, tab:'idea', ideas:[{title:'테스트 장편'}]}}));")
+        pg = ctx.new_page()
+        pg.goto(base + "/index.html", wait_until="load")
+        pg.wait_for_timeout(1000)
+        pg.click('.ztab[data-tab="workspace"]')
+        pg.wait_for_timeout(500)
+        pg.click('#panel-flow .fl-tab[data-fltab="idea"]')
+        pg.wait_for_timeout(500)
+        check("길이 선택 줄 표시", pg.is_visible("#flMins"))
+        check("최대 180분 안내 표시", pg.is_visible("#flMinNote") and "최대 180분" in pg.inner_text("#flMinNote"))
+        pg.click('[data-flmin="180"]')
+        pg.wait_for_timeout(400)
+        check("180분 칩 선택", pg.input_value("#flMinCustom") == "180")
+        pg.fill("#flMinCustom", "181")
+        pg.dispatch_event("#flMinCustom", "change")
+        pg.wait_for_timeout(400)
+        check("직접 입력 181 → 180 클램프", pg.input_value("#flMinCustom") == "180")
+        check("120·180분 칩 표시", pg.is_visible('[data-flmin="120"]') and pg.is_visible('[data-flmin="180"]'))
+        pg.screenshot(path=os.path.join(SHOT_DIR, "zzirit-v421-minutes-180.png"))
+        ctx.close()
+        b.close()
+
+
 def main():
     httpd, port = start_server()
     base = "http://127.0.0.1:%d" % port
@@ -326,6 +364,7 @@ def main():
         ideas_flow_check(base)
         modal_check(base)
         act_flow_check(base)
+        minutes_limit_check(base)
     finally:
         httpd.shutdown()
     print("\n============================================================")

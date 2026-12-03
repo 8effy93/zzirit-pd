@@ -179,7 +179,7 @@ def desktop_checks(base):
         check("3안 생성", pg.locator("#flIdeas .fl-idea").count() == 3)
         check("생성 뒤 선택 카드 표시", pg.is_visible("#flPickedCard"))
         check("제목 자동 입력", MATERIAL in pg.input_value("#flTitle"), pg.input_value("#flTitle"))
-        check("길이 6칩 + 직접 입력", pg.locator("#flMins [data-flmin]").count() == 6 and pg.locator("#flMinCustom").count() == 1)
+        check("길이 8칩 + 직접 입력", pg.locator("#flMins [data-flmin]").count() == 8 and pg.locator("#flMinCustom").count() == 1)
         check("안내 문구에 선택 안 반영", "안 1" in pg.inner_text("#flPickedSub"), pg.inner_text("#flPickedSub"))
         pg.evaluate("document.getElementById('flIdeaAdv').open = true")
         pg.wait_for_timeout(200)
