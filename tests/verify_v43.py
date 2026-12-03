@@ -181,7 +181,7 @@ def main():
     base = "http://127.0.0.1:%d" % port
 
     print("[0] 소스 보존")
-    check("sw 캐시 4.3.1", "const VERSION = 'zziritpd-4.3.2'" in SW, SW[:120])
+    check("sw 캐시 4.3.1", "const VERSION = 'zziritpd-4.3.3'" in SW, SW[:120])
     check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in INDEX)
     check("푸터 v4.3", 'class="foot-ver">v4.3' in INDEX)
     for name, src in [("index.html", INDEX), ("_worker.js", WORKER), ("worker-api.js", WORKER_API), ("sw.js", SW)]:

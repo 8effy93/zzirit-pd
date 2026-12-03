@@ -62,7 +62,7 @@ def static_checks():
     wrk = open(os.path.join(ROOT, "_worker.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in idx)
-    check("sw.js zziritpd-4.3.2", "zziritpd-4.3.2" in sw)
+    check("sw.js zziritpd-4.3.3", "zziritpd-4.3.3" in sw)
     check("_worker.js version 3.7", "version: '4.2'" in wrk)
     check("_worker.js db 상태 필드", "db: await dbStatus(env)" in wrk)
     check("_worker.js capability cloud-sync", "cloud-sync" in wrk)
