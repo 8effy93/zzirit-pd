@@ -172,7 +172,7 @@
 | `_worker.js` | Pages **Advanced mode** 엔트리 — 같은 API를 `zzirit-pd.pages.dev/api/*`에서도 서비스(`tools/build_pages_worker.py`로 생성) |
 | `tools/build_pages_worker.py` | `worker-api.js` → `_worker.js` 변환 스크립트 |
 | `functions/api/*.js` | 같은 경로의 Pages Functions 사본(참고용 · Pages 직접 업로드는 컴파일하지 않음) |
-| `tests/verify_v43.py` | v4.3 테스트(통합 4단계 바·한 줄 툴바·03 탭 부풀음·06 버튼 잘림·개발자 용어 0건·배지 다이어트·`/api/yt/search` 실제 연동/캐시/폴백·390px, 85/85) |
+| `tests/verify_v43.py` | v4.3 테스트(통합 4단계 바·한 줄 툴바·03 탭 부풀음·06 버튼 잘림·개발자 용어 0건·배지 다이어트·`/api/yt/search` 실제 연동/키401 공개검색 폴백/캐시·390px, 93/93) |
 | `tests/verify_v422.py` | v4.2.2 마감 테스트(ACT 메타 씬 제거·모달 8개 불투명+뷰포트 중앙·설정 문구 교체·로그인 5회 실패 잠금·AI IP당 분당 12회·D1 SQL, 93/93) |
 | `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서·장편 180분 상한, 76/76) |
 | `tests/verify_v42.py` | v4.2 회귀 테스트(PC·모바일 4탭 IA·스튜디오 투트랙·빈 화면 탈출·작업실 4단계 스텝·폼 다이어트·용어 번역·도구 3그룹·채널 24시간 캐시·PD 메모 토스트·로그인 병합·보존 항목, 89/89) |
@@ -293,12 +293,12 @@
 - `.head-badges`의 반복 `LIVE` 배지(11개)와 대문 `LIVE` 표시를 없애고, `.panel-tags`는 점 없는 일반 배지로 바꿨습니다. 사이드바 `.idx.tag`(`CH`·`EP`·`S`·`F`·`ID`·`ALL`)는 숨기고 숫자 번호만 흐리게 남겼습니다.
 
 **5. 🎯 06 실제 유튜브 경쟁 썸네일**
-- `GET /api/yt/search?q=&n=3&pt=` — 검색 1회 + 통계 1회로 `{videoId,url,title,channelTitle,views,viewsText,duration,thumb,nextPageToken}`을 돌려줍니다. 쿼리·페이지 단위 **30분 캐시**(메모리 + Cache API)와 IP당 분당 20회 제한, 할당량 초과 시 `429 quota_exceeded`.
+- `GET /api/yt/search?q=&n=3&pt=` — ① YouTube Data API(검색 1회 + 통계 1회)로 `{videoId,url,title,channelTitle,views,viewsText,duration,thumb,nextPageToken}`을 돌려주고, 키가 막히거나(401/403) 할당량이 없으면 ② **공개 검색 경로(Innertube `youtubei/v1/search`)** 로 자동 전환해 같은 모양으로 돌려줍니다(`source: youtube-public-search`, `off:n` 페이지 토큰). 쿼리·페이지 단위 **30분 캐시**(메모리 + Cache API)와 IP당 분당 20회 제한, 양쪽 다 실패하면 502 `youtube_failed`, 할당량 초과는 429 `quota_exceeded`.
 - 클라이언트 `loadRivals()`가 3개를 받아 `#rivalsGrid`에 **경쟁 3 + 내 시안 1**(가운데)을 그리고, 모바일 홈 피드도 실제 썸네일 3 + 내 영상 1로 다시 그립니다. 실패하면 **“실시간 검색을 불러오지 못해 예시 카드를 표시합니다”** 안내와 함께 기존 예시 카드로 돌아갑니다.
 
 **6. ✅ 버전·테스트**
-- 푸터 `v4.3`, `APP_VERSION 'v4.3'`, `sw.js` `zziritpd-4.3.0`, `/api/health` capability `yt-search-rivals`·`ui-diet`·`creator-words`.
-- 신규 `tests/verify_v43.py` **85/85**. 기존 회귀: v4 89 · v11 53 · v20 44 · v21 63 · v22 29 · v23 67 · v30 80 · v31 87 · v32 106 · v33 152 · v34 221 · v35 104 · v36 132 · v37 114 · v38 157 · v39 107 · v40 133 · v41 75 · v42 89 · v421 76 · v422 93 + **v43 85 = 2,156항목 전체 통과**.
+- 푸터 `v4.3`, `APP_VERSION 'v4.3'`, `sw.js` `zziritpd-4.3.0`, `/api/health` capability `yt-search-rivals`·`yt-search-innertube`·`ui-diet`·`creator-words`.
+- 신규 `tests/verify_v43.py` **93/93**. 기존 회귀: v4 89 · v11 53 · v20 44 · v21 63 · v22 29 · v23 67 · v30 80 · v31 87 · v32 106 · v33 152 · v34 221 · v35 104 · v36 132 · v37 114 · v38 157 · v39 107 · v40 133 · v41 75 · v42 89 · v421 76 · v422 93 + **v43 93 = 2,164항목 전체 통과**.
 
 ## 업데이트 노트 (v4.2, 2026-12-03)
 

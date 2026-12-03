@@ -1977,6 +1977,65 @@ function ytDurationText(iso) {
   return h ? (h + ':' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0')) : (mm + ':' + String(ss).padStart(2, '0'));
 }
 
+async function innertubeSearch(q) {
+  /* v4.3 · 키 없이도 실제 유튜브 검색 결과를 얻는 공개 경로(WEB 클라이언트).
+     Data API 키가 막히거나(401/403) 할당량이 없을 때 이 경로로 이어 받는다. */
+  try {
+    const res = await fetch('https://www.youtube.com/youtubei/v1/search?prettyPrint=false', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'user-agent': UA,
+        'origin': 'https://www.youtube.com',
+        'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8',
+      },
+      body: JSON.stringify({
+        context: { client: { clientName: 'WEB', clientVersion: '2.20240304.00.00', hl: 'ko', gl: 'KR' } },
+        query: q,
+      }),
+      cf: { cacheTtl: YT_SEARCH_TTL, cacheEverything: true },
+    });
+    if (!res.ok) return { items: [], reason: 'HTTP ' + res.status };
+    const data = await res.json().catch(() => ({}));
+    const secs = (((data.contents || {}).twoColumnSearchResultsRenderer || {}).primaryContents || {}).sectionListRenderer;
+    const list = (secs && secs.contents) || [];
+    const items = [];
+    list.forEach((sec) => {
+      ((sec.itemSectionRenderer || {}).contents || []).forEach((it) => {
+        const v = it.videoRenderer;
+        if (!v || !v.videoId) return;
+        const titleRuns = ((v.title || {}).runs || []);
+        const title = cleanText(titleRuns.length ? titleRuns.map((x) => x.text || '').join('') : ((v.title || {}).simpleText || ''), 120);
+        const owner = (((v.ownerText || {}).runs || [])[0] || {}).text || (((v.longBylineText || {}).runs || [])[0] || {}).text || '';
+        const viewRaw = String(((v.viewCountText || {}).simpleText) || (((v.shortViewCountText || {}).simpleText) || ''));
+        const mMan = viewRaw.match(/([\d,.]+)\s*만/);
+        const mEok = viewRaw.match(/([\d,.]+)\s*억/);
+        const mNum = viewRaw.replace(/[^\d]/g, '');
+        let views = mNum ? parseInt(mNum, 10) : 0;
+        if (mMan) views = Math.round(parseFloat(mMan[1].replace(/,/g, '')) * 10000);
+        if (mEok) views = Math.round(parseFloat(mEok[1].replace(/,/g, '')) * 100000000);
+        items.push({
+          videoId: v.videoId,
+          url: 'https://www.youtube.com/watch?v=' + v.videoId,
+          title,
+          channelTitle: cleanText(owner, 60),
+          channelId: '',
+          publishedAt: '',
+          publishedText: cleanText(((v.publishedTimeText || {}).simpleText || ''), 20),
+          thumb: 'https://i.ytimg.com/vi/' + v.videoId + '/mqdefault.jpg',
+          thumbHq: 'https://i.ytimg.com/vi/' + v.videoId + '/hqdefault.jpg',
+          views,
+          viewsText: views >= 10000 ? (Math.round(views / 10000) + '만회') : (views >= 1000 ? (Math.round(views / 1000) + '천회') : (views ? views + '회' : '조회수 비공개')),
+          duration: cleanText(((v.lengthText || {}).simpleText || ''), 12),
+        });
+      });
+    });
+    return { items, reason: items.length ? '' : 'empty' };
+  } catch (e) {
+    return { items: [], reason: e.message || 'innertube error' };
+  }
+}
+
 async function handleYtSearch(request, env) {
   const apiKey = (env && env.YOUTUBE_API_KEY) || '';
   const u = new URL(request.url);
@@ -1984,9 +2043,7 @@ async function handleYtSearch(request, env) {
   if (!q) return jsonResponse({ ok: false, code: 'missing_query', error: '검색어가 비어 있습니다.' }, 400);
   const n = Math.min(6, Math.max(3, parseInt(u.searchParams.get('n') || '3', 10) || 3));
   const pt = cleanText(u.searchParams.get('pt') || '', 180);
-  if (!apiKey) {
-    return jsonResponse({ ok: false, code: 'no_youtube_key', error: '지금은 실시간 검색을 쓸 수 없습니다.' }, 501);
-  }
+  const off = /^off:(\d+)$/.test(pt) ? Math.max(0, parseInt(pt.slice(4), 10) || 0) : 0;
 
   const memKey = q.toLowerCase() + '|' + n + '|' + pt;
   const cacheKey = new Request('https://yt-search.zzirit-pd.invalid/' + encodeURIComponent(memKey), { method: 'GET' });
@@ -2004,66 +2061,93 @@ async function handleYtSearch(request, env) {
     }
   } catch (_) { /* 캐시 없이 진행 */ }
 
-  let searchPath = 'search?part=snippet&type=video&order=relevance&maxResults=' + n +
-    '&regionCode=KR&relevanceLanguage=ko&q=' + encodeURIComponent(q) +
-    '&key=' + encodeURIComponent(apiKey);
-  if (pt) searchPath += '&pageToken=' + encodeURIComponent(pt);
-  const s = await ytJson(searchPath, apiKey, YT_SEARCH_TTL);
-  if (!s.ok) {
-    const reason = s.data && s.data.error && (s.data.error.errors || [])[0] && s.data.error.errors[0].reason;
-    const quota = reason === 'quotaExceeded';
-    return jsonResponse({
-      ok: false,
-      code: quota ? 'quota_exceeded' : 'youtube_failed',
-      error: quota
-        ? '오늘 검색 할당량이 다 찼습니다. 잠시 뒤 다시 시도하면 실제 영상으로 바꿔 줍니다.'
-        : ('유튜브 검색에 실패했습니다. ' + ((s.data && s.data.error && s.data.error.message) || ('HTTP ' + s.status))),
-    }, quota ? 429 : 502);
-  }
-  const rawItems = (s.data.items || []).filter((it) => it && it.id && it.id.videoId).slice(0, n);
-  const ids = rawItems.map((it) => it.id.videoId);
+  let items = [];
+  let source = '';
+  let nextPageToken = '';
+  let dataApiError = '';
 
-  /* 조회수·길이는 search 응답에 없으므로 videos 한 번 더(1 unit) */
-  const stats = {};
-  if (ids.length) {
-    const v = await ytJson('videos?part=statistics,contentDetails&id=' + ids.join(',') + '&key=' + encodeURIComponent(apiKey), apiKey, YT_SEARCH_TTL);
-    if (v.ok && Array.isArray(v.data.items)) {
-      v.data.items.forEach((it) => {
-        if (!it || !it.id) return;
-        const st = it.statistics || {};
-        const cd = it.contentDetails || {};
-        stats[it.id] = { views: Number(st.viewCount || 0), duration: ytDurationText(cd.duration) };
+  /* ① YouTube Data API (키가 있으면) */
+  if (apiKey) {
+    let searchPath = 'search?part=snippet&type=video&order=relevance&maxResults=' + n +
+      '&regionCode=KR&relevanceLanguage=ko&q=' + encodeURIComponent(q) +
+      '&key=' + encodeURIComponent(apiKey);
+    if (pt && !/^off:/.test(pt)) searchPath += '&pageToken=' + encodeURIComponent(pt);
+    const s = await ytJson(searchPath, apiKey, YT_SEARCH_TTL);
+    if (s.ok) {
+      const rawItems = (s.data.items || []).filter((it) => it && it.id && it.id.videoId).slice(0, n);
+      const ids = rawItems.map((it) => it.id.videoId);
+      const stats = {};
+      if (ids.length) {
+        /* 조회수·길이는 search 응답에 없으므로 videos 한 번 더(1 unit) */
+        const v = await ytJson('videos?part=statistics,contentDetails&id=' + ids.join(',') + '&key=' + encodeURIComponent(apiKey), apiKey, YT_SEARCH_TTL);
+        if (v.ok && Array.isArray(v.data.items)) {
+          v.data.items.forEach((it) => {
+            if (!it || !it.id) return;
+            const st = it.statistics || {};
+            const cd = it.contentDetails || {};
+            stats[it.id] = { views: Number(st.viewCount || 0), duration: ytDurationText(cd.duration) };
+          });
+        }
+      }
+      items = rawItems.map((it) => {
+        const sn = it.snippet || {};
+        const id = it.id.videoId;
+        const st = stats[id] || {};
+        const views = Number(st.views || 0);
+        return {
+          videoId: id,
+          url: 'https://www.youtube.com/watch?v=' + id,
+          title: cleanText(sn.title, 120),
+          channelTitle: cleanText(sn.channelTitle, 60),
+          channelId: String(sn.channelId || ''),
+          publishedAt: String(sn.publishedAt || ''),
+          thumb: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg',
+          thumbHq: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
+          views,
+          viewsText: views >= 10000 ? (Math.round(views / 10000) + '만회') : (views >= 1000 ? (Math.round(views / 1000) + '천회') : (views ? views + '회' : '조회수 비공개')),
+          duration: st.duration || '',
+        };
       });
+      if (items.length) {
+        source = 'youtube-data-api · search';
+        nextPageToken = (s.data && s.data.nextPageToken) || '';
+      }
+    } else {
+      const reason = s.data && s.data.error && (s.data.error.errors || [])[0] && s.data.error.errors[0].reason;
+      dataApiError = (s.data && s.data.error && s.data.error.message) || ('HTTP ' + s.status);
+      if (reason === 'quotaExceeded') dataApiError = 'quota';
     }
   }
 
-  const items = rawItems.map((it) => {
-    const sn = it.snippet || {};
-    const id = it.id.videoId;
-    const st = stats[id] || {};
-    const views = Number(st.views || 0);
-    return {
-      videoId: id,
-      url: 'https://www.youtube.com/watch?v=' + id,
-      title: cleanText(sn.title, 120),
-      channelTitle: cleanText(sn.channelTitle, 60),
-      channelId: String(sn.channelId || ''),
-      publishedAt: String(sn.publishedAt || ''),
-      thumb: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg',
-      thumbHq: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
-      views,
-      viewsText: views >= 10000 ? (Math.round(views / 10000) + '만회') : (views >= 1000 ? (Math.round(views / 1000) + '천회') : (views ? views + '회' : '조회수 비공개')),
-      duration: st.duration || '',
-    };
-  });
+  /* ② 공개 검색 경로(Innertube) — 키가 막혔거나 없을 때 */
+  if (!items.length) {
+    const it = await innertubeSearch(q);
+    if (it.items.length) {
+      items = it.items.slice(off, off + n);
+      source = 'youtube-public-search';
+      nextPageToken = (off + n) < it.items.length ? ('off:' + (off + n)) : '';
+    } else if (dataApiError === 'quota') {
+      return jsonResponse({
+        ok: false,
+        code: 'quota_exceeded',
+        error: '오늘 검색 할당량이 다 찼습니다. 잠시 뒤 다시 시도하면 실제 영상으로 바꿔 줍니다.',
+      }, 429);
+    } else {
+      return jsonResponse({
+        ok: false,
+        code: 'youtube_failed',
+        error: '유튜브 검색에 실패했습니다. ' + (it.reason || dataApiError || ''),
+      }, 502);
+    }
+  }
 
   const body = {
     ok: true,
-    source: 'youtube-data-api · search',
+    source,
     query: q,
     fetchedAt: new Date().toISOString(),
     items,
-    nextPageToken: (s.data && s.data.nextPageToken) || '',
+    nextPageToken,
   };
   try {
     YT_SEARCH_MEM.set(memKey, { at: Date.now(), body });
@@ -2539,7 +2623,7 @@ async function handleApi(request, env) {
         'json-mode', 'json-repair', 'json-mode-fallback', 'act-table-guard', 'modal-backdrop', 'news-v41-v40', 'minutes-180-cap',
         'four-tab-ia', 'workspace-steps', 'yt-cache-24h', 'empty-state-escape', 'form-diet',
         'act-meta-scene-filter', 'modal-viewport-center', 'ai-ip-ratelimit', 'login-lockout',
-        'yt-search-rivals', 'ui-diet', 'creator-words'],
+        'yt-search-rivals', 'yt-search-innertube', 'ui-diet', 'creator-words'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,

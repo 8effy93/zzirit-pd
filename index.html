@@ -12273,7 +12273,7 @@ function rivalsAgo(iso){
   return Math.max(1, Math.floor(ms / 3600000)) + '시간 전';
 }
 function rivalComp(it){
-  return { t: it.title, c: it.channelTitle, v: it.viewsText || '', a: rivalsAgo(it.publishedAt), d: it.duration || '', img: it.thumb, url: it.url, col: '#5A9BFF', real: true };
+  return { t: it.title, c: it.channelTitle, v: it.viewsText || '', a: it.publishedText || rivalsAgo(it.publishedAt), d: it.duration || '', img: it.thumb, url: it.url, col: '#5A9BFF', real: true };
 }
 function rivalsNote(text, warn){
   const el = $('#rivalsNote');

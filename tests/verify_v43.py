@@ -93,6 +93,25 @@ async (mode) => {
     if (mode === 'quota') {
       return new Response(JSON.stringify({ error: { message: 'quota', errors: [{ reason: 'quotaExceeded' }] } }), { status: 403, headers: { 'content-type': 'application/json' } });
     }
+    if (mode === 'api401' && url.indexOf('/youtube/v3/search') >= 0) {
+      return new Response(JSON.stringify({ error: { message: 'API keys are not supported by this API.', errors: [{ reason: 'authError' }] } }), { status: 401, headers: { 'content-type': 'application/json' } });
+    }
+    if (mode === 'api401' && url.indexOf('/youtubei/v1/search') >= 0) {
+      const mk = (id, title, ch, views, len, ago) => ({ videoRenderer: { videoId: id,
+        title: { runs: [{ text: title }] }, ownerText: { runs: [{ text: ch }] },
+        viewCountText: { simpleText: views }, lengthText: { simpleText: len }, publishedTimeText: { simpleText: ago } } });
+      return new Response(JSON.stringify({ contents: { twoColumnSearchResultsRenderer: { primaryContents: { sectionListRenderer: { contents: [
+        { itemSectionRenderer: { contents: [
+          mk('innertube001', '24시 빨래방 실제 검색 1', '공개검색채널', '조회수 1,234,567회', '11:11', '3일 전'),
+          mk('innertube002', '24시 빨래방 실제 검색 2', '공개검색채널2', '조회수 9,876회', '7:07', '2주 전'),
+          mk('innertube003', '24시 빨래방 실제 검색 3', '공개검색채널3', '조회수 42회', '2:02', '1개월 전'),
+          mk('innertube004', '24시 빨래방 실제 검색 4', '공개검색채널4', '조회수 5,000회', '5:05', '1년 전')
+        ] } }
+      ] } } } } }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    if (mode === 'bothfail') {
+      return new Response(JSON.stringify({ error: { message: 'nope', errors: [{ reason: 'authError' }] } }), { status: 401, headers: { 'content-type': 'application/json' } });
+    }
     if (url.indexOf('/youtube/v3/search') >= 0) {
       return new Response(JSON.stringify({
         items: [
@@ -115,10 +134,11 @@ async (mode) => {
     return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
   };
   try {
-    const q = encodeURIComponent('24시 빨래방');
+    const q = encodeURIComponent('24시 빨래방' + (mode && mode !== 'ok' ? ' ' + mode : ''));
     const req = new Request('https://zzirit.pages.dev/api/yt/search?q=' + q + '&n=3');
     const res = await __W.handleApi(req, { YOUTUBE_API_KEY: 'test-key' });
     const body = await res.json();
+    const callsFirst = seen.length;
     // 같은 요청은 메모리 캐시로 두 번째 호출에서 유튜브를 다시 부르지 않는다
     const res2 = await __W.handleApi(new Request('https://zzirit.pages.dev/api/yt/search?q=' + q + '&n=3'), { YOUTUBE_API_KEY: 'test-key' });
     const body2 = await res2.json();
@@ -130,7 +150,7 @@ async (mode) => {
       status: res.status, body, body2,
       emptyStatus: empty.status, emptyBody,
       noKeyStatus: noKey.status, noKeyBody,
-      calls: seen.length,
+      calls: seen.length, callsFirst, seen,
       cap: __W.RL_CAP['/api/yt/search'],
       ttl: __W.YT_SEARCH_TTL,
       dur: [__W.ytDurationText('PT12M4S'), __W.ytDurationText('PT1H2M3S'), __W.ytDurationText('PT9M41S')]
@@ -172,6 +192,7 @@ def main():
     check("검색 캐시 TTL 상수", "YT_SEARCH_TTL = 1800" in WORKER_API)
     check("검색 rate limit 20", "'/api/yt/search': 20" in WORKER_API)
     check("health capability yt-search-rivals", "yt-search-rivals" in WORKER_API and "yt-search-rivals" in WORKER)
+    check("공개 검색 폴백 탑재", "innertubeSearch" in WORKER_API and "innertubeSearch" in WORKER and "yt-search-innertube" in WORKER)
     check("통합 단계 바 마크업", 'class="ws-bar"' in INDEX or "bar.className = 'ws-bar'" in INDEX)
 
     with sync_playwright() as p:
@@ -336,11 +357,21 @@ def main():
         check("다음 페이지 토큰", res["body"].get("nextPageToken") == "NEXTPAGE", res["body"].get("nextPageToken"))
         check("duration 파서(초/분/시)", res["dur"] == ["12:04", "1:02:03", "9:41"], res["dur"])
         check("두 번째 호출은 캐시", len(res["body2"].get("items", [])) == 3 and res["body2"].get("cached") in ("memory", "edge"), res["body2"].get("cached"))
-        check("유튜브 호출 2회(검색+통계)만", res["calls"] == 2, res["calls"])
+        check("첫 요청은 유튜브 호출 2회(검색+통계)만", res["callsFirst"] == 2, res.get("seen"))
         check("빈 검색어 400", res["emptyStatus"] == 400 and res["emptyBody"].get("code") == "missing_query", res["emptyBody"])
-        check("키 없으면 501", res["noKeyStatus"] == 501 and res["noKeyBody"].get("code") == "no_youtube_key", res["noKeyBody"])
+        check("키 없으면 공개 검색으로 시도(501 아님)", res["noKeyStatus"] in (200, 502), res["noKeyBody"])
         check("rate limit 상수 20", res["cap"] == 20, res["cap"])
         check("캐시 TTL 30분", res["ttl"] == 1800, res["ttl"])
+        fb = pg.evaluate(JS_YT_SEARCH, "api401")
+        check("키 401이면 공개 검색으로 이어 받음", fb["status"] == 200 and fb["body"].get("source") == "youtube-public-search", [fb["status"], fb["body"].get("source")])
+        check("공개 검색도 3개", len(fb["body"].get("items", [])) == 3, len(fb["body"].get("items", [])))
+        ic = (fb["body"].get("items") or [{}])[0]
+        check("공개 검색 썸네일·제목", ic.get("thumb", "").endswith("/innertube001/mqdefault.jpg") and "실제 검색 1" in (ic.get("title") or ""), ic)
+        check("공개 검색 조회수 표기", ic.get("viewsText") == "123만회", ic.get("viewsText"))
+        check("공개 검색 상대 시간", any(x.get("publishedText") == "3일 전" for x in fb["body"]["items"]), [x.get("publishedText") for x in fb["body"]["items"]])
+        check("공개 검색 다음 페이지 off 토큰", fb["body"].get("nextPageToken") == "off:3", fb["body"].get("nextPageToken"))
+        bf = pg.evaluate(JS_YT_SEARCH, "bothfail")
+        check("둘 다 실패하면 502", bf["status"] == 502 and bf["body"].get("code") == "youtube_failed", [bf["status"], bf["body"].get("code")])
         q = pg.evaluate(JS_YT_QUOTA)
         check("할당량 초과 429", q["status"] == 429 and q["body"].get("code") == "quota_exceeded", q)
         check("할당량 안내 문구", "할당량" in (q["body"].get("error") or ""), q["body"].get("error"))
