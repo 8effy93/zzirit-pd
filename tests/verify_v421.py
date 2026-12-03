@@ -81,12 +81,13 @@ def static_checks():
 
     # A. JSON 파싱
     check("worker 방어 파서", all(x in api for x in ["function repairJsonText", "function jsonSlices", "function parseJsonLoose", "function jsonItems"]))
+    check("JSON 모드 400 시 기존 방식 재시도", "res.status === 400 && opts.json" in api and "res = await send(false)" in api)
     check("worker parseIdeaItems가 방어 파서 사용", "jsonItems(parseJsonLoose(text))" in api)
     check("client 방어 파서", all(x in idx for x in ["function repairJsonText", "function jsonSlices", "function parseJsonLoose", "function jsonItems"]))
     check("client parseIdeaJson가 방어 파서 사용", "jsonItems(parseJsonLoose(text))" in idx)
     check("client flParseJsonArr가 방어 파서 사용", "jsonItems(parseJsonLoose(text))" in idx)
     check("responseMimeType application/json (worker)", "responseMimeType: 'application/json'" in api and "responseMimeType: 'application/json'" in wrk)
-    check("JSON 모드는 요청할 때만(호환)", "opts.json ? { responseMimeType: 'application/json' } : {}" in api)
+    check("JSON 모드는 요청할 때만(호환)", "useJson ? { responseMimeType: 'application/json' } : {}" in api)
     check("kind=ideas → JSON 모드", "body.json === true || kind === 'ideas'" in api)
     check("client json 플래그 전송", "json: o.json === true" in idx)
     check("#ideas 요청 json:true", "kind: 'ideas', budgetMs: 45000, json: true" in idx)
@@ -120,6 +121,7 @@ def static_checks():
     check("YOUTUBE_API_KEY 화면 0건", "YOUTUBE_API_KEY" not in idx)
     check("공통 모달 8개 동일 클래스", idx.count('class="modal-back"') >= 8)
     check("health capability json-mode", "json-mode" in api and "json-mode" in wrk)
+    check("health capability json-mode-fallback", "json-mode-fallback" in api and "json-mode-fallback" in wrk)
     check("health capability act-table-guard", "act-table-guard" in api)
 
     # E. 장편 180분 상한

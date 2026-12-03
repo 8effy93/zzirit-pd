@@ -165,7 +165,7 @@
 | `_worker.js` | Pages **Advanced mode** 엔트리 — 같은 API를 `zzirit-pd.pages.dev/api/*`에서도 서비스(`tools/build_pages_worker.py`로 생성) |
 | `tools/build_pages_worker.py` | `worker-api.js` → `_worker.js` 변환 스크립트 |
 | `functions/api/*.js` | 같은 경로의 Pages Functions 사본(참고용 · Pages 직접 업로드는 컴파일하지 않음) |
-| `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서·장편 180분 상한, 71/71) |
+| `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서·장편 180분 상한, 73/73) |
 | `tests/verify_v42.py` | v4.2 회귀 테스트(PC·모바일 4탭 IA·스튜디오 투트랙·빈 화면 탈출·작업실 4단계 스텝·폼 다이어트·용어 번역·도구 3그룹·채널 24시간 캐시·PD 메모 토스트·로그인 병합·보존 항목, 89/89) |
 | `tests/verify_v41.py` | v4.1 회귀 테스트(ACT 이어쓰기·예전 기획 복구·게이지 애니메이션·390px 겹침·진단 버튼 탭바 위·진단 로딩/실패 문구·토글 1회·55초 아이디어 대기, 75/75) |
 | `tests/verify_v40.py` | v4.0 회귀 테스트(03 서버 AI 패키지·ACT 분할·맥락 주입·로컬 미러 3뷰·수동 진단, 133/133) |
@@ -298,7 +298,7 @@
 
 **1. 🔄 #ideas 다시 뽑기 AI 응답 파싱**
 - `repairJsonText`·`jsonSlices`·`parseJsonLoose`·`jsonItems`를 worker와 클라이언트에 같은 규칙으로 넣었습니다. 코드블록(```json), 앞뒤 부연 설명, 잘린 배열, 후행 쉼표, 모델이 흔히 내는 잘못된 이스케이프(`\'`)가 섞여도 `{`~`}` 또는 `[`~`]`만 골라 읽습니다. 객체 래퍼(`{"ideas":[…]}`)도 인식합니다.
-- #ideas 요청은 `json: true`로 보내고, worker `geminiChain`이 그때만 `generationConfig.responseMimeType: "application/json"`을 붙입니다(다른 요청은 기존과 동일). 서버의 중복 각도 검사도 같은 파서를 쓰므로, 파싱 실패로 검사가 0건이 되던 문제도 함께 사라졌습니다.
+- #ideas 요청은 `json: true`로 보내고, worker `geminiChain`이 그때만 `generationConfig.responseMimeType: "application/json"`을 붙입니다(다른 요청은 기존과 동일). 이 옵션을 모르는 모델이 400을 내면 같은 모델·키로 기존 방식 1회 재시도합니다. 서버의 중복 각도 검사도 같은 파서를 쓰므로, 파싱 실패로 검사가 0건이 되던 문제도 함께 사라졌습니다.
 
 **2. 🎬 02 ACT 이어쓰기 마크다운 표 차단**
 - ACT 프롬프트에 "마크다운 표(| 기존 클리셰 | 폐기 이유 |, |---|---|)·‘비교 및 폐기 사유’ 메타 설명 금지, 모든 값은 한 줄" 규칙을 넣었습니다.
@@ -316,8 +316,8 @@
 
 **6. ✅ 버전·테스트**
 - `sw.js` 캐시 `zziritpd-4.2.1`(화면 버전은 v4.2 유지). `/api/health` capability에 `json-mode`·`json-repair`·`act-table-guard`·`modal-backdrop`·`news-v41-v40` 추가.
-- `tests/verify_v421.py` 신규 **71/71** — 방어 파서 단위(코드블록·부연·`\'`·객체 래퍼·잘린 배열·표 제거), #ideas UI 모의 응답 3안 표시·폴백 없음·`json:true`, 설정 모달 계산 스타일·소식 순서, ACT 모의 응답의 표 0건·`stripTables:true`, 180분 칩·입력 클램프·안내 문구를 검증합니다.
-- 전체 회귀 **1,973항목 통과** (1,902 + 71).
+- `tests/verify_v421.py` 신규 **73/73** — 방어 파서 단위(코드블록·부연·`\'`·객체 래퍼·잘린 배열·표 제거), #ideas UI 모의 응답 3안 표시·폴백 없음·`json:true`, 설정 모달 계산 스타일·소식 순서, ACT 모의 응답의 표 0건·`stripTables:true`, 180분 칩·입력 클램프·안내 문구를 검증합니다.
+- 전체 회귀 **1,975항목 통과** (1,902 + 73).
 
 ## 업데이트 노트 (v4.1, 2026-12-03)
 

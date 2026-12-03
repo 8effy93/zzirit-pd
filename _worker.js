@@ -423,7 +423,7 @@ async function geminiChain(apiKeys, modelCandidates, opts) {
     for (let ki = 0; ki < apiKeys.length; ki++) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKeys[ki])}`;
       try {
-        const res = await fetch(endpoint, {
+        const send = (useJson) => fetch(endpoint, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
@@ -431,11 +431,14 @@ async function geminiChain(apiKeys, modelCandidates, opts) {
             systemInstruction: { role: 'system', parts: [{ text: systemText }] },
             generationConfig: Object.assign(
               { temperature, maxOutputTokens: maxOut },
-              opts.json ? { responseMimeType: 'application/json' } : {}
+              useJson ? { responseMimeType: 'application/json' } : {}
             ),
           }),
         });
         keyTried++;
+        let res = await send(Boolean(opts.json));
+        /* JSON 모드를 모르는 모델이 400을 내면 같은 모델로 기존 방식 1회 재시도 */
+        if (!res.ok && res.status === 400 && opts.json) res = await send(false);
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
           const text = (data?.candidates?.[0]?.content?.parts || [])
@@ -2243,7 +2246,7 @@ async function handleApi(request, env) {
       capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror',
         'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis',
         'act-legacy-recover', 'mirror-fit-height', 'diag-loading-state', 'ideas-55s',
-        'json-mode', 'json-repair', 'act-table-guard', 'modal-backdrop', 'news-v41-v40',
+        'json-mode', 'json-repair', 'json-mode-fallback', 'act-table-guard', 'modal-backdrop', 'news-v41-v40', 'minutes-180-cap',
         'four-tab-ia', 'workspace-steps', 'yt-cache-24h', 'empty-state-escape', 'form-diet'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
