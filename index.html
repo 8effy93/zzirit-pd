@@ -2527,6 +2527,14 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .ztab:hover{border-color:var(--line);background:var(--surface-2)}
 .ztab[aria-selected="true"]{background:var(--accent-soft);border-color:rgba(161,146,255,.42);box-shadow:inset 0 0 0 1px rgba(161,146,255,.12)}
 .ztab[aria-selected="true"] b{color:var(--text)}
+/* 4탭 아래 바로가기는 한 줄 인덱스로 가볍게 */
+.rail .nav-item{padding:5px 8px;gap:8px;border-radius:9px}
+.rail .nav-item .ico{width:23px;height:23px;flex-basis:23px;border-radius:7px}
+.rail .nav-item .ico .ic{width:13px;height:13px}
+.rail .nav-item .lbl i{display:none}
+.rail .nav-item .lbl b{font-size:11.8px}
+.rail .nav-sec{padding:11px 9px 4px;font-size:9px}
+.rail .nav-item .idx{font-size:8.5px}
 
 .studio-status{display:flex;align-items:center;gap:9px;padding:0 0 14px;flex-wrap:wrap}
 .ss-beta{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--accent);border:1px solid rgba(161,146,255,.34);background:var(--accent-soft);border-radius:999px;padding:3px 8px}
@@ -2898,8 +2906,8 @@ body[data-tab="toolbox"] .ws-sub{display:none}
               <button type="button" role="tab" data-ht-group="verify" aria-selected="false">검증·복기</button>
             </div>
           </div>
-          <div class="ht-grid" id="homeToolGrid"></div>
           <button class="ht-sample" id="homeSampleBtnM" type="button">10초 만에 샘플 기획안 구경하기</button>
+          <div class="ht-grid" id="homeToolGrid"></div>
           <button class="ht-all" type="button" data-nav="toolbox">도구함 전체 보기 →</button>
         </section>
 
