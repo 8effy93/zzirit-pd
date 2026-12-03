@@ -297,7 +297,7 @@
 - 클라이언트 `loadRivals()`가 3개를 받아 `#rivalsGrid`에 **경쟁 3 + 내 시안 1**(가운데)을 그리고, 모바일 홈 피드도 실제 썸네일 3 + 내 영상 1로 다시 그립니다. 실패하면 **“실시간 검색을 불러오지 못해 예시 카드를 표시합니다”** 안내와 함께 기존 예시 카드로 돌아갑니다.
 
 **6. ✅ 버전·테스트**
-- 푸터 `v4.3`, `APP_VERSION 'v4.3'`, `sw.js` `zziritpd-4.3.0`, `/api/health` capability `yt-search-rivals`·`yt-search-innertube`·`ui-diet`·`creator-words`.
+- 푸터 `v4.3`, `APP_VERSION 'v4.3'`, `sw.js` `zziritpd-4.3.1`, `/api/health` capability `yt-search-rivals`·`yt-search-innertube`·`ui-diet`·`creator-words`.
 - 신규 `tests/verify_v43.py` **93/93**. 기존 회귀: v4 89 · v11 53 · v20 44 · v21 63 · v22 29 · v23 67 · v30 80 · v31 87 · v32 106 · v33 152 · v34 221 · v35 104 · v36 132 · v37 114 · v38 157 · v39 107 · v40 133 · v41 75 · v42 89 · v421 76 · v422 93 + **v43 93 = 2,164항목 전체 통과**.
 
 ## 업데이트 노트 (v4.2, 2026-12-03)
