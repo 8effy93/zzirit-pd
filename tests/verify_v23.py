@@ -277,7 +277,7 @@ def run():
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
         check("푸터 버전 v3.6", "v4.3" in pg.inner_text(".foot-ver"))
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("서비스워커 캐시 zziritpd-4.3.3", "zziritpd-4.3.3" in sw)
+        check("서비스워커 캐시 zziritpd-4.3.4", "zziritpd-4.3.4" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
         check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in html)
         pg.click("[data-news]")

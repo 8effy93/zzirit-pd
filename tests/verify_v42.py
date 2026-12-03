@@ -74,7 +74,7 @@ def static_checks():
 
     check("APP_VERSION v4.3", "const APP_VERSION = 'v4.3'" in idx)
     check("푸터 v4.3", 'class="foot-ver">v4.3 · PWA' in idx)
-    check("sw.js zziritpd-4.3.3", "const VERSION = 'zziritpd-4.3.3'" in sw)
+    check("sw.js zziritpd-4.3.4", "const VERSION = 'zziritpd-4.3.4'" in sw)
     check("_worker.js version 4.2", "version: '4.2'" in wrk)
     check("worker-api.js version 4.2", "version: '4.2'" in api)
     check("신규 capability 5종",
