@@ -17790,7 +17790,7 @@ const PWA = (function(){
         : (IS_IOS ? '아이폰은 Safari의 공유 버튼에서 홈 화면에 추가합니다.'
                   : '아래 방법으로 홈 화면에 추가하면 앱처럼 열립니다.');
     }
-    const m = el('installModal'); if (m) m.hidden = false;
+    const m = el('installModal'); if (m) flShowModal(m);
     syncUI();
   }
   function closeInstall(){ const m = el('installModal'); if (m) m.hidden = true; }
@@ -17811,7 +17811,7 @@ const PWA = (function(){
     openInstall();
   }
 
-  function openLegal(){ const m = el('legalModal'); if (m) m.hidden = false; }
+  function openLegal(){ const m = el('legalModal'); if (m) flShowModal(m); }
   function closeLegal(){ const m = el('legalModal'); if (m) m.hidden = true; }
 
   /* 오프라인 캐시가 실제로 준비됐는지 알려주는 진단 */
