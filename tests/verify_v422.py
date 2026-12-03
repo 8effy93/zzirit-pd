@@ -200,6 +200,7 @@ async () => {
   const otherIp = await api.aiRateLimit(zzPost('/api/generate', { prompt: 'x' }, '192.0.2.45'), env);
   const notAi = await api.aiRateLimit(zzPost('/api/auth/login', { username: 'a', password: 'b' }, ip), env);
   const healthExempt = await api.aiRateLimit(zzPost('/api/generate?health=1', { prompt: 'x' }, ip), env);
+  const getExempt = await api.aiRateLimit(zzGet('/api/generate', ip), env);
   const studioSeq = [];
   for (let i = 0; i < 13; i++) {
     const r = await api.aiRateLimit(zzPost('/api/studio/package', {}, ip), env);
@@ -216,7 +217,7 @@ async () => {
   const healthBody = await health.json();
 
   return {
-    seq: seq, otherIp: otherIp, notAi: notAi, healthExempt: healthExempt,
+    seq: seq, otherIp: otherIp, notAi: notAi, healthExempt: healthExempt, getExempt: getExempt,
     studioSeq: studioSeq,
     blockedStatus: blocked.status, blockedBody: blockedBody,
     blockedRetry: blocked.headers.get('retry-after'),
@@ -469,6 +470,7 @@ def main():
         check("다른 IP는 별도 카운터", rate["otherIp"] is None, rate["otherIp"])
         check("AI 아닌 경로는 제한 없음", rate["notAi"] is None)
         check("헬스체크(?health=1) 예외", rate["healthExempt"] is None)
+        check("GET /api/generate 헬스 프로브 예외", rate["getExempt"] is None)
         check("studio 경로도 12회 제한", rate["studioSeq"][:12] == [0] * 12 and rate["studioSeq"][12] == 12, rate["studioSeq"])
         check("handleApi 통합 429", rate["blockedStatus"] == 429 and rate["blockedBody"].get("code") == "ai_rate_limited", [rate["blockedStatus"], rate["blockedBody"]])
         check("429에 retry-after", int(rate["blockedRetry"] or 0) >= 1, rate["blockedRetry"])

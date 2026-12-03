@@ -114,6 +114,7 @@ async function aiRateLimit(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '');
     if (!aiRatePath(path)) return null;
+    if (request.method !== 'POST') return null;   /* GET /api/generate 는 헬스 확인용으로 쓰이므로 제외 */
     if (url.searchParams.get('health') === '1') return null;
     const ip = String(request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'anon').split(',')[0].trim() || 'anon';
     const now = Date.now();
