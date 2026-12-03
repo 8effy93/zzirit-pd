@@ -2515,6 +2515,158 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 .screp-item .fix{display:block;color:var(--fl-amber);margin-top:4px}
 
 /* ==== FLOW CSS END ==== */
+
+/* ============================================================
+   v4.2 · 찌릿PD 2.0 리뉴얼 (4탭 IA · 스튜디오 · 작업실 스텝)
+   ============================================================ */
+.ztabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:2px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line-soft)}
+.ztab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 9px;border-radius:11px;background:var(--surface);border:1px solid var(--line-soft);color:var(--text-2);text-align:left;transition:border-color .16s,background .16s}
+.ztab em{font-style:normal;font-size:13px;line-height:1}
+.ztab b{font-size:11.5px;font-weight:650;color:var(--text);letter-spacing:-.01em}
+.ztab i{font-style:normal;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--text-3)}
+.ztab:hover{border-color:var(--line);background:var(--surface-2)}
+.ztab[aria-selected="true"]{background:var(--accent-soft);border-color:rgba(161,146,255,.42);box-shadow:inset 0 0 0 1px rgba(161,146,255,.12)}
+.ztab[aria-selected="true"] b{color:var(--text)}
+
+.studio-status{display:flex;align-items:center;gap:9px;padding:0 0 14px;flex-wrap:wrap}
+.ss-beta{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--accent);border:1px solid rgba(161,146,255,.34);background:var(--accent-soft);border-radius:999px;padding:3px 8px}
+.ss-note{font-size:10.5px;color:var(--text-3)}
+.ss-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ss-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:10.5px;color:var(--text-2)}
+.ss-btn:hover{border-color:var(--text-3);color:var(--text)}
+.ss-btn .ic{width:12px;height:12px}
+.ss-btn kbd{font-family:var(--mono);font-size:9px;color:var(--text-3);border:1px solid var(--line);border-radius:4px;padding:0 3px}
+.ss-btn.on{border-color:rgba(65,211,164,.34);color:var(--mint)}
+
+.quick-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.quick-acts button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;border:1px dashed var(--line);background:transparent;font-size:11px;color:var(--text-2);transition:border-color .15s,color .15s,background .15s}
+.quick-acts button:hover{border-style:solid;border-color:var(--text-3);color:var(--text);background:var(--surface)}
+.quick-acts b{font-size:12px;line-height:1}
+
+.hero h1 em{font-style:normal;color:var(--accent)}
+.brain-strip.slim{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:0}
+.brain-strip.slim .bs-sum{white-space:normal;font-size:10.5px;line-height:1.45}
+.brain-strip.slim .bs-acts{display:flex;gap:6px;flex:0 0 auto;margin-left:6px}
+.brain-strip.slim .bs-tag{display:none}
+
+.home-tools{margin-top:22px;border:1px solid var(--line-soft);border-radius:16px;background:var(--surface);padding:14px 14px 12px}
+.ht-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ht-head h2{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.ht-head h2 .hint{font-size:10px;color:var(--text-3);font-weight:400;margin-left:5px}
+.ht-tabs{margin-left:auto;display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:999px;padding:3px}
+.ht-tabs button{height:26px;padding:0 11px;border-radius:999px;font-size:10.5px;color:var(--text-3)}
+.ht-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:650}
+.ht-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ht-card{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;border:1px solid var(--line-soft);background:var(--bg-2);text-align:left;transition:border-color .15s,transform .15s}
+.ht-card:hover{border-color:var(--line);transform:translateY(-1px)}
+.ht-card .n{font-family:var(--mono);font-size:9px;color:var(--text-3);border:1px solid var(--line);border-radius:5px;padding:1px 4px;flex:0 0 auto}
+.ht-card b{display:block;font-size:11.5px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht-card span{display:block;font-size:9.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ht-card .g{margin-left:auto;color:var(--text-3);font-size:11px}
+.ht-all{margin-top:9px;font-size:10.5px;color:var(--text-3);padding:2px 4px}
+.ht-sample{display:none;width:100%;margin-top:9px;height:32px;border-radius:9px;border:1px dashed rgba(161,146,255,.42);background:var(--accent-soft);color:var(--text);font-size:11px;font-weight:600}
+.ht-all:hover{color:var(--text)}
+
+/* 빈 화면 탈출 */
+.desk-card.is-empty .dk-grid{display:none}
+.desk-card.is-empty .dk-foot{display:none}
+.dk-sample{display:none;width:100%;margin-top:10px;height:32px;border-radius:9px;border:1px dashed rgba(161,146,255,.42);background:var(--accent-soft);color:var(--text);font-size:11px;font-weight:600}
+.desk-card.is-empty .dk-sample{display:block}
+
+/* 에피소드 작업실 4단계 */
+.ws-steps{display:none;gap:5px;margin-bottom:14px;padding:6px;border:1px solid var(--line-soft);border-radius:14px;background:var(--surface);overflow-x:auto;scrollbar-width:none}
+.ws-steps::-webkit-scrollbar{display:none}
+body[data-tab="workspace"] .ws-steps{display:flex}
+body[data-tab="workspace"] .ws-steps{position:sticky;top:calc(var(--topbar-h) + 8px);z-index:30;backdrop-filter:blur(14px)}
+.ws-step{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--text-3);white-space:nowrap;flex:1 1 0;min-width:0}
+.ws-step i{font-style:normal;font-family:var(--mono);font-size:9px;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 18px}
+.ws-step span{display:flex;flex-direction:column;min-width:0;text-align:left;line-height:1.2}
+.ws-step b{font-size:11px;font-weight:600;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-step em{font-style:normal;font-size:9px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-step:hover{background:var(--surface-2)}
+.ws-step[aria-current="true"]{background:var(--accent-soft);border-color:rgba(161,146,255,.4)}
+.ws-step[aria-current="true"] i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ws-step[aria-current="true"] b{color:var(--text)}
+.ws-sub{display:flex;gap:5px;margin:-6px 0 14px;padding:0 4px}
+.ws-sub button{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:10.5px;color:var(--text-2)}
+.ws-sub button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:650}
+body[data-tab="toolbox"] .ws-sub{display:none}
+
+/* 용어 1줄 번역 · 폼 다이어트 */
+.term-tr{font-style:normal;font-size:9.5px;color:var(--text-3);font-weight:400;margin-left:6px;letter-spacing:0}
+.term-gloss{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.term-gloss span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--text-3);border:1px solid var(--line-soft);border-radius:999px;padding:3px 9px;background:var(--surface)}
+.term-gloss b{color:var(--text-2);font-weight:600}
+.sc-adv{margin:2px 0 10px;border:1px dashed var(--line);border-radius:10px;padding:0 10px;background:var(--surface)}
+.sc-adv summary{cursor:pointer;list-style:none;padding:9px 2px;font-size:10.5px;color:var(--text-3)}
+.sc-adv summary::-webkit-details-marker{display:none}
+.sc-adv summary:hover{color:var(--text-2)}
+.sc-adv[open] summary{border-bottom:1px solid var(--line-soft);margin-bottom:10px}
+.sc-adv .field{margin-top:10px}
+
+/* 채널 메모리 · 스튜디오 지표 접기 */
+.studio-adv{border:1px dashed var(--line);border-radius:10px;padding:0 11px;margin-top:8px;background:var(--surface)}
+.studio-adv summary{cursor:pointer;list-style:none;padding:10px 2px;font-size:11px;color:var(--text-2)}
+.studio-adv summary::-webkit-details-marker{display:none}
+.studio-adv[open] summary{border-bottom:1px solid var(--line-soft);margin-bottom:12px}
+.mem-profile{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.mem-profile .mp-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:0 0 30px}
+.mem-profile b{font-size:12px}
+.mem-profile span{display:block;font-size:10px;color:var(--text-3);margin-top:1px}
+.mem-profile .btn{margin-left:auto}
+
+/* 도구함 그룹 탭 */
+.tool-groups{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
+.tool-groups button{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:11px;color:var(--text-2)}
+.tool-groups button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}
+.tool-groups button small{font-family:var(--mono);font-size:8.5px;opacity:.65;margin-left:4px}
+#toolGrid .tool-card[hidden]{display:none}
+
+/* 설정 · 데이터 백업 */
+.settings-sec{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px}
+.settings-sec h3{font-size:12.5px;font-weight:700;margin-bottom:4px}
+.settings-sec p{font-size:10.5px;color:var(--text-3);line-height:1.55;margin-bottom:10px}
+.settings-sec .workroom{margin:0;border:0;padding:0;background:transparent}
+.settings-sec .workroom h2{display:none}
+.settings-sec .workroom p{font-size:10.5px}
+.settings-sec .workroom .wr-acts{margin-top:8px}
+
+@media (max-width:900px){
+  .studio-status{padding-bottom:10px}
+  .ss-note{display:none}
+  .quick-acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .quick-acts::-webkit-scrollbar{display:none}
+  .quick-acts button{white-space:nowrap;flex:0 0 auto}
+  .ht-grid{grid-template-columns:1fr}
+  .home-tools{margin-top:16px;padding:12px 12px 10px}
+  body.zz-first .ht-sample{display:block}
+  #panel-home .home-next{display:none}
+  .ht-tabs{margin-left:0;width:100%;overflow-x:auto}
+  .ht-tabs button{flex:1 0 auto}
+  .brain-strip.slim{flex-wrap:wrap}
+  .brain-strip.slim .bs-acts{width:100%;margin-left:0}
+  .brain-strip.slim .bs-acts .btn{flex:1}
+  .ws-steps{top:calc(52px + 6px);margin-bottom:10px}
+  .ws-step{padding:5px 7px}
+  .ws-step em{display:none}
+  .ws-step b{font-size:10.5px}
+  .m-tabbar button{font-size:9.5px}
+  .m-tabbar button .ic{width:20px;height:20px}
+  .term-gloss{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .term-gloss::-webkit-scrollbar{display:none}
+  .term-gloss span{flex:0 0 auto}
+}
+@media (max-width:640px){
+  #ideaFieldRow{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:2px;align-items:center}
+  #ideaFieldRow::-webkit-scrollbar{display:none}
+  #ideaFieldRow .if-extra{display:inline-flex !important;flex:0 0 auto}
+  #ideaFieldRow .if-more{display:none}
+  #ideaFieldRow .if-note{flex:0 0 auto;order:99;margin-left:6px;white-space:nowrap}
+  #ideaFieldRow .if-lbl{position:sticky;left:0;background:var(--bg);z-index:1;padding-right:4px}
+  #ideaFieldRow [data-idea-field],#ideaFieldRow [data-idea-custom]{flex:0 0 auto}
+  #ideaFieldRow .if-custom-box{flex:0 0 auto;max-width:none}
+}
+
 </style>
 </head>
 <body>
@@ -2574,16 +2726,23 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <svg class="ic"><use href="#i-search"/></svg><span>도구 검색</span><kbd>⌘K</kbd>
     </button>
 
+    <div class="ztabs" role="tablist" aria-label="찌릿PD 4탭">
+      <button class="ztab" type="button" role="tab" data-tab="studio" aria-selected="true"><em>🎬</em><b>스튜디오</b><i>STUDIO</i></button>
+      <button class="ztab" type="button" role="tab" data-tab="workspace" aria-selected="false"><em>📋</em><b>에피소드 작업실</b><i>WORKSPACE</i></button>
+      <button class="ztab" type="button" role="tab" data-tab="toolbox" aria-selected="false"><em>🧰</em><b>AI 기획 도구함</b><i>TOOLBOX</i></button>
+      <button class="ztab" type="button" role="tab" data-tab="memory" aria-selected="false"><em>🧠</em><b>내 채널 메모리</b><i>MEMORY</i></button>
+    </div>
+
     <nav class="nav" aria-label="PD 도구">
-      <div class="nav-sec"><span>Desk</span></div>
+      <div class="nav-sec"><span>스튜디오 · 오늘의 기획</span></div>
       <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
       <button class="nav-item" data-nav="ideas" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>오늘의 기획</b><i>아이디어 3선 · 클리셰 컷</i></span><span class="idx tag">ID</span></button>
       <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
-      <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
+      <div class="nav-sec brain-sec"><span>에피소드 작업실 · 메모리</span><em class="sec-tag">4단계</em></div>
       <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
       <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
       <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>런다운</b><i>로그라인·떡밥·큐시트</i></span><span class="idx tag">S</span></button>
-      <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–10</em></div>
+      <div class="nav-sec live-sec"><span>AI 기획 도구함</span><em class="sec-tag">01–10</em></div>
       <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
       <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
       <button class="nav-item" data-nav="screening" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span></button>
@@ -2594,7 +2753,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
       <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span><span class="idx">09</span></button>
       <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
-      <div class="nav-sec"><span>Tools · 전체</span></div>
+      <div class="nav-sec"><span>도구 모음 · 전체</span></div>
       <button class="nav-item" data-nav="toolbox" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span><span class="lbl"><b>도구 모음</b><i>10개 도구 · 최근 작업 · 보관함</i></span><span class="idx tag">ALL</span></button>
     </nav>
 
@@ -2656,28 +2815,35 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <main class="stage">
 
       <div class="ep-bar" id="epBar" hidden></div>
-      <!-- ================= HOME ================= -->
+      <!-- ================= HOME · 스튜디오 (v4.2) ================= -->
       <section class="panel" id="panel-home" data-panel="home">
+        <div class="studio-status">
+          <span class="ss-beta">찌릿PD BETA</span>
+          <span class="ss-note" id="studioSaveNote">임시 저장 중 · 이 기기에 저장</span>
+          <span class="ss-right">
+            <button class="ss-btn" type="button" data-open-palette aria-label="빠른 검색 열기"><svg class="ic"><use href="#i-search"/></svg>빠른 검색 <kbd>⌘K</kbd></button>
+            <button class="ss-btn" type="button" id="studioCloudBtn" title="아이디로 로그인하면 폰과 PC가 자동으로 이어집니다"><span class="dot" id="studioCloudDot"></span><span id="studioCloudTxt">로그인해서 폰/PC 이어쓰기</span></button>
+          </span>
+        </div>
+
         <div class="hero">
           <div>
             <div class="date" id="homeDate">오늘</div>
-            <h1>주제 한 줄이면, <em>촬영 가능한 구성안</em>까지.</h1>
-            <p>오늘 올릴 주제를 적으면 로그라인·콜드 오픈·런다운(큐시트)까지 한 번에 짭니다. 주제가 없으면 <b>오늘의 아이디어 3선</b>에서 골라 시작하세요.</p>
+            <h1>주제 한 줄이면, <em>촬영 가능한 런다운</em>까지.</h1>
+            <p>무엇을 말할지가 아니라, <b>언제 무엇이 보일지</b> 짭니다. 로그라인 → 콜드 오픈 → 런다운(큐시트)까지 촬영 가능한 구성안으로.</p>
             <form class="quick-start" id="homeQuickForm" novalidate>
-              <input id="homeQuickTopic" type="text" maxlength="120" placeholder="오늘 만들 주제 한 줄 (예: 한 달 구독료 17건 해지 실험)" autocomplete="off" spellcheck="false" aria-label="바로 시작할 주제">
-              <button class="btn btn-primary" type="submit" id="homeQuickGo"><svg class="ic"><use href="#i-zap"/></svg> 런다운 짜기</button>
+              <input id="homeQuickTopic" type="text" maxlength="120" placeholder="예) 자취 5년차가 절대 안 사는 주방템 TOP5" autocomplete="off" spellcheck="false" aria-label="바로 시작할 주제">
+              <button class="btn btn-primary" type="submit" id="homeQuickGo"><svg class="ic"><use href="#i-zap"/></svg> 런다운 바로 짜기</button>
             </form>
-            <div class="hero-actions hero-links">
-              <button class="btn" type="button" data-idea-jump><svg class="ic"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선</button>
-              <span class="sep">·</span>
-              <button class="btn" type="button" data-nav="comments"><svg class="ic"><use href="#i-radar"/></svg>댓글에서 주제 찾기</button>
-              <span class="sep">·</span>
-              <button class="btn" type="button" data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg>소재로 4단계 기획 <span class="fl-new">NEW</span></button>
+            <div class="quick-acts" aria-label="주제가 없을 때 바로 시작">
+              <button type="button" data-idea-jump><b>🎲</b> 오늘의 아이디어 3선 뽑기</button>
+              <button type="button" data-nav="comments"><b>🔍</b> 댓글에서 빈틈 주제 찾기</button>
+              <button type="button" data-nav="ocean"><b>🔥</b> 지금 뜨는 48시간 트렌드</button>
             </div>
           </div>
           <div class="hero-side">
             <div class="desk-card" id="deskCard">
-              <div class="dk-head"><span class="dk-lbl">편성 데스크</span><span class="dk-date" id="deskDate">2026. 11. 30</span></div>
+              <div class="dk-head"><span class="dk-lbl">편성 데스크</span><span class="dk-date" id="deskDate">오늘</span></div>
               <div class="dk-project">
                 <span class="dk-k">진행 중인 편</span>
                 <b id="deskProject">아직 편성 전</b>
@@ -2689,6 +2855,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <div><span>시사회 통과</span><b id="deskPass">0</b></div>
               </div>
               <div class="dk-foot"><svg class="ic" style="width:10px;height:10px;vertical-align:-1px"><use href="#i-lock"/></svg> 작업 기록은 이 기기에 저장됩니다 · 로그인하면 폰·PC로 이어서</div>
+              <button class="dk-sample" id="homeSampleBtn" type="button">10초 만에 샘플 기획안 구경하기</button>
             </div>
           </div>
         </div>
@@ -2708,15 +2875,33 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <button class="btn btn-sm" id="profileEditBtn" type="button" data-profile-open>프로필 설정</button>
         </div>
 
-        <button class="brain-strip" id="homeBrain" type="button" data-nav="channel">
+        <div class="brain-strip slim" id="homeBrain" role="group" aria-label="내 채널 메모리">
           <span class="bs-av"><svg class="ic"><use href="#i-brain"/></svg></span>
           <span class="bs-main">
             <b id="homeBrainTitle">내 채널 메모리</b>
-            <span class="bs-sum" id="homeBrainSum">채널 핸들을 한 번 넣으면 최근 영상 15개를 읽어 “이 채널에서 터지는 포맷”을 기억합니다. 그 기억이 모든 도구의 결과에 자동으로 들어갑니다.</span>
+            <span class="bs-sum" id="homeBrainSum">내 채널 핸들을 연결하면, 최근 15개 영상의 떡상 공식을 기억해 모든 대본에 자동 반영합니다.</span>
           </span>
           <span class="bs-tag off soft" id="homeBrainTag">선택 · 연결하면 내 채널 맞춤</span>
-        </button>
+          <span class="bs-acts">
+            <button class="btn btn-sm btn-primary" type="button" data-brain-connect-go>채널 연결하기</button>
+            <button class="btn btn-sm btn-ghost" type="button" data-brain-sample>샘플 채널로 10초 체험</button>
+          </span>
         </div>
+        </div>
+
+        <section class="home-tools" aria-labelledby="homeToolsTitle">
+          <div class="ht-head">
+            <h2 id="homeToolsTitle">무엇부터 할까요 <span class="hint">도구함 미리보기</span></h2>
+            <div class="ht-tabs" role="tablist" aria-label="도구 목적">
+              <button type="button" role="tab" data-ht-group="source" aria-selected="true">소재 찾기</button>
+              <button type="button" role="tab" data-ht-group="shoot" aria-selected="false">촬영·쇼츠</button>
+              <button type="button" role="tab" data-ht-group="verify" aria-selected="false">검증·복기</button>
+            </div>
+          </div>
+          <div class="ht-grid" id="homeToolGrid"></div>
+          <button class="ht-sample" id="homeSampleBtnM" type="button">10초 만에 샘플 기획안 구경하기</button>
+          <button class="ht-all" type="button" data-nav="toolbox">도구함 전체 보기 →</button>
+        </section>
 
         <div class="home-next" id="homeNext" aria-label="다음 화면으로">
           <button class="hnext" type="button" data-nav="ideas"><svg class="ic"><use href="#i-sparkles"/></svg>오늘의 아이디어 3선</button>
@@ -2811,8 +2996,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="panel-num">ALL</span>
           <div>
             <h1>도구 모음</h1>
-            <p class="lead">필요한 도구만 골라 쓰세요. 결과는 최근 작업에 쌓이고, 백업·클라우드는 맨 아래 보관함에서 챙깁니다.</p>
-            <div class="panel-tags"><span class="badge">01–10 도구</span><span class="badge">최근 작업</span><span class="badge">백업·클라우드</span></div>
+            <p class="lead">필요한 도구만 골라 쓰세요. 결과는 최근 작업에 쌓이고, 전체 백업·암호화 백업·클라우드는 <b>⚙️ 설정 &gt; 데이터 백업</b>에서 챙깁니다.</p>
+            <div class="panel-tags"><span class="badge">01–10 도구</span><span class="badge">최근 작업</span><span class="badge">설정 · 데이터 백업</span></div>
           </div>
           <div class="head-badges"><span class="badge">ALL · 도구</span></div>
         </div>
@@ -2820,7 +3005,13 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         <section class="all-tools" aria-labelledby="allToolsTitle">
           <div class="at-head">
             <h2 id="allToolsTitle">전체 10개 도구 <span class="hint">한눈에 보기</span></h2>
-            <span class="at-sub">01–10 전부 실제 분석(LIVE) · 06 이미지 AI 진단 · 07 유튜브 실시간 트렌드 · 09 AI 돌발 미션</span>
+            <span class="at-sub">01–10 전부 실제 분석(LIVE) · 06 이미지 AI 진단 · 07 유튜브 실시간 트렌드 · 09 AI 돌발 미션 · 목적별 3그룹</span>
+          </div>
+          <div class="tool-groups" id="toolGroups" role="tablist" aria-label="도구 목적별 그룹">
+            <button type="button" role="tab" data-tool-group="all" aria-selected="true">전체<small>10</small></button>
+            <button type="button" role="tab" data-tool-group="source" aria-selected="false">소재·트렌드 발굴<small>01·02·07·04</small></button>
+            <button type="button" role="tab" data-tool-group="shoot" aria-selected="false">촬영·편집 부스터<small>09·10·05</small></button>
+            <button type="button" role="tab" data-tool-group="verify" aria-selected="false">검증·성과 분석<small>03·06·08</small></button>
           </div>
           <div class="tool-grid" id="toolGrid"></div>
         </section>
@@ -2879,6 +3070,11 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <div class="head-badges"><span class="badge" id="brainStateBadge">선택 · 연결하면 맞춤 분석</span></div>
         </div>
 
+        <div class="mem-profile">
+          <span class="mp-av"><svg class="ic" style="width:15px;height:15px"><use href="#i-user"/></svg></span>
+          <span><b id="memProfileName">내 채널 프로필</b><span id="memProfileSum">장르·톤·촬영 조건을 저장하면 모든 도구의 기본값이 됩니다.</span></span>
+          <button class="btn btn-sm" type="button" data-profile-open>프로필 설정</button>
+        </div>
         <div class="brain-hero">
           <div class="brain-col">
             <div class="mem-card">
@@ -2890,7 +3086,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                     <input id="brainInput" name="channel" type="text" placeholder="@자취밥상 / youtube.com/@handle / UC…" autocomplete="off" spellcheck="false">
                     <button class="btn btn-primary" type="submit" id="brainConnect">연결</button>
                   </div>
-                  <span class="sub">YouTube Data API로 채널 정보와 최근 업로드를 읽습니다. 서버에 YOUTUBE_API_KEY가 없거나 사적인 채널이면 아래 <b>직접 입력</b>으로도 기억시킬 수 있습니다.</span>
+                  <span class="sub">채널 핸들(@채널명)이나 URL을 입력하면 최근 영상 반응을 분석해 나만의 기획 공식을 만듭니다. 비공개 채널이거나 아직 영상이 없다면 <b>직접 입력하기</b> 또는 <b>롤모델 채널 등록</b>을 눌러주세요.</span>
                 </div>
               </form>
               <div class="chip-row">
@@ -2933,8 +3129,10 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
         </div>
 
         <div class="mem-card studio-card" id="studioCard" style="margin-top:12px">
-          <h3><svg class="ic"><use href="#i-chart"/></svg>유튜브 스튜디오 핵심 지표 <span class="opt" style="font-weight:500">직접 입력 · 선택</span></h3>
+          <h3><svg class="ic"><use href="#i-chart"/></svg>유튜브 스튜디오 핵심 지표</h3>
           <p class="memo-lead">공개 API로는 볼 수 없는 숫자입니다. 넣어 두면 <b>PD 메모 · 03 시사회 · S 런다운</b> 프롬프트에 실제로 들어가 “이 채널의 CTR·시청 지속 기준”으로 조언합니다. 비워 두면 공개 영상 15개 기준으로만 봅니다.</p>
+          <details class="studio-adv" id="studioAdv">
+          <summary>📊 (선택) 유튜브 스튜디오 숫자까지 넣어서 정밀도 2배 높이기 ▾</summary>
           <div class="studio-grid">
             <div class="field">
               <label for="st-duration">평균 시청 지속 시간</label>
@@ -2962,6 +3160,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <button class="btn btn-sm btn-ghost" type="button" data-studio-clear>지우기</button>
             <span class="st" id="studioStatus">아직 입력한 지표가 없습니다 · 공개 영상 기준으로 분석합니다.</span>
           </div>
+          </details>
         </div>
 
         <div class="mem-card memo-card" id="memoCard" style="margin-top:12px">
@@ -3027,6 +3226,12 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <h1>런다운 — 방송국 구성안으로 한 편을 짠다</h1>
             <p class="lead">TV 작가가 쓰는 순서 그대로 짭니다. <b>로그라인·기획의도 → 떡밥 설계(던짐·비틂·회수) → 콜드 오픈 0~15초 → 런다운(큐시트)</b>까지, 화면(인서트·B롤)·음향(정적·BGM)·자막·브릿지 멘트를 구분해 촬영·편집에 바로 넘깁니다.</p>
             <div class="panel-tags"><span class="badge live-badge">● 런다운·큐시트</span><span class="badge">떡밥 회수</span><span class="badge">스토리 결 4종</span><span class="badge">클리셰 컷</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
+            <div class="term-gloss" aria-label="방송 용어 한 줄 번역">
+              <span><b>로그라인</b> 한 줄 요약</span>
+              <span><b>콜드 오픈 (0~15초)</b> 이탈 막는 첫 시선 고정</span>
+              <span><b>떡밥 설계</b> 던짐 → 비틂 → 회수 구조</span>
+              <span><b>런다운 (큐시트)</b> 구간별 화면·자막·음향·대사표</span>
+            </div>
           </div>
           <div class="head-badges"><span class="badge live-badge">LIVE · 제작</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
         </div>
@@ -3035,7 +3240,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
             <h2>이번 편 아이디어 <span class="hint">주제만 있어도 됩니다</span></h2>
             <div class="genre-line"><span class="gl-lbl">장르 문법</span><b id="sc-genreBadge" data-genre-badge>장르 미지정</b><span class="gl-note">홈 분야 칩·내 채널 프로필에서 바꿉니다</span></div>
             <div class="story-field">
-              <span class="sf-lbl">스토리 결 <span class="opt">한 번 누르면 이 결로 다시 짭니다</span></span>
+              <span class="sf-lbl">스토리 결 <span class="term-tr">같은 주제를 어떤 감정선으로 꺼낼지</span> <span class="opt">한 번 누르면 이 결로 다시 짭니다</span></span>
               <div class="idea-chips story-row" id="scriptStoryChips">
                 <button class="chip-btn" type="button" data-story="품격">품격·인문 다큐</button>
                 <button class="chip-btn" type="button" data-story="역전">관점 역전·이면 탐구</button>
@@ -3048,25 +3253,26 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
               <input id="sc-topic" name="topic" type="text" placeholder="예: 월 20만 원으로 한 달 먹기" autocomplete="off">
             </div>
             <div class="field">
-              <label for="sc-title">제목 <span class="opt">선택</span></label>
-              <input id="sc-title" name="title" type="text" placeholder="비우면 메모리에서 제목 공식을 따서 짓습니다" autocomplete="off">
+              <label for="sc-len">목표 길이(분)</label>
+              <select id="sc-len" name="length">
+                <option value="3">3분 (숏폼 체질)</option>
+                <option value="6">6분</option>
+                <option value="10" selected>10분 (표준)</option>
+                <option value="15">15분 (롱폼)</option>
+              </select>
             </div>
-            <div class="field">
-              <label for="sc-hook">첫 3초 훅 <span class="opt">선택</span></label>
-              <input id="sc-hook" name="hook" type="text" placeholder="비우면 주제로 만들었습니다" autocomplete="off">
-            </div>
-            <div class="row">
+            <details class="sc-adv" id="scAdv">
+              <summary>+ 세부 옵션 열기 <span class="term-tr">제목 · 첫 3초 훅 · 톤 · 꼭 넣을 것</span></summary>
               <div class="field">
-                <label for="sc-len">목표 길이(분)</label>
-                <select id="sc-len" name="length">
-                  <option value="3">3분 (숏폼 체질)</option>
-                  <option value="6">6분</option>
-                  <option value="10" selected>10분 (표준)</option>
-                  <option value="15">15분 (롱폼)</option>
-                </select>
+                <label for="sc-title">제목 <span class="opt">선택</span></label>
+                <input id="sc-title" name="title" type="text" placeholder="비우면 메모리에서 제목 공식을 따서 짓습니다" autocomplete="off">
               </div>
               <div class="field">
-                <label for="sc-tone">톤</label>
+                <label for="sc-hook">첫 3초 훅 <span class="term-tr">이탈 막는 첫 시선 고정</span> <span class="opt">선택</span></label>
+                <input id="sc-hook" name="hook" type="text" placeholder="비우면 주제로 만들었습니다" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sc-tone">톤 <span class="opt">선택</span></label>
                 <select id="sc-tone" name="tone">
                   <option value="친근">친근·수다</option>
                   <option value="냉정">냉정·분석</option>
@@ -3074,11 +3280,11 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                   <option value="유쾌">유쾌·예능</option>
                 </select>
               </div>
-            </div>
-            <div class="field">
-              <label for="sc-extra">꼭 넣을 것 <span class="opt">선택</span></label>
-              <textarea id="sc-extra" name="extra" rows="3" placeholder="예: 지난주 실패한 장면 꼭 넣기 / 중간에 시청자 투표 넣기"></textarea>
-            </div>
+              <div class="field">
+                <label for="sc-extra">꼭 넣을 것 <span class="opt">선택</span></label>
+                <textarea id="sc-extra" name="extra" rows="3" placeholder="예: 지난주 실패한 장면 꼭 넣기 / 중간에 시청자 투표 넣기"></textarea>
+              </div>
+            </details>
             <div class="form-actions">
               <button type="button" class="btn btn-ghost" data-sample>샘플 채우기</button>
               <button type="submit" class="btn btn-primary" data-submit>런다운 짜기</button>
@@ -3127,7 +3333,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                 <button type="button" class="btn btn-sm" id="ytFetchBtn" data-yt-fetch>
                   <svg class="ic"><use href="#i-download"/></svg><span>유튜브 URL로 제목·댓글 자동 불러오기</span>
                 </button>
-                <span class="yt-status" id="ytStatus">배포된 서버에 YOUTUBE_API_KEY가 있으면 최대 100개까지 채웁니다</span>
+                <span class="yt-status" id="ytStatus">영상 주소를 넣으면 공개 댓글을 읽어 옵니다 · 못 읽으면 직접 붙여넣어도 됩니다</span>
               </div>
             </div>
             <div class="field">
@@ -3954,7 +4160,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
                         </select>
                       </div>
                       <div>
-                        <label class="fl-label" for="flHook">첫 3초 훅 (콜드 오픈)</label>
+                        <label class="fl-label" for="flHook">첫 3초 훅 (콜드 오픈) <i class="term-tr">이탈 막는 첫 시선 고정</i></label>
                         <input class="fl-input" id="flHook" type="text" placeholder="인사 없이 사건 한복판에서 시작" autocomplete="off">
                       </div>
                     </div>
@@ -4325,7 +4531,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v4.1 · PWA</span>
+        <span class="foot-ver">v4.2 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -4365,15 +4571,15 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <button class="icon-btn" id="drawerClose" type="button" aria-label="메뉴 닫기"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
   <nav class="nav" aria-label="전체 PD 도구">
-    <div class="nav-sec"><span>Desk</span></div>
+    <div class="nav-sec"><span>스튜디오 · 오늘의 기획</span></div>
     <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span><span class="idx">00</span></button>
     <button class="nav-item" data-nav="ideas" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>오늘의 기획</b><i>아이디어 3선 · 클리셰 컷</i></span><span class="idx tag">ID</span></button>
     <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
-    <div class="nav-sec brain-sec"><span>Brain · 한 편 완성</span><em class="sec-tag">CH·EP·S</em></div>
+    <div class="nav-sec brain-sec"><span>에피소드 작업실 · 메모리</span><em class="sec-tag">4단계</em></div>
     <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
     <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
     <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>런다운</b><i>로그라인·떡밥·큐시트</i></span><span class="idx tag">S</span></button>
-    <div class="nav-sec live-sec"><span>LIVE · 서버 AI 분석</span><em class="sec-tag">01–10</em></div>
+    <div class="nav-sec live-sec"><span>AI 기획 도구함</span><em class="sec-tag">01–10</em></div>
     <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span><span class="idx">01</span></button>
     <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span><span class="idx">02</span></button>
     <button class="nav-item" data-nav="screening" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span class="lbl"><b>가상 시청자 시사회</b><i>업로드 전 100명 검증</i></span><span class="idx">03</span></button>
@@ -4384,7 +4590,7 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span><span class="idx">08</span></button>
     <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span><span class="idx">09</span></button>
     <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span><span class="idx">10</span></button>
-    <div class="nav-sec"><span>Tools · 전체</span></div>
+    <div class="nav-sec"><span>도구 모음 · 전체</span></div>
     <button class="nav-item" data-nav="toolbox" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span><span class="lbl"><b>도구 모음</b><i>10개 도구 · 최근 작업 · 보관함</i></span><span class="idx tag">ALL</span></button>
   </nav>
 
@@ -4397,13 +4603,11 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
 </aside>
 
 <!-- ============ MOBILE TAB BAR ============ -->
-<nav class="m-tabbar" aria-label="주요 화면">
-  <button data-nav="home" aria-current="true"><svg class="ic"><use href="#i-home"/></svg><span>홈</span></button>
-  <button data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg><span>작업실</span></button>
-  <button data-nav="ideas"><svg class="ic"><use href="#i-grid"/></svg><span>기획</span></button>
-  <button data-nav="screening"><svg class="ic"><use href="#i-users"/></svg><span>시사회</span></button>
-  <button data-nav="thumbnail"><svg class="ic"><use href="#i-image"/></svg><span>썸네일</span></button>
-  <button data-nav="quest"><svg class="ic"><use href="#i-sparkles"/></svg><span>미션</span></button>
+<nav class="m-tabbar" aria-label="주요 4탭">
+  <button data-tab="studio" data-nav="home" aria-current="true"><svg class="ic"><use href="#i-home"/></svg><span>스튜디오</span></button>
+  <button data-tab="workspace" data-nav="flow"><svg class="ic"><use href="#i-zap"/></svg><span>작업실</span></button>
+  <button data-tab="toolbox" data-nav="toolbox"><svg class="ic"><use href="#i-grid"/></svg><span>도구함</span></button>
+  <button data-tab="memory" data-nav="channel"><svg class="ic"><use href="#i-brain"/></svg><span>메모리</span></button>
 </nav>
 
 <!-- ============ COMMAND PALETTE ============ -->
@@ -4428,8 +4632,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-head">
       <div>
-        <h2 id="settingsTitle">AI 엔진 설정</h2>
-        <p>키 없이도 내장 엔진으로 100% 동작합니다. 키를 넣으면 진짜 Gemini가 씁니다.</p>
+        <h2 id="settingsTitle">설정</h2>
+        <p>AI 엔진과 데이터 백업을 한곳에서 관리합니다. 키 없이도 내장 엔진으로 100% 동작합니다.</p>
       </div>
       <button class="icon-btn" id="closeSettings" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
@@ -4454,6 +4658,11 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       </div>
       <div class="settings-status info" id="settingsStatus">아직 키가 없습니다. 내장 스마트 엔진으로 생성합니다.</div>
       <div class="notice"><span class="ni"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><span>키는 이 브라우저의 localStorage에만 저장되고 어디로도 전송되지 않습니다. 다만 <b>파일을 그대로 배포하면 키가 노출될 수 있으니</b>, 실제 서비스에서는 서버에서 호출하는 구조로 옮기세요.</span></div>
+      <section class="settings-sec" id="settingsBackup">
+        <h3>💾 데이터 백업</h3>
+        <p>전체 백업(.json)과 비밀번호로 잠근 백업(.zzirit), 클라우드 작업실을 여기서 관리합니다.</p>
+        <div id="settingsBackupSlot"></div>
+      </section>
     </div>
     <div class="modal-foot">
       <span class="note">키를 지우면 바로 내장 엔진으로 돌아갑니다.</span>
@@ -4646,7 +4855,8 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v3.9 — 화면이 서로 어긋나던 곳 정리</b>입니다. 내부 관리 번호가 화면·API 응답에 새지 않게 막고, 예상 지표(CTR·30초 잔존율·등급)는 <b>한 계산값</b>을 지표·What-If·홈 피드 미러링이 함께 씁니다. 썸네일은 좌상단 <b>내 영상</b>, 우하단 <b>타임스탬프</b>, 가운데·좌하단 <b>카피</b> 구역을 물리적으로 나눠 겹치지 않게 했고, 제목은 어절 단위 두 줄로 나눕니다. 꼬기 슬라이더는 끄는 즉시, 텐션 곡선 숫자는 배경을 깔아 겹치지 않으며, 첫 화면에서는 사이드바가 바로 반응합니다. 제목·카피를 고치면 <b>실시간 미러</b>로 오른쪽 피드가 서버 호출 없이 바로 바뀝니다.</p>
+        <p><b>v4.2 — 찌릿PD 2.0 리뉴얼</b>입니다. 화면 16개를 <b>스튜디오 · 에피소드 작업실 · AI 기획 도구함 · 내 채널 메모리</b> 4탭으로 묶고, 스튜디오는 주제 한 줄과 도구 미리보기 두 트랙으로 다시 짰습니다. 에피소드 작업실은 <b>4단계 스텝 바</b>로 한 편을 끝까지 따라가고, 런다운 결과에서 시사회·썸네일로 바로 넘어갑니다.</p>
+        <p style="margin-top:10px"><b>v3.9 — 화면이 서로 어긋나던 곳 정리</b>입니다. 내부 관리 번호가 화면·API 응답에 새지 않게 막고, 예상 지표(CTR·30초 잔존율·등급)는 <b>한 계산값</b>을 지표·What-If·홈 피드 미러링이 함께 씁니다. 썸네일은 좌상단 <b>내 영상</b>, 우하단 <b>타임스탬프</b>, 가운데·좌하단 <b>카피</b> 구역을 물리적으로 나눠 겹치지 않게 했고, 제목은 어절 단위 두 줄로 나눕니다. 꼬기 슬라이더는 끄는 즉시, 텐션 곡선 숫자는 배경을 깔아 겹치지 않으며, 첫 화면에서는 사이드바가 바로 반응합니다. 제목·카피를 고치면 <b>실시간 미러</b>로 오른쪽 피드가 서버 호출 없이 바로 바뀝니다.</p>
         <p style="margin-top:10px"><b>v3.8 — 메뉴마다 그 화면만</b>입니다. 아래쪽 메뉴(홈·작업실·기획·시사회·썸네일·미션)를 누르면 긴 한 페이지의 그 위치로 내려가던 방식에서, <b>해당 화면 하나만 열리는 방식</b>으로 바꿨습니다. 다른 도구는 숨겨져 스크롤해도 따라 나오지 않습니다. 홈은 <b>주제 한 줄 입력 · 편성 데스크 · 내 채널 맞추기</b>까지만 남기고, 오늘의 아이디어 3선은 <b>기획</b> 화면, 10개 도구·최근 작업·보관함은 <b>도구 모음</b> 화면으로 나눴습니다. 10개 도구·기획 작업실 4단계·채널 메모리·런다운·클라우드 작업실은 그대로입니다.</p>
         <p style="margin-top:10px"><b>v3.4 — 장르 12종과 맞춤 문법</b>입니다. 홈의 장르 칩이 <b>게임 · 일상·브이로그 · 테크·리뷰 · 정보·썰 · 요리·먹방 · 뷰티·패션 · 재테크·경제 · 운동·건강 · 여행·캠핑 · 반려동물 · 음악·창작 · 교육·공부</b> 12종과 <b>직접 입력</b>(자동차·육아·낚시 등)으로 늘었습니다. 고른 장르의 <b>클리셰 · 전용 검증 각도 · 촬영 포인트</b>가 아이디어 3선·S 런다운·01 갈증 레이더·03 시사회의 AI 프롬프트와 내장 엔진 양쪽에 들어가, 장르를 바꾸면 결과 각도가 확실히 달라집니다. <b>내 채널 프로필</b>에 기본 장르를 저장하면 홈과 도구가 그 장르로 시작합니다.</p>
         <p style="margin-top:10px"><b>v3.3 — 계정 관리와 정직한 고지</b>입니다. 클라우드 작업실에 <b>비밀번호 변경 · 복구 코드 발급 · 비밀번호 재설정 · 계정 영구 삭제</b>가 붙었고, 홈의 <b>오늘의 아이디어 3선</b>은 하루 한 번만 AI로 만들고 새로고침에는 캐시로 바로 뜹니다(서버 AI 재호출 없음). 05 합방은 <b>상대 @핸들</b>을 넣으면 실제 채널의 최근 영상 15개를 읽어 비교하고, 내 채널 메모리에는 공개 API로 볼 수 없는 <b>스튜디오 지표(CTR·시청 지속·연령·유입)</b>를 직접 넣을 수 있습니다. AI가 아닌 결과에는 <b>내장 엔진 배지</b>를, 시사회에는 <b>AI 페르소나 시뮬레이션</b>임을 분명히 적습니다.</p>
@@ -4658,6 +4868,17 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v4.2</span> 찌릿PD 2.0 — 4탭으로 다시 짠 작업실 <span class="when">2026. 12. 3</span></h3>
+        <ul>
+          <li><b>🧭 4탭 구조</b> — 16개로 흩어져 있던 화면을 <b>스튜디오 · 에피소드 작업실 · AI 기획 도구함 · 내 채널 메모리</b> 네 탭으로 묶었습니다. 기능은 하나도 지우지 않았고, 들어가는 입구만 정리했습니다.</li>
+          <li><b>🎬 스튜디오 투트랙</b> — 위에는 <b>주제 한 줄 → 런다운 바로 짜기</b>, 아래에는 <b>소재 찾기 · 촬영·쇼츠 · 검증·복기</b> 세 묶음의 도구 미리보기. 처음 온 화면에서는 0건 카운터 대신 <b>10초 만에 샘플 기획안 구경하기</b>가 먼저 보입니다.</li>
+          <li><b>📋 에피소드 작업실 4단계</b> — <b>1. 소재·기획 → 2. 런다운(큐시트) → 3. 업로드 전 점검(시사회·썸네일) → 4. 업로드 후 복기</b> 스텝 바. 선택한 단계만 화면에 보이고, 방송 용어 옆에는 <b>한 줄 번역</b>을 붙였습니다.</li>
+          <li><b>🧰 AI 기획 도구함</b> — 01~10 도구를 <b>소재·트렌드 발굴</b>, <b>촬영·편집 부스터</b>, <b>검증·성과 분석</b> 세 그룹으로 나눴습니다.</li>
+          <li><b>🧠 내 채널 메모리</b> — 채널 연결·프로필·PD 메모를 한곳에 모으고, 유튜브 스튜디오 숫자는 <b>(선택) 정밀도 2배</b> 토글 안으로 접었습니다. 같은 채널은 <b>24시간 캐시</b>를 쓰고 <b>메모리 갱신</b>을 눌렀을 때만 새로 읽습니다.</li>
+          <li><b>🧹 문구 정리</b> — 화면에 남아 있던 개발자용 환경변수 안내를 지우고, 런다운 결과 아래에는 <b>03 시사회(자동 입력)</b>·<b>06 썸네일</b> 원클릭 연결을 붙였습니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v4.1</span> 장편 ACT 이어쓰기 · 미러 화면 정리 · 아이디어 대기시간 <span class="when">2026. 12. 3</span></h3>
         <ul>
@@ -5473,7 +5694,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v4.1';
+const APP_VERSION = 'v4.2';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -5492,18 +5713,133 @@ function svgIcon(name, cls, size){
 }
 let currentView = 'home';
 
+/* ============================================================
+   v4.2 · 4탭 IA — 스튜디오 / 에피소드 작업실 / AI 기획 도구함 / 내 채널 메모리
+   ============================================================ */
+const TAB_OF = {
+  home: 'studio', ideas: 'studio',
+  flow: 'workspace', script: 'workspace', episode: 'workspace',
+  channel: 'memory',
+  toolbox: 'toolbox', comments: 'toolbox', format: 'toolbox', screening: 'toolbox',
+  series: 'toolbox', collab: 'toolbox', thumbnail: 'toolbox', ocean: 'toolbox',
+  autopsy: 'toolbox', quest: 'toolbox', shorts: 'toolbox'
+};
+const TAB_HOME = { studio: 'home', workspace: 'flow', toolbox: 'toolbox', memory: 'channel' };
+const WS_STEP = { flow: 1, script: 2, screening: 3, thumbnail: 3, episode: 4 };
+const WS_DEF = [
+  { step: 1, view: 'flow', b: '소재·기획', e: '한 줄 소재 → 3안' },
+  { step: 2, view: 'script', b: '런다운(큐시트)', e: '구간별 화면·자막·음향' },
+  { step: 3, view: 'screening', b: '업로드 전 점검', e: '시사회·썸네일' },
+  { step: 4, view: 'episode', b: '업로드 후 복기', e: '실제 조회수로 학습' }
+];
+const HOME_TOOL_GROUPS = {
+  source: [
+    { k: 'comments', d: '댓글에서 빈틈 주제 3개' },
+    { k: 'format', d: '타 분야 떡상 구조 이식' },
+    { k: 'ocean', d: '지금 뜨는 48시간 트렌드' },
+    { k: 'series', d: '3개월 6부작 세계관' }
+  ],
+  shoot: [
+    { k: 'quest', d: '촬영 중 돌발 미션 3개' },
+    { k: 'shorts', d: '원본에서 쇼츠 3구간' },
+    { k: 'collab', d: '합방 조합·섭외 DM' }
+  ],
+  verify: [
+    { k: 'screening', d: '업로드 전 100명 검증' },
+    { k: 'thumbnail', d: '썸네일 시선·가독성 진단' },
+    { k: 'autopsy', d: '망한 vs 떡상 해부' }
+  ]
+};
+const TOOL_GROUP_OF = {
+  comments: 'source', format: 'source', ocean: 'source', series: 'source',
+  quest: 'shoot', shorts: 'shoot', collab: 'shoot',
+  screening: 'verify', thumbnail: 'verify', autopsy: 'verify'
+};
+let homeGroup = 'source';
+let toolGroup = 'all';
+let wsStep = 1;
+
+function applyTab(tab){
+  if (!TAB_HOME[tab]) tab = 'studio';
+  state.tab = tab;
+  document.body.setAttribute('data-tab', tab);
+  $$('.ztab').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tab)));
+  $$('.m-tabbar button[data-tab]').forEach(b => b.setAttribute('aria-current', String(b.getAttribute('data-tab') === tab)));
+  renderWsState();
+}
+function wsBarHTML(active){
+  const steps = WS_DEF.map(s => {
+    return '<button class="ws-step" type="button" role="tab" data-ws-view="' + s.view + '" aria-current="' + (s.step === active) + '">' +
+      '<i>' + s.step + '</i><span><b>' + s.b + '</b><em>' + s.e + '</em></span></button>';
+  }).join('');
+  const sub = active === 3
+    ? '<div class="ws-sub">' +
+        '<button type="button" data-ws-view="screening" aria-selected="' + (state.view === 'screening') + '">03 시사회</button>' +
+        '<button type="button" data-ws-view="thumbnail" aria-selected="' + (state.view === 'thumbnail') + '">06 썸네일</button>' +
+      '</div>'
+    : '';
+  return '<nav class="ws-steps" role="tablist" aria-label="에피소드 작업실 4단계">' + steps + '</nav>' + sub;
+}
+function renderWsState(){
+  $$('[data-ws-holder]').forEach(h => {
+    h.innerHTML = state.tab === 'workspace' ? wsBarHTML(WS_STEP[state.view] || wsStep || 1) : '';
+  });
+}
+function buildWsBars(){
+  ['flow', 'script', 'screening', 'thumbnail', 'episode'].forEach(k => {
+    const p = document.getElementById('panel-' + k);
+    if (!p || p.querySelector('[data-ws-holder]')) return;
+    const h = document.createElement('div');
+    h.setAttribute('data-ws-holder', k);
+    p.insertBefore(h, p.firstChild);
+  });
+  renderWsState();
+}
+function renderHomeTools(){
+  const grid = $('#homeToolGrid');
+  if (!grid) return;
+  const list = HOME_TOOL_GROUPS[homeGroup] || HOME_TOOL_GROUPS.source;
+  grid.innerHTML = list.map(it => {
+    const m = TOOL_META[it.k];
+    if (!m) return '';
+    return '<button class="ht-card" type="button" data-nav="' + it.k + '">' +
+      '<span class="n">' + m.num + '</span>' +
+      '<span style="min-width:0;flex:1"><b>' + esc(m.name) + '</b><span>' + esc(it.d) + '</span></span>' +
+      '<span class="g">→</span></button>';
+  }).join('');
+  $$('#panel-home .ht-tabs [data-ht-group]').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-ht-group') === homeGroup)));
+}
+function renderToolGroups(){
+  $$('#toolGroups [data-tool-group]').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-tool-group') === toolGroup)));
+  $$('#toolGrid .tool-card').forEach(c => {
+    const k = c.getAttribute('data-nav');
+    c.hidden = toolGroup !== 'all' && TOOL_GROUP_OF[k] !== toolGroup;
+  });
+}
+function homeSample(){
+  if (!Array.isArray(state.ideas) || !state.ideas.length){
+    state.ideas = (typeof brainIdeas === 'function') ? brainIdeas(true) : [];
+  }
+  try{ renderIdeasGrid(); ideaTag('cache'); }catch(e){}
+  showView('ideas', { force: true });
+  toast('샘플 3선을 채웠습니다 · 카드를 누르면 런다운까지 이어집니다');
+}
+
 function showView(key, opts){
   if (!TOOL_META[key]) key = 'home';
   closeDrawer(); closePalette();
+  const tab = (opts && opts.tab) || TAB_OF[key] || 'studio';
   if (key === currentView && !(opts && opts.force)) {
+    applyTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   currentView = key;
   state.view = key;
+  if (WS_STEP[key]) wsStep = WS_STEP[key];
   $$('[data-panel]').forEach(p => { p.hidden = p.getAttribute('data-panel') !== key; });
   $$('.nav-item').forEach(b => b.setAttribute('aria-current', String(b.getAttribute('data-nav') === key)));
-  $$('.m-tabbar button[data-nav]').forEach(b => b.setAttribute('aria-current', String(b.getAttribute('data-nav') === key)));
+  applyTab(tab);
   document.body.setAttribute('data-view', key);
   const meta = TOOL_META[key];
   $('#crumbNum').textContent = meta.num;
@@ -5524,6 +5860,8 @@ function showView(key, opts){
   if (key === 'home' || key === 'episode') renderIdeas(false);
   applyProjectPrefill(key);
   renderEpBar();
+  if (key === 'home') renderHomeTools();
+  if (key === 'toolbox') renderToolGroups();
 }
 
 /* ============================================================
@@ -5556,6 +5894,16 @@ function profileInitial(){
 function profileAvatar(size){
   const ini = profileInitial();
   return ini ? esc(ini) : svgIcon('user', '', size || 14);
+}
+function renderMemProfile(){
+  const n = $('#memProfileName'), s = $('#memProfileSum');
+  if (!n || !s) return;
+  const p = state.profile || {};
+  const on = !!(p.name || p.genre || p.tone);
+  n.textContent = on ? (p.name || '내 채널 프로필') : '내 채널 프로필';
+  s.textContent = on
+    ? [p.genre, p.tone, p.face].filter(Boolean).join(' · ') || '저장된 프로필이 모든 도구에 자동 반영됩니다'
+    : '장르·톤·촬영 조건을 저장하면 모든 도구의 기본값이 됩니다.';
 }
 function renderProfileUI(){
   const p = state.profile || {};
@@ -6623,9 +6971,11 @@ const NEXT_STEPS = {
   series:    [{ to: 'format', why: '1화 포맷 이식' }, { to: 'comments', why: '1화 반응 확인' }, { to: 'thumbnail', why: '1화 썸네일' }],
   collab:    [{ to: 'series', why: '합방을 시리즈로' }, { to: 'screening', why: '합방 기획 검증' }, { to: 'format', why: '타 채널 포맷 이식' }],
   autopsy:   [{ to: 'format', why: '성공 공식 이식' }, { to: 'screening', why: '다음 영상 미리 검증' }, { to: 'shorts', why: '떡상 구간을 쇼츠로' }],
-  shorts:    [{ to: 'screening', why: '쇼츠 반응 예측' }, { to: 'thumbnail', why: '첫 프레임 점검' }, { to: 'comments', why: '반응에서 다음 주제' }]
+  shorts:    [{ to: 'screening', why: '쇼츠 반응 예측' }, { to: 'thumbnail', why: '첫 프레임 점검' }, { to: 'comments', why: '반응에서 다음 주제' }],
+  script:    [{ to: 'screening', why: '어디서 나갈지 미리 보기', label: '03 가상 시청자 시사회 돌리기 (자동 입력)' },
+              { to: 'thumbnail', why: '클릭 부르는 썸네일 만들기', label: '06 썸네일 배틀룸으로 넘기기' }]
 };
-const HANDOFF_FIELD = { comments: 'topic', screening: 'title', series: 'topic', autopsy: 'hotTitle' };
+const HANDOFF_FIELD = { comments: 'topic', screening: 'title', series: 'topic', autopsy: 'hotTitle', thumbnail: 'title' };
 
 function nextStepsHtml(tool){
   const list = NEXT_STEPS[tool];
@@ -6633,7 +6983,7 @@ function nextStepsHtml(tool){
   const btns = list.map(n => {
     const m = TOOL_META[n.to];
     if (!m) return '';
-    return '<button type="button" data-next="' + n.to + '"><span class="n">' + m.num + '</span><b>' + esc(m.name) + '</b><i>' + esc(n.why) + '</i></button>';
+    return '<button type="button" data-next="' + n.to + '"><span class="n">' + m.num + '</span><b>' + esc(n.label || m.name) + '</b><i>' + esc(n.why) + '</i></button>';
   }).join('');
   if (!btns) return '';
   return '<div class="next-steps"><h4>' + svgIcon('trend') + '이 결과로 바로 이어서</h4><div class="row">' + btns + '</div></div>';
@@ -9084,6 +9434,9 @@ function brainLoad(){
     if (Array.isArray(o.lessons)) brain.lessons = o.lessons.slice(0, 20);
     if (Array.isArray(o.rejected)) brain.rejected = o.rejected.slice(0, 40);
     if (o.source) brain.source = o.source;
+    if (o.query) brain.query = o.query;
+    if (o.fetchedAt) brain.fetchedAt = o.fetchedAt;
+    if (o.cache && typeof o.cache === 'object') brain.cache = o.cache;
     if (o.connectedAt) brain.connectedAt = o.connectedAt;
     if (typeof o.manual === 'boolean') brain.manual = o.manual;
     if (o.studio && typeof o.studio === 'object') brain.studio = o.studio;
@@ -9100,7 +9453,9 @@ function brainSave(){
       memory: brain.memory, lessons: brain.lessons.slice(0, 20),
       rejected: (brain.rejected || []).slice(0, 40),
       source: brain.source, connectedAt: brain.connectedAt, manual: brain.manual,
-      studio: brain.studio || null
+      studio: brain.studio || null,
+      query: brain.query || '', fetchedAt: brain.fetchedAt || 0,
+      cache: brain.cache || {}
     }));
   }catch(e){ /* 용량 초과·사생활 모드: 메모리로만 동작 */ }
 }
@@ -9411,25 +9766,58 @@ function brainApply(channel, videos, stats, source, manual){
   renderHome();
   renderEpBar();
 }
-async function brainConnect(raw, asRef){
+function brainCacheKey(raw){
+  return String(raw || '').trim().toLowerCase()
+    .replace(/^https?:\/\/(www\.)?youtube\.com\//, '')
+    .replace(/^@/, '@').replace(/\/+$/, '');
+}
+function brainCacheGet(raw){
+  const c = (brain.cache || {})[brainCacheKey(raw)];
+  if (!c || !c.data) return null;
+  if ((Date.now() - Number(c.at || 0)) > 24 * 3600 * 1000) return null;
+  return c;
+}
+function brainCacheSet(raw, data){
+  if (!brain.cache) brain.cache = {};
+  brain.cache[brainCacheKey(raw)] = { at: Date.now(), data: { channel: data.channel, videos: (data.videos || []).slice(0, 16), stats: data.stats } };
+  const keys = Object.keys(brain.cache);
+  if (keys.length > 3){ keys.slice(0, keys.length - 3).forEach(k => { delete brain.cache[k]; }); }
+  brainSave();
+}
+async function brainConnect(raw, asRef, opts){
   const refMode = !!asRef;
+  const force = !!(opts && opts.force);
   const input = String(raw || '').trim();
   if (!input){ toast(refMode ? '롤모델 채널 핸들을 넣어 주세요' : '채널 핸들(@이름)이나 주소를 넣어 주세요'); const f = refMode ? $('#refInput') : $('#brainInput'); f && f.focus(); return; }
   const btn = $('#brainConnect');
   const old = btn ? btn.innerHTML : '';
+  if (!force){
+    const cached = brainCacheGet(input);
+    if (cached){
+      brainApply(cached.data.channel, cached.data.videos, cached.data.stats, refMode ? 'reference' : 'youtube', false);
+      const nVid = (cached.data.videos || []).length;
+      brainSetStatus('ok', '24시간 안에 기억한 채널입니다 · 최근 ' + nVid + '편 · 새로 읽으려면 [메모리 갱신]을 누르세요.');
+      toast('저장된 채널 기억을 썼습니다 · YouTube를 다시 부르지 않았습니다');
+      return;
+    }
+  }
   if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin-sm"></span> 읽는 중…'; }
   brainSetStatus('busy', 'YouTube에서 채널 정보와 최근 영상을 읽는 중…');
   try{
     const res = await apiFetch('/api/channel?max=15&handle=' + encodeURIComponent(input), { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
     const ct = res.headers.get('content-type') || '';
     const data = ct.indexOf('application/json') >= 0 ? await res.json().catch(() => ({})) : {};
-    if (res.status === 501) throw Object.assign(new Error('서버에 YOUTUBE_API_KEY가 없습니다. 아래 직접 입력으로 기억시킬 수 있습니다.'), { code: 'nokey' });
+    if (res.status === 501) throw Object.assign(new Error('지금은 채널을 자동으로 읽을 수 없습니다. 아래 직접 입력으로 기억시킬 수 있습니다.'), { code: 'nokey' });
     if (!res.ok || !data.ok) throw new Error(data.error || ('채널을 읽지 못했습니다 (HTTP ' + res.status + ')'));
     if (!data.videos || !data.videos.length){
       const box = $('#brainRef'); if (box) box.hidden = false;
       throw new Error('올린 영상이 없는 채널입니다. 아래 “롤모델·경쟁 채널” 칸에 벤치마크 채널을 넣어 대신 기억시키세요.');
     }
     brainApply(data.channel, data.videos, data.stats, refMode ? 'reference' : 'youtube', false);
+    brainCacheSet(input, data);
+    brain.query = input;
+    brain.fetchedAt = Date.now();
+    brainSave();
     const nVid = brain.videos.length;
     if (refMode){
       brainSetStatus('ok', '롤모델 “' + (data.channel.title || input) + '” 기억 완료 · 최근 ' + nVid + '편의 고성과 포맷을 벤치마크로 이식합니다. 내 채널 영상이 3편 이상 쌓이면 내 채널로 다시 연결하세요.');
@@ -9632,7 +10020,7 @@ function renderHomeBrainStrip(){
   if (!t || !s) return;
   if (!brainHas() || !brain.memory){
     t.textContent = '내 채널 메모리';
-    s.textContent = '채널 주소만 넣으면 최근 영상 15편을 읽어 이 채널에서 터지는 포맷을 기억합니다. 넣지 않아도 모든 도구는 그대로 쓸 수 있습니다.';
+    s.textContent = '내 채널 핸들을 연결하면, 최근 15개 영상의 떡상 공식을 기억해 모든 대본에 자동 반영합니다.';
     if (tag){ tag.textContent = '선택 · 연결하면 내 채널 맞춤'; tag.className = 'bs-tag off soft'; }
     if (strip) strip.classList.remove('on');
     if (av) av.innerHTML = '<svg class="ic"><use href="#i-brain"/></svg>';
@@ -9767,7 +10155,7 @@ function rejectIdea(idx){
   ideaCacheSet(state.ideas, 'local');
   renderIdeasGrid();
   ideaTag('cache');
-  toast('이 방향은 다시 나오지 않습니다 · 제외 ' + brain.rejected.length + '건');
+  toast('🧠 PD 메모에 기록됨: “' + String(it.kw || it.title || '').slice(0, 24) + '” 방향은 별로 (다음 기획부터 자동 반영)');
 }
 function renderRejected(){
   const el = $('#ideaRejected');
@@ -13274,6 +13662,10 @@ function cloudRender(){
   const chip = $('#cloudChip'), txt = $('#cloudChipTxt');
   if (chip){ chip.classList.toggle('on', on); chip.classList.toggle('busy', cloud.status === 'saving'); chip.classList.toggle('err', cloud.status === 'error'); }
   if (txt) txt.textContent = !on ? '클라우드' : (cloud.status === 'saving' ? '저장 중' : cloud.status === 'error' ? '저장 재시도' : '동기화됨');
+  const sCloud = $('#studioCloudBtn'), sTxt = $('#studioCloudTxt'), sNote = $('#studioSaveNote');
+  if (sCloud) sCloud.classList.toggle('on', on);
+  if (sTxt) sTxt.textContent = !on ? '로그인해서 폰/PC 이어쓰기' : (cloud.status === 'saving' ? '저장 중 · @' + cloud.username : '동기화됨 · @' + cloud.username);
+  if (sNote) sNote.textContent = !on ? '임시 저장 중 · 이 기기에 저장' : '클라우드 작업실 연결됨 · 폰/PC 자동 이어쓰기';
   if (chip) chip.title = on ? ('클라우드 작업실 · @' + cloud.username + ' · ' + cloudStatusText()) : '클라우드 작업실 — 아이디로 로그인하면 다른 기기와 자동으로 맞춰집니다';
   const row = $('#wrCloud'), state = $('#wrCloudState'), btn = $('#wrCloudBtn');
   if (row) row.classList.toggle('on', on);
@@ -16343,7 +16735,7 @@ function fillSample(tool){
 
 /* ============================================================
    v4 · 유튜브 URL → 제목·댓글 자동 수집
-   (Cloudflare Pages Function `/api/youtube` · YOUTUBE_API_KEY)
+   (YouTube 공개 데이터 · 서버가 대신 읽기)
    ============================================================ */
 function parseYouTubeId(s){
   const t = String(s || '').trim();
@@ -16376,9 +16768,9 @@ async function fetchYouTubeComments(){
   try{
     const res = await apiFetch('/api/youtube?url=' + encodeURIComponent(raw), { headers: { 'Accept': 'application/json' } });
     const ct = res.headers.get('content-type') || '';
-    if (ct.indexOf('application/json') < 0) throw Object.assign(new Error('배포된 서버에서만 쓸 수 있습니다'), { code: 'noserver' });
+    if (ct.indexOf('application/json') < 0) throw Object.assign(new Error('지금은 이 기능을 쓸 수 없습니다 — 주소를 직접 붙여넣어 주세요'), { code: 'noserver' });
     const data = await res.json().catch(() => ({}));
-    if (res.status === 501) throw Object.assign(new Error('서버에 YOUTUBE_API_KEY가 없습니다'), { code: 'nokey' });
+    if (res.status === 501) throw Object.assign(new Error('지금은 영상 정보를 자동으로 읽을 수 없습니다'), { code: 'nokey' });
     if (!res.ok || !data.ok) throw Object.assign(new Error(data.error || ('HTTP ' + res.status)), { code: 'api' });
     const vid = data.video || {};
     if (vid.title) input.value = vid.title;
@@ -16401,7 +16793,7 @@ async function fetchYouTubeComments(){
     toast(comments.length ? '제목과 댓글 ' + comments.length + '개를 채웠습니다' : '제목을 채웠습니다 · 댓글은 직접 붙여넣어 주세요');
   }catch(err){
     const msg = err.code === 'nokey'
-      ? '이 배포에는 YOUTUBE_API_KEY가 없습니다. 댓글을 직접 붙여넣어 주세요.'
+      ? '지금은 댓글을 자동으로 읽을 수 없습니다. 댓글을 직접 붙여넣어 주세요.'
       : err.code === 'noserver'
         ? '로컬·미배포 환경에서는 자동 수집이 꺼져 있습니다. 댓글을 직접 붙여넣어 주세요.'
         : '자동 수집 실패 — ' + (err.message || err) + ' · 댓글을 직접 붙여넣어 주세요.';
@@ -16444,11 +16836,17 @@ function renderDesk(){
   $('#deskProj') && ($('#deskProj').textContent = String(projs.length));
   $('#deskPass') && ($('#deskPass').textContent = String(passed));
   $('#railDesk') && ($('#railDesk').textContent = String(projs.length));
+  /* v4.2 · 첫 방문에 0건 카운터를 도배하지 않는다 */
+  const dc = $('#deskCard');
+  const first = !p && !projs.length && !passed && !state.history.length;
+  if (dc) dc.classList.toggle('is-empty', first);
+  document.body.classList.toggle('zz-first', first);
 }
 function renderHome(){
   renderDesk();
   renderHomeBrainStrip();
   renderIdeas(false);
+  renderHomeTools();
   if (typeof renderWorkroom === 'function') renderWorkroom();
   const list = $('#recentList');
   if (!list) return;
@@ -16494,6 +16892,7 @@ function renderToolGrid(){
       '<span class="tc-ico">' + svgIcon(m.icon) + '</span>' +
       '<span class="tc-main"><b>' + esc(m.name) + '<em class="tc-mode ' + (lab ? 'lab' : 'live') + '">' + (lab ? 'LAB' : 'LIVE') + '</em></b><span>' + esc(TOOL_ONE[k] || m.hint) + '</span></span></button>';
   }).join('');
+  renderToolGroups();
 }
 function renderNewsTools(){
   const box = $('#newsTools');
@@ -16573,8 +16972,32 @@ function init(){
   initQuest();
   initBattle();
   decorateButtons();
+  buildWsBars();
   renderToolGrid();
   renderNewsTools();
+  renderHomeTools();
+  applyTab('studio');
+  /* v4.2 · 데이터 백업은 설정 > 데이터 백업으로 이동 */
+  const wr = $('#workroom'), slot = $('#settingsBackupSlot');
+  if (wr && slot){ slot.appendChild(wr); }
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const ztab = t.closest('.ztab[data-tab]');
+    if (ztab){ showView(TAB_HOME[ztab.getAttribute('data-tab')] || 'home', { tab: ztab.getAttribute('data-tab'), force: true }); return; }
+    const mt = t.closest('.m-tabbar [data-tab]');
+    if (mt){ showView(TAB_HOME[mt.getAttribute('data-tab')] || 'home', { tab: mt.getAttribute('data-tab'), force: true }); return; }
+    const ws = t.closest('[data-ws-view]');
+    if (ws){ showView(ws.getAttribute('data-ws-view'), { tab: 'workspace' }); return; }
+    const hg = t.closest('[data-ht-group]');
+    if (hg){ homeGroup = hg.getAttribute('data-ht-group'); renderHomeTools(); return; }
+    const tg = t.closest('[data-tool-group]');
+    if (tg){ toolGroup = tg.getAttribute('data-tool-group'); renderToolGroups(); return; }
+    if (t.closest('[data-open-palette]')){ e.preventDefault(); openPalette(); return; }
+    if (t.closest('[data-brain-connect-go]')){ e.preventDefault(); showView('channel'); return; }
+    if (t.closest('#homeSampleBtn') || t.closest('#homeSampleBtnM')){ e.preventDefault(); homeSample(); return; }
+    if (t.closest('#studioCloudBtn')){ e.preventDefault(); if (typeof cloudOpen === 'function') cloudOpen(); return; }
+  });
 
   // v2.0 · 채널 메모리 · 오늘의 아이디어 · 에피소드 파이프라인
   brainLoad();
@@ -16628,6 +17051,7 @@ function init(){
     const ref = t.closest('[data-brain-refresh]');
     if (ref){
       if (!brainHas()){ toast('먼저 채널을 연결해 주세요'); return; }
+      if (brain.query && brain.source === 'youtube'){ brainConnect(brain.query, false, { force: true }); return; }
       brain.memory = brainAnalyze(brain.channel, brain.videos);
       brainSave(); renderBrain();
       state.ideas = brainIdeas(true);

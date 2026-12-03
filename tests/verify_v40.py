@@ -118,11 +118,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in idx)
-    check("푸터 v4.1", 'class="foot-ver">v4.1' in idx)
-    check("sw.js zziritpd-4.1.0", "const VERSION = 'zziritpd-4.1.0'" in sw)
-    check("_worker.js version 4.1", "version: '4.1'" in wrk)
-    check("worker-api.js version 4.1", "version: '4.1'" in api)
+    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
+    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
+    check("sw.js zziritpd-4.2.0", "const VERSION = 'zziritpd-4.2.0'" in sw)
+    check("_worker.js version 4.1", "version: '4.2'" in wrk)
+    check("worker-api.js version 4.1", "version: '4.2'" in api)
 
     # PART A
     check("POST /api/studio/package 라우터", "'/api/studio/package'" in wrk and "'/api/studio/package'" in api)
@@ -236,7 +236,7 @@ def worker_checks(base):
         check("깨진 JSON은 400", bad.get("status") == 400, bad)
 
         h = res.get("health") or {}
-        check("health version 4.1", h.get("version") == "4.1", h.get("version"))
+        check("health version 4.1", h.get("version") == "4.2", h.get("version"))
         check("health capabilities", all(x in (h.get("caps") or []) for x in ["studio-package", "long-form-act", "act-context-carry", "local-mirror-3view", "manual-ai-diagnosis"]), h.get("caps"))
         check("health endpoints", "/api/studio/package" in (h.get("eps") or []) and "/api/studio/diagnose" in (h.get("eps") or []))
 

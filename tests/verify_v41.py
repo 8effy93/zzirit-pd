@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-찌릿PD v4.1 검증 — v4.0 실서버 QA에서 확인된 4가지 마무리
+찌릿PD v4.2 검증 — v4.0 실서버 QA에서 확인된 4가지 마무리
 A. 60분 장편 ACT별 상세 씬·대본 이어쓰기 (예전 기획 복구 · 병합 · 분량 게이지 상승)
 B. 모바일 피드(390px) 겹침 · 진단 버튼 가림 해소 (미러 패널 내부 스크롤 · sticky 진단)
 C. AI 진단 로딩 상태 (대기 중에는 로딩 문구만, 실패·타임아웃에만 폴백 안내)
@@ -149,13 +149,13 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in idx)
-    check("푸터 v4.1", 'class="foot-ver">v4.1' in idx)
-    check("sw.js zziritpd-4.1.0", "const VERSION = 'zziritpd-4.1.0'" in sw)
-    check("_worker.js version 4.1", "version: '4.1'" in wrk)
-    check("worker-api.js version 4.1", "version: '4.1'" in api)
+    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
+    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
+    check("sw.js zziritpd-4.2.0", "const VERSION = 'zziritpd-4.2.0'" in sw)
+    check("_worker.js version 4.1", "version: '4.2'" in wrk)
+    check("worker-api.js version 4.1", "version: '4.2'" in api)
     check("health capabilities", "act-legacy-recover" in wrk and "ideas-55s" in wrk)
-    check("업데이트 소식 v4.1", '<span class="tagv">v4.1</span>' in idx)
+    check("업데이트 소식 v4.2", '<span class="tagv">v4.2</span>' in idx)
 
     # A
     check("예전 기획 ACT 복구 함수", "function flEnsureActs(" in idx)

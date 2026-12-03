@@ -35,8 +35,7 @@ passed, failed = [], []
 VIEWS = ["home", "ideas", "toolbox", "channel", "episode", "script", "comments", "format",
          "screening", "series", "collab", "thumbnail", "ocean", "autopsy", "quest", "shorts", "flow"]
 
-TABS = [("home", "panel-home"), ("flow", "panel-flow"), ("ideas", "panel-ideas"),
-        ("screening", "panel-screening"), ("thumbnail", "panel-thumbnail"), ("quest", "panel-quest")]
+TABS = [("home", "panel-home"), ("flow", "panel-flow"), ("toolbox", "panel-toolbox"), ("channel", "panel-channel")]
 
 
 def check(name, cond, detail=""):
@@ -68,11 +67,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in idx)
-    check("푸터 v4.1", 'class="foot-ver">v4.1' in idx)
-    check("sw.js zziritpd-4.1.0", "const VERSION = 'zziritpd-4.1.0'" in sw)
-    check("_worker.js version 3.8", "version: '4.1'" in wrk)
-    check("worker-api.js version 3.8", "version: '4.1'" in api)
+    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
+    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
+    check("sw.js zziritpd-4.2.0", "const VERSION = 'zziritpd-4.2.0'" in sw)
+    check("_worker.js version 3.8", "version: '4.2'" in wrk)
+    check("worker-api.js version 3.8", "version: '4.2'" in api)
 
     panels = re.findall(r'data-panel="([a-z]+)"', idx)
     check("패널 17개", len(panels) == 17, panels)
@@ -102,8 +101,8 @@ def static_checks():
     tabbar = idx[idx.index('<nav class="m-tabbar"'):]
     tabbar = tabbar[:tabbar.index("</nav>")]
     tab_keys = re.findall(r'data-nav="([a-z]+)"', tabbar)
-    check("하단 탭 6개 매핑(홈·작업실·기획·시사회·썸네일·미션)",
-          tab_keys == ["home", "flow", "ideas", "screening", "thumbnail", "quest"], tab_keys)
+    check("하단 4탭 매핑(스튜디오·작업실·도구함·메모리)",
+          tab_keys == ["home", "flow", "toolbox", "channel"], tab_keys)
     check("하단 '기획' 탭은 드로어가 아니라 기획 화면", "data-drawer" not in tabbar)
 
     rail = idx[idx.index('<aside class="rail"'):]
@@ -171,7 +170,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.8", h.get("version") == "4.1", h.get("version"))
+    check("health version 3.8", h.get("version") == "4.2", h.get("version"))
     caps = h.get("capabilities") or []
     check("기존 capability 유지(four-step-flow·genre-grammar·angle-dedupe·progressive-disclosure)",
           all(c in caps for c in ("four-step-flow", "genre-grammar", "angle-dedupe", "progressive-disclosure")), caps)
@@ -246,7 +245,7 @@ def desktop_checks(base):
         st = page.evaluate(VISIBLE_JS)
         check("홈 '10개 도구 모음' → 도구 화면", st["vis"] == ["panel-toolbox"], st["vis"])
         check("도구 화면에 10개 카드", page.locator("#toolGrid .tool-card").count() == 10)
-        check("도구 화면에 보관함", page.locator("#panel-toolbox #workroom").count() == 1)
+        check("보관함은 설정 > 데이터 백업으로 이동", page.locator("#settingsBackup #workroom").count() == 1)
         page.screenshot(path=os.path.join(SHOT_DIR, "zzirit-pd-v38-toolbox.png"), full_page=False)
 
         # 도구 카드 → 그 도구 화면만
@@ -323,10 +322,12 @@ def mobile_checks(base):
         page.wait_for_timeout(300)
         st = page.evaluate(VISIBLE_JS)
         check("끝까지 내려도 한 화면만", st["vis"] == ["panel-toolbox"], st["vis"])
-        page.click('.m-tabbar button[data-nav="thumbnail"]')
+        page.click("#mMenuBtn")
+        page.wait_for_timeout(300)
+        page.click('#drawer [data-nav="thumbnail"]')
         page.wait_for_timeout(450)
         st = page.evaluate(VISIBLE_JS)
-        check("썸네일 탭 → 썸네일 하나만", st["vis"] == ["panel-thumbnail"], st["vis"])
+        check("드로어 썸네일 → 썸네일 하나만", st["vis"] == ["panel-thumbnail"], st["vis"])
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         page.wait_for_timeout(300)
         st = page.evaluate(VISIBLE_JS)

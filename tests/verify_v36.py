@@ -61,18 +61,18 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in idx)
-    check("푸터 v4.1", 'class="foot-ver">v4.1' in idx)
-    check("sw.js zziritpd-4.1.0", "const VERSION = 'zziritpd-4.1.0'" in sw)
-    check("_worker.js version 3.7", "version: '4.1'" in wrk)
-    check("worker-api.js version 3.7", "version: '4.1'" in api)
+    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
+    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
+    check("sw.js zziritpd-4.2.0", "const VERSION = 'zziritpd-4.2.0'" in sw)
+    check("_worker.js version 3.7", "version: '4.2'" in wrk)
+    check("worker-api.js version 3.7", "version: '4.2'" in api)
     check("capability four-step-flow", "'four-step-flow'" in wrk and "'four-step-flow'" in api)
     check("기존 capability 유지", all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'cloud-sync'", "'one-tap-flow'"]))
 
     check("작업실 패널", 'id="panel-flow"' in idx and 'data-panel="flow"' in idx)
     check("네 단계 탭", all(("data-fltab=\"%s\"" % k) in idx for k in ["idea", "cue", "preview", "shoot"]))
     check("탭 이름 4종", all(t in idx for t in ["아이디어 뽑기", "촬영 순서표", "미리보기·대본", "촬영 준비·저장"]))
-    check("레일·드로어·하단탭·홈에 작업실", idx.count('data-nav="flow"') == 5, idx.count('data-nav="flow"'))
+    check("레일·드로어·하단탭·홈에 작업실", idx.count('data-nav="flow"') == 4, idx.count('data-nav="flow"'))
     check("TOOL_META flow", "flow:      { num: 'F'" in idx)
 
     check("친숙한 소재 5~10번 꼬기", "FL_TWIST_BANK" in idx and "5~10번 꼬기" in idx)
@@ -140,7 +140,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.6", h.get("version") == "4.1", h.get("version"))
+    check("health version 3.6", h.get("version") == "4.2", h.get("version"))
     check("health capability four-step-flow", "four-step-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "cloud-sync"]))
 

@@ -175,7 +175,7 @@ def run_worker_sandbox(pg, base):
       out.badBody = await bad.json();
       return out;
     }""")
-    check("health version 3.6", res["health"].get("version") == "4.1", res["health"])
+    check("health version 3.6", res["health"].get("version") == "4.2", res["health"])
     eps = res["health"].get("endpoints") or []
     check("health에 /api/trends·/api/video-context", "/api/trends" in eps and "/api/video-context" in eps, eps)
     check("health capability vision", "vision" in (res["health"].get("capabilities") or []), res["health"])
@@ -376,6 +376,10 @@ def run():
         pg.click(".rail [data-nav='toolbox']")
         pg.wait_for_timeout(400)
         check("작업실 보관함 카드", pg.locator("#workroom").count() == 1)
+        pg.click("#settingsBtn")
+        pg.wait_for_timeout(300)
+        pg.click("#settingsBackup summary, #settingsBackup")
+        pg.wait_for_timeout(200)
         pg.click("#wrEncrypt")
         pg.wait_for_timeout(300)
         check("암호화 모달", pg.is_visible("#encModal"))
@@ -414,6 +418,9 @@ def run():
         check("올바른 비밀번호로 복원", "복원" in pg.inner_text("#encStatus"), pg.inner_text("#encStatus"))
         check("복원 후 메모 유지", "20만 원" in pg.inner_text("#memoList") or pg.evaluate("(JSON.parse(localStorage.getItem('zziritpd.pdmemo.v1')||'{}').items||[]).length") > 0)
 
+        pg.click("#closeSettings")
+        pg.wait_for_timeout(300)
+
         print("\n[7] 공유 링크")
         pg.click(".rail [data-nav='shorts']")
         pg.wait_for_timeout(300)
@@ -442,7 +449,7 @@ def run():
         pg.goto(base + "?server=1", wait_until="load")
         pg.wait_for_timeout(800)
         check("첫 화면 버전 배너 없음(v3.2)", pg.locator("#verStrip").count() == 0)
-        check("푸터 v4.1", "v4.1" in pg.inner_text(".foot-ver"))
+        check("푸터 v4.2", "v4.2" in pg.inner_text(".foot-ver"))
         legal = pg.inner_text(".app-footer .legal")
         check("푸터에 암호화·서버 미저장 안내", "AES-GCM" in legal and "PBKDF2" in legal and "저장하지 않습니다" in legal, legal[:200])
         pg.click("#footLegal")
@@ -452,9 +459,9 @@ def run():
         pg.click("#legalClose")
         pg.wait_for_timeout(200)
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw zziritpd-4.1.0", "zziritpd-4.1.0" in sw)
+        check("sw zziritpd-4.2.0", "zziritpd-4.2.0" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in html)
+        check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in html)
         leak = []
         for fn in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest", "tools/build_pages_worker.py"):
             txt = open(os.path.join(ROOT, fn), encoding="utf-8").read().lower()

@@ -65,11 +65,11 @@ def static_checks():
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
     readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.1", "const APP_VERSION = 'v4.1'" in idx)
-    check("푸터 v4.1", 'class="foot-ver">v4.1' in idx)
-    check("sw.js zziritpd-4.1.0", "const VERSION = 'zziritpd-4.1.0'" in sw)
-    check("_worker.js version 3.7", "version: '4.1'" in wrk)
-    check("worker-api.js version 3.7", "version: '4.1'" in api)
+    check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
+    check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
+    check("sw.js zziritpd-4.2.0", "const VERSION = 'zziritpd-4.2.0'" in sw)
+    check("_worker.js version 3.7", "version: '4.2'" in wrk)
+    check("worker-api.js version 3.7", "version: '4.2'" in api)
     check("worker capability one-tap-flow", "'one-tap-flow'" in wrk and "'one-tap-flow'" in api)
     check("기존 capability 유지(정적)",
           all(x in wrk for x in ["'genre-grammar'", "'angle-dedupe'", "'daily-cache'", "'collab-real-channel'"]))
@@ -149,7 +149,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.6", h.get("version") == "4.1", h.get("version"))
+    check("health version 3.6", h.get("version") == "4.2", h.get("version"))
     check("health capability one-tap-flow", "one-tap-flow" in (h.get("capabilities") or []), h.get("capabilities"))
     check("health 기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["genre-grammar", "angle-dedupe", "daily-cache"]))
 
@@ -312,7 +312,7 @@ def mobile_checks(base):
         hero = pg.eval_on_selector(".hero", "e => e.getBoundingClientRect().height")
         check("모바일 히어로 높이 컴팩트(<340)", hero < 340, hero)
         check("모바일 빠른 시작 입력 보임", pg.is_visible("#homeQuickTopic"))
-        pg.click('.m-tabbar button[data-nav="ideas"]')
+        pg.click("#panel-home [data-idea-jump]")
         pg.wait_for_timeout(450)
         check("모바일 기획 탭은 기획 화면만", pg.is_visible("#panel-ideas") and not pg.is_visible("#panel-home"))
         card_y = pg.eval_on_selector("#ideaGrid .idea-card", "e => e.getBoundingClientRect().top + window.scrollY")
