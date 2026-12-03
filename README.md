@@ -165,7 +165,7 @@
 | `_worker.js` | Pages **Advanced mode** 엔트리 — 같은 API를 `zzirit-pd.pages.dev/api/*`에서도 서비스(`tools/build_pages_worker.py`로 생성) |
 | `tools/build_pages_worker.py` | `worker-api.js` → `_worker.js` 변환 스크립트 |
 | `functions/api/*.js` | 같은 경로의 Pages Functions 사본(참고용 · Pages 직접 업로드는 컴파일하지 않음) |
-| `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서·장편 180분 상한, 73/73) |
+| `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서·장편 180분 상한, 76/76) |
 | `tests/verify_v42.py` | v4.2 회귀 테스트(PC·모바일 4탭 IA·스튜디오 투트랙·빈 화면 탈출·작업실 4단계 스텝·폼 다이어트·용어 번역·도구 3그룹·채널 24시간 캐시·PD 메모 토스트·로그인 병합·보존 항목, 89/89) |
 | `tests/verify_v41.py` | v4.1 회귀 테스트(ACT 이어쓰기·예전 기획 복구·게이지 애니메이션·390px 겹침·진단 버튼 탭바 위·진단 로딩/실패 문구·토글 1회·55초 아이디어 대기, 75/75) |
 | `tests/verify_v40.py` | v4.0 회귀 테스트(03 서버 AI 패키지·ACT 분할·맥락 주입·로컬 미러 3뷰·수동 진단, 133/133) |
@@ -316,8 +316,8 @@
 
 **6. ✅ 버전·테스트**
 - `sw.js` 캐시 `zziritpd-4.2.1`(화면 버전은 v4.2 유지). `/api/health` capability에 `json-mode`·`json-repair`·`act-table-guard`·`modal-backdrop`·`news-v41-v40` 추가.
-- `tests/verify_v421.py` 신규 **73/73** — 방어 파서 단위(코드블록·부연·`\'`·객체 래퍼·잘린 배열·표 제거), #ideas UI 모의 응답 3안 표시·폴백 없음·`json:true`, 설정 모달 계산 스타일·소식 순서, ACT 모의 응답의 표 0건·`stripTables:true`, 180분 칩·입력 클램프·안내 문구를 검증합니다.
-- 전체 회귀 **1,975항목 통과** (1,902 + 73).
+- `tests/verify_v421.py` 신규 **76/76** — 방어 파서 단위(코드블록·부연·`\'`·객체 래퍼·잘린 배열·표 제거), #ideas UI 모의 응답 3안 표시·폴백 없음·`json:true`, 설정 모달 계산 스타일·소식 순서, ACT 모의 응답의 표 0건·`stripTables:true`, 180분 칩·입력 클램프·안내 문구, 180분 선택 시 ACT 9개·마지막 막 3:00:00·목표 63,000자를 검증합니다.
+- 전체 회귀 **1,978항목 통과** (1,902 + 76).
 
 ## 업데이트 노트 (v4.1, 2026-12-03)
 
