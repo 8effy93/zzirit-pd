@@ -165,6 +165,7 @@
 | `_worker.js` | Pages **Advanced mode** 엔트리 — 같은 API를 `zzirit-pd.pages.dev/api/*`에서도 서비스(`tools/build_pages_worker.py`로 생성) |
 | `tools/build_pages_worker.py` | `worker-api.js` → `_worker.js` 변환 스크립트 |
 | `functions/api/*.js` | 같은 경로의 Pages Functions 사본(참고용 · Pages 직접 업로드는 컴파일하지 않음) |
+| `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서, 58/58) |
 | `tests/verify_v42.py` | v4.2 회귀 테스트(PC·모바일 4탭 IA·스튜디오 투트랙·빈 화면 탈출·작업실 4단계 스텝·폼 다이어트·용어 번역·도구 3그룹·채널 24시간 캐시·PD 메모 토스트·로그인 병합·보존 항목, 89/89) |
 | `tests/verify_v41.py` | v4.1 회귀 테스트(ACT 이어쓰기·예전 기획 복구·게이지 애니메이션·390px 겹침·진단 버튼 탭바 위·진단 로딩/실패 문구·토글 1회·55초 아이디어 대기, 75/75) |
 | `tests/verify_v40.py` | v4.0 회귀 테스트(03 서버 AI 패키지·ACT 분할·맥락 주입·로컬 미러 3뷰·수동 진단, 133/133) |
@@ -179,7 +180,7 @@
 | `tests/verify_v30.py` | v3.0 회귀 테스트(썸네일 Vision·실시간 트렌드·AI 미션·URL 자동 추출·PD 메모·암호화 백업·공유 링크 + `_worker.js` 서버 로직, 80/80) |
 | `tests/sandbox.html` | `_worker.js`를 브라우저에서 실행해 서버 로직을 검증하는 빈 페이지 |
 | `manifest.webmanifest` | 앱 이름·아이콘·standalone·테마(#0D0E12)/배경(#A192FF)·바로가기 3종 |
-| `sw.js` | 서비스 워커. 앱 셸 프리캐시 + 오프라인 폴백(내비게이션 네트워크 우선 2.5초). 캐시 버전 `zziritpd-4.2.0` |
+| `sw.js` | 서비스 워커. 앱 셸 프리캐시 + 오프라인 폴백(내비게이션 네트워크 우선 2.5초). 캐시 버전 `zziritpd-4.2.1` |
 | `icons/icon-192.png` · `icon-512.png` | 일반 아이콘(any) |
 | `icons/icon-maskable-192.png` · `icon-maskable-512.png` | 안드로이드 적응형 아이콘(maskable, 안전영역 확보) |
 | `icons/apple-touch-icon.png` | iOS 홈 화면 아이콘(180×180) |
@@ -289,9 +290,30 @@
 - 설정 모달 제목을 `설정`으로 바꾸고 `#settingsBackupSlot`을 추가해, 부팅 시 `#workroom` 노드를 그 안으로 옮깁니다. 도구함 화면은 최근 작업만 남습니다.
 
 **6. ✅ 버전·테스트**
-- 푸터 `v4.2`, `APP_VERSION 'v4.2'`, `sw.js` `zziritpd-4.2.0`, `/api/health` `"version":"4.2"` + `four-tab-ia`·`workspace-steps`·`yt-cache-24h`·`empty-state-escape`·`form-diet`.
+- 푸터 `v4.2`, `APP_VERSION 'v4.2'`, `sw.js` `zziritpd-4.2.1`, `/api/health` `"version":"4.2"` + `four-tab-ia`·`workspace-steps`·`yt-cache-24h`·`empty-state-escape`·`form-diet`.
 - `tests/verify_v42.py` 신규 **89/89** — 4탭 전환·스튜디오 투트랙·빈 화면 탈출·4단계 스텝·폼 다이어트·도구 3그룹·채널 24시간 캐시(재호출 0·메모리 갱신 1회·새로고침 유지)·PD 메모 토스트·로그인 병합·보존 항목·390px를 검증합니다.
 - 기존 회귀: v4 89 · v11 53 · v20 44 · v21 63 · v22 29 · v23 67 · v30 80 · v31 87 · v32 106 · v33 152 · v34 221 · v35 104 · v36 132 · v37 114 · v38 157 · v39 107 · v40 133 · v41 75 + v42 89 = **1,902항목 전체 통과**. (v38은 하단 4탭·보관함 이동에 맞춰 기대값 10개를 갱신)
+
+## 업데이트 노트 (v4.2.1 QA 패치, 2026-12-03)
+
+**1. 🔄 #ideas 다시 뽑기 AI 응답 파싱**
+- `repairJsonText`·`jsonSlices`·`parseJsonLoose`·`jsonItems`를 worker와 클라이언트에 같은 규칙으로 넣었습니다. 코드블록(```json), 앞뒤 부연 설명, 잘린 배열, 후행 쉼표, 모델이 흔히 내는 잘못된 이스케이프(`\'`)가 섞여도 `{`~`}` 또는 `[`~`]`만 골라 읽습니다. 객체 래퍼(`{"ideas":[…]}`)도 인식합니다.
+- #ideas 요청은 `json: true`로 보내고, worker `geminiChain`이 그때만 `generationConfig.responseMimeType: "application/json"`을 붙입니다(다른 요청은 기존과 동일). 서버의 중복 각도 검사도 같은 파서를 쓰므로, 파싱 실패로 검사가 0건이 되던 문제도 함께 사라졌습니다.
+
+**2. 🎬 02 ACT 이어쓰기 마크다운 표 차단**
+- ACT 프롬프트에 "마크다운 표(| 기존 클리셰 | 폐기 이유 |, |---|---|)·‘비교 및 폐기 사유’ 메타 설명 금지, 모든 값은 한 줄" 규칙을 넣었습니다.
+- `stripMdTables`(worker·클라이언트)로 `|…|` 행과 `|---|` 구분선을 줄 단위로 제거하고, worker는 `stripTables: true` 요청에서 JSON 필드를 파싱해 정리한 뒤 돌려줍니다. 클라이언트는 `flActScenesFromAI`와 순서표 렌더에서 한 번 더 걸러 예전에 저장된 기획도 깨끗하게 보입니다.
+
+**3. 🪟 모달 배경 불투명**
+- 공통 `.modal-back`을 `rgba(0,0,0,.88)` + `blur(12px)`로 올리고 `.modal` 배경을 `#12121a`(라이트 테마는 흰색)로 고정했습니다. 실서버에서 0.72/6px로는 뒤 본문 글자가 그대로 읽혀 0.88/12px로 조정했습니다. 설정·업데이트 소식·약관 등 같은 클래스를 쓰는 모달 8개에 함께 적용됩니다.
+
+**4. 📰 업데이트 소식 버전 흐름**
+- 요약 목록과 본문 모두 `v4.2 → v4.1 → v4.0 → v3.9` 순서로 이어지고, v4.2 블록에 4.2.1 QA 패치 한 줄을 더했습니다.
+
+**5. ✅ 버전·테스트**
+- `sw.js` 캐시 `zziritpd-4.2.1`(화면 버전은 v4.2 유지). `/api/health` capability에 `json-mode`·`json-repair`·`act-table-guard`·`modal-backdrop`·`news-v41-v40` 추가.
+- `tests/verify_v421.py` 신규 **58/58** — 방어 파서 단위(코드블록·부연·`\'`·객체 래퍼·잘린 배열·표 제거), #ideas UI 모의 응답 3안 표시·폴백 없음·`json:true`, 설정 모달 계산 스타일·소식 순서, ACT 모의 응답의 표 0건·`stripTables:true`를 검증합니다.
+- 전체 회귀 **1,960항목 통과** (1,902 + 58).
 
 ## 업데이트 노트 (v4.1, 2026-12-03)
 

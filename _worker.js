@@ -216,27 +216,130 @@ function angleConflicts(items, recent) {
   return hits;
 }
 
-function parseIdeaItems(text) {
-  let t = String(text || '').trim().replace(/```json/gi, '```').replace(/```/g, '').trim();
-  const a = t.indexOf('[');
-  if (a < 0) return null;
-  const body = t.slice(a);
-  const b = body.lastIndexOf(']');
-  const tries = [];
-  if (b > 0) tries.push(body.slice(0, b + 1));
-  tries.push(body);
-  const cut = body.lastIndexOf('}');
-  if (cut > 0) tries.push(body.slice(0, cut + 1) + ']');
-  for (const raw of tries) {
-    try {
-      const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) {
-        const ok = arr.filter((x) => x && typeof x === 'object' && x.title);
-        if (ok.length) return ok.slice(0, 6);
+/* ------------------------------------------------------------------
+   v4.2.1 · AI JSON 방어 파서
+   - 코드블록(```json) · 앞뒤 부연 설명 · 잘린 응답 · 후행 쉼표 ·
+     모델이 흔히 내는 잘못된 이스케이프(\')가 섞여도 첫 {~마지막 }
+     (또는 [~])만 골라 JSON으로 읽는다.
+   ------------------------------------------------------------------ */
+function repairJsonText(input) {
+  let t = String(input == null ? '' : input);
+  t = t.replace(/^\uFEFF/, '').replace(/```[a-zA-Z]*/g, '').replace(/```/g, '');
+  /* \' \“ 처럼 JSON에 없는 이스케이프 — 역슬래시만 지운다 */
+  t = t.replace(/\\(['’‘“”])/g, '$1');
+  t = t.replace(/\\(?!["\\/bfnrtu])/g, '');
+  /* 후행 쉼표 */
+  t = t.replace(/,\s*([}\]])/g, '$1');
+  return t.trim();
+}
+
+function jsonSlices(input) {
+  const t = repairJsonText(input);
+  const out = [];
+  for (let i = 0; i < t.length; i++) {
+    const open = t[i];
+    if (open !== '{' && open !== '[') continue;
+    const stack = [];
+    let inStr = false, esc = false, end = -1;
+    for (let j = i; j < t.length; j++) {
+      const c = t[j];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+        continue;
       }
-    } catch (_) {}
+      if (c === '"') { inStr = true; continue; }
+      if (c === '{' || c === '[') { stack.push(c); continue; }
+      if (c === '}' || c === ']') {
+        const need = c === '}' ? '{' : '[';
+        if (stack[stack.length - 1] !== need) { stack.length = 0; break; }
+        stack.pop();
+        if (!stack.length) { end = j; break; }
+      }
+    }
+    if (end > i) out.push(t.slice(i, end + 1));
+  }
+  /* 잘린 응답 — 마지막 시작점부터 끝까지, 닫는 괄호를 붙여 본다 */
+  const lastObj = t.lastIndexOf('{'), lastArr = t.lastIndexOf('[');
+  const last = Math.max(lastObj, lastArr);
+  if (last >= 0) {
+    const tail = t.slice(last).replace(/,\s*$/, '');
+    out.push(tail);
+    out.push(tail + (tail.trim().startsWith('{') ? '}' : ']'));
+  }
+  if (lastArr >= 0) {
+    const arrTail = t.slice(lastArr).replace(/,\s*$/, '');
+    const cut = arrTail.lastIndexOf('}');
+    if (cut > 0) out.push(arrTail.slice(0, cut + 1) + ']');
+  }
+  return out;
+}
+
+function parseJsonLoose(input) {
+  const tries = jsonSlices(input);
+  let best = null, bestScore = -1;
+  for (let i = 0; i < tries.length; i++) {
+    let v;
+    try { v = JSON.parse(tries[i]); } catch (_) { continue; }
+    if (!v || typeof v !== 'object') continue;
+    /* 항목이 많은 배열(또는 그 배열을 품은 객체)을 우선 — 잘린 응답에서도 온전한 항목을 살린다 */
+    const items = jsonItems(v);
+    const score = (items ? items.length * 100 : 0) - i;
+    if (score > bestScore) { best = v; bestScore = score; }
+  }
+  return best;
+}
+
+function jsonItems(value) {
+  if (Array.isArray(value)) {
+    const ok = value.filter((x) => x && typeof x === 'object' && !Array.isArray(x));
+    return ok.length ? ok : null;
+  }
+  if (value && typeof value === 'object') {
+    for (const k of Object.keys(value)) {
+      const v = value[k];
+      if (!Array.isArray(v)) continue;
+      const ok = v.filter((x) => x && typeof x === 'object' && !Array.isArray(x));
+      if (ok.length) return ok;
+    }
   }
   return null;
+}
+
+/* 마크다운 표(| … |, |---|) 행을 줄 단위로 걷어낸다. 02 ACT 대본 오염 방지 */
+function stripMdTables(text) {
+  const src = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
+  const out = [];
+  src.split('\n').forEach((line) => {
+    const s = line.trim();
+    if (/^\|.*\|$/.test(s)) return;
+    if (/^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(s)) return;
+    if ((s.match(/\|/g) || []).length >= 2 && /^\|?(?:\s*[^|]*\|){2,}/.test(s)) return;
+    out.push(line);
+  });
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function cleanJsonTableFields(text) {
+  const arr = jsonItems(parseJsonLoose(text));
+  if (!arr) return null;
+  const cleaned = arr.map((it) => {
+    const o = {};
+    Object.keys(it).forEach((k) => {
+      const v = it[k];
+      o[k] = typeof v === 'string' ? stripMdTables(v) : v;
+    });
+    return o;
+  });
+  return JSON.stringify(cleaned);
+}
+
+function parseIdeaItems(text) {
+  const arr = jsonItems(parseJsonLoose(text));
+  if (!arr) return null;
+  const ok = arr.filter((x) => x && typeof x === 'object' && x.title);
+  return ok.length ? ok.slice(0, 6) : null;
 }
 
 /* 재호출 뒤에도 겹치면 통과시키지 않고, 아직 쓰지 않은 발상 축으로 강제 교체한다. */
@@ -326,7 +429,10 @@ async function geminiChain(apiKeys, modelCandidates, opts) {
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }, ...imageParts] }],
             systemInstruction: { role: 'system', parts: [{ text: systemText }] },
-            generationConfig: { temperature, maxOutputTokens: maxOut },
+            generationConfig: Object.assign(
+              { temperature, maxOutputTokens: maxOut },
+              opts.json ? { responseMimeType: 'application/json' } : {}
+            ),
           }),
         });
         keyTried++;
@@ -436,9 +542,12 @@ async function handleGenerate(request, env) {
   const started = Date.now();
   const budgetMs = Math.min(45000, Math.max(8000, Number(body.budgetMs) || 30000));
   const kind = String(body.kind || '').trim();
+  /* #ideas · JSON 전용 응답 모드 (기존 API 호출과 호환: 요청할 때만 붙는다) */
+  const wantJson = body.json === true || kind === 'ideas';
+  const genOpts = { prompt, systemText, imageParts, temperature, maxOutputTokens, json: wantJson };
   let first;
   try {
-    first = await geminiChain(apiKeys, candidates, { prompt, systemText, imageParts, temperature, maxOutputTokens });
+    first = await geminiChain(apiKeys, candidates, genOpts);
   } catch (e) {
     const fail = { ok: false, error: e.message || 'Gemini 호출 실패', keys: apiKeys.length, tried: e.tried || 0 };
     if (e.quota) { fail.code = 'quota'; fail.hint = '공용 키 할당량을 모두 썼습니다. 설정에서 내 Gemini 키를 연결하면 바로 이어집니다.'; }
@@ -464,7 +573,7 @@ async function handleGenerate(request, env) {
       '첫머리 문장과 콜드 오픈 구성도 서로 다르게 쓴다.'
     ];
     try {
-      const second = await geminiChain(apiKeys, [modelUsed, ...candidates.filter((m) => m !== modelUsed)], { prompt, systemText: systemText + '\n\n' + lines.join('\n'), imageParts, temperature, maxOutputTokens });
+      const second = await geminiChain(apiKeys, [modelUsed, ...candidates.filter((m) => m !== modelUsed)], Object.assign({}, genOpts, { systemText: systemText + '\n\n' + lines.join('\n') }));
       dedupe.retried = true;
       return second;
     } catch (_) {
@@ -538,6 +647,12 @@ async function handleGenerate(request, env) {
       }
     }
     try { await recordAnglesServer(env, genre, [{ kw: topic, title: baseItem.title, format: '' }]); } catch (_) {}
+  }
+
+  /* v4.2.1 · 02 ACT 대본 후처리 — 표·비교 메타가 씬 칸에 남지 않게 */
+  if (body.stripTables === true) {
+    const cleaned = cleanJsonTableFields(text);
+    if (cleaned) text = cleaned;
   }
 
   return jsonResponse({
@@ -2128,6 +2243,7 @@ async function handleApi(request, env) {
       capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror',
         'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis',
         'act-legacy-recover', 'mirror-fit-height', 'diag-loading-state', 'ideas-55s',
+        'json-mode', 'json-repair', 'act-table-guard', 'modal-backdrop', 'news-v41-v40',
         'four-tab-ia', 'workspace-steps', 'yt-cache-24h', 'empty-state-escape', 'form-diet'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,

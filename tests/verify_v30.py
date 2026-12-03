@@ -459,7 +459,7 @@ def run():
         pg.click("#legalClose")
         pg.wait_for_timeout(200)
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw zziritpd-4.2.0", "zziritpd-4.2.0" in sw)
+        check("sw zziritpd-4.2.1", "zziritpd-4.2.1" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
         check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in html)
         leak = []
