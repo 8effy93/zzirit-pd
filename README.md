@@ -165,6 +165,7 @@
 | `_worker.js` | Pages **Advanced mode** 엔트리 — 같은 API를 `zzirit-pd.pages.dev/api/*`에서도 서비스(`tools/build_pages_worker.py`로 생성) |
 | `tools/build_pages_worker.py` | `worker-api.js` → `_worker.js` 변환 스크립트 |
 | `functions/api/*.js` | 같은 경로의 Pages Functions 사본(참고용 · Pages 직접 업로드는 컴파일하지 않음) |
+| `tests/verify_v422.py` | v4.2.2 마감 테스트(ACT 메타 씬 제거·모달 8개 불투명+뷰포트 중앙·설정 문구 교체·로그인 5회 실패 잠금·AI IP당 분당 12회·D1 SQL, 91/91) |
 | `tests/verify_v421.py` | v4.2.1 QA 패치 테스트(#ideas JSON 방어 파싱·ACT 마크다운 표 차단·모달 불투명 배경·v4.1/v4.0 소식 순서·장편 180분 상한, 76/76) |
 | `tests/verify_v42.py` | v4.2 회귀 테스트(PC·모바일 4탭 IA·스튜디오 투트랙·빈 화면 탈출·작업실 4단계 스텝·폼 다이어트·용어 번역·도구 3그룹·채널 24시간 캐시·PD 메모 토스트·로그인 병합·보존 항목, 89/89) |
 | `tests/verify_v41.py` | v4.1 회귀 테스트(ACT 이어쓰기·예전 기획 복구·게이지 애니메이션·390px 겹침·진단 버튼 탭바 위·진단 로딩/실패 문구·토글 1회·55초 아이디어 대기, 75/75) |
@@ -180,7 +181,7 @@
 | `tests/verify_v30.py` | v3.0 회귀 테스트(썸네일 Vision·실시간 트렌드·AI 미션·URL 자동 추출·PD 메모·암호화 백업·공유 링크 + `_worker.js` 서버 로직, 80/80) |
 | `tests/sandbox.html` | `_worker.js`를 브라우저에서 실행해 서버 로직을 검증하는 빈 페이지 |
 | `manifest.webmanifest` | 앱 이름·아이콘·standalone·테마(#0D0E12)/배경(#A192FF)·바로가기 3종 |
-| `sw.js` | 서비스 워커. 앱 셸 프리캐시 + 오프라인 폴백(내비게이션 네트워크 우선 2.5초). 캐시 버전 `zziritpd-4.2.1` |
+| `sw.js` | 서비스 워커. 앱 셸 프리캐시 + 오프라인 폴백(내비게이션 네트워크 우선 2.5초). 캐시 버전 `zziritpd-4.2.2` |
 | `icons/icon-192.png` · `icon-512.png` | 일반 아이콘(any) |
 | `icons/icon-maskable-192.png` · `icon-maskable-512.png` | 안드로이드 적응형 아이콘(maskable, 안전영역 확보) |
 | `icons/apple-touch-icon.png` | iOS 홈 화면 아이콘(180×180) |
@@ -290,9 +291,37 @@
 - 설정 모달 제목을 `설정`으로 바꾸고 `#settingsBackupSlot`을 추가해, 부팅 시 `#workroom` 노드를 그 안으로 옮깁니다. 도구함 화면은 최근 작업만 남습니다.
 
 **6. ✅ 버전·테스트**
-- 푸터 `v4.2`, `APP_VERSION 'v4.2'`, `sw.js` `zziritpd-4.2.1`, `/api/health` `"version":"4.2"` + `four-tab-ia`·`workspace-steps`·`yt-cache-24h`·`empty-state-escape`·`form-diet`.
+- 푸터 `v4.2`, `APP_VERSION 'v4.2'`, `sw.js` `zziritpd-4.2.2`, `/api/health` `"version":"4.2"` + `four-tab-ia`·`workspace-steps`·`yt-cache-24h`·`empty-state-escape`·`form-diet`.
 - `tests/verify_v42.py` 신규 **89/89** — 4탭 전환·스튜디오 투트랙·빈 화면 탈출·4단계 스텝·폼 다이어트·도구 3그룹·채널 24시간 캐시(재호출 0·메모리 갱신 1회·새로고침 유지)·PD 메모 토스트·로그인 병합·보존 항목·390px를 검증합니다.
 - 기존 회귀: v4 89 · v11 53 · v20 44 · v21 63 · v22 29 · v23 67 · v30 80 · v31 87 · v32 106 · v33 152 · v34 221 · v35 104 · v36 132 · v37 114 · v38 157 · v39 107 · v40 133 · v41 75 + v42 89 = **1,902항목 전체 통과**. (v38은 하단 4탭·보관함 이동에 맞춰 기대값 10개를 갱신)
+
+## 업데이트 노트 (v4.2.2 QA 마감, 2026-12-03)
+
+**1. 🎬 02 ACT 01번 씬의 ‘비교 및 폐기 사유’ 제거**
+- 원인: 모델이 JSON 배열 첫 항목으로 메타 블록(`label:"비교 및 폐기 사유"`, `screen:"표 형식의 텍스트 데이터"`, `line:""`)을 넣고, v4.2.1은 표 행만 지워서 껍데기 항목이 첫 씬으로 남았습니다.
+- 프롬프트: **“비교표·폐기 사유·클리셰 분석 같은 메타 섹션을 절대 쓰지 말고, 오직 01번 콜드 오픈 촬영 씬부터 바로 시작한다”** + “배열의 첫 항목은 반드시 실제 촬영 씬”, “`line`(대사)은 절대 비우지 않는다”를 명시했습니다.
+- 파서: `flIsMetaScene()`(제목·구간에 `비교|폐기|클리셰` + 대사 없음/한 줄 → 메타, 대사·화면·자막이 모두 빈 껍데기 → 제거) · `flCleanActArr()`를 `flActScenesFromAI` 앞에 두었습니다. **대사가 있는 정상 씬은 제목에 ‘클리셰’가 있어도 살아남습니다.**
+- 서버: worker `cleanJsonTableFields`가 `isMetaSceneItem`으로 메타 항목을 배열에서 빼고 돌려줍니다(`_worker.js`·`worker-api.js` 동일).
+- 렌더러: `flSanitizeActs(f)`가 저장된 기획의 `acts[].scenes`·`scenes`에서 메타 씬을 걷어내고 번호를 다시 매깁니다(예전 기획도 깨끗해짐).
+
+**2. 🪟 모든 모달 — 불투명 본체 + 현재 화면 중앙**
+- `.modal-back:not([hidden])`에 `position:fixed !important; inset:0; top/right/bottom/left:0; width/height:100%; display:flex; align-items:center; justify-content:center; z-index:9999; background:rgba(0,0,0,.88); backdrop-filter:blur(12px)`를 `!important`로 고정했습니다.
+- 모달 본체(`#settingsModal`·`#newsModal`·`#cloudModal` 포함 모든 `.modal`)는 `background:#12121a !important`(라이트 테마 `#ffffff !important`), `opacity:1`로 잠갔습니다. 열리는 순간 투명해지던 `fadeIn`을 없애고(`animation:none`), 본체는 `modalInSolid`(이동만)로 바꿔 뒤 글자가 비칠 프레임을 없앴습니다.
+- `flShowModal(id)` — 모달 노드를 `body` 바로 아래로 옮기고, `top/left/right/bottom/display/z-index/background`를 인라인으로도 박은 뒤 `scrollTop`을 0으로 맞춥니다. `openNews`·`openSettings`·`cloudOpen`·`openProfile`·`openShareModal`·`openEncModal`이 이 함수를 씁니다.
+- 검증: 페이지 맨 아래(스크롤 끝)에서 열어도 모달 중심과 뷰포트 중심 차이 0px(PC 1440×900·모바일 390×844), 스크롤 위치 유지.
+
+**3. ⚙️ 설정 모달 문구 교체**
+- “다만 파일을 그대로 배포하면 키가 노출될 수 있으니, 실제 서비스에서는 서버에서 호출하는 구조로 옮기세요.” → **“입력한 개인 키는 이 브라우저에만 저장되며 외부 서버에 보관되지 않습니다.”**
+
+**4. 🔐 보안 — 로그인 잠금 · AI 속도 제한 (`_worker.js`·`worker-api.js`)**
+- **로그인 잠금**: `login_guard` 테이블(자동 `CREATE TABLE IF NOT EXISTS`)에 IP·계정별 실패 횟수를 남겨 **5회 연속 실패 시 12분 잠금(429, `code:"locked"`, `retry-after`)**, 성공하면 카운터 삭제. 아이디가 없는 경우에도 같은 시간(PBKDF2)을 들여 응답합니다.
+- **AI IP 속도 제한**: `/api/generate`·`/api/studio/package`·`/api/studio/diagnose`에 **IP당 분당 12회**(`rate_limits` D1 카운터, D1이 없으면 Cache API) 적용. 13번째부터 429 `ai_rate_limited` + `retry-after`. 헬스체크(`GET /api/health`, `?health=1`)와 OPTIONS는 예외입니다.
+- `/api/health`에 `aiPerMinute:12`·`loginMaxFails:5`·`loginLockMinutes:12`와 capability `act-meta-scene-filter`·`modal-viewport-center`·`ai-ip-ratelimit`·`login-lockout`를 노출합니다.
+
+**5. ✅ 버전·테스트**
+- `sw.js` 캐시 `zziritpd-4.2.2`(화면 버전 v4.2 유지).
+- `tests/verify_v422.py` 신규 **91/91** — D1 SQL 문법·의미(sqlite3), 메타 씬 판정·필터·저장본 정리·프롬프트 문구·서버 파서, 3개 모달의 중앙/불투명/스크롤 유지(PC·390px)·라이트 테마, 설정 문구, 로그인 5회→429·다른 IP·계정 잠금·성공 해제, AI 12회→429·studio 경로·헬스 예외·health 노출, 금칙어 0건을 검증합니다.
+- 기존 회귀 전부 통과(v23·v30~v32의 sw 기대값만 4.2.2로 갱신, v41은 ACT 씬 필터 라인 기대값 갱신).
 
 ## 업데이트 노트 (v4.2.1 QA 패치, 2026-12-03)
 
@@ -315,7 +344,7 @@
 - 02 촬영 순서표 안내에도 **20~180분(최대 3시간)** 문구를 넣었고, 시사회 영상 길이 입력도 `max=180`으로 맞췄습니다.
 
 **6. ✅ 버전·테스트**
-- `sw.js` 캐시 `zziritpd-4.2.1`(화면 버전은 v4.2 유지). `/api/health` capability에 `json-mode`·`json-repair`·`act-table-guard`·`modal-backdrop`·`news-v41-v40` 추가.
+- `sw.js` 캐시 `zziritpd-4.2.2`(화면 버전은 v4.2 유지). `/api/health` capability에 `json-mode`·`json-repair`·`act-table-guard`·`modal-backdrop`·`news-v41-v40` 추가.
 - `tests/verify_v421.py` 신규 **76/76** — 방어 파서 단위(코드블록·부연·`\'`·객체 래퍼·잘린 배열·표 제거), #ideas UI 모의 응답 3안 표시·폴백 없음·`json:true`, 설정 모달 계산 스타일·소식 순서, ACT 모의 응답의 표 0건·`stripTables:true`, 180분 칩·입력 클램프·안내 문구, 180분 선택 시 ACT 9개·마지막 막 3:00:00·목표 63,000자를 검증합니다.
 - 전체 회귀 **1,978항목 통과** (1,902 + 76).
 

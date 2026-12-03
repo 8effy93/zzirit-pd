@@ -86,6 +86,124 @@ async function rateLimit(request) {
 }
 
 /* ------------------------------------------------------------------
+   v4.2.2 · AI 엔드포인트 IP 속도 제한 (분당 12회)
+   - /api/generate · /api/studio/* 는 서버 Gemini 할당량을 쓰므로
+     IP당 분당 호출 상한을 둔다(악성 봇·새로고침 연타로 할당량이 타지 않게).
+   - D1이 있으면 D1 카운터(여러 isolate 공통), 없으면 Cache API 카운터를 쓴다.
+   - 헬스체크(?health=1·GET /api/health)와 OPTIONS는 제한하지 않는다.
+   ------------------------------------------------------------------ */
+const AI_RL_WINDOW = 60; /* 초 */
+const AI_RL_CAP = 12;    /* IP당 분당 횟수 */
+const AI_RL_PATHS = ['/api/generate', '/api/studio/package', '/api/studio/diagnose'];
+let RL_TABLE_READY = false;
+
+function aiRatePath(path) { return AI_RL_PATHS.indexOf(path) >= 0; }
+
+async function ensureRateTable(env) {
+  if (!dbReady(env)) return false;
+  if (RL_TABLE_READY) return true;
+  try {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS rate_limits (scope TEXT NOT NULL, bucket_key TEXT NOT NULL, window_start INTEGER NOT NULL, hits INTEGER NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (scope, bucket_key))').run();
+    RL_TABLE_READY = true;
+    return true;
+  } catch (_) { return false; }
+}
+
+async function aiRateLimit(request, env) {
+  try {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '');
+    if (!aiRatePath(path)) return null;
+    if (url.searchParams.get('health') === '1') return null;
+    const ip = String(request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'anon').split(',')[0].trim() || 'anon';
+    const now = Date.now();
+    const windowStart = Math.floor(now / 1000 / AI_RL_WINDOW);
+    let hits = 0;
+    if (await ensureRateTable(env)) {
+      const row = await env.DB.prepare(
+        'INSERT INTO rate_limits (scope, bucket_key, window_start, hits, updated_at) VALUES (?,?,?,1,?) ' +
+        'ON CONFLICT(scope, bucket_key) DO UPDATE SET hits = CASE WHEN window_start = excluded.window_start THEN hits + 1 ELSE 1 END, window_start = excluded.window_start, updated_at = excluded.updated_at ' +
+        'RETURNING hits'
+      ).bind('ai', ip + '|' + path, windowStart, now).first();
+      hits = Number(row && row.hits) || 1;
+    } else if (typeof caches !== 'undefined' && caches.default) {
+      const key = new Request('https://rate-limit.zzirit-pd.invalid/ai/' + windowStart + '/' + encodeURIComponent(ip) + path, { method: 'GET' });
+      const hit = await caches.default.match(key);
+      hits = (hit ? (parseInt(await hit.text(), 10) || 0) : 0) + 1;
+      await caches.default.put(key, new Response(String(hits), { headers: { 'cache-control': 'max-age=' + (AI_RL_WINDOW * 2) } }));
+    } else {
+      return null;
+    }
+    if (hits > AI_RL_CAP) {
+      return { cap: AI_RL_CAP, retryAfter: AI_RL_WINDOW - (Math.floor(now / 1000) % AI_RL_WINDOW), hits };
+    }
+    return null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/* ------------------------------------------------------------------
+   v4.2.2 · 로그인 실패 잠금 (무처폭 대입 방어)
+   - 같은 IP 또는 같은 계정으로 5회 연속 실패하면 12분간 429.
+   - 성공하면 카운터를 지운다. 잠금이 끝나면 다시 5회 기회.
+   ------------------------------------------------------------------ */
+const LOGIN_MAX_FAILS = 5;
+const LOGIN_LOCK_MS = 12 * 60 * 1000;
+let LOGIN_GUARD_READY = false;
+
+async function ensureLoginGuardTable(env) {
+  if (!dbReady(env)) return false;
+  if (LOGIN_GUARD_READY) return true;
+  try {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS login_guard (scope TEXT NOT NULL, guard_key TEXT NOT NULL, fails INTEGER NOT NULL DEFAULT 0, locked_until INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY (scope, guard_key))').run();
+    LOGIN_GUARD_READY = true;
+    return true;
+  } catch (_) { return false; }
+}
+
+async function loginGuardState(env, ip, username) {
+  if (!(await ensureLoginGuardTable(env))) return { locked: false, retryAfter: 0 };
+  try {
+    const rows = await env.DB.prepare('SELECT locked_until FROM login_guard WHERE (scope = ? AND guard_key = ?) OR (scope = ? AND guard_key = ?)')
+      .bind('ip', ip, 'account', username).all();
+    let until = 0;
+    ((rows && rows.results) || []).forEach((r) => { until = Math.max(until, Number(r.locked_until) || 0); });
+    const now = Date.now();
+    if (until > now) return { locked: true, retryAfter: Math.ceil((until - now) / 1000) };
+    return { locked: false, retryAfter: 0 };
+  } catch (_) {
+    return { locked: false, retryAfter: 0 };
+  }
+}
+
+async function loginGuardFail(env, ip, username) {
+  if (!(await ensureLoginGuardTable(env))) return;
+  const now = Date.now();
+  for (const pair of [['ip', ip], ['account', username]]) {
+    const scope = pair[0], key = pair[1];
+    if (!key) continue;
+    try {
+      const row = await env.DB.prepare('INSERT INTO login_guard (scope, guard_key, fails, locked_until, updated_at) VALUES (?,?,1,0,?) ON CONFLICT(scope, guard_key) DO UPDATE SET fails = fails + 1, updated_at = excluded.updated_at RETURNING fails')
+        .bind(scope, key, now).first();
+      const fails = Number(row && row.fails) || 0;
+      if (fails >= LOGIN_MAX_FAILS) {
+        await env.DB.prepare('UPDATE login_guard SET fails = 0, locked_until = ?, updated_at = ? WHERE scope = ? AND guard_key = ?')
+          .bind(now + LOGIN_LOCK_MS, now, scope, key).run();
+      }
+    } catch (_) {}
+  }
+}
+
+async function loginGuardClear(env, ip, username) {
+  if (!(await ensureLoginGuardTable(env))) return;
+  try {
+    await env.DB.prepare('DELETE FROM login_guard WHERE (scope = ? AND guard_key = ?) OR (scope = ? AND guard_key = ?)')
+      .bind('ip', ip, 'account', username).run();
+  } catch (_) {}
+}
+
+/* ------------------------------------------------------------------
    v3.9 · 내부 ID 노출 차단 (Output Sanitizer)
    - cs_/ep_/ch_/usr_/doc_/prj_/run_ 로 시작하는 내부 키와 UUID 는
      사용자에게 보이는 응답 어디에도 그대로 나가지 않는다.
@@ -321,6 +439,22 @@ function stripMdTables(text) {
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
+/* v4.2.2 · 02 ACT 배열에서 메타 섹션(비교·폐기 사유·클리셰 분석) 항목을 서버에서도 걸러낸다 */
+const META_SCENE_RE = /(비교\s*(표|및|·)?\s*폐기|폐기\s*(사유|이유)|기존\s*클리셰|클리셰\s*(분석|비교|목록|정리)|버린\s*(뻔한\s*)?(기획|접근|클리셰)|표\s*형식의?\s*텍스트|메타\s*(설명|정보|섹션|데이터))/;
+
+function isMetaSceneItem(it) {
+  if (!it || typeof it !== 'object' || Array.isArray(it)) return true;
+  const pick = (k) => String(it[k] == null ? '' : it[k]).trim();
+  const title = pick('title'), label = pick('label'), screen = pick('screen'), subtitle = pick('subtitle'), sound = pick('sound');
+  const line = String(it.line != null ? it.line : (it.dialogue != null ? it.dialogue : '')).trim();
+  if (!title && !label && !line && !screen && !subtitle && !sound) return true;
+  if (!line && !screen && !subtitle && !sound) return true;
+  const head = [title, label, subtitle, screen].join(' ');
+  if (META_SCENE_RE.test(head) && line.length < 60) return true;
+  if (!line && META_SCENE_RE.test([screen, subtitle, title, label].join(' '))) return true;
+  return false;
+}
+
 function cleanJsonTableFields(text) {
   const arr = jsonItems(parseJsonLoose(text));
   if (!arr) return null;
@@ -331,7 +465,8 @@ function cleanJsonTableFields(text) {
       o[k] = typeof v === 'string' ? stripMdTables(v) : v;
     });
     return o;
-  });
+  }).filter((o) => !isMetaSceneItem(o));
+  if (!cleaned.length) return null;
   return JSON.stringify(cleaned);
 }
 
@@ -1076,6 +1211,19 @@ async function handleLogin(request, env) {
   if (!username || !password) {
     return jsonResponse({ ok: false, code: 'missing', error: '아이디와 비밀번호를 모두 넣어 주세요.' }, 400);
   }
+  const ip = clientIp(request);
+  const guard = await loginGuardState(env, ip, username);
+  if (guard.locked) {
+    const mins = Math.max(1, Math.ceil(guard.retryAfter / 60));
+    const res = jsonResponse({
+      ok: false,
+      code: 'locked',
+      error: '비밀번호를 여러 번 틀렸습니다. ' + mins + '분 뒤에 다시 시도해 주세요.',
+      retryAfter: guard.retryAfter,
+    }, 429);
+    res.headers.set('retry-after', String(guard.retryAfter));
+    return res;
+  }
   const row = await env.DB
     .prepare('SELECT id, username, password_hash, salt, iterations, created_at FROM users WHERE username = ?')
     .bind(username)
@@ -1084,13 +1232,16 @@ async function handleLogin(request, env) {
   if (!row) {
     /* 계정이 없어도 같은 시간을 들여 응답해 아이디 존재 여부를 흘리지 않는다 */
     await pbkdf2Hash(password, new Uint8Array(16), PBKDF2_ITERATIONS);
+    await loginGuardFail(env, ip, username);
     return jsonResponse({ ok: false, code: 'bad_credentials', error: failMsg }, 401);
   }
   const iterations = Number(row.iterations) || PBKDF2_ITERATIONS;
   const hash = await pbkdf2Hash(password, unb64u(row.salt), iterations);
   if (!safeEqual(hash, row.password_hash)) {
+    await loginGuardFail(env, ip, username);
     return jsonResponse({ ok: false, code: 'bad_credentials', error: failMsg }, 401);
   }
+  await loginGuardClear(env, ip, username);
   const session = await issueSession(env, Number(row.id));
   return jsonResponse({ ok: true, token: session.token, expiresAt: session.expiresAt, username: row.username, userId: Number(row.id) });
 }
@@ -2238,6 +2389,19 @@ async function handleApi(request, env) {
     return res;
   }
 
+  /* v4.2.2 · AI 엔드포인트는 IP당 분당 12회로 더 좁게 막는다 */
+  const aiRl = await aiRateLimit(request, env);
+  if (aiRl) {
+    const res = jsonResponse({
+      ok: false,
+      code: 'ai_rate_limited',
+      error: 'AI 요청이 잠깐 몰렸습니다. ' + aiRl.retryAfter + '초 뒤에 다시 시도해 주세요. (같은 네트워크에서 분당 ' + aiRl.cap + '회까지)',
+      retryAfter: aiRl.retryAfter,
+    }, 429);
+    res.headers.set('retry-after', String(aiRl.retryAfter));
+    return res;
+  }
+
   if (request.method === 'GET' && (path === '' || path === '/api/health' || path === '/api/generate')) {
     return jsonResponse({
       ok: true,
@@ -2247,7 +2411,8 @@ async function handleApi(request, env) {
         'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis',
         'act-legacy-recover', 'mirror-fit-height', 'diag-loading-state', 'ideas-55s',
         'json-mode', 'json-repair', 'json-mode-fallback', 'act-table-guard', 'modal-backdrop', 'news-v41-v40', 'minutes-180-cap',
-        'four-tab-ia', 'workspace-steps', 'yt-cache-24h', 'empty-state-escape', 'form-diet'],
+        'four-tab-ia', 'workspace-steps', 'yt-cache-24h', 'empty-state-escape', 'form-diet',
+        'act-meta-scene-filter', 'modal-viewport-center', 'ai-ip-ratelimit', 'login-lockout'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,
@@ -2262,7 +2427,7 @@ async function handleApi(request, env) {
         '/api/studio/package', '/api/studio/diagnose'
       ],
       auth: { hash: 'PBKDF2-SHA256', iterations: PBKDF2_ITERATIONS, session: 'db-token', sessionDays: Math.round(SESSION_TTL_MS / 86400000), recovery: 'one-time-code', reset: true, delete: true },
-      rateLimit: { windowSec: RL_WINDOW, generatePerMinute: RL_CAP['/api/generate'], otherPerMinute: RL_CAP.default },
+      rateLimit: { windowSec: RL_WINDOW, generatePerMinute: RL_CAP['/api/generate'], otherPerMinute: RL_CAP.default, aiPerMinute: AI_RL_CAP, loginMaxFails: LOGIN_MAX_FAILS, loginLockMinutes: Math.round(LOGIN_LOCK_MS / 60000) },
     });
   }
   if (request.method === 'POST' && path.indexOf('/api/auth/') === 0) {

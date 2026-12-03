@@ -151,7 +151,7 @@ def static_checks():
 
     check("APP_VERSION v4.2", "const APP_VERSION = 'v4.2'" in idx)
     check("푸터 v4.2", 'class="foot-ver">v4.2' in idx)
-    check("sw.js zziritpd-4.2.1", "const VERSION = 'zziritpd-4.2.1'" in sw)
+    check("sw.js zziritpd-4.2.2", "const VERSION = 'zziritpd-4.2.2'" in sw)
     check("_worker.js version 4.1", "version: '4.2'" in wrk)
     check("worker-api.js version 4.1", "version: '4.2'" in api)
     check("health capabilities", "act-legacy-recover" in wrk and "ideas-55s" in wrk)
@@ -161,7 +161,7 @@ def static_checks():
     check("예전 기획 ACT 복구 함수", "function flEnsureActs(" in idx)
     check("ACT 복구 호출", "if (flEnsureActs(f))" in idx)
     check("ACT 이어쓰기 라벨", "상세 씬·대본 이어쓰기 (목표 ~" in idx)
-    check("ACT 씬 12개 허용", "const got = arr.slice(0, 12);" in idx)
+    check("ACT 씬 12개 허용", "const got = flCleanActArr(arr).slice(0, 12);" in idx)
     check("ACT 대사 길이 지시", "80%에 못 미치면 미완성" in idx and "씬은 12개" in idx)
     check("분량 게이지 애니메이션", "function flRenderCharProgress(f, animate)" in idx and "requestAnimationFrame(step)" in idx)
 
