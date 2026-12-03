@@ -233,6 +233,7 @@ JS_ACT = r"""
   const meta = { label: '비교 및 폐기 사유', title: '', screen: '표 형식의 텍스트 데이터', sound: '', subtitle: '', line: '', risk: '', tension: 5 };
   const meta2 = { label: '기존 클리셰', title: '기존 클리셰', screen: '표 형식의 텍스트 데이터', sound: '', subtitle: '', line: '', risk: '' };
   const meta3 = { label: '폐기 이유', title: '', screen: '', sound: '', subtitle: '', line: '', risk: '' };
+  const metaLong = { label: '비교 및 폐기 사유', title: '', screen: '표 형식의 텍스트 데이터', sound: '', subtitle: '', line: '기존 클리셰는 오늘은 해봤습니다 형식이고 폐기 이유는 이미 수백 편이 있어서입니다. '.repeat(3), risk: '' };
   const normal = [1, 2, 3, 4, 5].map(i => ({
     label: '씬 ' + i, title: '콜드 오픈 인서트 ' + i, screen: '현장 컷 ' + i, sound: '현장음',
     subtitle: '자막 ' + i, line: ('대사입니다. 이 장면에서 숫자가 먼저 보입니다. ').repeat(6), risk: '변수', tension: 6
@@ -244,6 +245,7 @@ JS_ACT = r"""
   const scenes = T.actScenes(f, act, [meta, ...normal]);
   const scenes2 = T.actScenes(f, act, [normal[0], meta2, meta3, ...normal.slice(1)]);
   const withLegit = T.actScenes(f, act, [meta, kept, ...normal.slice(0, 3)]);
+  const withLong = T.actScenes(f, act, [metaLong, ...normal]);
 
   const stored = {
     acts: [{ n: 1, start: 0, end: 600, scenes: [meta, ...normal] }],
@@ -257,7 +259,9 @@ JS_ACT = r"""
   return {
     firstTitle: scenes[0] && scenes[0].title,
     firstLine: scenes[0] && scenes[0].line.length,
-    len1: scenes.length, len2: scenes2.length, len3: withLegit.length,
+    len1: scenes.length, len2: scenes2.length, len3: withLegit.length, len4: withLong.length,
+    longFirst: withLong[0] && withLong[0].title,
+    isMetaLong: T.isMetaScene(metaLong),
     anyEmptyLine: scenes.concat(scenes2).some(s => !String(s.line || '').trim()),
     anyMetaTitle: scenes.concat(scenes2).some(s => /비교|폐기|클리셰 분석/.test(String(s.title || '') + String(s.label || ''))),
     keptTitle: withLegit.map(s => s.title),
@@ -391,6 +395,7 @@ def main():
 
         act = pg.evaluate(JS_ACT)
         check("메타 항목 3종 판정", act["isMeta"][:3] == [True, True, True], act["isMeta"])
+        check("긴 대사가 붙은 메타 블록도 제거", act["isMetaLong"] and act["len4"] == 5 and "폐기" not in (act["longFirst"] or ""), [act["isMetaLong"], act["len4"], act["longFirst"]])
         check("정상 씬 2종은 유지", act["isMeta"][3:] == [False, False], act["isMeta"])
         check("01번 씬에 '비교 및 폐기 사유' 없음", act["firstTitle"] and "폐기" not in act["firstTitle"], act["firstTitle"])
         check("필터 후 5씬 유지", act["len1"] == 5, act["len1"])

@@ -442,6 +442,7 @@ function stripMdTables(text) {
 
 /* v4.2.2 · 02 ACT 배열에서 메타 섹션(비교·폐기 사유·클리셰 분석) 항목을 서버에서도 걸러낸다 */
 const META_SCENE_RE = /(비교\s*(표|및|·)?\s*폐기|폐기\s*(사유|이유)|기존\s*클리셰|클리셰\s*(분석|비교|목록|정리)|버린\s*(뻔한\s*)?(기획|접근|클리셰)|표\s*형식의?\s*텍스트|메타\s*(설명|정보|섹션|데이터))/;
+const META_SCENE_STRONG_RE = /^(?:#{1,6}\s*)?(?:비교\s*(?:및|·)?\s*폐기(?:\s*사유)?|기존\s*클리셰|폐기\s*(?:사유|이유)|버린\s*(?:뻔한\s*)?(?:기획|접근)|표\s*형식의?\s*텍스트|메타\s*(?:설명|정보|섹션|데이터))\s*$/;
 
 function isMetaSceneItem(it) {
   if (!it || typeof it !== 'object' || Array.isArray(it)) return true;
@@ -451,6 +452,7 @@ function isMetaSceneItem(it) {
   if (!title && !label && !line && !screen && !subtitle && !sound) return true;
   if (!line && !screen && !subtitle && !sound) return true;
   const head = [title, label, subtitle, screen].join(' ');
+  if (META_SCENE_STRONG_RE.test(title) || META_SCENE_STRONG_RE.test(label)) return true;
   if (META_SCENE_RE.test(head) && line.length < 60) return true;
   if (!line && META_SCENE_RE.test([screen, subtitle, title, label].join(' '))) return true;
   return false;

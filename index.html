@@ -14614,6 +14614,8 @@ function flStripMdTables(text){
    - 01번 씬 자리에 '비교 및 폐기 사유'(화면: 표 형식의 텍스트, 대사: "")가 끼는 문제를 막는다.
    - 대사가 있는 정상 씬은 제목에 '클리셰'가 들어가도 살려 둔다. */
 const FL_META_SCENE_RE = /(비교\s*(표|및|·)?\s*폐기|폐기\s*(사유|이유)|기존\s*클리셰|클리셰\s*(분석|비교|목록|정리)|버린\s*(뻔한\s*)?(기획|접근|클리셰)|표\s*형식의?\s*텍스트|메타\s*(설명|정보|섹션|데이터))/;
+/* 제목/구간이 통째로 메타 섹션 이름인 경우(대사가 길게 붙어도 씬이 아니다) */
+const FL_META_STRONG_RE = /^(?:#{1,6}\s*)?(?:비교\s*(?:및|·)?\s*폐기(?:\s*사유)?|기존\s*클리셰|폐기\s*(?:사유|이유)|버린\s*(?:뻔한\s*)?(?:기획|접근)|표\s*형식의?\s*텍스트|메타\s*(?:설명|정보|섹션|데이터))\s*$/;
 function flIsMetaScene(x){
   if (!x || typeof x !== 'object' || Array.isArray(x)) return true;
   const title = String(x.title == null ? '' : x.title).trim();
@@ -14625,6 +14627,7 @@ function flIsMetaScene(x){
   if (!title && !label && !line && !screen && !subtitle && !sound) return true;   /* 빈 껍데기 */
   if (!line && !screen && !subtitle && !sound) return true;                       /* 제목만 있는 항목 */
   const head = [title, label, subtitle, screen].join(' ');
+  if (FL_META_STRONG_RE.test(title) || FL_META_STRONG_RE.test(label)) return true;   /* 제목이 곧 메타 섹션 이름 */
   if (FL_META_SCENE_RE.test(head) && line.length < 60) return true;               /* 메타 제목 + 대사 없음/한 줄 */
   if (!line && FL_META_SCENE_RE.test([screen, subtitle, title, label].join(' '))) return true;
   return false;
