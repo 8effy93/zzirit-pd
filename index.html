@@ -2764,9 +2764,8 @@ body[data-tab="toolbox"] .ws-sub{display:none}
 @media (max-width:900px){
   .studio-status{padding-bottom:10px}
   .ss-note{display:none}
-  .quick-acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .quick-acts::-webkit-scrollbar{display:none}
-  .quick-acts button{white-space:nowrap;flex:0 0 auto}
+  .quick-acts{flex-wrap:wrap;overflow:visible}
+  .quick-acts button{white-space:nowrap;flex:0 1 auto;max-width:100%}
   .ht-grid{grid-template-columns:1fr}
   .home-tools{margin-top:16px;padding:12px 12px 10px}
   body.zz-first .ht-sample{display:block}
@@ -2897,18 +2896,16 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
 
     <div class="ztabs" role="tablist" aria-label="찌릿PD 4탭">
       <button class="ztab" type="button" role="tab" data-tab="studio" aria-selected="true"><em>🎬</em><b>스튜디오</b><i>STUDIO</i></button>
+      <button class="ztab" type="button" role="tab" data-tab="memory" aria-selected="false"><em>🧠</em><b>내 채널 메모리</b><i>MEMORY</i></button>
       <button class="ztab" type="button" role="tab" data-tab="workspace" aria-selected="false"><em>📋</em><b>에피소드 작업실</b><i>WORKSPACE</i></button>
       <button class="ztab" type="button" role="tab" data-tab="toolbox" aria-selected="false"><em>🧰</em><b>AI 기획 도구함</b><i>TOOLBOX</i></button>
-      <button class="ztab" type="button" role="tab" data-tab="memory" aria-selected="false"><em>🧠</em><b>내 채널 메모리</b><i>MEMORY</i></button>
     </div>
 
     <nav class="nav" aria-label="PD 도구">
-      <div class="nav-sec"><span>스튜디오 · 오늘의 기획</span></div>
-      <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span></button>
+      <div class="nav-sec"><span>스튜디오 안에서</span></div>
       <button class="nav-item" data-nav="ideas" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>오늘의 기획</b><i>아이디어 3선 · 클리셰 컷</i></span><span class="idx tag">ID</span></button>
       <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
-      <div class="nav-sec brain-sec"><span>에피소드 작업실 · 메모리</span></div>
-      <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
+      <div class="nav-sec brain-sec"><span>작업실 안에서</span></div>
       <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
       <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>런다운</b><i>로그라인·떡밥·큐시트</i></span><span class="idx tag">S</span></button>
       <div class="nav-sec live-sec"><span>AI 기획 도구함</span></div>
@@ -2922,12 +2919,10 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
       <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span></button>
       <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span></button>
       <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span></button>
-      <div class="nav-sec"><span>도구 모음 · 전체</span></div>
-      <button class="nav-item" data-nav="toolbox" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span><span class="lbl"><b>도구 모음</b><i>10개 도구 · 최근 작업 · 보관함</i></span><span class="idx tag">ALL</span></button>
     </nav>
 
     <div class="rail-foot">
-      <button class="streak-mini" data-nav="home">
+      <button class="streak-mini" data-nav="home" id="railDeskBtn" hidden>
         <span class="fire"><svg class="ic" style="width:11px;height:11px"><use href="#i-film"/></svg></span><span>진행 편 <b id="railDesk">0</b></span>
       </button>
       <div class="keyline"><span class="dot" id="keyDot"></span><span id="keyLabel">내장 엔진 사용 중</span></div>
@@ -2987,7 +2982,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
       <!-- ================= HOME · 스튜디오 (v4.2) ================= -->
       <section class="panel" id="panel-home" data-panel="home">
         <div class="studio-status">
-          <span class="ss-note" id="studioSaveNote">임시 저장 중 · 이 기기에 저장</span>
+          <span class="ss-note" id="studioSaveNote">이 기기에 저장됨</span>
           <span class="ss-right">
             <button class="ss-btn" type="button" data-open-palette aria-label="빠른 검색 열기"><svg class="ic"><use href="#i-search"/></svg>빠른 검색 <kbd>⌘K</kbd></button>
             <button class="ss-btn" type="button" id="studioCloudBtn" title="아이디로 로그인하면 폰과 PC가 자동으로 이어집니다"><span class="dot" id="studioCloudDot"></span><span id="studioCloudTxt">로그인해서 폰/PC 이어쓰기</span></button>
@@ -2997,11 +2992,11 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         <div class="hero">
           <div>
             <div class="date" id="homeDate">오늘</div>
-            <h1>주제 한 줄이면, <em>촬영 가능한 런다운</em>까지.</h1>
-            <p>무엇을 말할지가 아니라, <b>언제 무엇이 보일지</b> 짭니다. 로그라인 → 콜드 오픈 → 런다운(큐시트)까지 촬영 가능한 구성안으로.</p>
+            <h1>주제 한 줄이면, <em>촬영 순서표</em>까지.</h1>
+            <p>무엇을 말할지가 아니라, <b>언제 무엇이 보일지</b> 짭니다. 로그라인 → 오프닝 15초 → 촬영 순서표까지, 그대로 찍을 수 있는 구성안으로.</p>
             <form class="quick-start" id="homeQuickForm" novalidate>
               <input id="homeQuickTopic" type="text" maxlength="120" placeholder="예) 자취 5년차가 절대 안 사는 주방템 TOP5" autocomplete="off" spellcheck="false" aria-label="바로 시작할 주제">
-              <button class="btn btn-primary" type="submit" id="homeQuickGo"><svg class="ic"><use href="#i-zap"/></svg> 런다운 바로 짜기</button>
+              <button class="btn btn-primary" type="submit" id="homeQuickGo"><svg class="ic"><use href="#i-zap"/></svg> 촬영 순서표 바로 짜기</button>
             </form>
             <div class="quick-acts" aria-label="주제가 없을 때 바로 시작">
               <button type="button" data-idea-jump><b>🎲</b> 오늘의 아이디어 3선 뽑기</button>
@@ -3017,7 +3012,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
                 <b id="deskProject">아직 편성 전</b>
                 <span id="deskStep">아이디어 3선에서 한 편을 고르면 런다운이 열립니다</span>
               </div>
-              <div class="dk-grid">
+              <div class="dk-grid" id="deskGrid">
                 <div><span>최근 작업</span><b id="deskHist">0</b></div>
                 <div><span>편성된 기획</span><b id="deskProj">0</b></div>
                 <div><span>시사회 통과</span><b id="deskPass">0</b></div>
@@ -3198,7 +3193,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         </details>
 
         <div class="home-panel recent-panel">
-          <h2>최근 작업 <span class="hint" id="homeCount">0건</span></h2>
+          <h2 id="recentHead">최근 작업 <span class="hint" id="homeCount">0건</span></h2>
           <ul class="hist" id="recentList"></ul>
           <div class="hist-empty" id="recentEmpty">아직 만든 기획안이 없습니다. 위에서 주제를 적거나 도구에서 <b>샘플 채우기 → 생성</b>을 눌러 보세요. 결과는 이 기기에 저장됩니다.</div>
         </div>
@@ -4755,12 +4750,10 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
     <button class="icon-btn" id="drawerClose" type="button" aria-label="메뉴 닫기"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
   <nav class="nav" aria-label="전체 PD 도구">
-    <div class="nav-sec"><span>스튜디오 · 오늘의 기획</span></div>
-    <button class="nav-item" data-nav="home" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span class="lbl"><b>스튜디오</b><i>편성 데스크 · 오늘의 기획</i></span></button>
+    <div class="nav-sec"><span>스튜디오 안에서</span></div>
     <button class="nav-item" data-nav="ideas" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>오늘의 기획</b><i>아이디어 3선 · 클리셰 컷</i></span><span class="idx tag">ID</span></button>
     <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
-    <div class="nav-sec brain-sec"><span>에피소드 작업실 · 메모리</span></div>
-    <button class="nav-item" data-nav="channel" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-brain"/></svg></span><span class="lbl"><b>내 채널 메모리</b><i>채널을 기억시키기</i></span><span class="idx tag">CH</span></button>
+    <div class="nav-sec brain-sec"><span>작업실 안에서</span></div>
     <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
     <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>런다운</b><i>로그라인·떡밥·큐시트</i></span><span class="idx tag">S</span></button>
     <div class="nav-sec live-sec"><span>AI 기획 도구함</span></div>
@@ -4774,8 +4767,6 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
     <button class="nav-item" data-nav="autopsy" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><span class="lbl"><b>망한 vs 떡상 해부</b><i>내 채널 성공 공식</i></span></button>
     <button class="nav-item" data-nav="quest" title="촬영 상황을 넣으면 서버 AI가 돌발 미션 3개를 짜줍니다"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>실시간 예능 작가</b><i>AI 돌발 미션 3개</i></span></button>
     <button class="nav-item" data-nav="shorts" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-scissors"/></svg></span><span class="lbl"><b>쇼츠 떡상 낚시꾼</b><i>도파민 3구간 추출</i></span></button>
-    <div class="nav-sec"><span>도구 모음 · 전체</span></div>
-    <button class="nav-item" data-nav="toolbox" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span><span class="lbl"><b>도구 모음</b><i>10개 도구 · 최근 작업 · 보관함</i></span><span class="idx tag">ALL</span></button>
   </nav>
 
   <div class="drawer-foot">
@@ -14122,7 +14113,7 @@ function cloudRender(){
   const sCloud = $('#studioCloudBtn'), sTxt = $('#studioCloudTxt'), sNote = $('#studioSaveNote');
   if (sCloud) sCloud.classList.toggle('on', on);
   if (sTxt) sTxt.textContent = !on ? '로그인해서 폰/PC 이어쓰기' : (cloud.status === 'saving' ? '저장 중 · @' + cloud.username : '동기화됨 · @' + cloud.username);
-  if (sNote) sNote.textContent = !on ? '임시 저장 중 · 이 기기에 저장' : '클라우드 작업실 연결됨 · 폰/PC 자동 이어쓰기';
+  if (sNote) sNote.textContent = !on ? '이 기기에 저장됨' : '클라우드 작업실 연결됨 · 폰/PC 자동 이어쓰기';
   if (chip) chip.title = on ? ('클라우드 작업실 · @' + cloud.username + ' · ' + cloudStatusText()) : '클라우드 작업실 — 아이디로 로그인하면 다른 기기와 자동으로 맞춰집니다';
   const row = $('#wrCloud'), state = $('#wrCloudState'), btn = $('#wrCloudBtn');
   if (row) row.classList.toggle('on', on);
@@ -17624,6 +17615,7 @@ function renderDesk(){
   $('#deskProj') && ($('#deskProj').textContent = String(projs.length));
   $('#deskPass') && ($('#deskPass').textContent = String(passed));
   $('#railDesk') && ($('#railDesk').textContent = String(projs.length));
+  const rdb = $('#railDeskBtn'); if (rdb) rdb.hidden = !projs.length;
   /* v4.2 · 첫 방문에 0건 카운터를 도배하지 않는다 */
   const dc = $('#deskCard');
   const first = !p && !projs.length && !passed && !state.history.length;
@@ -17639,6 +17631,7 @@ function renderHome(){
   const list = $('#recentList');
   if (!list) return;
   $('#homeCount') && ($('#homeCount').textContent = state.history.length + '건');
+  const rh = $('#recentHead'); if (rh) rh.hidden = !state.history.length;
   if (!state.history.length){
     list.innerHTML = '';
     const em = $('#recentEmpty'); if (em) em.hidden = false;
