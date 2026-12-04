@@ -65,11 +65,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in idx)
-    check("푸터 v4.3", 'class="foot-ver">v4.4' in idx)
-    check("sw.js zziritpd-4.4.0", "const VERSION = 'zziritpd-4.4.0'" in sw)
-    check("_worker.js version 3.7", "version: '4.4'" in wrk)
-    check("worker-api.js version 3.7", "version: '4.4'" in api)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.5' in idx)
+    check("sw.js zziritpd-4.5.0", "const VERSION = 'zziritpd-4.5.0'" in sw)
+    check("_worker.js version 3.7", "version: '4.5'" in wrk)
+    check("worker-api.js version 3.7", "version: '4.5'" in api)
     check("health capability genre-grammar", "genre-grammar" in wrk and "genre-grammar" in api)
     check("업데이트 소식 v3.4 블록", 'tagv">v3.4' in idx and "장르 12종" in idx)
     check("서버 지침에 장르 문법", "[장르 문법]" in wrk and "[장르 문법]" in api)
@@ -185,7 +185,7 @@ def worker_checks(base):
         res = pg.evaluate(WORKER_JS)
         b.close()
     h = res.get("health") or {}
-    check("health version 3.6", h.get("version") == "4.4", h.get("version"))
+    check("health version 3.6", h.get("version") == "4.5", h.get("version"))
     check("health capability genre-grammar", "genre-grammar" in (h.get("capabilities") or []), h.get("capabilities"))
     check("기존 capability 유지", all(x in (h.get("capabilities") or []) for x in ["daily-cache", "recovery-reset", "collab-real-channel"]))
 

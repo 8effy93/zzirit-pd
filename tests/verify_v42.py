@@ -72,11 +72,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in idx)
-    check("푸터 v4.3", 'class="foot-ver">v4.4 · PWA' in idx)
-    check("sw.js zziritpd-4.4.0", "const VERSION = 'zziritpd-4.4.0'" in sw)
-    check("_worker.js version 4.2", "version: '4.4'" in wrk)
-    check("worker-api.js version 4.2", "version: '4.4'" in api)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.5 · PWA' in idx)
+    check("sw.js zziritpd-4.5.0", "const VERSION = 'zziritpd-4.5.0'" in sw)
+    check("_worker.js version 4.2", "version: '4.5'" in wrk)
+    check("worker-api.js version 4.2", "version: '4.5'" in api)
     check("신규 capability 5종",
           all(("'%s'" % c) in wrk for c in ["four-tab-ia", "workspace-steps", "yt-cache-24h", "empty-state-escape", "form-diet"]))
 
@@ -107,7 +107,7 @@ def static_checks():
     check("용어 1줄 번역 4종", all(x in idx for x in ["로그라인</b> 한 줄 요약", "이탈 막는 첫 시선 고정",
                                                      "던짐 → 비틂 → 회수 구조", "구간별 화면·자막·음향·대사표"]))
     check("폼 다이어트 — 세부 옵션", 'id="scAdv"' in idx and "+ 세부 옵션 열기" in idx)
-    check("런다운 다음 행동 — 03·06", "03 가상 시청자 시사회 돌리기 (자동 입력)" in idx and "06 썸네일 배틀룸으로 넘기기" in idx)
+    check("런다운 다음 행동 — 시사회·썸네일", "가상 시청자 시사회 돌리기 (자동 입력)" in idx and "썸네일 배틀룸으로 넘기기" in idx)
 
     # 보존
     check("보존 — 12장르", idx.count('data-idea-field="') == 12)

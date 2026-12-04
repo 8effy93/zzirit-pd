@@ -1832,7 +1832,6 @@ html[data-theme="light"] .brain-strip .bs-av{background:linear-gradient(150deg,#
    ============================================================ */
 .home-step-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
 .home-step-head:first-of-type{margin-top:14px}
-.home-step-head .hs-n{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--accent);border:1px solid rgba(161,146,255,.32);background:var(--accent-soft);border-radius:5px;padding:1px 5px;line-height:1.5}
 .home-step-head b{font-size:12px;font-weight:700;letter-spacing:-.01em}
 .home-step-head .hs-hint{font-size:10px;color:var(--text-3);line-height:1.45}
 .home-step{display:flex;flex-direction:column;gap:9px}
@@ -2169,7 +2168,7 @@ body[data-tab="workspace"] .ep-bar .btn{height:24px;font-size:10px}
 .fl-tab i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--text-3)}
 .fl-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--fl-ac),#8B7BFF);border-color:transparent;color:#0B0A16;font-weight:700}
 .fl-tab[aria-selected="true"] i{color:rgba(11,10,22,.6)}
-.fl-body{display:flex;flex-direction:column;gap:12px}
+.fl-body{display:flex;flex-direction:column;gap:12px;scroll-margin-top:calc(var(--zz-head-h,var(--topbar-h)) + 92px)}
 .fl-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px}
 .fl-card.tight{padding:12px}
 .fl-card h2,.fl-card h3{margin:0;font-size:13.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -2674,7 +2673,6 @@ body.flp-open{overflow:hidden}
 .ht-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .ht-card{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;border:1px solid var(--line-soft);background:var(--bg-2);text-align:left;transition:border-color .15s,transform .15s}
 .ht-card:hover{border-color:var(--line);transform:translateY(-1px)}
-.ht-card .n{font-family:var(--mono);font-size:9px;color:var(--text-3);border:1px solid var(--line);border-radius:5px;padding:1px 4px;flex:0 0 auto}
 .ht-card b{display:block;font-size:11.5px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ht-card span{display:block;font-size:9.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .ht-card .g{margin-left:auto;color:var(--text-3);font-size:11px}
@@ -2690,7 +2688,10 @@ body.flp-open{overflow:hidden}
 
 /* v4.3 · 에피소드 작업실 — 통합 4단계 바 (단계 + 그 단계의 화면을 한 줄에) */
 .ws-bar{display:none;margin-bottom:10px;padding:4px 5px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface)}
-body[data-tab="workspace"] .ws-bar{display:block;position:sticky;top:calc(var(--topbar-h) + 8px);z-index:30;backdrop-filter:blur(14px);background:rgba(18,19,24,.94)}
+body[data-tab="workspace"] .ws-bar{display:block;position:sticky;top:calc(var(--zz-head-h,var(--topbar-h)) + 8px);z-index:45;pointer-events:auto;isolation:isolate;backdrop-filter:blur(14px);background:rgba(18,19,24,.94)}
+/* v4.5 · 바 안의 칩·단계는 항상 자기 자신이 클릭을 받는다 (겹침·투명 레이어 방지) */
+.ws-bar .ws-steps,.ws-bar .ws-sub,.ws-bar .fl-tabs{position:relative;z-index:1;pointer-events:auto}
+.ws-bar .ws-step,.ws-bar .ws-sub button,.ws-bar .fl-tab{pointer-events:auto}
 html[data-theme="light"] body[data-tab="workspace"] .ws-bar{background:rgba(255,255,255,.95)}
 html[data-theme="light"] .rv-card.mine .rv-body b{color:var(--accent)}
 .ws-steps{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -2770,7 +2771,7 @@ body[data-tab="toolbox"] .ws-sub{display:none}
   .brain-strip.slim{flex-wrap:wrap}
   .brain-strip.slim .bs-acts{width:100%;margin-left:0}
   .brain-strip.slim .bs-acts .btn{flex:1}
-  .ws-bar{top:calc(52px + 6px);margin-bottom:8px;padding:3px 4px}
+  .ws-bar{top:calc(var(--zz-head-h,var(--topbar-h)) + 6px);margin-bottom:8px;padding:3px 4px}
   .ws-step{padding:3px 6px}
   .ws-step b{font-size:10px}
   .ws-step i{display:none}
@@ -3023,7 +3024,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         </div>
 
         <div class="home-step-head">
-          <span class="hs-n">01</span><b>내 채널 맞추기</b>
+          <b>내 채널 맞추기</b>
           <span class="hs-hint">선택 · 연결하면 아이디어·대본·시사회가 내 채널 기준으로</span>
         </div>
         <div class="home-step">
@@ -3031,7 +3032,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <span class="pf-av" id="profileAv"><svg class="ic" style="width:14px;height:14px"><use href="#i-user"/></svg></span>
           <span class="pf-main">
             <b id="profileTitle">내 채널 프로필</b>
-            <span class="pf-sum" id="profileSum">한 번 저장하면 01~05 결과의 오프닝 멘트·촬영 체크리스트·예산이 이 채널 조건으로 바뀝니다.</span>
+            <span class="pf-sum" id="profileSum">한 번 저장하면 기획·검증 도구 결과의 오프닝 멘트·촬영 체크리스트·예산이 이 채널 조건으로 바뀝니다.</span>
           </span>
           <span class="pf-tag" id="profileTag">내 채널 기준</span>
           <button class="btn btn-sm" id="profileEditBtn" type="button" data-profile-open>프로필 설정</button>
@@ -3145,7 +3146,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <button class="btn btn-sm btn-primary" type="button" id="ideaMine" data-ep-new><svg class="ic" style="width:11px;height:11px"><use href="#i-film"/></svg>내 아이디어로 바로 시작</button>
           </div>
           <div class="idea-flow">
-            <b>고른 뒤 흐름</b><span>런다운(S)</span><i>→</i><span>03 시사회</span><i>→</i><span>06 썸네일</span><i>→</i><span>업로드 후 복기(EP)</span>
+            <b>고른 뒤 흐름</b><span>런다운</span><i>→</i><span>시사회</span><i>→</i><span>썸네일</span><i>→</i><span>업로드 후 복기</span>
           </div>
         </section>
 
@@ -3288,7 +3289,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
 
         <div class="mem-card studio-card" id="studioCard" style="margin-top:12px">
           <h3><svg class="ic"><use href="#i-chart"/></svg>유튜브 스튜디오 핵심 지표</h3>
-          <p class="memo-lead">공개 API로는 볼 수 없는 숫자입니다. 넣어 두면 <b>PD 메모 · 03 시사회 · S 런다운</b> 프롬프트에 실제로 들어가 “이 채널의 CTR·시청 지속 기준”으로 조언합니다. 비워 두면 공개 영상 15개 기준으로만 봅니다.</p>
+          <p class="memo-lead">유튜브 스튜디오에서만 보이는 숫자입니다. 넣어 두면 <b>PD 메모 · 시사회 · 런다운</b> 조언이 “이 채널의 클릭률·시청 지속 기준”에 맞춰 달라집니다. 비워 두면 공개 영상 15개만 보고 판단합니다.</p>
           <details class="studio-adv" id="studioAdv">
           <summary>📊 (선택) 유튜브 스튜디오 숫자까지 넣어서 정밀도 2배 높이기 ▾</summary>
           <div class="studio-grid">
@@ -3352,7 +3353,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         <div class="panel-head">
           <div>
             <h1>에피소드 프로젝트</h1>
-            <p class="lead">한 편을 끝까지 짜는 작업대입니다. 아이디어를 고르면 <b>런다운(큐시트)</b> → 03 시사회 → 06 썸네일로 입력이 자동으로 넘어가고, 업로드 뒤에는 실제 조회수로 성패 원인을 복기해 채널 메모리에 쌓습니다.</p>
+            <p class="lead">한 편을 끝까지 짜는 작업대입니다. 아이디어를 고르면 <b>런다운(큐시트)</b> → 시사회 → 썸네일로 입력이 자동으로 넘어가고, 업로드 뒤에는 실제 조회수로 성패 원인을 복기해 채널 메모리에 쌓습니다.</p>
             <div class="panel-tags"><span class="badge mint">● 한 편 완성</span><span class="badge">자동 인계</span><span class="badge">업로드 후 복기</span></div>
           </div>
           <div class="head-badges"><span class="badge" id="epCountBadge">0편</span></div>
@@ -3460,7 +3461,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
                 <div class="glyph"><svg class="ic"><use href="#i-film"/></svg></div>
                 <b>구성은 “무엇을 말할지”가 아니라 “언제 무엇이 보일지”입니다</b>
                 <p>로그라인 → 떡밥 설계 → 콜드 오픈 → 런다운(큐시트). 구간마다 화면·음향·자막·브릿지 멘트를 나눠 촬영·편집에 바로 넘깁니다.</p>
-                <div class="steps"><span><i>01</i>아이디어 한 줄 입력</span><span><i>02</i>스토리 결 선택</span><span><i>03</i>런다운 → 03 시사회</span></div>
+                <div class="steps"><span><i>01</i>아이디어 한 줄 입력</span><span><i>02</i>스토리 결 선택</span><span><i>03</i>런다운 → 시사회</span></div>
               </div>
             </div>
           </div>
@@ -3983,7 +3984,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <button class="btn btn-sm btn-ghost" id="oceanCopyAll" type="button" disabled>카드 전체 복사</button>
         </div>
         <div class="footer-note">
-          <span><b>데이터 안내</b> — 카드의 근거는 YouTube Data API의 국가별 인기 영상(<b>chart=mostPopular</b>) 실제 제목·조회수이며, 불러온 시각을 함께 표시합니다. “한국 인기 차트에 없음”은 그 시각의 한국 인기 목록과 비교한 결과입니다. API가 실패하면 예시로 채우지 않고 실패 이유를 그대로 보여줍니다.</span>
+          <span><b>데이터 안내</b> — 카드의 근거는 유튜브 국가별 인기 급상승 목록의 실제 제목·조회수이며, 불러온 시각을 함께 표시합니다. “한국 인기 차트에 없음”은 그 시각의 한국 인기 목록과 비교한 결과입니다. 목록을 불러오지 못하면 예시로 채우지 않고 실패한 이유를 그대로 보여줍니다.</span>
         </div>
       </section>
 
@@ -4219,12 +4220,12 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           </div>
 
           <div class="fl-tabs" role="tablist" aria-label="기획 4단계">
-            <button class="fl-tab" type="button" role="tab" data-fltab="idea" aria-selected="true"><i>01</i>아이디어 뽑기</button>
-            <button class="fl-tab" type="button" role="tab" data-fltab="cue" aria-selected="false"><i>02</i>촬영 순서표</button>
-            <button class="fl-tab" type="button" role="tab" data-fltab="preview" aria-selected="false"><i>03</i>미리보기·대본</button>
-            <button class="fl-tab" type="button" role="tab" data-fltab="shoot" aria-selected="false"><i>04</i>촬영 준비·저장</button>
+            <button class="fl-tab" type="button" role="tab" data-fltab="idea" aria-selected="true">아이디어 뽑기</button>
+            <button class="fl-tab" type="button" role="tab" data-fltab="cue" aria-selected="false">촬영 순서표</button>
+            <button class="fl-tab" type="button" role="tab" data-fltab="preview" aria-selected="false">미리보기·대본</button>
+            <button class="fl-tab" type="button" role="tab" data-fltab="shoot" aria-selected="false">촬영 준비·저장</button>
           </div>
-          <p class="fl-scope"><b>여기는 한 편을 처음부터 끝까지 만드는 작업실입니다.</b> 기획 → 촬영 순서표 → 대본 → 촬영 준비를 순서대로 따라가면 한 편이 완성됩니다. 한 번만 빠르게 진단하고 싶을 때는 위의 <button type="button" data-nav="toolbox"><b>AI 기획 도구함</b></button>을 쓰세요.</p>
+          <p class="fl-scope"><span><b>여기는 한 편을 처음부터 끝까지 만드는 작업실입니다.</b> 기획 → 촬영 순서표 → 대본 → 촬영 준비를 순서대로 따라가면 한 편이 완성됩니다. 한 번만 빠르게 진단하고 싶을 때는 위의 <button type="button" data-nav="toolbox"><b>AI 기획 도구함</b></button>을 쓰세요.</span></p>
 
           <div class="fl-body" id="flBody">
             <!-- ============ 01 ============ -->
@@ -4391,7 +4392,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
                 </div>
                 <p class="fl-note" id="flMinNote">장편은 <b>20~180분</b>까지 지원합니다 · <b>최대 180분(3시간)</b>. 20분 이상은 ACT 2~9개로 나눠 씁니다.</p>
                 <button class="fl-cta wide" id="flCueBtn" type="button" style="margin-top:12px">🎬 촬영 순서표 만들기</button>
-                <p class="fl-note" id="flCueNote">02에서 씬별 화면·음향·자막·대사를 만들고, 03에서 예상 반응까지 이어서 봅니다.</p>
+                <p class="fl-note" id="flCueNote">촬영 순서표에서 씬별 화면·음향·자막·대사를 만들고, 미리보기·대본에서 예상 반응까지 이어서 봅니다.</p>
               </div>
             </div>
 
@@ -4399,11 +4400,11 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <div data-flbody="cue" hidden>
               <div class="fl-help">
                 <span class="i">i</span>
-                <span><b>02 촬영 순서표는 순서대로 찍고 편집하시면 됩니다.</b> 예상 촬영 시간과 대본 분량·컷 수가 자동으로 계산됩니다. 텐션 곡선의 점을 누르면 그 씬으로 바로 내려갑니다. 장편은 <b>20~180분(최대 3시간)</b>까지 만들 수 있고, 20분 이상은 ACT 2~9개로 나눠 씁니다.</span>
+                <span><b>촬영 순서표는 순서대로 찍고 편집하시면 됩니다.</b> 예상 촬영 시간과 대본 분량·컷 수가 자동으로 계산됩니다. 텐션 곡선의 점을 누르면 그 씬으로 바로 내려갑니다. 장편은 <b>20~180분(최대 3시간)</b>까지 만들 수 있고, 20분 이상은 ACT 2~9개로 나눠 씁니다.</span>
               </div>
               <div class="fl-card fl-cue-empty" id="flCueEmpty" style="margin-top:12px" hidden>
                 <h2>아직 순서표가 없습니다</h2>
-                <p class="fl-sub">01에서 기획을 고르고 아래 버튼을 누르면, 씬별 화면·음향·자막·대사와 텐션 곡선이 한 번에 만들어집니다.</p>
+                <p class="fl-sub">아이디어 뽑기에서 기획을 고르고 아래 버튼을 누르면, 씬별 화면·음향·자막·대사와 텐션 곡선이 한 번에 만들어집니다.</p>
                 <button class="fl-cta" id="flCueEmptyBtn" type="button" style="margin-top:10px">🎬 순서표 만들기</button>
               </div>
               <div id="flCueResults" style="display:contents">
@@ -4459,7 +4460,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
                 </div>
                 <div class="fl-scenes" id="flScenes"></div>
                 <div class="fl-row" style="margin-top:10px">
-                  <button class="fl-cta" id="flToPreview" type="button">03 미리보기·대본으로 →</button>
+                  <button class="fl-cta" id="flToPreview" type="button">미리보기·대본으로 →</button>
                   <button class="fl-btn" id="flPrompterCue" type="button">🎬 프롬프터로 크게 보기</button>
                   <button class="fl-btn" id="flRegenCue" type="button">순서표 다시 짜기</button>
                   <button class="fl-btn" id="flCopyCue" type="button">순서표 복사</button>
@@ -4472,7 +4473,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <div data-flbody="preview" hidden>
               <div class="fl-help">
                 <span class="i">i</span>
-                <span><b>03 미리보기·대본은 대본과 예상 반응을 확인하는 화면입니다.</b> 먼저 장편 대본을 보고, 필요할 때 시사회·썸네일·쇼츠를 엽니다. 예상 지표와 피드 미러링은 아래 고급 도구에 있습니다.</span>
+                <span><b>미리보기·대본은 대본과 예상 반응을 확인하는 화면입니다.</b> 먼저 장편 대본을 보고, 필요할 때 시사회·썸네일·쇼츠를 엽니다. 예상 지표와 피드 미러링은 아래 고급 도구에 있습니다.</span>
               </div>
               <div id="flPkgBanner"></div>
               <div class="fl-card" style="margin-top:12px">
@@ -4601,7 +4602,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <div data-flbody="shoot" hidden>
               <div class="fl-help">
                 <span class="i">i</span>
-                <span><b>04 촬영 준비·저장은 비공개 메모를 가리고, 체크리스트로 빠짐없이 챙기는 단계입니다.</b> 내 채널 스타일은 기억하고, 이번 편 기획만 깔끔하게 비우거나 시크릿 모드로 남기지 않고 작업할 수 있습니다.</span>
+                <span><b>촬영 준비·저장은 비공개 메모를 가리고, 체크리스트로 빠짐없이 챙기는 단계입니다.</b> 내 채널 스타일은 기억하고, 이번 편 기획만 깔끔하게 비우거나 시크릿 모드로 남기지 않고 작업할 수 있습니다.</span>
               </div>
               <div class="fl-split" style="margin-top:12px">
                 <div class="fl-card">
@@ -4708,7 +4709,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v4.4 · PWA</span>
+        <span class="foot-ver">v4.5 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -4856,7 +4857,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
     <div class="modal-head">
       <div>
         <h2 id="profileTitleM">내 채널 프로필</h2>
-        <p>한 번 저장하면 01~05 다섯 도구가 오프닝 멘트·촬영 체크리스트·예산 제안을 이 조건에 맞춰 만듭니다.</p>
+        <p>한 번 저장하면 기획·검증 도구 다섯 개가 오프닝 멘트·촬영 체크리스트·예산 제안을 이 조건에 맞춰 만듭니다.</p>
       </div>
       <button class="icon-btn" id="closeProfile" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
@@ -4936,7 +4937,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <input id="pf-voice" type="text" maxlength="120" placeholder="예: “~더라고요”로 끝냄 · “진짜” 안 씀 · 한 문장 짧게" autocomplete="off">
         </div>
       </div>
-      <div class="pf-preview" id="pfPreview">조건을 채우면 01~05 결과에 자동으로 반영됩니다. 예산을 비우면 장비 구매 제안을 넣지 않습니다.</div>
+      <div class="pf-preview" id="pfPreview">조건을 채우면 기획·검증 도구 결과에 자동으로 반영됩니다. 예산을 비우면 장비 구매 제안을 넣지 않습니다.</div>
       <div class="pf-quick">
         <button class="btn btn-sm btn-ghost" id="pfSample" type="button">예시 채널 넣기 (얼굴 비공개 · 3만 원)</button>
         <button class="btn btn-sm btn-ghost" id="pfClear" type="button">입력 비우기</button>
@@ -5032,7 +5033,8 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
     <div class="modal-head">
       <div>
         <h2 id="newsTitle">찌릿PD 업데이트 소식</h2>
-        <p><b>v4.4 — 촬영 현장에서 바로 쓰는 프롬프터와 편집자 큐시트</b>입니다. 02·03·04 어디서든 <b>웹 프롬프터</b>를 열어 대사를 크게 띄우고, 글자 크기·자동 스크롤 속도·좌우 반전을 맞춰 그대로 읽으며 찍을 수 있습니다. 촬영이 끝나면 <b>편집자 큐시트 인쇄(PDF)</b>와 <b>프리미어·다빈치 마커 CSV</b>로 씬 타임코드를 넘깁니다. 화면에 남아 있던 BETA·CH·번호 배지는 덜어냈습니다.</p>
+        <p><b>v4.5 — 단계 바가 고정된 상태에서도 하위 탭이 바로 전환됩니다.</b> 작업실 위 4단계 바가 화면에 붙은 채도 아이디어 뽑기·촬영 순서표·미리보기·대본·촬영 준비·저장 탭이 한 번에 바뀌고, 바뀐 화면은 바 바로 밑에서 시작합니다. 화면에 남아 있던 옛 번호(01·03·06 같은 접두사, 01~05 표기)와 개발 용어도 지금 쓰는 이름으로 정리했습니다.</p>
+        <p style="margin-top:10px"><b>v4.4 — 촬영 현장에서 바로 쓰는 프롬프터와 편집자 큐시트</b>입니다. 02·03·04 어디서든 <b>웹 프롬프터</b>를 열어 대사를 크게 띄우고, 글자 크기·자동 스크롤 속도·좌우 반전을 맞춰 그대로 읽으며 찍을 수 있습니다. 촬영이 끝나면 <b>편집자 큐시트 인쇄(PDF)</b>와 <b>프리미어·다빈치 마커 CSV</b>로 씬 타임코드를 넘깁니다. 화면에 남아 있던 BETA·CH·번호 배지는 덜어냈습니다.</p>
         <p style="margin-top:10px"><b>v4.3 — 화면 다이어트 · 실제 경쟁 썸네일</b>입니다. 작업실 위에 겹겹이 쌓여 있던 가로 바를 <b>하나의 4단계 바</b>로 합치고, 보조 토글은 <b>한 줄 툴바</b>로 접어 본문이 넓어졌습니다. <b>06 썸네일 배틀룸</b>은 이제 실제 유튜브 검색 상위 3개 썸네일을 불러와 그 사이에 내 시안을 끼워 비교합니다. 설정·클라우드·푸터의 어려운 개발 용어는 크리에이터가 바로 알아듣는 말로 바꿨습니다.</p>
         <p style="margin-top:10px"><b>v4.2 — 찌릿PD 2.0 리뉴얼</b>입니다. 화면 16개를 <b>스튜디오 · 에피소드 작업실 · AI 기획 도구함 · 내 채널 메모리</b> 4탭으로 묶고, 스튜디오는 주제 한 줄과 도구 미리보기 두 트랙으로 다시 짰습니다. 에피소드 작업실은 <b>4단계 스텝 바</b>로 한 편을 끝까지 따라가고, 런다운 결과에서 시사회·썸네일로 바로 넘어갑니다.</p>
         <p style="margin-top:10px"><b>v4.1 — 장편 ACT 이어쓰기</b>입니다. 02 촬영 순서표에서 <b>ACT별 상세 씬·대본</b>을 이어 쓰면 그 막의 씬이 순서표에 합쳐지고 현재 자수 / 목표 자수 게이지가 부드럽게 올라갑니다. 모바일 실시간 미러와 AI 진단이 겹치던 곳을 정리하고, 진단 로딩 안내를 한 줄로 바꿨으며, 오늘의 기획 다시 뽑기 대기시간을 55초로 늘렸습니다.</p>
@@ -5049,6 +5051,15 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v4.5</span> 단계 바 클릭 수정 · 옛 번호·개발 용어 정리 <span class="when">2026. 12. 4</span></h3>
+        <ul>
+          <li><b>🧭 단계 바 클릭</b> — 스크롤을 내려 단계 바가 화면 위에 고정된 상태에서도 촬영 순서표·미리보기·대본·촬영 준비·저장 탭이 한 번에 전환됩니다. 바는 머리글 바로 아래에 붙고, 본문·도구 팁 같은 요소에 가려지거나 클릭을 빼앗기지 않도록 층을 정리했습니다.</li>
+          <li><b>🎯 바뀐 화면이 바로 보이게</b> — 탭을 누르면 바뀐 화면이 단계 바 바로 아래에서 시작합니다. 예전에는 작업대 맨 위로 스크롤해 바뀐 내용이 바 뒤에 가렸습니다.</li>
+          <li><b>🧹 옛 번호 정리</b> — 상단 진행 칩의 01 기획·03 시사회·06 썸네일, 안내 문구의 옛 번호, 홈 카드와 채널 메모리의 01~05 표기를 걷어내고 지금 탭 이름(기획·런다운·시사회·썸네일)으로 맞췄습니다.</li>
+          <li><b>🗣 개발 용어 정리</b> — 내 채널 메모리의 ‘공개 API로는 볼 수 없는 숫자’, 블루오션의 ‘chart=mostPopular’·‘API가 실패하면’ 같은 표기를 유튜버가 바로 알아듣는 말로 바꿨습니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v4.4</span> 프롬프터 · 편집자 큐시트 · 배지 정리 <span class="when">2026. 12. 4</span></h3>
         <ul>
@@ -5811,7 +5822,7 @@ function paletteCatalog(){
     { kind: 'act', key: 'settings', label: 'AI 엔진 설정', hint: 'Gemini 키 · 모델 선택', meta: 'ACTION', icon: 'settings' },
     { kind: 'act', key: 'draw', label: '현장 미션 카드 열기', hint: '촬영 중 실시간 작가로 이동', meta: 'ACTION', icon: 'sparkles' },
     { kind: 'act', key: 'regen', label: '현재 도구 다시 생성', hint: '지금 열린 도구의 결과를 새로 뽑기', meta: 'ACTION', icon: 'refresh' },
-    { kind: 'act', key: 'news', label: '업데이트 소식', hint: '프롬프터 · 편집자 큐시트 · 배지 정리', meta: 'v4.4', icon: 'sparkles' }
+    { kind: 'act', key: 'news', label: '업데이트 소식', hint: '단계 바 클릭 · 옛 번호 정리', meta: 'v4.5', icon: 'sparkles' }
   );
   return rows;
 }
@@ -5918,7 +5929,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v4.4';
+const APP_VERSION = 'v4.5';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -5989,7 +6000,17 @@ function applyTab(tab){
   document.body.setAttribute('data-tab', tab);
   $$('.ztab').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tab)));
   $$('.m-tabbar button[data-tab]').forEach(b => b.setAttribute('aria-current', String(b.getAttribute('data-tab') === tab)));
+  syncHeadHeight();
   renderWsState();
+}
+/* v4.5 · 머리글(모바일 헤더·PC 상단 바)의 실제 높이를 재서 CSS 변수로 넘긴다.
+   고정 바가 머리글 밑에 정확히 붙으므로 어느 스크롤 위치에서도 칩이 가려지거나 가로채이지 않는다. */
+function syncHeadHeight(){
+  const vis = el => el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0;
+  const mh = document.querySelector('.m-header');
+  const tb = document.querySelector('.topbar');
+  const el = vis(mh) ? mh : (vis(tb) ? tb : null);
+  if (el) document.documentElement.style.setProperty('--zz-head-h', Math.round(el.getBoundingClientRect().height) + 'px');
 }
 function wsBarHTML(active){
   const steps = WS_DEF.map(s => {
@@ -5998,8 +6019,8 @@ function wsBarHTML(active){
   }).join('');
   const sub = active === 3
     ? '<div class="ws-sub">' +
-        '<button type="button" data-ws-view="screening" aria-selected="' + (state.view === 'screening') + '">03 시사회</button>' +
-        '<button type="button" data-ws-view="thumbnail" aria-selected="' + (state.view === 'thumbnail') + '">06 썸네일</button>' +
+        '<button type="button" data-ws-view="screening" aria-selected="' + (state.view === 'screening') + '">시사회</button>' +
+        '<button type="button" data-ws-view="thumbnail" aria-selected="' + (state.view === 'thumbnail') + '">썸네일</button>' +
       '</div>'
     : '';
   return '<nav class="ws-steps" role="tablist" aria-label="에피소드 작업실 4단계">' + steps + '</nav>' + sub;
@@ -6035,7 +6056,6 @@ function renderHomeTools(){
     const m = TOOL_META[it.k];
     if (!m) return '';
     return '<button class="ht-card" type="button" data-nav="' + it.k + '">' +
-      '<span class="n">' + m.num + '</span>' +
       '<span style="min-width:0;flex:1"><b>' + esc(m.name) + '</b><span>' + esc(it.d) + '</span></span>' +
       '<span class="g">→</span></button>';
   }).join('');
@@ -6145,7 +6165,7 @@ function renderProfileUI(){
   const title = $('#profileTitle');
   if (title) title.textContent = (on && String(p.name || '').trim()) ? p.name + ' · 내 채널 프로필' : '내 채널 프로필';
   const sum = $('#profileSum');
-  if (sum) sum.textContent = on ? profileSummary(p) + ' — 01~05 결과에 자동 반영 중' : '한 번 저장하면 01~05 결과의 오프닝 멘트·촬영 체크리스트·예산이 이 채널 조건으로 바뀝니다.';
+  if (sum) sum.textContent = on ? profileSummary(p) + ' — 기획·검증 도구 결과에 자동 반영 중' : '한 번 저장하면 기획·검증 도구 결과의 오프닝 멘트·촬영 체크리스트·예산이 이 채널 조건으로 바뀝니다.';
   const strip = $('#profileStrip'); if (strip) strip.classList.toggle('on', on);
   const tag = $('#profileTag'); if (tag) tag.textContent = on ? '반영 중' : '내 채널 기준';
   $$('[data-profile-chip], .badge.profile-chip').forEach(el => {
@@ -6203,7 +6223,7 @@ function updateProfilePreview(){
   const el = $('#pfPreview'); if (!el) return;
   const p = readProfileForm();
   if (!profileAny(p)){
-    el.innerHTML = '조건을 채우면 01~05 결과에 자동으로 반영됩니다. 예산을 비우면 장비 구매 제안은 넣지 않습니다.';
+    el.innerHTML = '조건을 채우면 기획·검증 도구 결과에 자동으로 반영됩니다. 예산을 비우면 장비 구매 제안은 넣지 않습니다.';
     return;
   }
   const g = gearPlan(p);
@@ -6253,7 +6273,7 @@ function saveProfile(){
     setTimeout(() => { try{ ideasBoot(); }catch(e){} }, 0);
   }
   closeProfile();
-  toast(profileAny(p) ? '채널 프로필 저장 완료 · 01~05와 홈 장르 문법에 반영됩니다' : '프로필을 비웠습니다');
+  toast(profileAny(p) ? '채널 프로필 저장 완료 · 기획·검증 도구와 홈 장르 문법에 반영됩니다' : '프로필을 비웠습니다');
 }
 const PROFILE_TONE_MAP = { talk: '친근', cool: '냉정', emo: '감성', fun: '친근' };
 function setAutoField(el, val){
@@ -7206,8 +7226,8 @@ const NEXT_STEPS = {
   collab:    [{ to: 'series', why: '합방을 시리즈로' }, { to: 'screening', why: '합방 기획 검증' }, { to: 'format', why: '타 채널 포맷 이식' }],
   autopsy:   [{ to: 'format', why: '성공 공식 이식' }, { to: 'screening', why: '다음 영상 미리 검증' }, { to: 'shorts', why: '떡상 구간을 쇼츠로' }],
   shorts:    [{ to: 'screening', why: '쇼츠 반응 예측' }, { to: 'thumbnail', why: '첫 프레임 점검' }, { to: 'comments', why: '반응에서 다음 주제' }],
-  script:    [{ to: 'screening', why: '어디서 나갈지 미리 보기', label: '03 가상 시청자 시사회 돌리기 (자동 입력)' },
-              { to: 'thumbnail', why: '클릭 부르는 썸네일 만들기', label: '06 썸네일 배틀룸으로 넘기기' }]
+  script:    [{ to: 'screening', why: '어디서 나갈지 미리 보기', label: '가상 시청자 시사회 돌리기 (자동 입력)' },
+              { to: 'thumbnail', why: '클릭 부르는 썸네일 만들기', label: '썸네일 배틀룸으로 넘기기' }]
 };
 const HANDOFF_FIELD = { comments: 'topic', screening: 'title', series: 'topic', autopsy: 'hotTitle', thumbnail: 'title' };
 
@@ -8429,7 +8449,7 @@ const ENGINES_COMMENTS = {
         '|---|---|---|---|',
         satRows,
         '',
-        '> 품격 기준 — 유치한 말장난, 억지 자극, “충격·대박” 남발은 조회수를 잠깐 올리고 채널의 재방문을 깎습니다. 감점이 10점을 넘으면 03 시사회를 통과해도 다시 짜는 편이 낫습니다.'
+        '> 품격 기준 — 유치한 말장난, 억지 자극, “충격·대박” 남발은 조회수를 잠깐 올리고 채널의 재방문을 깎습니다. 감점이 10점을 넘으면 시사회를 통과해도 다시 짜는 편이 낫습니다.'
       ].join('\n');
       /* v3.4 · 장르 문법 점검 — 대본이 그 장르의 뻔한 구성을 피했는지 본다 */
       let genreSatBlock = '';
@@ -11658,10 +11678,10 @@ async function refreshIdeas(opts){
    v2.0 · 에피소드 프로젝트 — 01 → 대본 → 03 → 06 → 복기
    ============================================================ */
 const PIPE = [
-  { tool: 'comments', label: '01 기획', view: 'comments', optional: true },
+  { tool: 'comments', label: '기획', view: 'comments', optional: true },
   { tool: 'script', label: '런다운', view: 'script' },
-  { tool: 'screening', label: '03 시사회', view: 'screening' },
-  { tool: 'thumbnail', label: '06 썸네일', view: 'thumbnail' }
+  { tool: 'screening', label: '시사회', view: 'screening' },
+  { tool: 'thumbnail', label: '썸네일', view: 'thumbnail' }
 ];
 function activeProject(){
   const list = state.projects || [];
@@ -12075,7 +12095,7 @@ const ENGINES_SCRIPT = {
         '## 🗒️ 런다운 (큐시트) (표: # | 타임코드 | 구간 | 화면 — 인서트/B롤 | 음향 — 정적/BGM | 자막 | 진행 멘트(브릿지) | 비고/변수. 구간은 콜드 오픈 → 셋업 → 전개 → 비틀기 → 회수 → 코다)',
         '## 🎙 브릿지 멘트 3곳 (전환 지점에서 실제로 말할 대사, 따옴표 안 토씨 그대로)',
         '## 🧨 예상 변수 5 + 대비 (첫 두 줄은 반드시 (1) 촬영 분량 부족 (2) 현장 돌발일 때 “즉시 꺾는 플랜 B”로. 그 자리에서 실행 가능한 대체 컷으로)',
-        '## 🔗 10개 도구로 넘기기 (01 갈증 레이더·03 시사회·06 썸네일·08 해부에 각각 무엇을 넘기는지)',
+        '## 🔗 10개 도구로 넘기기 (갈증 레이더·시사회·썸네일·해부에 각각 무엇을 넘기는지)',
         '## 📋 촬영·편집 체크리스트 (A롤 / B롤·인서트 / 자막 / 음향 / 소품)',
         '   - 장르 맞춤 문법의 촬영·구성 포인트를 실제 컷·소품·자막으로 넣어라.',
         '',
@@ -12215,16 +12235,16 @@ const ENGINES_SCRIPT = {
       L.push('| **현장 돌발(장비·소품·사람)** | 촬영 중단·일정 밀림 | **플랜 B**: 카메라를 끄지 말고 돌발 자체를 위기 구간으로 재구성(사과 없이 상황 1문장 → 대체 컷). 복구 불가면 폰 1대로 세로 컷 이어 붙임 |');
       L.push('| 결과가 예상과 다름 | 영상의 약속이 무너짐 | 예비 시도 1회를 미리 찍고, 실패 자체를 비틀기의 근거로 |');
       L.push('| 정보가 부족함 | 댓글 지적 | 수치·출처 자막 최소 3개, 확인 안 된 건 “(추정)” 표기 |');
-      L.push('| 반응이 무관심 | 노출 중단 | 03 시사회에서 62점 미만이면 업로드 보류 |');
+      L.push('| 반응이 무관심 | 노출 중단 | 시사회에서 62점 미만이면 업로드 보류 |');
       L.push('');
       L.push('## 🔗 10개 도구로 넘기기');
       L.push('');
       L.push('| 도구 | 넘길 것 | 왜 |');
       L.push('|---|---|---|');
-      L.push('| 01 갈증 레이더 | 이 주제 “' + topic + '” | 댓글에서 다음 빈틈 확인 |');
-      L.push('| 03 가상 시청자 시사회 | 제목 + 이 런다운의 대본 | 이탈 지점·식상함·품격 리스크를 숫자로 |');
-      L.push('| 06 썸네일 배틀룸 | 제목 + 썸네일 문구 | 모바일 홈에서 읽히는지 |');
-      L.push('| 08 망한 vs 떡상 해부 | 업로드 후 이 영상 + 과거 영상 | 성공 공식 추출 |');
+      L.push('| 갈증 레이더 | 이 주제 “' + topic + '” | 댓글에서 다음 빈틈 확인 |');
+      L.push('| 가상 시청자 시사회 | 제목 + 이 런다운의 대본 | 이탈 지점·식상함·품격 리스크를 숫자로 |');
+      L.push('| 썸네일 배틀룸 | 제목 + 썸네일 문구 | 모바일 홈에서 읽히는지 |');
+      L.push('| 망한 vs 떡상 해부 | 업로드 후 이 영상 + 과거 영상 | 성공 공식 추출 |');
       L.push('');
       L.push('## 📋 촬영·편집 체크리스트');
       L.push('');
@@ -13046,7 +13066,7 @@ function oceanVisible(){
 function oceanRawListHtml(){
   const items = oceanItems().sort((a, b) => b.views - a.views).slice(0, 12);
   if (!items.length) return '';
-  return '<div class="ocean-card" style="grid-column:1/-1"><div class="oc-top"><span>실시간 인기</span><span>·</span><span>' + (oceanState.trends && oceanState.trends.degraded ? '유튜브 공개 검색' : 'YouTube chart=mostPopular') + '</span></div>' +
+  return '<div class="ocean-card" style="grid-column:1/-1"><div class="oc-top"><span>실시간 인기</span><span>·</span><span>' + (oceanState.trends && oceanState.trends.degraded ? '유튜브 공개 검색' : '유튜브 인기 급상승') + '</span></div>' +
     '<ul class="guide3" style="margin-top:8px">' + items.map(it =>
       '<li><span class="d">' + esc(it.region) + '</span><span><a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="color:var(--text)">' + esc(it.title) + '</a> <span style="color:var(--text-3)">· ' + esc(it.category) + ' · ' + fmtK(it.views) + '회</span></span></li>'
     ).join('') + '</ul><span class="ev-src">AI 각도 분석이 실패해도 실제 인기 영상은 이렇게 그대로 보여줍니다.</span></div>';
@@ -15288,7 +15308,7 @@ function flApplyPackage(pkg, source, err){
 }
 async function flRunPackage(force){
   const f = flF();
-  if (!String(f.title || '').trim() && !String(f.material || '').trim()){ toast('01에서 기획을 먼저 골라 주세요'); return null; }
+  if (!String(f.title || '').trim() && !String(f.material || '').trim()){ toast('아이디어 뽑기에서 기획을 먼저 골라 주세요'); return null; }
   const s = flSyncScreening(f);
   const fp = flEpisodeFingerprint(f);
   if (!force && s.pkg && s.status === 'ai' && s.fingerprint === fp) return s.pkg;
@@ -15947,7 +15967,7 @@ function renderScreeningShared(){
   const s = flScreening(), f = flF();
   const title = s.title || f.title || '';
   if (!title){
-    box.innerHTML = '<div class="screp-empty">기획 작업실 01에서 기획을 먼저 고르면, 그 제목·썸네일·첫 3초로 만든 시사회가 여기에 그대로 표시됩니다.</div>';
+    box.innerHTML = '<div class="screp-empty">기획 작업실 아이디어 뽑기에서 기획을 먼저 고르면, 그 제목·썸네일·첫 3초로 만든 시사회가 여기에 그대로 표시됩니다.</div>';
     return;
   }
   const chip = s.source === 'ai'
@@ -16147,7 +16167,7 @@ function flRenderScenes(){
   if (!box) return;
   flSanitizeActs(f);
   if (!f.scenes.length){
-    box.innerHTML = '<div class="fl-empty"><b>아직 순서표가 없습니다.</b><br>01에서 기획을 고르거나, 아래 <b>순서표 다시 짜기</b>를 누르면 씬별 화면·음향·자막·대사가 만들어집니다.</div>';
+    box.innerHTML = '<div class="fl-empty"><b>아직 순서표가 없습니다.</b><br>아이디어 뽑기에서 기획을 고르거나, 아래 <b>순서표 다시 짜기</b>를 누르면 씬별 화면·음향·자막·대사가 만들어집니다.</div>';
     return;
   }
   box.innerHTML = f.scenes.map((s, i) => (
@@ -16471,7 +16491,7 @@ function flRenderScript(){
   box.textContent = md;
   const meta = $('#flScriptMeta');
   if (meta) meta.textContent = f.scenes.length ? (f.scenes.length + '씬 · ' + comma(md.length) + '자') : '순서표를 먼저 만들면 자동으로 채워집니다';
-  if (!f.scenes.length) box.textContent = '아직 대본이 없습니다. 01에서 기획을 고르고 02 순서표를 만들면 씬별 대사가 여기에 이어 붙습니다.';
+  if (!f.scenes.length) box.textContent = '아직 대본이 없습니다. 아이디어 뽑기에서 기획을 고르고 촬영 순서표를 만들면 씬별 대사가 여기에 이어 붙습니다.';
 }
 function flScriptText(f){
   if (!f.scenes.length) return '';
@@ -16788,7 +16808,7 @@ function flPrompterOpen(){
   const f = flF();
   const root = $('#flPrompter');
   if (!root) return;
-  if (!f.scenes || !f.scenes.length){ toast('02 촬영 순서표에 씬이 있어야 프롬프터를 열 수 있습니다'); return; }
+  if (!f.scenes || !f.scenes.length){ toast('촬영 순서표에 씬이 있어야 프롬프터를 열 수 있습니다'); return; }
   const c = flPrompterCfg();
   const stage = $('#flpStage');
   if (stage){ stage.innerHTML = flPrompterScenesHtml(f); stage.scrollTop = 0; stage.style.setProperty('--flp-size', c.size + 'px'); }
@@ -16962,11 +16982,11 @@ function flPickIdea(i, quiet){
   if (!f.seed && x.device) f.seed = x.device;
   f.thumbFields = null;
   flSave();
-  if (!quiet){ flRender(); toast('기획을 골랐습니다 · 02 촬영 순서표에서 이어집니다'); }
+  if (!quiet){ flRender(); toast('기획을 골랐습니다 · 촬영 순서표에서 이어집니다'); }
 }
 async function flGenerateCue(){
   const f = flF();
-  if (!String(f.title || '').trim() && !String(f.material || '').trim()){ toast('01에서 기획을 먼저 골라 주세요'); return; }
+  if (!String(f.title || '').trim() && !String(f.material || '').trim()){ toast('아이디어 뽑기에서 기획을 먼저 골라 주세요'); return; }
   if (!String(f.title || '').trim()) f.title = flLocalIdeas(f)[0].title;
   if (!String(f.hook || '').trim()) f.hook = flLocalIdeas(f)[0].hook;
   if (!f.steps.length) f.steps = flBuildSteps(f.material, f.twists);
@@ -17048,8 +17068,19 @@ function flShowTab(t){
   f.tab = t;
   flSave();
   flRender();
-  const wrap = $('#flWrap');
-  if (wrap && wrap.scrollIntoView) { try{ wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
+  flKeepTabInView();
+}
+/* v4.5 · sticky 바가 붙은 상태에서 탭을 바꾸면 새 화면이 바 밑에서 바로 시작하게 한다.
+   (예전엔 작업대 맨 위로 스크롤해서 바뀐 내용이 바 뒤에 가려 '눌러도 반응이 없다'처럼 보였다) */
+function flKeepTabInView(){
+  const panel = $('#panel-flow');
+  const bar = panel && panel.querySelector('.ws-bar');
+  const body = $('#flBody');
+  if (!bar || !body) return;
+  const stickTop = parseFloat(getComputedStyle(bar).top) || 0;
+  const stuck = bar.getBoundingClientRect().top <= stickTop + 2;
+  if (!stuck) return;
+  try{ body.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
 }
 function flGoScene(i){
   const el = $('#flScene' + i);
@@ -17731,6 +17762,9 @@ function init(){
   initBattle();
   decorateButtons();
   buildWsBars();
+  syncHeadHeight();
+  window.addEventListener('resize', syncHeadHeight);
+  window.addEventListener('orientationchange', () => setTimeout(syncHeadHeight, 120));
   renderToolGrid();
   renderNewsTools();
   renderHomeTools();

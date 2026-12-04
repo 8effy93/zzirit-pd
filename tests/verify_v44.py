@@ -4,7 +4,7 @@
 찌릿PD v4.4 검증 — 촬영·편집 현장 락인(웹 프롬프터 · 편집자 큐시트 · 편집 마커 CSV) ·
 배지·칩 정리 · 05/07 공개 폴백 안전망
 
-A. 정적 — 버전 4.4 · 금칙어/AIza 0건 · 마크업·CSS 존재 · 배지 제거
+A. 정적 — 버전 4.5 · 금칙어/AIza 0건 · 마크업·CSS 존재 · 배지 제거
 B. 워커 — /api/channel·/api/trends 공개 폴백(키 없음 · 401/403 · 429 · 정상 우선)
 C. 브라우저 — 프롬프터(글자·속도·재생·반전·씬 이동·Esc) · 02/03/04 진입
 D. 내보내기 — 마커 CSV 형식·타임코드·마스킹, 인쇄 큐시트 DOM/@media print
@@ -221,11 +221,11 @@ JS_PARSE = r"""
 
 def static_checks():
     print("\n[A] 정적 — 버전 · 문구 · 마크업")
-    check("APP_VERSION v4.4", "const APP_VERSION = 'v4.4'" in INDEX)
-    check("푸터 v4.4", 'class="foot-ver">v4.4' in INDEX)
-    check("sw zziritpd-4.4.0", "const VERSION = 'zziritpd-4.4.0'" in SW)
-    check("_worker.js version 4.4", "version: '4.4'" in WORKER)
-    check("worker-api.js version 4.4", "version: '4.4'" in WORKER_API)
+    check("APP_VERSION v4.5", "const APP_VERSION = 'v4.5'" in INDEX)
+    check("푸터 v4.5", 'class="foot-ver">v4.5' in INDEX)
+    check("sw zziritpd-4.5.0", "const VERSION = 'zziritpd-4.5.0'" in SW)
+    check("_worker.js version 4.5", "version: '4.5'" in WORKER)
+    check("worker-api.js version 4.5", "version: '4.5'" in WORKER_API)
     check("capability web-prompter", "'web-prompter'" in WORKER and "'web-prompter'" in WORKER_API)
     check("capability editor-cue-sheet", "'editor-cue-sheet'" in WORKER and "'editor-cue-sheet'" in WORKER_API)
     check("capability trend-public-fallback", "'trend-public-fallback'" in WORKER and "'trend-public-fallback'" in WORKER_API)

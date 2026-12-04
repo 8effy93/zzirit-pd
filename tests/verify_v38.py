@@ -67,11 +67,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in idx)
-    check("푸터 v4.3", 'class="foot-ver">v4.4' in idx)
-    check("sw.js zziritpd-4.4.0", "const VERSION = 'zziritpd-4.4.0'" in sw)
-    check("_worker.js version 3.8", "version: '4.4'" in wrk)
-    check("worker-api.js version 3.8", "version: '4.4'" in api)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.5' in idx)
+    check("sw.js zziritpd-4.5.0", "const VERSION = 'zziritpd-4.5.0'" in sw)
+    check("_worker.js version 3.8", "version: '4.5'" in wrk)
+    check("worker-api.js version 3.8", "version: '4.5'" in api)
 
     panels = re.findall(r'data-panel="([a-z]+)"', idx)
     check("패널 17개", len(panels) == 17, panels)
@@ -170,7 +170,7 @@ def worker_checks(base):
         pg.goto("%s/tests/sandbox.html" % base)
         h = pg.evaluate(WORKER_JS) or {}
         b.close()
-    check("health version 3.8", h.get("version") == "4.4", h.get("version"))
+    check("health version 3.8", h.get("version") == "4.5", h.get("version"))
     caps = h.get("capabilities") or []
     check("기존 capability 유지(four-step-flow·genre-grammar·angle-dedupe·progressive-disclosure)",
           all(c in caps for c in ("four-step-flow", "genre-grammar", "angle-dedupe", "progressive-disclosure")), caps)

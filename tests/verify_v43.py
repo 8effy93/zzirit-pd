@@ -181,9 +181,9 @@ def main():
     base = "http://127.0.0.1:%d" % port
 
     print("[0] 소스 보존")
-    check("sw 캐시 4.3.1", "const VERSION = 'zziritpd-4.4.0'" in SW, SW[:120])
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.4'" in INDEX)
-    check("푸터 v4.3", 'class="foot-ver">v4.4' in INDEX)
+    check("sw 캐시 4.3.1", "const VERSION = 'zziritpd-4.5.0'" in SW, SW[:120])
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5'" in INDEX)
+    check("푸터 v4.3", 'class="foot-ver">v4.5' in INDEX)
     for name, src in [("index.html", INDEX), ("_worker.js", WORKER), ("worker-api.js", WORKER_API), ("sw.js", SW)]:
         low = src.lower()
         check("금칙어 0건 · " + name, "피클" not in src and "pickle" not in low)
