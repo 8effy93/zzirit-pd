@@ -4739,7 +4739,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v4.5.1 · PWA</span>
+        <span class="foot-ver">v4.5.1</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
@@ -14878,10 +14878,32 @@ const FL_WHATIF_GAIN = {
   titleDup: { ctr: 0.4 },
   proof: { ret: 3, avd: 4 }
 };
+/* v4.6 · 내 채널 실측값이 있으면 그 값을 기준으로 삼는다 (없을 때만 기본 추정) */
+function flChannelRealMetrics(){
+  let st = null;
+  try{ st = (typeof studioOf === 'function') ? studioOf() : null; }catch(e){}
+  if (!st) return null;
+  const num = v => {
+    const m = String(v || '').match(/(\d+(?:\.\d+)?)/);
+    return m ? Number(m[1]) : null;
+  };
+  const ctr = num(st.ctr);
+  const dur = num(st.duration);
+  const out = {};
+  if (ctr && ctr > 0) out.ctr = Math.max(0.5, Math.min(15, ctr));
+  if (dur && dur > 0) out.dur = dur;
+  return Object.keys(out).length ? out : null;
+}
 function flBaseMetrics(f){
   const ideas = (f.ideas && f.ideas.length) ? 0.6 : 0;
   const seed = String(f.seed || '').trim() ? 0.3 : 0;
-  return { ctr: 5.2 + ideas + seed, ret: 63, avd: 38 };
+  const real = flChannelRealMetrics();
+  const base = { ctr: 5.2 + ideas + seed, ret: 63, avd: 38, real: !!real };
+  if (real){
+    if (real.ctr) base.ctr = real.ctr + ideas + seed;
+    if (real.dur) base.avd = Math.max(10, Math.min(80, Math.round(real.dur * 0.55)));
+  }
+  return base;
 }
 function deriveMetrics(baseMetrics, activeWhatIfSwitches){
   const b = baseMetrics || { ctr: 5.2, ret: 63, avd: 38 };
@@ -16284,6 +16306,21 @@ function flRenderMetrics(){
   const f = flF(), m = flMetrics(f);
   const set = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
   set('#flCtr', m.ctr.toFixed(1) + '%');
+  const real = !!(flBaseMetrics(f) || {}).real;
+  const bench = $('#flBenchCtr');
+  if (bench && bench.firstChild && bench.firstChild.nodeType === 3){
+    bench.firstChild.nodeValue = real ? '내 채널 실측 기준' : '벤치마크 시뮬레이션';
+  }
+  const tip = $('#flBenchTip');
+  if (tip) tip.textContent = real
+    ? '내 채널 메모리에 저장한 실제 CTR을 기준값으로 삼았습니다. What-If 스위치를 켜면 이 기준에서 얼마나 달라지는지 봅니다.'
+    : '업로드 전 입력 조건으로 계산한 학습용 추정치입니다. 실제 유튜브 시청자 데이터가 아니며, 채널 규모·시기·알고리즘에 따라 달라집니다. CTR 목표는 4~6%를 기준으로 잡았습니다. 내 채널 메모리에 실제 CTR을 넣으면 이 값이 실측 기준으로 바뀝니다.';
+  const csub = $('#flCtrSub');
+  if (csub) csub.textContent = real ? '내 채널 실제 CTR 기준' : '기준 4~6%';
+  const mnote = $('#flMetricNote');
+  if (mnote) mnote.textContent = real
+    ? '내 채널 메모리의 실제 지표를 기준으로 계산했습니다. 실제 성과는 영상마다 다를 수 있습니다.'
+    : '업로드 전 추정치입니다. 채널 메모리에 실제 CTR을 넣으면 내 채널 기준으로 바뀝니다.';
   set('#flRet', m.ret + '%');
   set('#flAvd', m.avd + '%');
   set('#flGrade', m.grade);
