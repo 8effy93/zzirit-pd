@@ -4671,17 +4671,17 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
                   <div class="fl-card">
                     <div class="fl-head">
                       <div>
-                        <h2>안전 내보내기 &amp; 민감정보 마스킹</h2>
-                        <p class="fl-sub">편집자·외주 팀에 전달할 때 협찬 단가·엠바고·비공개 제보처가 자동으로 가려집니다.</p>
+                        <h2>실물로 넘기기 — 편집대에 바로 꽂히는 파일</h2>
+                        <p class="fl-sub">복사한 텍스트가 아니라 <b>편집 프로그램이 읽는 파일</b>로 넘깁니다. 협찬 단가·엠바고·비공개 제보처는 자동으로 가려집니다.</p>
                       </div>
                       <label class="fl-switch" style="flex:0 0 auto"><input type="checkbox" id="flMask" checked><span>비공개 메모 자동 마스킹</span></label>
                     </div>
                     <label class="fl-label" for="flMemo" style="margin-top:10px">비공개 프로덕션 메모 (엠바고 · 협찬 단가 · 섭외 연락처)</label>
                     <textarea class="fl-input" id="flMemo" rows="3" placeholder="예: 엠바고 12/10 22시 / 협찬 단가 300만 원 / 섭외 담당 010-0000-0000"></textarea>
                     <div class="fl-export">
-                      <button class="fl-cta" id="flExpMd" type="button">📋 전체 기획·대본 마크다운 복사</button>
-                      <button class="fl-cta ghost" id="flExpCsv" type="button">🎬 편집 마커 CSV (프리미어·다빈치)</button>
-                      <button class="fl-cta ghost" id="flExpPdf" type="button">🖨 편집자 큐시트 인쇄 · PDF</button>
+                      <button class="fl-cta" id="flExpCsv" type="button">편집 마커 CSV 저장 · 프리미어·다빈치에 바로 꽂기</button>
+                      <button class="fl-cta" id="flExpPdf" type="button">편집자 큐시트 인쇄 · PDF로 넘기기</button>
+                      <button class="fl-cta ghost" id="flExpMd" type="button">기획·대본 전체 마크다운 복사</button>
                     </div>
                     <div class="fl-row" style="margin-top:8px;align-items:center">
                       <span class="fl-kicker">영상 프레임레이트</span>
@@ -17284,6 +17284,16 @@ function flBindFlow(){
         if (!list.some(x => x.text === text)){ list.push({ tag: '시사회', text: text }); flSave(); flRenderChecks(); toast('검수 체크리스트에 추가했습니다'); }
         else toast('이미 체크리스트에 있습니다');
       }
+      return;
+    }
+    if (t.closest('[data-flm-sample]')){
+      const ff = flF();
+      ff.title = ff.title || '자취 5년차가 절대 안 사는 주방템 TOP5';
+      ff.hook = ff.hook || '이거 사면 무조건 후회합니다';
+      ff.material = ff.material || '자취 주방템';
+      ff.thumbFields = null;
+      flSave(); flSyncScreening(ff); flRefreshThumbCopyDom(); flRenderFeed(); flRenderMirror();
+      toast('샘플 문구를 넣었습니다 · 이제 값을 바꿔 보세요');
       return;
     }
     if (t.closest('#flMirrorDiag')){ flMirrorDiagnose(); return; }
