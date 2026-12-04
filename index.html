@@ -1258,6 +1258,17 @@ textarea{min-height:76px}
 .at-head h2 .hint{font-weight:400;color:var(--text-3);font-size:9.5px}
 .at-sub{font-size:9.5px;color:var(--text-3);margin-left:auto}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:7px}
+.tool-core-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.tool-core-row .tool-card{padding:14px 13px;align-items:flex-start}
+.tool-core-row .tool-card .tc-main b{font-size:14px;white-space:normal;overflow:visible}
+.tool-core-row .tool-card .tc-main span{font-size:10.5px;white-space:normal;overflow:visible;line-height:1.55;margin-top:3px}
+.tool-more{margin-top:11px;border-top:1px solid var(--line-soft);padding-top:9px}
+.tool-more>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:5px 2px;font-size:11.5px;color:var(--text-2)}
+.tool-more>summary::-webkit-details-marker{display:none}
+.tool-more>summary span::before{content:"▸ ";color:var(--text-3)}
+.tool-more[open]>summary span::before{content:"▾ "}
+.tool-more>summary em{font-style:normal;font-size:10px;color:var(--text-3);opacity:.8}
+.tool-sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:7px;margin-top:8px}
 .tool-card.core{grid-column:span 1;border-color:rgba(161,146,255,.42);background:rgba(161,146,255,.07)}
 .tool-card.core .tc-main b{font-size:13px}
 .tool-card:not(.core){opacity:.86}
@@ -2485,6 +2496,18 @@ body.flp-open{overflow:hidden}
 .flm-screen{color:#F1F1F1;font-family:Roboto,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;overflow:hidden;position:relative}
 .flm-warn{font-size:9.5px;color:var(--fl-amber);line-height:1.45;margin:6px 2px 0;position:sticky;bottom:0;z-index:4;background:#121318;border-top:1px solid rgba(233,180,95,.28);padding:5px 6px;border-radius:6px}
 .flm-empty{font-size:10px;color:var(--text-3);line-height:1.6;padding:14px 10px;text-align:center}
+.flm-guide{display:flex;flex-direction:column;gap:12px;padding:16px 14px}
+.flm-guide-hero{display:flex;flex-direction:column;gap:6px}
+.flm-guide-hero b{font-size:13px;color:var(--text);letter-spacing:-.01em}
+.flm-guide-hero span{font-size:11px;color:var(--text-3);line-height:1.65}
+.flm-guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.flm-guide-steps li{display:flex;gap:9px;align-items:flex-start}
+.flm-guide-steps i{flex:0 0 18px;width:18px;height:18px;border-radius:6px;background:rgba(161,146,255,.16);border:1px solid rgba(161,146,255,.3);color:#C9BEFF;font-style:normal;font-family:var(--mono);font-size:9.5px;display:grid;place-items:center;margin-top:1px}
+.flm-guide-steps span{font-size:10.5px;color:var(--text-3);line-height:1.6;min-width:0}
+.flm-guide-steps b{display:block;font-size:11.5px;color:var(--text-2);margin-bottom:1px}
+.flm-guide-sample{align-self:flex-start;border:1px solid rgba(161,146,255,.45);background:rgba(161,146,255,.1);color:var(--text);border-radius:9px;padding:7px 13px;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer}
+.flm-guide-sample:hover{background:rgba(161,146,255,.2)}
+.flm-guide-note{font-size:9.5px;color:var(--text-3);opacity:.75;margin:0}
 
 /* PC 홈 피드 (1280px 디자인) */
 .flm-pc{background:#0F0F0F;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
@@ -2651,6 +2674,8 @@ body.flp-open{overflow:hidden}
 .rail .nav-item .lbl i{display:none}
 .rail .nav-item .lbl b{font-size:11.8px}
 .rail .nav-sec{padding:11px 9px 4px;font-size:9px}
+/* v4.6 · 탭과 중복되는 사이드바 목록은 숨긴다 — 진짜 메뉴는 위 4탭 */
+.nav.nav-legacy{display:none !important}
 .rail .nav-item .idx{font-size:8.5px}
 
 .studio-status{display:flex;align-items:center;gap:9px;padding:0 0 14px;flex-wrap:wrap}
@@ -2906,7 +2931,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
       <button class="ztab" type="button" role="tab" data-tab="toolbox" aria-selected="false"><em>🧰</em><b>AI 기획 도구함</b><i>TOOLBOX</i></button>
     </div>
 
-    <nav class="nav" aria-label="PD 도구">
+    <nav class="nav nav-legacy" aria-label="PD 도구" aria-hidden="true">
       <div class="nav-sec"><span>스튜디오 안에서</span></div>
       <button class="nav-item" data-nav="ideas" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="lbl"><b>오늘의 기획</b><i>아이디어 3선 · 클리셰 컷</i></span><span class="idx tag">ID</span></button>
       <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
@@ -2998,15 +3023,15 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <div>
             <div class="date" id="homeDate">오늘</div>
             <h1>주제 한 줄이면, <em>촬영 순서표</em>까지.</h1>
-            <p>무엇을 말할지가 아니라, <b>언제 무엇이 보일지</b> 짭니다. 로그라인 → 오프닝 15초 → 촬영 순서표까지, 그대로 찍을 수 있는 구성안으로.</p>
+            <p><b>내 채널을 기억하는</b> 기획실입니다. 무엇을 말할지가 아니라 <b>언제 무엇이 보일지</b> 짭니다. 로그라인 → 오프닝 15초 → 촬영 순서표까지, 그대로 찍을 수 있는 구성안으로.</p>
             <form class="quick-start" id="homeQuickForm" novalidate>
               <input id="homeQuickTopic" type="text" maxlength="120" placeholder="예) 자취 5년차가 절대 안 사는 주방템 TOP5" autocomplete="off" spellcheck="false" aria-label="바로 시작할 주제">
               <button class="btn btn-primary" type="submit" id="homeQuickGo"><svg class="ic"><use href="#i-zap"/></svg> 촬영 순서표 바로 짜기</button>
             </form>
             <div class="quick-acts" aria-label="주제가 없을 때 바로 시작">
-              <button type="button" data-idea-jump><b>🎲</b> 오늘의 아이디어 3선 뽑기</button>
-              <button type="button" data-nav="comments"><b>🔍</b> 댓글에서 빈틈 주제 찾기</button>
-              <button type="button" data-nav="ocean"><b>🔥</b> 지금 뜨는 48시간 트렌드 보기</button>
+              <button type="button" data-idea-jump>오늘의 아이디어 3선 뽑기</button>
+              <button type="button" data-nav="comments">댓글에서 빈틈 주제 찾기</button>
+              <button type="button" data-nav="ocean">지금 뜨는 48시간 트렌드 보기</button>
             </div>
           </div>
           <div class="hero-side">
@@ -3015,7 +3040,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
               <div class="dk-project">
                 <span class="dk-k">진행 중인 편</span>
                 <b id="deskProject">아직 편성 전</b>
-                <span id="deskStep">아이디어 3선에서 한 편을 고르면 런다운이 열립니다</span>
+                <span id="deskStep">아이디어 3선에서 한 편을 고르면 촬영 순서표가 열립니다</span>
               </div>
               <div class="dk-grid" id="deskGrid">
                 <div><span>최근 작업</span><b id="deskHist">0</b></div>
@@ -3029,8 +3054,8 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         </div>
 
         <div class="home-step-head">
-          <b>내 채널 맞추기</b>
-          <span class="hs-hint">선택 · 연결하면 아이디어·대본·시사회가 내 채널 기준으로</span>
+          <b>1단계 · 내 채널 맞추기</b>
+          <span class="hs-hint">여기서 시작하세요 · 연결하면 이 앱이 그냥 ChatGPT와 달라집니다</span>
         </div>
         <div class="home-step">
         <div class="profile-strip" id="profileStrip">
@@ -3047,9 +3072,9 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <span class="bs-av"><svg class="ic"><use href="#i-brain"/></svg></span>
           <span class="bs-main">
             <b id="homeBrainTitle">내 채널 메모리</b>
-            <span class="bs-sum" id="homeBrainSum">내 채널 핸들을 연결하면, 최근 15개 영상의 떡상 공식을 기억해 모든 대본에 자동 반영합니다.</span>
+            <span class="bs-sum" id="homeBrainSum">이 앱이 ChatGPT와 다른 이유. 최근 15개 영상의 성공 패턴을 기억해 모든 결과가 <b>내 채널 기준</b>으로 나옵니다.</span>
           </span>
-          <span class="bs-tag off soft" id="homeBrainTag">선택 · 연결하면 내 채널 맞춤</span>
+          <span class="bs-tag off soft" id="homeBrainTag">1단계 · 여기서 시작</span>
           <span class="bs-acts">
             <button class="btn btn-sm btn-primary" type="button" data-brain-connect-go>채널 연결하기</button>
             <button class="btn btn-sm btn-ghost" type="button" data-brain-sample>샘플 채널로 10초 체험</button>
@@ -3083,7 +3108,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         <div class="panel-head">
           <div>
             <h1>오늘의 기획</h1>
-            <p class="lead">소재가 없어도 여기서 시작합니다. 내 채널 기억·스토리 결·버린 클리셰를 반영해 새 발상 3안을 뽑고, 하나를 고르면 런다운(큐시트)까지 바로 이어집니다.</p>
+            <p class="lead">소재가 없어도 여기서 시작합니다. 내 채널 기억·스토리 결·버린 클리셰를 반영해 새 발상 3안을 뽑고, 하나를 고르면 촬영 순서표까지 바로 이어집니다.</p>
             <div class="panel-tags"><span class="badge">무에서 유 3안</span><span class="badge">클리셰 컷</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
           </div>
           <div class="head-badges"><span class="badge">IDEA · 기획</span><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
@@ -3151,7 +3176,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <button class="btn btn-sm btn-primary" type="button" id="ideaMine" data-ep-new><svg class="ic" style="width:11px;height:11px"><use href="#i-film"/></svg>내 아이디어로 바로 시작</button>
           </div>
           <div class="idea-flow">
-            <b>고른 뒤 흐름</b><span>런다운</span><i>→</i><span>시사회</span><i>→</i><span>썸네일</span><i>→</i><span>업로드 후 복기</span>
+            <b>고른 뒤 흐름</b><span>촬영 순서표</span><i>→</i><span>시사회</span><i>→</i><span>썸네일</span><i>→</i><span>업로드 후 복기</span>
           </div>
         </section>
 
@@ -3190,8 +3215,8 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           </div>
           <div class="why-grid">
             <div class="why-item"><b>① 주제 정하기</b><span>맨 위 <b>주제 입력창</b>에 오늘 만들 주제를 한 줄로 적거나, 아래 <b>오늘의 아이디어 3선</b> 카드 중 하나를 고릅니다. 채널을 연결해 두면 그 채널 기준으로 골라 줍니다.</span></div>
-            <div class="why-item"><b>② 런다운(큐시트) 짜기</b><span>로그라인·콜드 오픈부터 구간별 화면·음향·자막·브릿지 멘트까지 나옵니다. 다르게 짜고 싶으면 <b>다시 생성</b>을 누르면 다른 각도로 다시 짭니다.</span></div>
-            <div class="why-item"><b>③ 올리기 전 점검 · 올린 뒤 복기</b><span>런다운 결과의 <b>시사회까지 한 번에 점검</b>을 누르면 이탈 지점을 먼저 봅니다. 업로드 뒤에는 <b>성과 복기</b>로 다음 편에 쓸 교훈을 남깁니다.</span></div>
+            <div class="why-item"><b>② 촬영 순서표 짜기</b><span>로그라인·콜드 오픈부터 구간별 화면·음향·자막·브릿지 멘트까지 나옵니다. 다르게 짜고 싶으면 <b>다시 생성</b>을 누르면 다른 각도로 다시 짭니다.</span></div>
+            <div class="why-item"><b>③ 올리기 전 점검 · 올린 뒤 복기</b><span>촬영 순서표 결과의 <b>시사회까지 한 번에 점검</b>을 누르면 이탈 지점을 먼저 봅니다. 업로드 뒤에는 <b>성과 복기</b>로 다음 편에 쓸 교훈을 남깁니다.</span></div>
           </div>
           <div class="why-foot">분석·기획은 참고 자료입니다. 최종 판단은 채널 주인의 몫입니다.</div>
           </div>
@@ -3200,7 +3225,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         <div class="home-panel recent-panel">
           <h2 id="recentHead">최근 작업 <span class="hint" id="homeCount">0건</span></h2>
           <ul class="hist" id="recentList"></ul>
-          <div class="hist-empty" id="recentEmpty">아직 만든 기획안이 없습니다. 위에서 주제를 적거나 도구에서 <b>샘플 채우기 → 생성</b>을 눌러 보세요. 결과는 이 기기에 저장됩니다.</div>
+          <div class="hist-empty" id="recentEmpty">첫 기획을 여기서 시작하세요. 위에 주제를 적거나 <b>샘플 채우기 → 생성</b>을 누르면 3안이 바로 쌓입니다.</div>
         </div>
 
         <div class="workroom" id="workroom">
@@ -3270,7 +3295,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
                 </div>
                 <span class="sub">올린 영상이 3편 미만이면 내 데이터로는 포맷을 읽기 어렵습니다. 이 채널의 고성과 포맷을 <b>벤치마크</b>로 기억해 내 기획에 이식합니다(내 채널 데이터로 바꾸지 않습니다).</span>
               </div>
-              <div class="brain-status" id="brainStatus">아직 연결된 채널이 없습니다. 핸들을 넣거나 샘플로 먼저 체험해 보세요.</div>
+              <div class="brain-status" id="brainStatus">채널을 연결하면 이 앱이 내 채널 기준으로 바뀝니다. 핸들을 넣거나 샘플로 먼저 체험해 보세요.</div>
               <div class="brain-manual" id="brainManual" hidden>
                 <div class="field">
                   <label for="brainManualName">채널명</label>
@@ -3294,7 +3319,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
 
         <div class="mem-card studio-card" id="studioCard" style="margin-top:12px">
           <h3><svg class="ic"><use href="#i-chart"/></svg>유튜브 스튜디오 핵심 지표</h3>
-          <p class="memo-lead">유튜브 스튜디오에서만 보이는 숫자입니다. 넣어 두면 <b>PD 메모 · 시사회 · 런다운</b> 조언이 “이 채널의 클릭률·시청 지속 기준”에 맞춰 달라집니다. 비워 두면 공개 영상 15개만 보고 판단합니다.</p>
+          <p class="memo-lead">유튜브 스튜디오에서만 보이는 숫자입니다. 넣어 두면 <b>PD 메모 · 시사회 · 촬영 순서표</b> 조언이 “이 채널의 클릭률·시청 지속 기준”에 맞춰 달라집니다. 비워 두면 공개 영상 15개만 보고 판단합니다.</p>
           <details class="studio-adv" id="studioAdv">
           <summary>📊 (선택) 유튜브 스튜디오 숫자까지 넣어서 정밀도 2배 높이기 ▾</summary>
           <div class="studio-grid">
@@ -3322,7 +3347,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <div class="studio-foot">
             <button class="btn btn-sm btn-primary" type="button" data-studio-save>스튜디오 지표 저장</button>
             <button class="btn btn-sm btn-ghost" type="button" data-studio-clear>지우기</button>
-            <span class="st" id="studioStatus">아직 입력한 지표가 없습니다 · 공개 영상 기준으로 분석합니다.</span>
+            <span class="st" id="studioStatus">지표를 넣으면 더 정확해집니다 · 지금은 공개 영상 기준으로 분석합니다.</span>
           </div>
           </details>
         </div>
@@ -3349,7 +3374,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <button class="btn btn-sm btn-ghost" type="button" id="memoAi">AI로 정리</button>
           </div>
           <ul class="memo-list" id="memoList"></ul>
-          <div class="memo-foot" id="memoFoot">아직 쌓인 기억이 없습니다. 도구를 한 번 실행하면 자동으로 쌓입니다.</div>
+          <div class="memo-foot" id="memoFoot">도구를 한 번 실행하면 여기에 자동으로 쌓입니다.</div>
         </div>
       </section>
 
@@ -3358,7 +3383,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         <div class="panel-head">
           <div>
             <h1>에피소드 프로젝트</h1>
-            <p class="lead">한 편을 끝까지 짜는 작업대입니다. 아이디어를 고르면 <b>런다운(큐시트)</b> → 시사회 → 썸네일로 입력이 자동으로 넘어가고, 업로드 뒤에는 실제 조회수로 성패 원인을 복기해 채널 메모리에 쌓습니다.</p>
+            <p class="lead">한 편을 끝까지 짜는 작업대입니다. 아이디어를 고르면 <b>촬영 순서표</b> → 시사회 → 썸네일로 입력이 자동으로 넘어가고, 업로드 뒤에는 실제 조회수로 성패 원인을 복기해 채널 메모리에 쌓습니다.</p>
             <div class="panel-tags"><span class="badge mint">● 한 편 완성</span><span class="badge">자동 인계</span><span class="badge">업로드 후 복기</span></div>
           </div>
           <div class="head-badges"><span class="badge" id="epCountBadge">0편</span></div>
@@ -3385,14 +3410,14 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
       <section class="panel" id="panel-script" data-panel="script" hidden>
         <div class="panel-head">
           <div>
-            <h1>런다운 — 방송국 구성안으로 한 편을 짠다</h1>
-            <p class="lead">TV 작가가 쓰는 순서 그대로 짭니다. <b>로그라인·기획의도 → 떡밥 설계(던짐·비틂·회수) → 콜드 오픈 0~15초 → 런다운(큐시트)</b>까지, 화면(인서트·B롤)·음향(정적·BGM)·자막·브릿지 멘트를 구분해 촬영·편집에 바로 넘깁니다.</p>
-            <div class="panel-tags"><span class="badge">● 런다운·큐시트</span><span class="badge">떡밥 회수</span><span class="badge">스토리 결 4종</span><span class="badge">클리셰 컷</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
+            <h1>촬영 순서표 — 방송국 구성안으로 한 편을 짠다</h1>
+            <p class="lead">TV 작가가 쓰는 순서 그대로 짭니다. <b>로그라인·기획의도 → 떡밥 설계(던짐·비틂·회수) → 콜드 오픈 0~15초 → 촬영 순서표</b>까지, 화면(인서트·B롤)·음향(정적·BGM)·자막·브릿지 멘트를 구분해 촬영·편집에 바로 넘깁니다.</p>
+            <div class="panel-tags"><span class="badge">● 촬영 순서표</span><span class="badge">떡밥 회수</span><span class="badge">스토리 결 4종</span><span class="badge">클리셰 컷</span><span class="badge genre-badge" data-genre-badge>장르 미지정</span></div>
             <div class="term-gloss" aria-label="방송 용어 한 줄 번역">
               <span><b>로그라인</b> 한 줄 요약</span>
               <span><b>콜드 오픈 (0~15초)</b> 이탈 막는 첫 시선 고정</span>
               <span><b>떡밥 설계</b> 던짐 → 비틂 → 회수 구조</span>
-              <span><b>런다운 (큐시트)</b> 구간별 화면·자막·음향·대사표</span>
+              <span><b>촬영 순서표</b> 구간별 화면·자막·음향·대사표</span>
             </div>
           </div>
           <div class="head-badges"><span class="badge profile-chip" data-profile-open>프로필 설정</span></div>
@@ -3449,7 +3474,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             </details>
             <div class="form-actions">
               <button type="button" class="btn btn-ghost" data-sample>샘플 채우기</button>
-              <button type="submit" class="btn btn-primary" data-submit>런다운 짜기</button>
+              <button type="submit" class="btn btn-primary" data-submit>촬영 순서표 짜기</button>
             </div>
           </form>
 
@@ -3465,8 +3490,8 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
               <div class="empty">
                 <div class="glyph"><svg class="ic"><use href="#i-film"/></svg></div>
                 <b>구성은 “무엇을 말할지”가 아니라 “언제 무엇이 보일지”입니다</b>
-                <p>로그라인 → 떡밥 설계 → 콜드 오픈 → 런다운(큐시트). 구간마다 화면·음향·자막·브릿지 멘트를 나눠 촬영·편집에 바로 넘깁니다.</p>
-                <div class="steps"><span><i>01</i>아이디어 한 줄 입력</span><span><i>02</i>스토리 결 선택</span><span><i>03</i>런다운 → 시사회</span></div>
+                <p>로그라인 → 떡밥 설계 → 콜드 오픈 → 촬영 순서표. 구간마다 화면·음향·자막·브릿지 멘트를 나눠 촬영·편집에 바로 넘깁니다.</p>
+                <div class="steps"><span><i>01</i>아이디어 한 줄 입력</span><span><i>02</i>스토리 결 선택</span><span><i>03</i>촬영 순서표 → 시사회</span></div>
               </div>
             </div>
           </div>
@@ -4408,7 +4433,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
                 <span><b>촬영 순서표는 순서대로 찍고 편집하시면 됩니다.</b> 예상 촬영 시간과 대본 분량·컷 수가 자동으로 계산됩니다. 텐션 곡선의 점을 누르면 그 씬으로 바로 내려갑니다. 장편은 <b>20~180분(최대 3시간)</b>까지 만들 수 있고, 20분 이상은 ACT 2~9개로 나눠 씁니다.</span>
               </div>
               <div class="fl-card fl-cue-empty" id="flCueEmpty" style="margin-top:12px" hidden>
-                <h2>아직 순서표가 없습니다</h2>
+                <h2>첫 촬영 순서표를 만들어 볼까요</h2>
                 <p class="fl-sub">아이디어 뽑기에서 기획을 고르고 아래 버튼을 누르면, 씬별 화면·음향·자막·대사와 텐션 곡선이 한 번에 만들어집니다.</p>
                 <button class="fl-cta" id="flCueEmptyBtn" type="button" style="margin-top:10px">🎬 순서표 만들기</button>
               </div>
@@ -4751,7 +4776,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
 <aside class="drawer" id="drawer" aria-label="전체 도구 메뉴">
   <div class="drawer-head">
     <span class="mark" aria-hidden="true" style="width:28px;height:28px;flex-basis:28px;border-radius:7px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
-    <span class="brand-txt"><b>찌릿PD</b><i>10개 도구 전체</i></span>
+    <span class="brand-txt"><b>찌릿PD</b><i>모든 화면</i></span>
     <button class="icon-btn" id="drawerClose" type="button" aria-label="메뉴 닫기"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
   <nav class="nav" aria-label="전체 PD 도구">
@@ -5976,7 +6001,7 @@ const TAB_HOME = { studio: 'home', workspace: 'flow', toolbox: 'toolbox', memory
 const WS_STEP = { flow: 1, script: 2, screening: 3, thumbnail: 3, episode: 4 };
 const WS_DEF = [
   { step: 1, view: 'flow', b: '소재·기획', e: '한 줄 소재 → 3안' },
-  { step: 2, view: 'script', b: '런다운(큐시트)', e: '구간별 화면·자막·음향' },
+  { step: 2, view: 'script', b: '촬영 순서표', e: '구간별 화면·자막·음향' },
   { step: 3, view: 'screening', b: '업로드 전 점검', e: '시사회·썸네일' },
   { step: 4, view: 'episode', b: '업로드 후 복기', e: '실제 조회수로 학습' }
 ];
@@ -6005,6 +6030,7 @@ const TOOL_GROUP_OF = {
 };
 let homeGroup = 'source';
 let toolGroup = 'all';
+let toolMoreOpen = false;
 let wsStep = 1;
 
 function applyTab(tab){
@@ -9637,7 +9663,7 @@ function studioRender(){
   const lines = studioLines();
   st.textContent = lines.length
     ? '저장됨 · ' + lines.length + '개 지표가 PD 메모·시사회·런다운 프롬프트에 들어갑니다' + (brain.studio && brain.studio.at ? ' (' + String(brain.studio.at).slice(0, 10) + ')' : '')
-    : '아직 입력한 지표가 없습니다 · 공개 영상 기준으로 분석합니다.';
+    : '지표를 넣으면 더 정확해집니다 · 지금은 공개 영상 기준으로 분석합니다.';
 }
 function studioSave(){
   const st = {};
@@ -9990,7 +10016,7 @@ function brainNoteHtml(used){
     return '<div class="brain-note"><div class="bn-h"><svg class="ic"><use href="#i-brain"/></svg>' + (ai0 ? '스튜디오 지표 기준' : '스튜디오 지표 (참고)') +
       '<span style="font-weight:500;color:var(--text-3);font-size:9.5px;margin-left:6px">직접 입력한 스튜디오 지표 기준</span></div><ul>' +
       '<li>' + esc(stOnly.map(l => l.replace(/^- /, '')).join(' · ')) + '</li>' +
-      '<li><span style="color:var(--text-3)">공개 영상 데이터는 아직 없습니다 — 채널 핸들을 연결하면 최근 15편과 함께 봅니다.</span></li></ul></div>';
+      '<li><span style="color:var(--text-3)">공개 영상 데이터는 채널 핸들을 연결하면 최근 15편과 함께 여기에 채워집니다.</span></li></ul></div>';
   }
   const m = brain.memory;
   const ai = used === 'server' || used === 'gemini';
@@ -11939,7 +11965,7 @@ function renderEpisode(){
   const box = $('#epActive');
   if (box){
     if (!active){
-      box.innerHTML = '<div class="idea-empty"><b>아직 진행 중인 에피소드가 없습니다.</b><br>홈의 <b>오늘의 아이디어 3선</b>에서 하나를 고르면 01 → 대본 → 03 → 06으로 입력이 자동 인계됩니다.</div>';
+      box.innerHTML = '<div class="idea-empty"><b>아직 진행 중인 편이 없습니다.</b><br>홈의 <b>오늘의 아이디어 3선</b>에서 하나를 고르면 대본 → 점검 → 썸네일로 입력이 자동으로 넘어갑니다.</div>';
     } else {
       const next = epNextStep(active);
       box.innerHTML =
@@ -13776,7 +13802,7 @@ function memoRender(){
   if (!list) return;
   if (!memo.items.length){
     list.innerHTML = '';
-    if (foot) foot.innerHTML = '아직 쌓인 기억이 없습니다. 도구를 한 번 실행하면 자동으로 쌓입니다.';
+    if (foot) foot.innerHTML = '도구를 한 번 실행하면 여기에 자동으로 쌓입니다.';
     return;
   }
   list.innerHTML = memoSorted().map(it =>
@@ -15853,9 +15879,26 @@ function flMirrorShorts(f){
     '</div></div></div>';
 }
 function flMirrorHtml(f, view){
+  const hasTitle = String(f.title || '').trim().length > 0;
+  const hasHook = String(f.hook || '').trim().length > 0;
+  const userCopy = f.thumbFields && typeof f.thumbFields === 'object';
+  if (!hasTitle && !hasHook && !userCopy) return flMirrorEmpty();
   if (view === 'mobile') return flMirrorMobile(f);
   if (view === 'shorts') return flMirrorShorts(f);
   return flMirrorPc(f);
+}
+function flMirrorEmpty(){
+  return '<div class="flm-guide">' +
+    '<div class="flm-guide-hero"><b>여기에 시청자 화면이 그려집니다</b>' +
+    '<span>제목·첫 3초 훅·썸네일 문구를 넣으면, 유튜브 피드에서 내 영상이 어떻게 보일지 바로 확인합니다. 실제로 올리기 전에 눈으로 먼저 재는 용도예요.</span></div>' +
+    '<ol class="flm-guide-steps">' +
+      '<li><i>1</i><span><b>썸네일 문구 넣기</b>미리보기·대본 탭에서 큰 글씨 두 줄을 채우면 그 자리에서 반영됩니다.</span></li>' +
+      '<li><i>2</i><span><b>제목·훅 확인</b>PC 피드와 모바일 피드(390px)에서 잘리는 글자를 봅니다.</span></li>' +
+      '<li><i>3</i><span><b>경쟁 영상과 나란히</b>같은 검색 결과 안에서 내 카드만 눈에 띄는지 비교합니다.</span></li>' +
+    '</ol>' +
+    '<button type="button" class="flm-guide-sample" data-flm-sample>샘플로 먼저 구경하기</button>' +
+    '<p class="flm-guide-note">외부로 전송하지 않고 이 기기에서만 그립니다.</p>' +
+  '</div>';
 }
 function flMirrorScale(){
   const panel = $('#flMirrorPanel');
@@ -16009,7 +16052,7 @@ function renderScreeningShared(){
   else if (s.pkg && Array.isArray(s.pkg.screening_critiques)){
     html += s.pkg.screening_critiques.map((x, i) => '<div class="screp-item"><b>' + esc(x.at || ('SCENE ' + x.scene)) + ' · 악플·혹평 ' + (i + 1) + '</b>' + esc(x.critique) + '<span class="fix">처방 — ' + esc(x.fix) + '</span></div>').join('');
   } else {
-    html += '<div class="screp-item">아직 시사회 결과가 없습니다. 아래 버튼으로 서버 AI 시사회를 시작하세요.</div>';
+    html += '<div class="screp-item">아래 버튼을 누르면 100명 가상 시청자의 반응을 먼저 봅니다.</div>';
   }
   html += '<div style="margin-top:9px"><button class="fl-btn" type="button" id="screpRegen">' + (s.pkg && s.source === 'ai' ? '작업실 시사회 다시 생성' : 'AI 시사회 생성') + '</button></div>';
   box.innerHTML = html;
@@ -16105,7 +16148,7 @@ function flRenderIdeas(){
   const f = flF(), box = $('#flIdeas');
   if (!box) return;
   if (!f.ideas.length){
-    box.innerHTML = '<div class="fl-empty" style="grid-column:1/-1"><b>아직 기획이 없습니다.</b><br>위에서 소재를 고르고 <b>기발한 3안 뽑기</b>를 누르면, 이 소재를 ' + f.twists + '번 꼬아낸 3안이 여기에 쌓입니다.</div>';
+    box.innerHTML = '<div class="fl-empty" style="grid-column:1/-1"><b>기획 3안이 여기에 쌓입니다.</b><br>위에서 소재를 고르고 <b>기발한 3안 뽑기</b>를 누르면, 이 소재를 ' + f.twists + '번 꼬아낸 3안이 여기에 쌓입니다.</div>';
     return;
   }
   box.innerHTML = f.ideas.map((x, i) => (
@@ -16196,7 +16239,7 @@ function flRenderScenes(){
   if (!box) return;
   flSanitizeActs(f);
   if (!f.scenes.length){
-    box.innerHTML = '<div class="fl-empty"><b>아직 순서표가 없습니다.</b><br>아이디어 뽑기에서 기획을 고르거나, 아래 <b>순서표 다시 짜기</b>를 누르면 씬별 화면·음향·자막·대사가 만들어집니다.</div>';
+    box.innerHTML = '<div class="fl-empty"><b>순서표가 아직 없습니다.</b><br>아이디어 뽑기에서 기획을 고르거나 아래 <b>순서표 짜기</b>를 누르면 씬별 화면·음향·자막·대사가 만들어집니다.</div>';
     return;
   }
   box.innerHTML = f.scenes.map((s, i) => (
@@ -16520,7 +16563,7 @@ function flRenderScript(){
   box.textContent = md;
   const meta = $('#flScriptMeta');
   if (meta) meta.textContent = f.scenes.length ? (f.scenes.length + '씬 · ' + comma(md.length) + '자') : '순서표를 먼저 만들면 자동으로 채워집니다';
-  if (!f.scenes.length) box.textContent = '아직 대본이 없습니다. 아이디어 뽑기에서 기획을 고르고 촬영 순서표를 만들면 씬별 대사가 여기에 이어 붙습니다.';
+  if (!f.scenes.length) box.textContent = '아이디어 뽑기에서 기획을 고르고 촬영 순서표를 만들면 씬별 대사가 여기에 이어 붙습니다.';
 }
 function flScriptText(f){
   if (!f.scenes.length) return '';
@@ -17258,6 +17301,15 @@ function flBindFlow(){
       flRenderSteps(); flRenderIdeas(); flSave(); return;
     }
     if (t.id === 'flMinCustom'){ const v = Math.max(1, Math.min(180, Number(t.value) || 60)); f.minutes = v; t.value = String(v); f.built = false; flRenderIdeas(); flRender(); flSave(); return; }
+    if (t.hasAttribute('data-flm-sample')){
+      f.title = f.title || '자취 5년차가 절대 안 사는 주방템 TOP5';
+      f.hook = f.hook || '이거 사면 무조건 후회합니다';
+      f.material = f.material || '자취 주방템';
+      f.thumbFields = null;
+      flSave(); flSyncScreening(f); flRefreshThumbCopyDom(); flRenderFeed(); flRenderMirror();
+      toast('샘플 문구를 넣었습니다 · 이제 값을 바꿔 보세요');
+      return;
+    }
     if (t.id === 'flTitle'){ f.title = t.value.slice(0, 120); f.thumbFields = null; flSave(); flSyncScreening(f); if (f.localMirror !== false){ flRefreshThumbCopyDom(); flRenderFeed(); } flRenderMirror(); return; }
     if (t.id === 'flHook'){ f.hook = t.value.slice(0, 200); flSave(); flSyncScreening(f); flRenderMirror(); return; }
     if (t.id === 'flPersona'){ f.persona = t.value.slice(0, 80); flSave(); return; }
@@ -17618,7 +17670,7 @@ function renderDesk(){
   $('#deskProject') && ($('#deskProject').textContent = p ? String(p.title || p.topic || '제목 없는 편') : '아직 편성 전');
   $('#deskStep') && ($('#deskStep').textContent = p
     ? (next ? '다음 단계 · ' + next.label : '4단 구성 완료 · 업로드 후 복기만 남았습니다')
-    : '아이디어 3선에서 한 편을 고르면 런다운이 열립니다');
+    : '아이디어 3선에서 한 편을 고르면 촬영 순서표가 열립니다');
   $('#deskHist') && ($('#deskHist').textContent = String(state.history.length));
   $('#deskProj') && ($('#deskProj').textContent = String(projs.length));
   $('#deskPass') && ($('#deskPass').textContent = String(passed));
@@ -17672,14 +17724,23 @@ function openHistory(id){
 function renderToolGrid(){
   const grid = $('#toolGrid');
   if (!grid) return;
-  const ordered = TOOL_CORE.concat(TOOL_SUB).filter(k => TOOL_META[k]);
-  grid.innerHTML = ordered.map(k => {
+  const coreKeys = TOOL_CORE.filter(k => TOOL_META[k]);
+  const subKeys = TOOL_SUB.filter(k => TOOL_META[k]);
+  const card = (k) => {
     const m = TOOL_META[k];
     const core = TOOL_CORE.includes(k);
     return '<button type="button" class="tool-card' + (core ? ' core' : '') + '" data-nav="' + k + '" title="' + esc(m.title) + '">' +
       '<span class="tc-ico">' + svgIcon(m.icon) + '</span>' +
       '<span class="tc-main"><b>' + esc(m.name) + (core ? ' <em class="tc-core">추천</em>' : '') + '</b><span>' + esc(TOOL_ONE[k] || m.hint) + '</span></span></button>';
-  }).join('');
+  };
+  grid.innerHTML =
+    '<div class="tool-core-row">' + coreKeys.map(card).join('') + '</div>' +
+    '<details class="tool-more"' + (toolMoreOpen ? ' open' : '') + '>' +
+      '<summary><span>나머지 ' + subKeys.length + '개 도구 펼치기</span><em>한 번에 진단할 때 쓰는 보조 도구</em></summary>' +
+      '<div class="tool-sub-grid">' + subKeys.map(card).join('') + '</div>' +
+    '</details>';
+  const det = grid.querySelector('.tool-more');
+  if (det) det.addEventListener('toggle', () => { toolMoreOpen = det.open; });
   renderToolGroups();
 }
 function renderNewsTools(){
