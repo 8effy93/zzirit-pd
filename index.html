@@ -2496,6 +2496,24 @@ body.flp-open{overflow:hidden}
 .flm-screen{color:#F1F1F1;font-family:Roboto,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;overflow:hidden;position:relative}
 .flm-warn{font-size:9.5px;color:var(--fl-amber);line-height:1.45;margin:6px 2px 0;position:sticky;bottom:0;z-index:4;background:#121318;border-top:1px solid rgba(233,180,95,.28);padding:5px 6px;border-radius:6px}
 .flm-empty{font-size:10px;color:var(--text-3);line-height:1.6;padding:14px 10px;text-align:center}
+.plan-switch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.plan-badge{font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--text-3)}
+.plan-badge.pro{color:#C9BEFF;border-color:rgba(161,146,255,.45);background:rgba(161,146,255,.12)}
+.plan-wall-back{position:fixed;inset:0;z-index:120;background:rgba(4,5,8,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.plan-wall-back[hidden]{display:none}
+.plan-wall{width:min(440px,100%);background:#12131A;border:1px solid rgba(161,146,255,.35);border-radius:16px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.plan-wall h2{font-size:16px;margin:0 0 6px;color:var(--text)}
+.plan-wall-d{font-size:11.5px;line-height:1.65;color:var(--text-3);margin:0 0 14px}
+.plan-wall-rows{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.pw-row{display:flex;gap:9px;align-items:baseline;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft)}
+.pw-row b{flex:0 0 34px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--text-3)}
+.pw-row span{font-size:11px;color:var(--text-2);line-height:1.55}
+.pw-row.pro{border-color:rgba(161,146,255,.4);background:rgba(161,146,255,.08)}
+.pw-row.pro b{color:#C9BEFF}
+.plan-wall-acts{display:flex;gap:8px}
+.pw-ghost{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--text-2);border-radius:9px;padding:9px 14px;font-size:11.5px;font-family:inherit;cursor:pointer}
+.pw-primary{flex:1;border:0;background:linear-gradient(180deg,#A192FF,#7C6BFF);color:#0B0A12;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer}
+.plan-wall-note{font-size:9.5px;color:var(--text-3);opacity:.7;margin:10px 0 0;text-align:center}
 .flm-guide{display:flex;flex-direction:column;gap:12px;padding:16px 14px}
 .flm-guide-hero{display:flex;flex-direction:column;gap:6px}
 .flm-guide-hero b{font-size:13px;color:var(--text);letter-spacing:-.01em}
@@ -4852,6 +4870,15 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
         <span class="sub">Google AI Studio(aistudio.google.com) → Get API key에서 무료로 발급받을 수 있습니다.</span>
       </div>
       <div class="field">
+        <label>요금제 <span class="opt">미리보기</span></label>
+        <div class="plan-switch-row">
+          <span class="plan-badge" data-plan-badge>무료</span>
+          <button class="btn btn-sm" type="button" id="planToggleBtn">Pro로 전환</button>
+          <span class="sub" style="margin:0">아직 결제는 붙이지 않았습니다. 이 브라우저에서만 바뀝니다.</span>
+        </div>
+        <span class="sub">무료는 로그라인·오프닝 15초까지, Pro는 촬영 순서표 전체·채널 개인화·CSV/PDF 내보내기·장편 ACT입니다.</span>
+      </div>
+      <div class="field">
         <label for="modelSel">모델</label>
         <select id="modelSel">
           <option value="gemini-3.1-flash-lite" selected>gemini-3.1-flash-lite (권장 · 빠름·안정)</option>
@@ -5967,7 +5994,71 @@ const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thu
 /* 도구함 위계: 코어 3개를 먼저 크게, 나머지는 보조 */
 const TOOL_CORE = ['comments', 'thumbnail', 'screening'];
 const TOOL_SUB  = ['format', 'shorts', 'autopsy', 'series', 'quest', 'ocean', 'collab'];
-const APP_VERSION = 'v4.5.1';
+const APP_VERSION = 'v4.6';
+
+/* ============================================================
+   v4.6 · 무료 / 유료 경계
+   PLAN_ENFORCED 를 false 로 두면 예전처럼 전부 무료로 열린다.
+   유료 출시를 결정하면 이 값만 true 로 바꾸면 잠금이 켜진다.
+   무료 = 주제 → 로그라인 → 콜드오픈 15초 맛보기
+   유료 = 촬영 순서표 전체 + 채널 메모리 개인화 + 내보내기(CSV·PDF) + 장편 ACT
+   ============================================================ */
+const PLAN_ENFORCED = false;
+const PLAN_KEY = 'zziritpd.plan.v1';
+function planState(){
+  try{ return JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {}; }catch(e){ return {}; }
+}
+function planIsPro(){
+  if (!PLAN_ENFORCED) return true;
+  const st = planState();
+  return !!st.pro;
+}
+function planSave(o){
+  try{ localStorage.setItem(PLAN_KEY, JSON.stringify(Object.assign({}, planState(), o || {}))); }catch(e){}
+  renderPlanBadges();
+}
+/* 잠금이 필요한 지점에서 부른다. 열려 있으면 true. */
+function planGate(what){
+  if (planIsPro()) return true;
+  showPlanWall(what);
+  return false;
+}
+const PLAN_WALL_COPY = {
+  cue: { t: '촬영 순서표는 유료입니다', d: '무료에서는 주제 → 로그라인 → 오프닝 15초까지 만듭니다. 촬영 순서표 전체(씬별 화면·음향·자막·대사)와 텐션 곡선은 Pro에서 열립니다.' },
+  export: { t: '내보내기는 유료입니다', d: '편집대에 바로 꽂히는 마커 CSV와 편집자 큐시트 PDF는 Pro 기능입니다. 무료에서는 마크다운 복사만 됩니다.' },
+  memory: { t: '채널 개인화는 유료입니다', d: '내 채널의 실제 성과를 기억해 모든 결과를 내 채널 기준으로 바꾸는 기능입니다. Pro에서 열립니다.' },
+  act: { t: '장편 ACT는 유료입니다', d: '20분 이상 장편을 ACT로 나눠 쓰는 기능은 Pro에서 열립니다.' }
+};
+function showPlanWall(kind){
+  const c = PLAN_WALL_COPY[kind] || PLAN_WALL_COPY.cue;
+  let el = $('#planWall');
+  if (!el){
+    el = document.createElement('div');
+    el.id = 'planWall'; el.className = 'plan-wall-back'; el.hidden = true;
+    el.innerHTML = '<div class="plan-wall" role="dialog" aria-modal="true" aria-labelledby="planWallTitle">' +
+      '<h2 id="planWallTitle"></h2><p class="plan-wall-d"></p>' +
+      '<div class="plan-wall-rows">' +
+        '<div class="pw-row"><b>무료</b><span>주제 → 로그라인 → 오프닝 15초 맛보기</span></div>' +
+        '<div class="pw-row pro"><b>Pro</b><span>촬영 순서표 전체 · 내 채널 개인화 · CSV/PDF 내보내기 · 장편 ACT</span></div>' +
+      '</div>' +
+      '<div class="plan-wall-acts"><button type="button" class="pw-ghost" data-plan-close>나중에</button>' +
+      '<button type="button" class="pw-primary" data-plan-unlock>Pro 켜기 (체험)</button></div>' +
+      '<p class="plan-wall-note">아직 결제를 붙이지 않았습니다. 지금은 체험용으로 스스로 켜 볼 수 있습니다.</p>' +
+      '</div>';
+    document.body.appendChild(el);
+  }
+  el.querySelector('#planWallTitle').textContent = c.t;
+  el.querySelector('.plan-wall-d').textContent = c.d;
+  el.hidden = false;
+}
+function renderPlanBadges(){
+  const pro = planIsPro();
+  $$('[data-plan-badge]').forEach(el => {
+    el.textContent = pro ? 'Pro' : '무료';
+    el.classList.toggle('pro', pro);
+  });
+}
+
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '잘 된 영상의 구성과 반전을 내 기획으로',
@@ -6171,6 +6262,7 @@ function showView(key, opts){
    ============================================================ */
 function openSettings(){
   flShowModal('settingsModal');
+  syncPlanToggle();
   $('#apiKey').value = state.settings.apiKey || '';
   $('#modelSel').value = activeModel();
   renderSettingsStatus('info', state.serverAI === true
@@ -6179,6 +6271,34 @@ function openSettings(){
   setTimeout(() => { try{ $('#apiKey').focus(); }catch(e){} }, 60);
 }
 function closeSettings(){ $('#settingsModal').hidden = true; }
+/* v4.6 · 설정 안의 요금제 토글 (모달은 flow 패널 밖이라 따로 붙인다) */
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('#planToggleBtn')){
+    const now = planRawPro();
+    planSave({ pro: !now });
+    syncPlanToggle();
+    toast(now ? '무료로 되돌렸습니다' : 'Pro 기능을 켰습니다 · 이 브라우저에서만');
+    try{ flRenderCue(); flRenderMirror(); }catch(err){}
+    return;
+  }
+  if (t.closest('[data-plan-close]')){ const w = $('#planWall'); if (w) w.hidden = true; return; }
+  if (t.closest('[data-plan-unlock]')){
+    planSave({ pro: true });
+    const w = $('#planWall'); if (w) w.hidden = true;
+    syncPlanToggle();
+    toast('Pro 기능을 켰습니다 · 이 브라우저에서만 적용됩니다');
+    try{ flRenderCue(); flRenderMirror(); }catch(err){}
+    return;
+  }
+}, true);
+function planRawPro(){ return !!planState().pro; }
+function syncPlanToggle(){
+  const b = $('#planToggleBtn'); const pro = planRawPro();
+  if (b) b.textContent = pro ? '무료로 되돌리기' : 'Pro로 전환';
+  renderPlanBadges();
+}
 function renderSettingsStatus(kind, msg){
   const el = $('#settingsStatus');
   el.className = 'settings-status ' + kind;
@@ -17094,6 +17214,7 @@ function flPickIdea(i, quiet){
   if (!quiet){ flRender(); toast('기획을 골랐습니다 · 촬영 순서표에서 이어집니다'); }
 }
 async function flGenerateCue(){
+  if (!planGate('cue')) return;
   const f = flF();
   if (!String(f.title || '').trim() && !String(f.material || '').trim()){ toast('아이디어 뽑기에서 기획을 먼저 골라 주세요'); return; }
   if (!String(f.title || '').trim()) f.title = flLocalIdeas(f)[0].title;
@@ -17296,6 +17417,21 @@ function flBindFlow(){
       toast('샘플 문구를 넣었습니다 · 이제 값을 바꿔 보세요');
       return;
     }
+    if (t.closest('#planToggleBtn')){
+      const now = planIsPro();
+      planSave({ pro: !now });
+      syncPlanToggle();
+      toast(now ? '무료로 되돌렸습니다' : 'Pro 기능을 켰습니다 · 이 브라우저에서만');
+      return;
+    }
+    if (t.closest('[data-plan-close]')){ const w = $('#planWall'); if (w) w.hidden = true; return; }
+    if (t.closest('[data-plan-unlock]')){
+      planSave({ pro: true });
+      const w = $('#planWall'); if (w) w.hidden = true;
+      toast('Pro 기능을 켰습니다 · 이 브라우저에서만 적용됩니다');
+      try{ flRenderCue(); flRenderMirror(); }catch(e){}
+      return;
+    }
     if (t.closest('#flMirrorDiag')){ flMirrorDiagnose(); return; }
     if (t.closest('#flMirrorFab')){ const ff = flF(); ff.mirrorOpen = true; flSave(); flRenderMirror(); return; }
     if (t.closest('#flMirrorSheetClose') || t.closest('#flMirrorBackdrop')){ const ff = flF(); ff.mirrorOpen = false; flSave(); flRenderMirror(); return; }
@@ -17312,8 +17448,8 @@ function flBindFlow(){
     if (t.closest('#flPacketCopy')){ copyText(flPacketText(flF())).then(ok => toast(ok ? '패킷을 복사했습니다' : '복사가 막혔습니다')); return; }
     if (t.closest('#flThumbDl')){ flDownloadThumb(); return; }
     if (t.closest('#flExpMd')){ copyText(flExportMd(flF())).then(ok => toast(ok ? '기획·대본을 마크다운으로 복사했습니다' : '복사가 막혔습니다 · CSV를 써 주세요')); return; }
-    if (t.closest('#flExpCsv')){ downloadText('ZZIRIT_PD_큐시트_' + dateKey() + '.csv', flExportCsv(flF())); toast('편집 마커 CSV를 저장했습니다 · 프리미어·다빈치에서 마커로 불러오세요'); return; }
-    if (t.closest('#flExpPdf')){ flPrint(flF()); return; }
+    if (t.closest('#flExpCsv')){ if (!planGate('export')) return; downloadText('ZZIRIT_PD_큐시트_' + dateKey() + '.csv', flExportCsv(flF())); toast('편집 마커 CSV를 저장했습니다 · 프리미어·다빈치에서 마커로 불러오세요'); return; }
+    if (t.closest('#flExpPdf')){ if (!planGate('export')) return; flPrint(flF()); return; }
     if (t.closest('#flPrompterCue') || t.closest('#flPrompterScript') || t.closest('#flPrompterShoot')){ flPrompterOpen(); return; }
     if (t.closest('#flMemeToggle')){ const b = $('#flMemeBody'); if (b){ b.hidden = !b.hidden; const btn = $('#flMemeToggle'); if (btn){ btn.textContent = b.hidden ? '펼치기' : '접기'; btn.setAttribute('aria-expanded', String(!b.hidden)); } } return; }
     if (t.closest('#flGuardAdd')){ const f = flF(); const inp = $('#flGuardInput'); const v = inp ? inp.value.trim() : ''; if (v){ f.guards = (f.guards || []).concat(v).slice(0, 8); if (inp) inp.value = ''; flSave(); flRender(); } return; }
