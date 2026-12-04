@@ -1258,6 +1258,11 @@ textarea{min-height:76px}
 .at-head h2 .hint{font-weight:400;color:var(--text-3);font-size:9.5px}
 .at-sub{font-size:9.5px;color:var(--text-3);margin-left:auto}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:7px}
+.tool-card.core{grid-column:span 1;border-color:rgba(161,146,255,.42);background:rgba(161,146,255,.07)}
+.tool-card.core .tc-main b{font-size:13px}
+.tool-card:not(.core){opacity:.86}
+.tool-card:not(.core):hover{opacity:1}
+.tc-core{font-style:normal;font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:#C9BEFF;background:rgba(161,146,255,.18);border-radius:999px;padding:1px 5px;vertical-align:1px}
 .tool-card{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:9px 10px;border-radius:9px;background:var(--bg-2);border:1px solid var(--line-soft);transition:border-color .15s,background .15s,transform .15s}
 .tool-card:hover{border-color:#333A45;background:var(--surface-2);transform:translateY(-1px)}
 .tool-card .tc-num{font-family:var(--mono);font-size:8.5px;color:var(--text-3);letter-spacing:.04em;padding-top:4px;flex:0 0 auto}
@@ -2907,7 +2912,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
       <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
       <div class="nav-sec brain-sec"><span>작업실 안에서</span></div>
       <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
-      <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>런다운</b><i>로그라인·떡밥·큐시트</i></span><span class="idx tag">S</span></button>
+      <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>촬영 순서표</b><i>로그라인·구간별 구성</i></span><span class="idx tag">S</span></button>
       <div class="nav-sec live-sec"><span>AI 기획 도구함</span></div>
       <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span></button>
       <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span></button>
@@ -3188,7 +3193,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <div class="why-item"><b>② 런다운(큐시트) 짜기</b><span>로그라인·콜드 오픈부터 구간별 화면·음향·자막·브릿지 멘트까지 나옵니다. 다르게 짜고 싶으면 <b>다시 생성</b>을 누르면 다른 각도로 다시 짭니다.</span></div>
             <div class="why-item"><b>③ 올리기 전 점검 · 올린 뒤 복기</b><span>런다운 결과의 <b>시사회까지 한 번에 점검</b>을 누르면 이탈 지점을 먼저 봅니다. 업로드 뒤에는 <b>성과 복기</b>로 다음 편에 쓸 교훈을 남깁니다.</span></div>
           </div>
-          <div class="why-foot">분석·기획은 참고 자료입니다. 조회수·수익을 보장하지 않으며, 최종 판단은 채널 주인인 당신의 몫입니다.</div>
+          <div class="why-foot">분석·기획은 참고 자료입니다. 최종 판단은 채널 주인의 몫입니다.</div>
           </div>
         </details>
 
@@ -4215,7 +4220,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
             <button class="fl-btn on" id="flGuideBtn" type="button" aria-pressed="true" aria-label="가이드 ON/OFF" title="단계마다 한 줄 안내를 보여 줍니다">가이드</button>
             <button class="fl-btn" id="flSecretBtn" type="button" aria-pressed="false" aria-label="시크릿 모드" title="켜면 이번 편 내용을 저장하지 않고 창을 닫을 때 지웁니다">시크릿</button>
             <button class="fl-btn" id="flBlurBtn" type="button" aria-label="화면 블러 잠금" title="녹화·공유 화면에서 내용을 가립니다">블러</button>
-            <label class="fl-mirror-toggle off" id="flMirrorToggleWrap" title="실시간 미러 ON/OFF — 고치는 즉시 시청자 화면으로 이 기기 안에서만 반영합니다"><input type="checkbox" id="flMirrorToggle" checked aria-label="실시간 미러 ON/OFF"><span id="flMirrorToggleTxt">미러 ON</span></label>
+            <label class="fl-mirror-toggle off" id="flMirrorToggleWrap" title="실시간 미러 ON/OFF — 고치는 즉시 시청자 화면으로 이 기기 안에서만 반영합니다"><input type="checkbox" id="flMirrorToggle" aria-label="실시간 미러 ON/OFF"><span id="flMirrorToggleTxt">미러 OFF</span></label>
             <span class="fl-score" title="입력한 조건으로 계산한 추정치입니다 · 남들과 안 겹치는 정도">안 겹침 <b id="flDedupe">—</b></span>
           </div>
 
@@ -4755,7 +4760,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
     <button class="nav-item" data-nav="flow" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="lbl"><b>기획 작업실</b><i>4단계 · 소재부터 촬영 준비까지</i></span><span class="idx tag">F</span></button>
     <div class="nav-sec brain-sec"><span>작업실 안에서</span></div>
     <button class="nav-item" data-nav="episode" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>에피소드 프로젝트</b><i>한 편 완성 · 성과 복기</i></span><span class="idx tag">EP</span></button>
-    <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>런다운</b><i>로그라인·떡밥·큐시트</i></span><span class="idx tag">S</span></button>
+    <button class="nav-item" data-nav="script" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-film"/></svg></span><span class="lbl"><b>촬영 순서표</b><i>로그라인·구간별 구성</i></span><span class="idx tag">S</span></button>
     <div class="nav-sec live-sec"><span>AI 기획 도구함</span></div>
     <button class="nav-item" data-nav="comments" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-radar"/></svg></span><span class="lbl"><b>댓글창 갈증 레이더</b><i>빈틈 주제 발굴</i></span></button>
     <button class="nav-item" data-nav="format" aria-current="true"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="lbl"><b>떡상 포맷 이식기</b><i>타 분야 구조 해부</i></span></button>
@@ -5934,18 +5939,21 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
+/* 도구함 위계: 코어 3개를 먼저 크게, 나머지는 보조 */
+const TOOL_CORE = ['comments', 'thumbnail', 'screening'];
+const TOOL_SUB  = ['format', 'shorts', 'autopsy', 'series', 'quest', 'ocean', 'collab'];
 const APP_VERSION = 'v4.5.1';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
-  format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
+  format: '잘 된 영상의 구성과 반전을 내 기획으로',
   screening: '업로드 전 100명 반응·이탈 지점·악플 리스크',
-  series: '1~6화 시리즈·소품 체크리스트·예산 배분',
+  series: '1~6화 시리즈 구성·준비물·예산 배분',
   collab: '시너지 3유형·합방 기획안·바로 보낼 DM',
   thumbnail: 'AI가 내 썸네일 시선·가독성을 실제로 진단',
   ocean: '해외 실시간 인기에서 한국 미상륙 각도 3일 가이드',
   autopsy: '두 영상 비교로 내 채널 성공 공식 추출',
   quest: '촬영 상황 넣으면 AI가 돌발 미션 3개',
-  shorts: '15~45초 도파민 구간 3곳 + 2초 자막 3안'
+  shorts: '잘 터지는 15~45초 구간 3곳 + 자막 3안'
 };
 function svgIcon(name, cls, size){
   const st = size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '';
@@ -14668,7 +14676,7 @@ function flDefaultState(){
     thumb: 'A', thumbFields: null, memo: '', mask: true, checks: [], done: {}, meme: 1, memes: [], guards: ['억지 밈 도배', '근거 없는 어그로', '비속어 남발'],
     rate: 350, avoid: 0, updatedAt: 0, built: false, engine: '', rundownMd: '', thumbImg: '', talkFilter: 'all', localMirror: true,
     fps: 30, prompter: { size: 34, speed: 3, mirror: false },
-    mirror: true, mirrorView: 'pc', mirrorOpen: false, aiThumbs: null, diag: null,
+    mirror: false, mirrorView: 'pc', mirrorOpen: false, aiThumbs: null, diag: null,
     outline: null, acts: [], lastActContext: '', skeletonFrom: ''
   };
 }
@@ -17664,13 +17672,13 @@ function openHistory(id){
 function renderToolGrid(){
   const grid = $('#toolGrid');
   if (!grid) return;
-  const keys = TOOL_KEYS10;
-  grid.innerHTML = keys.map(k => {
+  const ordered = TOOL_CORE.concat(TOOL_SUB).filter(k => TOOL_META[k]);
+  grid.innerHTML = ordered.map(k => {
     const m = TOOL_META[k];
-    const lab = m.mode === 'lab';
-    return '<button type="button" class="tool-card' + (lab ? ' lab' : '') + '" data-nav="' + k + '" title="' + esc(m.title) + '">' +
+    const core = TOOL_CORE.includes(k);
+    return '<button type="button" class="tool-card' + (core ? ' core' : '') + '" data-nav="' + k + '" title="' + esc(m.title) + '">' +
       '<span class="tc-ico">' + svgIcon(m.icon) + '</span>' +
-      '<span class="tc-main"><b>' + esc(m.name) + '</b><span>' + esc(TOOL_ONE[k] || m.hint) + '</span></span></button>';
+      '<span class="tc-main"><b>' + esc(m.name) + (core ? ' <em class="tc-core">추천</em>' : '') + '</b><span>' + esc(TOOL_ONE[k] || m.hint) + '</span></span></button>';
   }).join('');
   renderToolGroups();
 }
