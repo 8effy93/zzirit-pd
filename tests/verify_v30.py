@@ -175,7 +175,7 @@ def run_worker_sandbox(pg, base):
       out.badBody = await bad.json();
       return out;
     }""")
-    check("health version 3.6", res["health"].get("version") == "4.5", res["health"])
+    check("health version 3.6", res["health"].get("version") == "4.5.1", res["health"])
     eps = res["health"].get("endpoints") or []
     check("health에 /api/trends·/api/video-context", "/api/trends" in eps and "/api/video-context" in eps, eps)
     check("health capability vision", "vision" in (res["health"].get("capabilities") or []), res["health"])
@@ -460,9 +460,9 @@ def run():
         pg.click("#legalClose")
         pg.wait_for_timeout(200)
         sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
-        check("sw zziritpd-4.5.0", "zziritpd-4.5.0" in sw)
+        check("sw zziritpd-4.5.1", "zziritpd-4.5.1" in sw)
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5'" in html)
+        check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5.1'" in html)
         leak = []
         for fn in ("index.html", "README.md", "worker-api.js", "_worker.js", "sw.js", "manifest.webmanifest", "tools/build_pages_worker.py"):
             txt = open(os.path.join(ROOT, fn), encoding="utf-8").read().lower()

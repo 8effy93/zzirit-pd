@@ -2938,7 +2938,7 @@ async function handleApi(request, env) {
     return jsonResponse({
       ok: true,
       service: 'zzirit-pd-api',
-      version: '4.5',
+      version: '4.5.1',
       capabilities: ['text', 'vision', 'youtube-trends', 'video-context', 'transcript', 'transcript-innertube', 'tv-writer', 'cloud-sync', 'daily-cache', 'recovery-reset', 'collab-real-channel', 'genre-grammar', 'angle-dedupe', 'one-tap-flow', 'four-step-flow', 'progressive-disclosure', 'output-sanitizer', 'single-metric-state', 'local-mirror',
         'studio-package', 'long-form-act', 'act-context-carry', 'local-mirror-3view', 'manual-ai-diagnosis',
         'act-legacy-recover', 'mirror-fit-height', 'diag-loading-state', 'ideas-55s',
@@ -2947,7 +2947,7 @@ async function handleApi(request, env) {
         'act-meta-scene-filter', 'modal-viewport-center', 'ai-ip-ratelimit', 'login-lockout',
         'yt-search-rivals', 'yt-search-innertube', 'ui-diet', 'creator-words',
         'trend-public-fallback', 'channel-public-fallback', 'web-prompter', 'editor-cue-sheet',
-        'sticky-tab-fix', 'creator-words-v45'],
+        'sticky-tab-fix', 'creator-words-v45', 'footer-status-sync', 'mirror-sticky-below-bar', 'personal-key-test-label'],
       db: await dbStatus(env),
       hasKey: geminiKeys(env).length > 0,
       aiKeys: geminiKeys(env).length,

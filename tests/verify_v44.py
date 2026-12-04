@@ -221,11 +221,11 @@ JS_PARSE = r"""
 
 def static_checks():
     print("\n[A] 정적 — 버전 · 문구 · 마크업")
-    check("APP_VERSION v4.5", "const APP_VERSION = 'v4.5'" in INDEX)
-    check("푸터 v4.5", 'class="foot-ver">v4.5' in INDEX)
-    check("sw zziritpd-4.5.0", "const VERSION = 'zziritpd-4.5.0'" in SW)
-    check("_worker.js version 4.5", "version: '4.5'" in WORKER)
-    check("worker-api.js version 4.5", "version: '4.5'" in WORKER_API)
+    check("APP_VERSION v4.5", "const APP_VERSION = 'v4.5.1'" in INDEX)
+    check("푸터 v4.5", 'class="foot-ver">v4.5.1' in INDEX)
+    check("sw zziritpd-4.5.1", "const VERSION = 'zziritpd-4.5.1'" in SW)
+    check("_worker.js version 4.5", "version: '4.5.1'" in WORKER)
+    check("worker-api.js version 4.5", "version: '4.5.1'" in WORKER_API)
     check("capability web-prompter", "'web-prompter'" in WORKER and "'web-prompter'" in WORKER_API)
     check("capability editor-cue-sheet", "'editor-cue-sheet'" in WORKER and "'editor-cue-sheet'" in WORKER_API)
     check("capability trend-public-fallback", "'trend-public-fallback'" in WORKER and "'trend-public-fallback'" in WORKER_API)

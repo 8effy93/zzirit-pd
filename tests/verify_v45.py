@@ -139,11 +139,11 @@ JS_AFTER = """(k) => {
 
 def static_checks():
     print("\n[A] 정적 — 버전 4.5 · sticky 레이어 · 자투리 0건")
-    check("APP_VERSION v4.5", "const APP_VERSION = 'v4.5'" in INDEX)
-    check("푸터 v4.5", 'class="foot-ver">v4.5' in INDEX)
-    check("sw zziritpd-4.5.0", "const VERSION = 'zziritpd-4.5.0'" in SW)
-    check("_worker.js version 4.5", "version: '4.5'" in WORKER)
-    check("worker-api.js version 4.5", "version: '4.5'" in WORKER_API)
+    check("APP_VERSION v4.5", "const APP_VERSION = 'v4.5.1'" in INDEX)
+    check("푸터 v4.5", 'class="foot-ver">v4.5.1' in INDEX)
+    check("sw zziritpd-4.5.1", "const VERSION = 'zziritpd-4.5.1'" in SW)
+    check("_worker.js version 4.5", "version: '4.5.1'" in WORKER)
+    check("worker-api.js version 4.5", "version: '4.5.1'" in WORKER_API)
     check("capability sticky-tab-fix", "'sticky-tab-fix'" in WORKER and "'sticky-tab-fix'" in WORKER_API)
     check("capability creator-words-v45", "'creator-words-v45'" in WORKER and "'creator-words-v45'" in WORKER_API)
     for name, text in (("index", INDEX), ("_worker", WORKER), ("worker-api", WORKER_API), ("sw", SW)):

@@ -149,11 +149,11 @@ def static_checks():
     api = open(os.path.join(ROOT, "worker-api.js"), encoding="utf-8").read()
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 
-    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5'" in idx)
-    check("푸터 v4.3", 'class="foot-ver">v4.5' in idx)
-    check("sw.js zziritpd-4.5.0", "const VERSION = 'zziritpd-4.5.0'" in sw)
-    check("_worker.js version 4.1", "version: '4.5'" in wrk)
-    check("worker-api.js version 4.1", "version: '4.5'" in api)
+    check("APP_VERSION v4.3", "const APP_VERSION = 'v4.5.1'" in idx)
+    check("푸터 v4.3", 'class="foot-ver">v4.5.1' in idx)
+    check("sw.js zziritpd-4.5.1", "const VERSION = 'zziritpd-4.5.1'" in sw)
+    check("_worker.js version 4.1", "version: '4.5.1'" in wrk)
+    check("worker-api.js version 4.1", "version: '4.5.1'" in api)
     check("health capabilities", "act-legacy-recover" in wrk and "ideas-55s" in wrk)
     check("업데이트 소식 v4.2", '<span class="tagv">v4.2</span>' in idx)
 

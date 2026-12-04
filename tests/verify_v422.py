@@ -487,7 +487,7 @@ def main():
         for name, src in [("index.html", INDEX), ("_worker.js", WORKER), ("worker-api.js", WORKER_API), ("sw.js", SW)]:
             low = src.lower()
             check(f"금칙어 0건 · {name}", "피클" not in src and "pickle" not in low)
-        check("sw 캐시 4.2.2", "zziritpd-4.5.0" in SW)
+        check("sw 캐시 4.2.2", "zziritpd-4.5.1" in SW)
         check("worker-api.js 동기화", "aiRateLimit" in WORKER_API and "loginGuardFail" in WORKER_API and "isMetaSceneItem" in WORKER_API)
         check("버전 표기 유지(v4.2)", "v4.2" in INDEX)
         check("최신 소식 4.2.2", "4.2.2 QA 패치" in INDEX)

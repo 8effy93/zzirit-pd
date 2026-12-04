@@ -1624,6 +1624,11 @@ textarea{min-height:76px}
 .foot-links button:hover{border-color:var(--text-3);color:var(--text)}
 .foot-links button.accent{color:var(--accent);border-color:rgba(161,146,255,.32);background:var(--accent-soft)}
 .foot-links .ic{width:12px;height:12px}
+.foot-links button.foot-key{gap:6px}
+.foot-links button.foot-key .dot{background:var(--text-3);box-shadow:none}
+.foot-links button.foot-key.on{color:#9BEBCD;border-color:rgba(65,211,164,.36);background:rgba(65,211,164,.08)}
+.foot-links button.foot-key.on .dot{background:var(--mint);box-shadow:0 0 0 3px rgba(69,227,174,.14)}
+.foot-links button.foot-key:hover{color:var(--text)}
 .legal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
 .legal-item{display:flex;gap:8px;min-width:0}
 .legal-item .li{
@@ -2570,7 +2575,7 @@ body.flp-open{overflow:hidden}
   .fl-wrap.mirror-on .fl-top{grid-area:top}
   .fl-wrap.mirror-on .fl-tabs{grid-area:tabs}
   .fl-wrap.mirror-on .fl-body{grid-area:body}
-  .fl-wrap.mirror-on .fl-mirror{grid-area:mirror;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+  .fl-wrap.mirror-on .fl-mirror{grid-area:mirror;position:sticky;top:calc(var(--zz-head-h,var(--topbar-h)) + 8px + var(--zz-bar-h,63px) + 8px);max-height:calc(100vh - var(--zz-head-h,var(--topbar-h)) - var(--zz-bar-h,63px) - 24px);overflow:auto}
   .fl-wrap.mirror-on .fl-feed{grid-template-columns:repeat(3,340px);overflow-x:auto;padding-bottom:6px}
   .flm-fab{display:none !important}
 }
@@ -4709,12 +4714,13 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
           <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mark"/></svg></span>
           찌릿PD
         </span>
-        <span class="foot-ver">v4.5 · PWA</span>
+        <span class="foot-ver">v4.5.1 · PWA</span>
         <div class="foot-links">
           <button class="accent" type="button" data-news><svg class="ic"><use href="#i-sparkles"/></svg>업데이트 소식</button>
           <button class="accent" type="button" id="footInstall"><svg class="ic"><use href="#i-download"/></svg>앱 설치</button>
           <button type="button" id="footLegal"><svg class="ic"><use href="#i-lock"/></svg>개인정보 · 약관</button>
-          <button type="button" id="footOffline"><svg class="ic"><use href="#i-zap"/></svg>오프라인 상태</button>
+          <button type="button" id="footKey" class="foot-key" title="AI 연결 상태 · 눌러서 엔진 설정"><span class="dot" id="footKeyDot"></span><span id="footKeyLabel" aria-live="polite">내장 엔진 사용 중</span></button>
+          <button type="button" id="footOffline" title="오프라인 캐시 준비 상태 확인"><svg class="ic"><use href="#i-zap"/></svg>오프라인 준비</button>
         </div>
       </div>
       <div class="legal">
@@ -4845,7 +4851,7 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
     <div class="modal-foot">
       <span class="note">키를 지우면 바로 내장 엔진으로 돌아갑니다.</span>
       <button class="btn btn-ghost" id="clearKey" type="button">키 삭제</button>
-      <button class="btn" id="testKey" type="button">연결 테스트</button>
+      <button class="btn" id="testKey" type="button" title="내 개인 Gemini 키가 이 브라우저에서 실제로 응답하는지 확인합니다">개인 키 테스트</button>
       <button class="btn btn-primary" id="saveSettings" type="button" style="flex:0 0 auto">저장</button>
     </div>
   </div>
@@ -5051,6 +5057,14 @@ html[data-theme="light"] #cloudModal:not([hidden]) > .modal{
       <button class="icon-btn" id="closeNews" aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body">
+      <div class="news-block">
+        <h3><span class="tagv">v4.5.1</span> 연결 상태·미리보기·개인 키 문구 마감 <span class="when">2026. 12. 4</span></h3>
+        <ul>
+          <li><b>🧩 푸터 연결 상태</b> — 맨 아래 푸터의 배지가 위쪽·사이드바와 같은 연결 상태(서버 AI 연결됨 · Gemini 키 연결됨 · 내장 엔진 사용 중)를 그대로 보여 줍니다. 눌러서 엔진 설정을 열 수 있습니다.</li>
+          <li><b>👁 미리보기 가림 0</b> — 스크롤을 내려 단계 바가 화면에 고정돼도 우측 YouTube 미리보기 패널의 PC 홈 피드·모바일 피드 탭 윗부분이 1px도 가리지 않습니다. 미리보기 패널이 단계 바 바로 아래에서 시작합니다.</li>
+          <li><b>🔑 설정 문구</b> — 설정의 <b>연결 테스트</b> 버튼을 <b>개인 키 테스트</b>로 바꿔, 서버 AI가 이미 연결된 상태에서 개인 Gemini 키가 비어 있을 때 뜨던 안내와 헷갈리지 않게 했습니다.</li>
+        </ul>
+      </div>
       <div class="news-block">
         <h3><span class="tagv">v4.5</span> 단계 바 클릭 수정 · 옛 번호·개발 용어 정리 <span class="when">2026. 12. 4</span></h3>
         <ul>
@@ -5929,7 +5943,7 @@ const TOOL_META = {
 };
 /* 홈 “전체 10개 도구”에 보이는 도구 (v2.0 추가 도구 제외) */
 const TOOL_KEYS10 = ['comments', 'format', 'screening', 'series', 'collab', 'thumbnail', 'ocean', 'autopsy', 'quest', 'shorts'];
-const APP_VERSION = 'v4.5';
+const APP_VERSION = 'v4.5.1';
 const TOOL_ONE = {
   comments: '댓글에서 아무도 안 찍은 빈틈 주제 3개',
   format: '타 분야 떡상 영상의 후킹·반전을 내 콘티로',
@@ -6011,6 +6025,16 @@ function syncHeadHeight(){
   const tb = document.querySelector('.topbar');
   const el = vis(mh) ? mh : (vis(tb) ? tb : null);
   if (el) document.documentElement.style.setProperty('--zz-head-h', Math.round(el.getBoundingClientRect().height) + 'px');
+  syncWsBarHeight();
+}
+/* v4.5.1 · 고정 단계 바의 실제 높이를 재서 CSS 변수로 넘긴다.
+   우측 미리보기 패널이 바 밑에서 시작하므로 어느 스크롤 위치에서도 상단 탭이 가리지 않는다. */
+function syncWsBarHeight(){
+  const bar = document.querySelector('#panel-flow .ws-bar');
+  let h = 0;
+  try{ if (bar && getComputedStyle(bar).display !== 'none') h = Math.round(bar.getBoundingClientRect().height); }catch(e){}
+  if (h > 0) document.documentElement.style.setProperty('--zz-bar-h', h + 'px');
+  return h;
 }
 function wsBarHTML(active){
   const steps = WS_DEF.map(s => {
@@ -6029,6 +6053,7 @@ function renderWsState(){
   $$('[data-ws-holder]').forEach(h => {
     h.innerHTML = state.tab === 'workspace' ? wsBarHTML(WS_STEP[state.view] || wsStep || 1) : '';
   });
+  syncWsBarHeight();
 }
 function buildWsBars(){
   ['flow', 'script', 'screening', 'thumbnail', 'episode'].forEach(k => {
@@ -6348,6 +6373,11 @@ function updateEngineUI(){
   const dLabel = $('#drawerKeyLabel');
   if (dLabel) dLabel.textContent = srv ? '서버 AI 연결됨' : hasKey ? 'Gemini 키 연결됨' : '내장 엔진 사용 중';
   const dDot = $('#drawerKeyDot'); if (dDot) dDot.className = 'dot ' + (on ? 'on' : '');
+  /* v4.5.1 · 푸터 우측 배지도 상단·사이드바와 같은 연결 상태를 그대로 보여 준다 */
+  const fLabel = $('#footKeyLabel');
+  if (fLabel) fLabel.textContent = srv ? '서버 AI 연결됨' : hasKey ? 'Gemini 키 연결됨' : '내장 엔진 사용 중';
+  const fDot = $('#footKeyDot'); if (fDot) fDot.className = 'dot ' + (on ? 'on' : '');
+  const fBtn = $('#footKey'); if (fBtn) fBtn.classList.toggle('on', on);
 }
 
 /* Cloudflare Pages Functions 프록시 확인 (없으면 조용히 내장 엔진) */
@@ -18124,7 +18154,7 @@ function init(){
   });
   $('#testKey') && $('#testKey').addEventListener('click', async () => {
     const key = $('#apiKey').value.trim();
-    if (!key){ renderSettingsStatus('err', '키를 먼저 붙여넣어 주세요.'); return; }
+    if (!key){ renderSettingsStatus('err', '개인 키를 먼저 붙여넣어 주세요. 서버 AI는 키 없이도 그대로 연결돼 있습니다.'); return; }
     renderSettingsStatus('info', '연결을 확인하는 중…');
     const prev = state.settings.apiKey, prevModel = state.settings.model;
     state.settings.apiKey = key; state.settings.model = $('#modelSel').value;
@@ -18471,6 +18501,7 @@ const PWA = (function(){
 
     const legalBtn = el('footLegal'); if (legalBtn) legalBtn.addEventListener('click', openLegal);
     const offlineBtn = el('footOffline'); if (offlineBtn) offlineBtn.addEventListener('click', offlineStatus);
+    const footKeyBtn = el('footKey'); if (footKeyBtn) footKeyBtn.addEventListener('click', () => { if (typeof openSettings === 'function') openSettings(); else offlineStatus(); });
     const legalClose = el('legalClose'); if (legalClose) legalClose.addEventListener('click', closeLegal);
     const closeLegalBtn = el('closeLegal'); if (closeLegalBtn) closeLegalBtn.addEventListener('click', closeLegal);
     const legalBack = el('legalModal');
